@@ -1,0 +1,12 @@
+name = "fourthstudy"
+version = "1.0.0"
+defaultTargets = ["Fourth"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Fourth"
+roots = ["Fourth","Fee","Mixing","Stable","Hull","Angle","Grid","Transfer","Dynamics","First","Integral","Rigidity","Distinct","Integer","Choice","Cycle","Calibration","Mean"]

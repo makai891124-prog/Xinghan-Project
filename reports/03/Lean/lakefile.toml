@@ -1,0 +1,8 @@
+name = "thirdstudy"
+version = "1.0.0"
+defaultTargets = ["Third"]
+[[lean_lib]]
+name = "Third"
+roots = ["Third","Replay","JointCost","Hierarchy","Visibility","Helix","Obstruction","Geodesic","Chronology","Boundary","Deadline","Routing","Renorm"]
+
+

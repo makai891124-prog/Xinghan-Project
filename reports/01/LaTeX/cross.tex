@@ -1,0 +1,110 @@
+\pg{13}{交叉分析一\quad 共享索引}{多写一次，究竟多了什么？}
+OpenAI 的欧氏张量几何和算术张量几何，提供了一个能与第 05 节直接对照的对象。给若干位置 $I$，在每个位置使用标准基 $e_1,\ldots,e_d$，写
+\[
+ D_I(d)=\sum_{j=1}^{d}\bigotimes_{x\in I} e_j .
+\]
+每一项都把\B{同一个} $j$ 写到各处。三个位置、二值时就是 $e_0\otimes e_0\otimes e_0+e_1\otimes e_1\otimes e_1$，这里改用 0、1 编号。指定基下的非零位置恰是允许的两行。三个独立二值索引则有八种赋值。换基会改变可见支撑，不能把非零项数当作任意变换下的固有维数。
+
+\subt{从选择数到几何代价，还要给位置}
+对平面有限点集 $I$，令 $\Delta(I)$ 为凸包半周长，线段按长度计，单点记零。对相互独立的共享索引，论文取
+\[
+       Y=\bigotimes_\nu D_{I_\nu}(d_\nu),\qquad
+       w(Y)=\sum_\nu \Delta(I_\nu)\log_2 d_\nu .
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[jade,very thick] (0,0)--(2.6,0);
+\foreach \u in {0,1.3,2.6}{\fill[jade] (\u,0) circle(.09);\node[above, jade] at (\u,.09) {$j$};}
+\foreach \x in {5.2,10.4}{
+\draw[thick,jade](\x,0)--(\x+2.6,0)--(\x+1.3,2.252)--cycle;
+\foreach \u/\v in {0/0,2.6/0,1.3/2.252}{\fill[ink] (\x+\u,\v) circle(.08);}}
+\foreach \u/\v in {5.2/0,7.8/0,6.5/2.252}{\node[above,jade] at (\u,\v+.03){$j$};}
+\node[rust,fill=white] at (11.05,1.13){$i$};\node[rust,fill=white] at (12.35,1.13){$j$};\node[rust,fill=white] at (11.7,0){$k$};
+\foreach \x/\tag/\count in {1.3/中点再抄一次/{2\text{ 种},\ w=1},6.5/三处共享一个值/{2\text{ 种},\ w=3/2},11.7/三条边各用一个值/{8\text{ 种},\ w=3}}{
+\node[font=\small\sffamily] at (\x,-.55) {\tag};\node at (\x,-1.1) {$\count$};}
+\end{tikzpicture}
+\end{center}
+{\sm\color{mute}三图的底边长度均取 1，三角形为正三角形。右图每个顶点有两条边的记录，局部空间也随之变化。}
+
+同一位从线段两端再抄到中点，选择数不变，代价也不变。抄到三角形顶点，选择数仍不变，代价却增加 $1/2$。一般增量是绕行多出的长度的一半，乘上 $\log_2 d$。同比放大所有位置，代价同比放大，选择数不变。
+
+\B{方向是怎样进入公式的？} 令 $u_\theta=(\cos\theta,\sin\theta)$。沿每个方向取最远投影再积分，得到半周长。
+\[\Delta(I)=\frac12\int_0^{2\pi}\max_{x\in I}\langle u_\theta,x\rangle\,d\theta.\]
+单位方向、内积和角度平均已经参与了标定，单凭正反符号无法计算这条积分。
+\tailnote{\T{来源 E、A}\quad \pub{preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex}{Euclidean geometry，定理 1.1} 与 \art{Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry，第 1.1 节}。这里有精确的基坐标对应。欧氏位置和局部映射规则是外加结构。}
+
+\pg{14}{交叉分析二\quad 直和、张量积与局部操作}{为什么不能把所有的“加”写成同一个加号}
+在固定的正直径点集 $S$ 上，论文构造的谱点 $F_S$ 是给张量赋数的规则。每个位置能分别做线性映射，映射后赋值不增。若各位置都保留了独立的块标签，它满足
+\[
+ F_S(T\oplus U)=F_S(T)+F_S(U),\qquad
+ F_S(T\otimes U)=F_S(T)F_S(U).
+\]
+取 $H=\Delta(S)\log_2 F_S$ 后，张量积变成代价相加。直和则按指数还原、相加、再取对数。若两项已在同一空间，普通和 $T+U$ 可由直和局部合并标签得到，只能一般性地写 $F_S(T+U)\le F_S(T)+F_S(U)$。例如 $U=-T\ne0$ 时，左边为零。
+
+\subt{同一问题，两处能否合看会改变答案}
+想判断两个基标记是否相同。同址允许一个线性映射 $e_i\otimes e_j\mapsto\delta_{ij}$。异址若各自只输出一个标量，再相乘，表格只能写成 $a_i b_j$。二值时必有
+\[
+ (a_0 b_0)(a_1 b_1)=(a_0 b_1)(a_1 b_0).
+\]
+相等性表是单位矩阵，两边却分别为 1 和 0。故一次分离乘积做不到。允许将两个这样的乘积相加就能写出单位矩阵。限制的准确位置在允许的操作。
+
+\boxnote{\T{“线性”也须写明作用对象。}\quad 指定基后，复制基标签的规则 $C(e_j)=e_j\otimes e_j$ 能线性延拓。但 $C(e_0+e_1)$ 只有两个对角项，而 $(e_0+e_1)\otimes(e_0+e_1)$ 还多两个交叉项。故复制标签与把任意向量送到自身张量平方是两个操作。}
+
+\subt{一次新增记录的价格}
+后续论文把 $T=\sum_x S(x)\ne0$ 提升为 $T'=\sum_x S(x)\otimes [f(x)]_a$。把新基标签统一送到 1 就能还原 $T$，所以 $c_\Pi=\Pi(T')-\Pi(T)\ge0$。若 $f(x)$ 已经在同一位置以基标签记录，可在当地抄写，故增量为零。第 05 节讨论能否辨认来源，这里多问了一步，能否在指定地点按规则得到该记录。
+\tailnote{\T{来源 S}\quad \art{Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}{Simultaneous adelic comparison，第 1.1、1.2 节}。\T{本地 Lean}\quad \code{Directional.no_separated_test} 仅验证二值分离乘积的障碍。}
+
+\pg{15}{交叉分析三\quad 从投影到算术下界}{每个切面都相同，整体仍可能不同}
+把三处指标分成两边，展平成矩阵并求秩，就是一种降维观测。OpenAI 算术张量几何稿第 1.2 节给出一个对照。在单位正三角形上，取 $d\ge2$，令 $Y=D_{\{1,2,3\}}(d)$，并简写 $e_i\otimes e_j\otimes e_k$ 为 $[ijk]$。
+\[
+ U=\sum_{j=2}^d\bigl([1jj]+[j1j]+[jj1]\bigr).
+\]
+对任一个单点与另两点的切分，$Y$ 的 $d$ 行线性无关。$U$ 的第一行支撑于 $(j,j)$，其余各行分别支撑于 $(1,j),(j,1)$。各行非空且互不重叠，所以三个切分也全为秩 $d$。
+
+然而 $U$ 是三条各带 $d-1$ 个取值的边的普通和。用前页的直和上界，记 $\mathcal P$ 为文中相容泛函 $H$ 的逐点上确界，便得到
+\[
+ \mathcal P(U)\le \log_2(d-1)+\tfrac32\log_2 3,\qquad
+ \mathcal P(Y)=\tfrac32\log_2 d .
+\]
+例如 $d=64$，左侧上界约为 $8.35$，右侧为 $9$。这给出一对具体对象，三个秩都读对了，仍不能只从这三个数恢复这一整体代价。
+
+\subt{论文迁移到算术时，实际跨过了哪一步}
+相等变成近似，近似又有两种。一个误差 $G_n$ 在通常意义下可以很大，却逐项被 $2^{q_n}$ 整除。另一个误差 $L_n$ 在通常范数下很小，却未必满足整除条件。对固定的共享索引积 $Y$，设
+\[
+ Y^{\otimes n}=Z_n+G_n+L_n,\quad Z_n\in 2^{-b_n}\Z,\quad G_n\in 2^{q_n}\Z
+ \quad\text{（逐项）}.
+\]
+其中整数 $b_n\ge0,q_n\ge1$。若 $b_n/q_n\to0$ 且 $\|L_n\|_F/\|Y\|_F^n\to0$，文中推论给出 $\liminf\mathcal P(Z_n)/n\ge w(Y)$。若 $Z_n$ 还是 $2^{o(n)}$ 个导线积分别经局部线性变换所得结果的和，则至少一项的加权总线长达到 $n w(Y)-o(n)$。
+
+\B{边界。} 这是带复杂度和双重误差条件的渐近下界。单次实验要买多少根实际电线，不能直接从 $3/2$ 读出。
+\tailnote{\T{来源 A}\quad \art{Arithmetic-tensor-geometry-December-11-2026}{定理 1.1、推论 1.2 及其后的切分秩例}。本页手算了秩与数值。一般谱点存在性和双误差估计引自预印本，官方 \catalog{382} 特别说明一般张量界不在所列比对目标内。}
+
+\pg{16}{交叉分析四\quad 同时比较不同的算术读数}{同样模掉一个素数，还剩多少深度？}
+将矩阵 $T_m=\operatorname{diag}(1,p^m)$ 的两个指标放在相距 1 的位置，$p$ 是素数，$m\ge1$。在有理数上秩为 2。把每项对 $p$ 取余，秩一律变成 1。原来第二项被 $p$ 整除几次，这个读数完全不说。
+
+\subt{给素数方向选单位，再改变分辨尺度}
+采用 $|p|_p=p^{-1}$，即 $|p^m|_p=p^{-m}$。12 月 14 日稿在此用自然对数。对这个例子，几何读数、局部读数和两者的差为
+\[
+ H=\ln 2,\qquad P_\lambda=\ln(1+p^{-\lambda m}),\qquad
+ H-P_\lambda=\ln\frac{2}{1+p^{-\lambda m}},\qquad\lambda>0 .
+\]
+{\sm\begin{tabularx}{\linewidth}{@{}Ycccc@{}}
+\toprule
+\B{$p=2,\ \lambda=1$}&\B{有理秩}&\B{模 2 秩}&\B{局部值}&\B{损失}\\\midrule
+$\operatorname{diag}(1,2)$&2&1&$\ln(3/2)$&$\ln(4/3)$\\
+$\operatorname{diag}(1,4)$&2&1&$\ln(5/4)$&$\ln(8/5)$\\
+\bottomrule
+\end{tabularx}\par}
+已知 $p,\lambda$ 且读数精确时，可解出 $m=-\ln(e^{P_\lambda}-1)/(\lambda\ln p)$。若 $\lambda$ 未标定，$(m,\lambda)=(1,2)$ 和 $(2,1)$ 完全同读数。让 $\lambda\to\infty$，两行的局部值又都趋向 $\ln1=0$。单次读数到底代表对象差异还是标尺差异，在这里能一笔算清。
+
+\subt{从一张表到一族同时有效的比较}
+论文定理 1.3 给出一个几何泛函 $H$，并在每个素数处选择关于素位和局部泛函的概率律。相同选择服务于所有尺度与张量。对非零、系数为代数整数的放置张量 $T$，
+\[
+ P_\lambda(T;\mathbf x)=\lambda P_1(T;\mathbf x/\lambda),\qquad
+ P_\lambda(T)\le H(T),\qquad
+ \sum_p\mathbb E_{\lambda,p}[H(T)-P_\lambda(T)]\le\lambda h_\infty(T).
+\]
+这里 $h_\infty$ 是在系数数域的各复嵌入下取 Frobenius 范数对数的平均值。一套规则要同时约束所有例子。若事后给每个张量另配一把尺，得到的结论会弱得多。
+\tailnote{\T{来源 S}\quad \art{Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}{导言与定理 1.3}。\T{本地 Lean}\quad \code{Directional.depth} 只核验不同正幂同余为零且大小不同。矩阵值为纸笔特例，一般比较为外部命题。}
+
+

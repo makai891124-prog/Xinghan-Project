@@ -1,0 +1,110 @@
+
+\pg{37}{合并所有选择条件\quad 一台可实际判读的装置}{同一批数据，为什么会给出不同答案？}
+设 $m=2$，符号由公平起点的对称链产生，$p=q=0.55$。以下各项从同一套生成关系出发，每一行都先明确观测量，再比较大小。
+\begin{center}\msp
+\begin{tabularx}{\linewidth}{Y r r l}
+\toprule
+实验量 & 方格 & 三角格 & 较省者\\\midrule
+分支已知后的单轮公共库 & 5 & 7 & 方格\\
+提前给目标编码 & 25 & 21 & 三角格\\
+公平单步的平均种数 & 5 & 5 & 并列\\
+两步复合后平均种数 & 25 & 25.4 & 方格\\
+固定正失败容限，每步底数 & 5 & $\sqrt{21}$ & 三角格\\
+平均伸长平方的每步底数 & 5 & 4.83753 & 三角格\\
+全体二元费用的标定 & 通过 & 通过 & 均可用\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\subt{什么观测能真正区分两种标尺？}
+固定同一套输入标记 $e,f$，保存 $e+f,e-f$，再用 $e$ 作为参考。若这些标记已对应第 08 节给出的两个标准操作，则四组极限距离为
+\[
+ \begin{array}{c|cccc}
+       &e& f&e+f&e-f\\\hline
+   J   &1&1&\sqrt2&\sqrt2\\
+   H   &1&1&\sqrt3&1
+ \end{array}
+\]
+只测两根轴，答案一样。再测怎样相加、怎样相减，就能看到交叉项。由四个平方长度组成的
+$\bigl(d(e+f)^2-d(e-f)^2\bigr)/4$ 分别为 0 和 $1/2$。
+
+\boxnote{若换基也未知，不能直接套用这张表。先验证记账坐标与操作的对应关系，或比较完整的最短单位集。否则把坐标差异误当成几何选择，正是最初担心的维度混淆。}
+\tailnote{表内各行单位不同，只比较同一行左右两项。两步期望来自第 12 节，风险增长率来自第 23--26 节。}
+
+\pg{38}{物理解释\quad 让假说承担被推翻的风险}{自然界为什么会选择最坏分支？}
+本文没有理由断定自然界一律采用最坏分支。能精确回答的是，若装置靠一座事先建好的有限库维持可逆的目标恢复，任何可达分支缺货都导致失败，那么同一批实物至少要覆盖最难的一支。在两个可达子群的模型里，这个下界可达到。
+
+\subt{一组能区分机制的实验}
+\entry{一、只改变揭示时刻}{锁住 $m=2$ 和两支矩阵，逐类提交目标。分别在标签写入之前和之后揭示分支，记录实现零失败的最小容量。如果实现能无代价地保留目标的另一份副本，实验就没有真正改变信息次序。}
+\entry{二、只改变留存概率}{保持首次符号公平，随机选择 $p=1/4,1/2,3/4$，按同一协议统计终点补偿均值与峰值。均值应穿过方格基线，峰值在三组中都相同。若代价跟随峰值，就有支持硬容量机制的证据。}
+\entry{三、只改变允许失败的规则}{固定 $0<p<1$，对相同的历史概率表分别要求零失败和固定小容限。必须记录被舍弃的是整个历史还是某些困难目标。两种删法对应不同定理。}
+
+\boxnote{还要观察系统是否真的改变了操作、单位或结构。单纯测得某套编码更省，只说明存在资源差异。要把差异解释为选择压力，需要测出资源限制怎样改变形成概率、稳定时间或淘汰顺序。}
+
+\link{https://arxiv.org/abs/2301.11869}{可编程光晶格的实验工作}展示了同一平台上可以比较方格和三角格等结构。它提供了比较思路，尚不能充当以上补偿协议的物理验证。
+\tailnote{这些实验是可检验的研究建议。本册未收集物理实验数据，也未从格上的计数推出物质必然偏爱哪种几何。}
+
+\pg{39}{多智能体对抗复盘\quad 三条推演路线}{哪些直觉经受住了反例？}
+三条独立路线分别检验了补偿库与实阈值探针、实际历史与格点乘积、吸收边界与有限时间期望。汇总时，把每一项主张放回相同的可见信息、候选集合与收费规则下核对。
+
+\begingroup\msp
+\begin{tabularx}{\linewidth}{P{39mm}Y P{33mm}}
+\toprule
+原先可能的判断 & 反例或独立核对 & 最终保留的结论\\ \midrule
+公共实物库要求更大容量 & 两个有限指标子群按和群分块后，每块都能共享实物 & 两支晚选恰为最大值\\[5pt]
+早编码靠不同译码器就能补救 & 同一标签的任意两个目标之差仍须同时属于两个像 & 必须保留交集余类\\[5pt]
+公平符号不会偏爱一种格 & 边际相同，整段终点期望仍在 $p=1/2$ 处换序 & 先复合与先平均不同\\[5pt]
+知道所有窗口终点就能预测 & 三次记忆能识别被正号计数抹掉的时间方向 & 预测需要联合信息\\[5pt]
+只要有吸收态就失败 & 伸长刚好平衡概率衰减时，内部翻转位置重新等权 & 两条精确临界条件\\[5pt]
+宏观看到圆就说明是方格 & 三角格点对价也收敛到其欧氏长度 & 必须保留整数输入的对应\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subt{下一道尚未解决的问题}
+若记忆本身也由相同的二元单元搭建，保存一个额外标志会占用多少可复用资源？第 17 节算出了记忆的收益上限，第 22 节给出有限预告的需求量。要把两者闭合起来，还需要一个能用相同硬件生成预告、保存状态、执行补偿并反复复位的具体模型。
+\tailnote{多路推演有助于暴露假设，也可能共享同样的偏差。数学核验与真实系统适用性分别评价。这里没有提出文献优先权主张。}
+
+\pg{40}{Lean 4 形式化索引\quad 主定理在哪里？}{哪些结论已经由内核逐项检查？}
+从空项目编译目录构建 89 个证明模块，核验 590 项公开定理和引理。前册主工程及临界补篇合计 464 项，本册新增 126 项。计数包含桥接声明和辅助引理。以下简写默认省去 \code{Eighth.}。
+
+\begingroup\msp
+\begin{tabularx}{\linewidth}{P{38mm}Y}
+\toprule
+报告位置 & 关键声明\\ \midrule
+04--07 两种信息次序 & \code{shared_library}、\code{late_code}、\code{early_code}、\code{scalar_merge}\\[4pt]
+09--11 奇偶与反例 & \code{early_ranking}、\code{square_hex_reversal}、\code{pell_counterexample}\\[4pt]
+12--15 时间排序 & \code{Choice.endpoint_choice}、\code{Reserve.peak_order}、\code{Reserve.positive_peak}\\[4pt]
+27--30 费用的充分性 & \code{pulled}、\code{chart_suffices}、\code{lattice_closure}\\[4pt]
+31--32 费用的必要性 & \code{real_probe}、\code{chart_circle}、\code{binary_modes}、\code{history_iff}\\[4pt]
+33--35 时间判据 & \code{paths_coeff}、\code{edge_balance}、\code{paid_iff}、\code{path_modes}\\[4pt]
+28、36 总结论与实例 & \code{lattice_limit}、\code{Tri.metric}、\code{Tri.triangle_limit}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\boxnote{\B{未列为整项形式化的部分}\quad 第 16--17 节预测与反馈，第 18--23 节多步公共库、预告分组和正失败容限，第 24--26 节幂次代价分界是纸面证明。图表和有限例子另由 Python 核对。物理实验属于建议。}
+
+\B{怎样从根部复核？}\quad 先在 \code{LatticeLimit.lean} 找到 \code{lattice_limit}，顺着 \code{history_iff} 与 \code{path_modes} 两条依赖向下读。完整声明、行号和公理分别见 \code{source/proofs.tsv}、\code{source/axioms.txt}。
+\tailnote{审计只接受基础公理 \code{propext}、\code{Classical.choice}、\code{Quot.sound}。构建中有来自既有导入方式的模块系统提示，未引入额外公理或占位证明。}
+
+\pg{41}{资料与复现\quad 每一层结论的用途}{怎样复核，以及怎样理解与算术几何的联系？}
+\link{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L164-L177}{OpenAI《Arithmetic tensor geometry》的共享指标定义}使用辅助欧氏平面上凸包半周长作为费用。定理九给出一种从二元切分和生成历史通向同形费用的机制。即使出现相同的连续费用，整数格、补偿码与时间历史仍可不同。
+
+\link{https://homepages.cwi.nl/~schaffne/courses/infcom/2014/Shannon_zeroerror.pdf}{Shannon 的零差错信道论文}有助于理解严格零错误与容许小概率错误为何必须分别提问。本文计量的是指定格上补偿任务的最低标签数，未把这一数值认作信道容量。外部资料的用途与限制另见 \code{source/references.md}。
+
+\subt{解压后，从项目根目录复现}
+\msp
+使用 Lean 4.36.0、Lake 和 Python 3.10 或以上版本。首次取得依赖和缓存需要网络。项目在 \code{Lean/lake-manifest.json} 中锁定了 Mathlib。
+\begin{quote}\ttfamily\small
+cd Lean\\
+lake exe cache get\\
+python -X utf8 verify.py\\
+cd ..\\
+python -X utf8 source/experiments.py\\
+tectonic LaTeX/main.tex --outdir pdf
+\end{quote}
+主检查器构建项目、重读证明索引、核查公理。数值程序用有理数重算分布，交叉核对整数矩阵、预告容量及图形数据。若想重新写入绘图数据，给数值命令追加 \code{--write}。不同中文字体可能改变换行。
+
+\boxnote{\B{回到最初的提问。} 一件单元究竟能否复用，要看哪些差异在未来所有允许操作里仍可消去。时间使这些操作带上次序。先允许观察再作决定，和先作决定再允许观察，真正能保留的区别就已经不同。}
+\tailnote{本册接续第七份《为什么转两次会反向》。完整材料包括已编译报告、LaTeX、Lean 源码、数值程序和文件校验值。外部数学库缓存未打包。}
+

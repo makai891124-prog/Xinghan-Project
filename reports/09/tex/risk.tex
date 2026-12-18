@@ -1,0 +1,137 @@
+\pg{27}{第八份第 24 节\quad 风险的连续比较}{平均种数、平均伸长和峰值怎样连起来？}
+先固定开关。记路径实际像指标为 $N_n$，取幂次 $t>0$。在每条路径上计算 $N_n^t$，再按原始概率取均值。定义
+\[
+          G_t=\lim_{n\to\infty}\bigl[(\E N_n^t)^{1/t}\bigr]^{1/n}.
+\]
+令 $a=P^t,\ b=Q^t$。按首符号分组，剩余操作的两行费用从 $(a,b)^\top$ 开始，每增加一步就左乘
+\[
+                      M=\mat{pa}{(1-p)a}{(1-p)b}{pb}.
+\]
+\boxnote{\B{定理十二\quad 幂次增长率}\quad 当 $0\le p<1$ 且 $P,Q>0$，
+\[
+ \Lambda(a,b,p)=\frac{p(a+b)+\sqrt{p^2(a-b)^2+4(1-p)^2ab}}2,
+ \qquad G_t=\Lambda(a,b,p)^{1/t}.
+\]}
+
+\subt{为什么极限一定存在？}
+较大根 $\Lambda$ 超过两项对角元，左右都存在严格正的特征向量。例如右向量可取 $((1-p)a,\Lambda-pa)^\top$。选两个正常数倍，从上下夹住初值。矩阵各项非负，不等式经迭代保持。两行公平平均后，仍有两个与 $n$ 无关的正常数夹住相对 $\Lambda^{n-1}$ 的比值。取根消去常数。
+
+$t=1$ 计算平均种数。$t=1/2$ 计算平均伸长的平方。若先固定步数再令 $t\to\infty$，只剩正概率历史中的峰值。$p=1$ 时原始链不换支，任意固定 $t>0$ 的长期底数都是较大的 $P$，可直接对两条路径取根。
+\formal{\code{Ninth.Risk.moment_eq}、\code{moment_limit}、\code{moment_peak}、\code{positive_limit}。有限 $t$ 的主声明取 $p<1$。$p=1$ 的有限幂次结论是独立的两项计算。}
+
+\pg{28}{第八份第 25--26 节\quad 风险分界的完整证明}{越怕昂贵历史，分界怎样移动？}
+方格每步固定 $C$。三角格用 $\alpha=A/C>1,\ \beta=B/C<1$，有 $\alpha\beta<1$。将第 27 节矩阵除以 $C^t$。设 $x=\alpha^t,\ y=\beta^t$。较小特征根小于 $py<1$，故较大根相对 1 的位置可由特征多项式在 1 处的值判定。
+\[
+                 F(1)=1-xy-p(x+y-2xy).
+\]
+\boxnote{\B{定理十三}\quad 对 $t>0$，
+\[
+ p_*(t)=\frac{1-(\alpha\beta)^t}{\alpha^t+\beta^t-2(\alpha\beta)^t}.
+\]
+$p<p_*(t)$ 时三角格增长较慢，超过分界则方格较慢。分界严格从 1 降到 0，且 $p_*(1)=1/2$。}
+
+\subt{严格单调性}
+置 $a=\log\alpha,\ b=-\log\beta$，于是 $0<a<b$。把分界改写成
+\[
+           \frac{p_*}{1-p_*}=\frac1{e^{at}-1}-\frac1{e^{bt}-1}.
+\]
+右端导数为 $[K(bt)-K(at)]/t$，其中 $K(z)=ze^z/(e^z-1)^2$。对 $z>0$，其导数与 $e^z-1-z(e^z+1)$ 同号。由 $e^{-z}\ge1-z$ 得此式严格为负。于是右端严格递减。再用 $e^u-1\sim u$ 和指数增长，即得两个端点。
+
+取 $m=2,p=0.55$。三角格在 $t=1/2$ 时底数约 $4.83753$，在 $t=1$ 时约 $5.08720$，方格两次都是 5。改变读数的幂次足以改变比较。
+\formal{\code{Ninth.Risk.growth_compare}、\code{hex_cut}、\code{first_cut}、\code{critical_antitone}、\code{critical_zero}、\code{critical_atTop}。阈值单调性与两端极限均已核验。}
+
+\pg{29}{非均匀记忆\quad 一项相同收费导致次序反转}{两边都记同样多，为什么不能抵消？}
+令 $m=2$，保持开关固定，读出端知道原始路径。每个正号还带来一枚必须独立保存的二元输入。若有 $k$ 个正号，就有 $2^k$ 种记录。对该路径的补偿和记录一起计数，再取各路径的期望。这里没有给已经知道的符号重复收费。
+
+\[
+        G_{\text{方}}=\Lambda(10,5,p),\qquad
+        G_{\text{三}}=\Lambda(14,3,p).
+\]
+写 $x=G_{\text{方}},y=G_{\text{三}}$。消去两个特征方程中的平方项得到
+\[
+  (y-x)(y+x-17p)(25p+2x)=2x(55p^2+16p-8).
+\]
+除 $y-x$ 和末尾二次式外，各因子均为正。故新分界为
+\[
+             p^\dagger=(6\sqrt{14}-8)/55\simeq0.26273 .
+\]
+\begin{center}
+\begin{tikzpicture}[x=11.05cm,y=10.9cm]
+\foreach \y in {.8,1,1.2,1.4}{
+\draw[hair] (0,\y)--(1,\y);\node[left,font=\scriptsize,mute] at (0,\y){$\y$};}
+\foreach \x in {0,.25,.5,.75,1}{\node[below,font=\scriptsize,mute] at (\x,.78){$\x$};}
+\draw[mute,dashed] (0,1)--(1,1);
+\draw[jade,very thick] plot coordinates {\rateA};
+\draw[rust,very thick] plot coordinates {\rateB};
+\fill[jade] (.5,1) circle (2.6pt);
+\fill[rust] (.262726,1) circle (2.6pt);
+\node[font=\small,rust,fill=white,inner sep=1pt] at (.31,1.28){加独立记录};
+\node[font=\small,jade,fill=white,inner sep=1pt] at (.72,.92){仅补偿};
+\node[right,mute] at (1,.77){$p$};
+\end{tikzpicture}
+
+\smcap{纵轴是三角格与方格的底数之比。低于 1 时三角格较省。}
+\end{center}
+\msp
+取 $p=1/3$。原先三角格 $4.79361<5$。加入记录后，三角格 $7.52671>7.28714$。在同一条历史上乘同一个数，仍然会改变不同历史在总费用中的相对权重。
+\formal{\code{Ninth.Risk.charged_limit}、\code{memory_cut}、\code{memory_reversal}。图中画到 $p=1$ 的值取连续延伸。}
+
+\pg{30}{反馈与风险\quad 原本的分界还有效吗？}{把猜错当作贵支，怎样改变选择？}
+第 29 节按外界正负号直接计价。若改成第 12 节的因果反馈，贵支由误差位决定。对任意 $t>0$，各步错误独立，故
+\[
+    \E N_n^t=\bigl[rP^t+(1-r)Q^t\bigr]^n,\qquad
+    G_t^{\text{控}}=\bigl[rP^t+(1-r)Q^t\bigr]^{1/t}.
+\]
+这个增长率也适用于乘上固定数量的控制状态之后。若另要求原始每个正号都收一位，误差与原始正号不能混为同一件事。
+
+\boxnote{三角格比方格增长慢，当且仅当
+\[
+                    r<r_*(t)=\frac{C^t-B^t}{A^t-B^t}.
+\]
+$t=1$ 时 $r_* =1/2$。偏好交替与偏好保持都能成为降低平均种数的资源。$t=2$ 时 $r_*=1/2-m/(4C)$。}
+\subt{两个可以检验的区别}
+\entry{比较时间方向}{固定 $m=2,t=1$。当 $p$ 从 $1/4$ 改成 $3/4$，固定开关的格型排序反转。若机器知道哪边更常发生，反馈时两者均有 $r=1/4$，三角格长期均值底数同为 $4$。}
+\entry{比较风险等级}{取 $m=2,p=0.55$，故 $r=0.45$。平均种数底数为 $4.8$，低于方格。平方均值开根时，$r_*(2)=0.4$，三角格反而更贵。}
+
+即使只比较平均种数，也要说明预测器是否收费。若三角格额外同时交回末符号，并按每条误差串给两个地址区，其均值为 $2\cdot4^n$。若方格免交末符号，则需 $5^n$。到第四步才有 $512<625$。
+\paper{均值和因果最优性见 \code{Control.mean_rate}、\code{Typical.raw_optimal}。任意幂次的闭环分界由独立误差的乘积推得。末段按给定误差串分别计费，与第 14 节的一座固定库不同。}
+
+\pg{31}{完整档案之一\quad 强制每个旧输入都能回来}{如果绝不遗忘，为什么两种几何会打平？}
+继续使用一位反馈。要求末端仅凭地址取回 $S_0,\ldots,S_n$ 的全部原始符号，并给出该路径下目标所在的补偿余类。每个目标都要成功。对 $0<p<1$，全部输入都有正概率。不同原始路径现在绝不允许共用地址。
+
+\subt{把档案与补偿一起数}
+固定 $S_0$。每条错误串和一条原始串一一对应。若有 $k$ 次错误，那条串只需 $P^kQ^{n-k}$ 个补偿答案，不需要给它留 $P^n$ 个。把每条串所需的答案集合分开后再相加。
+\boxnote{\B{定理十四\quad 完整零失败档案}\quad
+\[
+        D_n=2\sum_{k=0}^n{n\choose k}P^k Q^{n-k}
+            =2(P+Q)^n=2(2C)^n .
+\]
+因此在同一个 $m$ 下，方格和三角格对每个长度都恰好并列。}
+
+\subt{两步就可以把结果做出来}
+令 $m=2$，固定一种初始号。三角格四条错误串依次需要 $9,21,21,49$ 个位置，总和 $100$。方格每串要 $25$，总和也是 $100$。再允许两种初始号，双方均需 $200$ 种，即八位。
+
+若把完整历史与最贵的 $49$ 件机械相乘，会给三角格分配 $392$ 个位置，变成九位。这个高估完全来自预留那些在该条历史上用不到的配对。
+
+\B{可逆性的边界。} 此处要求恢复原始方向和目标余类。完整的无限整数目标没有被保留。第 11 节另给出局部可逆更新，整台无耗散机器的物理实现尚未证明。
+\formal{\code{Ninth.Risk.archive_count}、\code{archive_register}、\code{raw_register}、\code{equal_budget}。零概率串也要处理的接口可将本式用于 $p=0,1$。若只要求支持集内成功，端点须重算。}
+
+\pg{32}{完整档案之二\quad 放弃少量整条历史}{记忆在长期究竟占几位？}
+仍要求对每条保留的原始串都能恢复整个档案和对应补偿余类。允许按原始串任意删去总质量不超过 $\delta$ 的部分。令 $0<p,\delta<1$，$H(r)=-r\log r-(1-r)\log(1-r)$，本节用自然对数。
+
+\boxnote{\B{定理十五\quad 正容限档案}\quad 记所有可行保留集中的最少地址数为 $D_n(\delta)$。则
+\[
+          D_n(\delta)^{1/n}\longrightarrow
+                       e^{H(r)}P^rQ^{1-r}.
+\]
+取以二为底的对数，每步档案费为 $H(r)/\log 2$ 位，余下为 $r\log_2 P+(1-r)\log_2 Q$ 位。}
+
+\subt{这一次为什么一条典型历史不够？}
+一条原始串有 $k$ 次错误时，概率 $w=\tfrac12 r^k(1-r)^{n-k}$。置 $c=H(r)+r\log P+(1-r)\log Q$，$d=\log(P/r)-\log(Q/(1-r))$。每条串有一个精确恒等式
+\[
+                    P^kQ^{n-k}=2w\,e^{nc+d(k-nr)} .
+\]
+取 $|k-nr|\le\epsilon n$ 的中心带。在带内把指数向两侧放宽 $|d|\epsilon n$。上界保留整带，概率和至多为 1。下界要把任一可行集合与中心带相交，最终至少保留 $(1-\delta)/2$ 的概率质量。对交集求和，取根再令 $\epsilon\downarrow0$ 即得。
+
+\B{与零失败的间隔。} 令 $\theta=P/(P+Q)$，则 $\log(P+Q)-c$ 恰为 $r\log(r/\theta)+(1-r)\log[(1-r)/(1-\theta)]$。由 $\log x\le x-1$ 它非负，仅在 $r=\theta$ 时消失。
+\formal{\code{Ninth.Risk.kept_card}、\code{archive_spec}、\code{path_identity}、\code{archive_log_limit}、\code{archive_limit}。最后的相对熵恒等式和比较为纸面推论。}

@@ -1,0 +1,171 @@
+\pg{16}{时间的作用\quad 用方向衰减衡量时间}{一轮究竟消除了多少方向记忆？}
+第四频率特别适合做实验，因为没有一轮能把它精确归零。把幅度变成对数，连乘就变成可累加的时间量
+\[
+ \mathcal T_n=-\log|C_{4,n}|
+   =\sum_{j=1}^n-\tfrac12\log(1-d_{j,4}).
+\]
+这里用自然对数。$\mathcal T_n=1$ 表示幅度降至原来的 $1/e$。单位和秒无关。
+
+\subt{与第 09 节的级数精确比较}
+对 $m=m_j\ge2$，有
+\[
+ \cos(4\theta_j)=1-\frac{8m^2}{(m^2+1)^2},\qquad
+ d_{j,4}=64w_j\,\frac{m^4(m^2-1)^2}{(m^2+1)^4}.
+\]
+第二式的分式在 $m\ge2$ 时从 $144/625$ 单调增至 1。第一式在 $m=2,3$ 时分别是 $-7/25,7/25$，其后继续增大。因此 $1-d_{j,4}\ge49/625$。对 $0\le d<1$ 使用
+\[
+                  d\le-\log(1-d)\le d/(1-d)
+\]
+记 $\wgt_n=\sum_{j=1}^n w_j$，其中 $m_j=0,1$ 的项为零。对所有日程都得到
+\[
+           \frac{4608}{625}\wgt_n\le\mathcal T_n
+                   \le \frac{20000}{49}\wgt_n .
+\]
+当 $m_j$ 很大，单步对数衰减约为 $32w_j$。位移伸长更多，转角却更小。
+\subt{一张日程上的两个时间段如何比较？}
+设一系列区间 $(a,b]$ 中最小的 $m_j$ 趋于无穷，区间内 $\sum w_j\to t<\infty$。对固定 $k\ge1$，第 11 节给出 $d_{j,k}=(4k^2+o(1))w_j$，误差在各段内一致。由于 $\sum d_{j,k}^2\le\max d_{j,k}\sum d_{j,k}\to0$，展开对数可得
+\[
+                 \left|\prod_{a<j\le b} a_{j,k}\right|\to e^{-2k^2t}.
+\]
+两组区间只要累积量趋于同一个 $t$，在该频率上就有相同的极限衰减。偏向还会改变相位。
+\paper{显式常数和分段极限在这里由初等不等式给出。第 11 节的 Lean 证明不依赖这些常数。这个量只精确记录第四频率，不能直接当作所有有限代误差的上界。}
+
+\pg{17}{数值对照\quad 同一起点，两个极限}{复用得越快，方向改变得越少}
+左右等权。比较两张从 9 份开始、此后都不断增长的日程。蓝线取 $m_j=8+\lceil\sqrt{j}\rceil$，橙线取 $m_j=8+j$。纵轴为第四频率幅度 $|C_{4,n}|$。横轴用 $\log_2(n+1)$ 排列，标注实际轮次。
+\begin{center}
+\begin{tikzpicture}[x=1.065cm,y=3.8cm]
+\foreach \y in {0,0.25,0.5,0.75,1}{
+\draw[hair,thin](0,\y)--(12,\y);\node[left,mute] at(0,\y){\small $\y$};}
+\foreach \x/\n in {0/0,2/3,4/15,6/63,8/255,10/1023,12/4095}{
+\draw[hair,thin](\x,0)--(\x,1);\node[below,mute] at (\x,0){\small $\n$};}
+\draw[line width=1.35pt,jade]plot coordinates {\slow};
+\draw[line width=1.35pt,rust]plot coordinates {\fast};
+\node[inner sep=2pt,fill=white,text=rust] at (9.5,.53){$8+j$};
+\node[inner sep=2pt,fill=white,text=jade] at (6.9,.195){$8+\lceil\sqrt j\rceil$};
+\end{tikzpicture}
+\end{center}
+\begin{center}
+{\sm\renewcommand{\arraystretch}{1.08}\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}\toprule
+\thd{轮次}&\thd{蓝线份数}&\thd{橙线份数}&\thd{蓝线幅度}&\thd{橙线幅度}\\\midrule
+\clockrows\bottomrule\end{tabular*}\par}
+\end{center}
+
+蓝线的 $1/m_j^2$ 与 $1/j$ 同阶，累积起来无界。橙线的 $1/m_j^2$ 与 $1/j^2$ 同阶，累积量有限，仍保持可检测的方向偏好。更一般地，若 $m_j$ 与 $j^\alpha$ 同阶，$\alpha>0$，而 $p_j(1-p_j)$ 与 $j^{-\beta}$ 同阶，$\beta\ge0$，普遍标定恰在 $2\alpha+\beta\le1$ 时成立。
+\tailnote{\T{复现}\quad \code{source/experiments.py} 用有理式计算每步乘子，再以 55 位十进制精度连乘。实际数值见 \code{source/clock.tsv}。横轴每隔一段选点绘图，未插入模拟噪声。}
+
+\pg{18}{最强反例\quad 每一轮都各占一半}{只要第二步记得第一步}
+固定 $m=2$。将时间分成连续的两步组。每组独立抛一次公平硬币，正面走 $+,-$，反面走 $-,+$。单独抽查任何一轮，左右都是各占一半。可是第二步在第一步之后已没有选择余地。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\coordinate(a)at(0,0);\coordinate(b)at(3,1);\coordinate(c)at(3,-1);\coordinate(d)at(6,0);
+\draw[jade,line width=1pt,->](a)--node[above]{$+$}(b);
+\draw[jade,line width=1pt,->](b)--node[above]{$-$}(d);
+\draw[rust,line width=1pt,->](a)--node[below]{$-$}(c);
+\draw[rust,line width=1pt,->](c)--node[below]{$+$}(d);
+\foreach \k in {a,b,c,d}{\fill[ink](\k)circle(.065);}
+\node[left]at(a){$v$};\node[above]at(b){$2v+Rv$};
+\node[below]at(c){$2v-Rv$};\node[right]at(d){$5v$};
+\node[right,align=left,mute]at(8,0){\small 每条路径权重 $1/2$\\\small 两步后方向相同};
+\end{tikzpicture}
+\end{center}
+
+两种复合变换都等于 $(2I+R)(2I-R)=5I$。完成 $k$ 组后，所有历史都是 $5^kI$，没有产生任何方向平均。取横竖门槛，偶数轮的对角线价始终为 2。奇数轮，横轴一步被送到 $(2,\pm1)$，价为 3，对角线被送到 $(1,3)$ 或 $(3,1)$，价为 4。因此
+\[
+       \frac{D_n(\{(1,1),0\})}{b_n}
+       =\begin{cases}2& n\text{ 为偶数},\\4/3& n\text{ 为奇数}.\end{cases}
+\]
+\boxnote{只把每轮的边际份额代入级数，会得到每轮贡献 $1/16$，从而误判收敛。第 09 节要求每个已有节点都使用相同的左右份额。这个实验中的第二步有条件记忆，恰好违反了该要求。}
+
+这让时间的意义变得具体。除了已经走了多少步，还应问过去的选择改变了哪些未来可能性。若只保存各轮的正负号计数，两种过程就无法区分。
+\formal{\code{Correlated.fair_marginals}、\code{run_eq}、\code{even_ratio}、\code{odd_ratio} 和 \code{counterexample} 核验完整反例。每组都可以推广到相同 $m$ 的两步，结果为 $(m^2+1)I$。}
+
+\pg{19}{允许相关历史\quad 从单步规则转向完整路径}{不同路径伸长不同，应当怎么计数？}
+暂时去掉逐代相乘的权重规则。第 $n$ 轮只要求有有限条完整历史，每条以非零高斯整数 $v_{n,s}$ 乘同一个样本的所有点。历史权重 $\lambda_{n,s}$ 非负，和为 1，与正在测试的点及初价无关。它们可以包含任意时间相关性。总价为 $\sum_s\lambda_{n,s}D_0(v_{n,s}S)$。
+
+记 $r_{n,s}=|v_{n,s}|$，$u_{n,s}=v_{n,s}/r_{n,s}$。定义
+\[
+ L_n=\sum_s\lambda_{n,s}r_{n,s},\qquad
+ Q_n=\sum_s\frac{\lambda_{n,s}r_{n,s}}{L_n}\,\delta_{u_{n,s}} .
+\]
+$\delta_u$ 表示把全部质量放在方向 $u$。一条历史出现得少，若它把每次位移放大得足够多，仍可能支配最后的价格。
+
+\boxnote{\B{定理七\quad 完整历史判据}\quad 对每种合格初价都能恢复欧氏凸包半周长，当且仅当
+\[
+         L_n\longrightarrow\infty,\qquad
+         \int u^{2k}\,dQ_n(u)\longrightarrow0\quad(k=1,2,\ldots).
+\]
+只需偶频率，因为两点价格对位移取反不变。无需假设原始多点价格也有这种对称性。}
+
+\subt{充分性\quad 短路径为什么不会拖住极限？}
+第 12 节的统一近似适用于伸长足够大的路径。伸长小于固定阈值 $M$ 的路径，在 $Q_n$ 下总权重至多 $M/L_n$。又有 $h(x)\le C\len x$，故短路径的贡献在归一化后趋于零。所有长路径按各自长度加权，平均偶函数 $F$。三角多项式只保留偶频率后，极限是同一个正圆周平均。
+
+每条完整路径只在最后取整一次，加权误差至多 $4C/L_n$。这样仍得到所有实辅助点上的两点收敛。应用第 13 节的插点证明，多点结论随之成立。
+\paper{第 19--20 节允许各代的整条历史分布任意改变。要求每条完整历史仍是保方向的整数相似变换。含反射、任意剪切或依样本改变权重的系统需要另作分析。}
+
+\pg{20}{完整历史判据的必要性\quad 一个带固定启动费的仪器}{一套初价可以同时检验两个条件}
+考虑两点价
+\[
+    h_*(x,y)=|x|+2|y|+\mathbf1_{\{(x,y)\ne(0,0)\}} .
+\]
+前两项来自横竖门槛，纵向权重加倍。最后一项给每个格点单独设置一行“是否正是此点”，权重 $1/2$。不同的两点触发两行，正好付 1。这把尺符合初价的全部要求。
+
+\subt{先看 $e$ 和 $2e$}
+记 $B_n(x)$ 为位移 $x$ 的总价。每条路径都非退化，所以
+\[
+ B_n(2e)=2B_n(e)-1,\qquad B_n(e)\le\sqrt5 L_n+1.
+\]
+若两倍位移的相对价趋于 2，就必须有 $B_n(e)\to\infty$，因而 $L_n\to\infty$。固定启动费暴露了纯齐次价格看不到的尺寸问题。
+
+\subt{再看整圈方向}
+令 $F(\phi)=|\cos\phi|+2|\sin\phi|$，$H_n(z)=\int F(\arg(zu))\,dQ_n(u)$。对非零格点 $x$，有 $B_n(x)=|x|L_nH_n(x/|x|)+1$。$H_n$ 介于 1 与 $\sqrt5$ 之间，且有共同的连续性界。若所有格点相对价格成功，则 $H_n(z)-H_n(1)$ 在稠密的格点方向趋于零，因而在整圈一致趋零。
+
+按 $\widehat F(k)=\int_0^{2\pi} F(t)e^{-ikt}\,dt/(2\pi)$ 计算。将积分在四个象限拆开，用积化和差得
+\[
+ \widehat F(2k)=-\frac{2(2+(-1)^k)}{\pi(4k^2-1)}\ne0,\qquad k\ge1 .
+\]
+因此 $\widehat H_n(2k)=\widehat F(2k)\int u^{2k}\,dQ_n(u)$ 趋零，迫使每个非零偶频率消失。定理七得证。这里把纵向权重加倍，正是为了让标准横竖尺看不见的第二频率也能显现。
+\paper{例如让 $Q_n$ 等分在 $1$ 和 $e^{i\pi/4}$，第四频率为零，第二频率为 $(1+i)/2$。可取乘子 $n,n(1+i)$，赋予与各自长度成反比的权重。故一般历史确实不能只看第四频率。}
+
+\pg{21}{物理意义之一\quad 可检验的尺度关系}{转角缩小一半，为什么要多等四倍？}
+让每个实验内部固定复用次数 $M$，不同实验逐渐提高 $M$。单步转角 $\theta_M=\arctan(1/M)$ 趋于零。取观察轮数 $n_M$，使 $n_M/M^2\to\tau$。这个极限与固定 $M$ 等待无穷多轮的实验不同。
+
+\boxnote{\B{定理八\quad 小角度扩散极限}\quad 对固定频率 $k$，若每步左右等权，
+\[
+       C_{k,n_M}\longrightarrow \exp(-k^2\tau/2).
+\]
+若每步固定份额为 $p,1-p$，则
+\[
+       |C_{k,n_M}|^2\longrightarrow \exp(-4p(1-p)k^2\tau).
+\]
+后一式只描述幅度平方。固定偏向还可能造成累积转向。}
+
+\B{推导。} 等权时每轮的乘子为 $\cos(k\theta_M)=1-k^2/(2M^2)+o(M^{-2})$。升到 $n_M$ 次幂便得到第一式。偏权时用第 11 节的 $1-d_{j,k}$ 同样计算。下表取 $k=2,\ n_M=M^2/4$，与 $e^{-1/2}$ 比较。
+\begin{center}
+{\sm\renewcommand{\arraystretch}{1.1}\begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}rrrr@{}}\toprule
+$M$&\thd{轮数}&\thd{第二频率幅度}&\thd{绝对误差}\\\midrule
+\diffrows\bottomrule\end{tabular*}\par}
+\end{center}
+
+对于角度热方程 $2\partial_\tau f=\partial_\phi^2 f$，第 $k$ 个频率恰有这种衰减。固定 $k$ 和目标衰减，$M$ 加倍，所需轮数渐近乘四。第 17 节讨论一张日程随时间改变，这里比较一系列各自固定参数的实验。
+\formal{\code{diffusion}、\code{fair_amplitude}、\code{fair_probe_uniform}。后者对任意固定正弦和余弦组合给出关于初始方向的一致极限。与热方程的对应为纸面解释。}
+
+\pg{22}{物理意义之二\quad 分清模型时间和实验时间}{如果用真实的转向装置，应该测什么？}
+想象一台平面装置。每次收到一个符号，就把指向转过 $+\theta$ 或 $-\theta$。先把初始方向复位到零，重复许多次，再记录终角 $\Phi_n$。这直接检验角度规律，不要求装置的实际移动距离按 $\rho^n$ 放大。
+
+\subt{第一步\quad 分别记录幅度与相位}
+对 $J$ 条独立重复的完整轨迹，分别估计
+\[
+ \widehat C_{k,n}=\frac1J\sum_{s=1}^J e^{ik\Phi_{n,s}},\quad k=2,4.
+\]
+可分别求余弦平均和正弦平均，再报告复数模。理想独立重复下，
+$\E|\widehat C_{k,n}-C_{k,n}|^2=(1-|C_{k,n}|^2)/J$。这是均方误差，不能当成每次必然成立的误差上界。终角的测量噪声也可能把幅度压低。
+
+\subt{第二步\quad 专门寻找时间相关性}
+记录相邻符号的四种联合频率，比较普通独立日程与第 18 节的成对抵消日程。后者在已知组内从不出现连续同号。仅靠每一轮的左右计数不会发现它。若实验中有更长时间的记忆，还需检查更长历史，不能靠一阶相关为零就断定独立。
+
+\subt{第三步\quad 怎样接上物理时钟？}
+等权独立且每步耗时 $\Delta t$ 时，小角度近似给出有效旋转扩散系数 $D_{\rm rot}\simeq\theta^2/(2\Delta t)$。若每步耗时不变而 $M$ 越来越大，扩散系数会越来越小。若取 $\Delta t$ 与 $M^{-2}$ 同阶，才可能在固定秒数内保持有限的方向扩散。
+
+\boxnote{能与平面旋转扩散作比较的是角度统计。物理空间的维数、空间距离、因果次序和钟的读数之间，还没有由此建立唯一对应。}
+\tailnote{\T{物理对照}\quad \link{https://arxiv.org/pdf/1804.09027\#page=1}{平面主动布朗运动的角方程}与\link{https://arxiv.org/pdf/1602.00081\#page=6}{主动粒子综述}提供模型背景。上述装置是拟议实验，文中数据来自数学递推，未作实物测量。}

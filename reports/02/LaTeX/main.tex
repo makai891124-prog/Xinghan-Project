@@ -1,0 +1,120 @@
+% !TEX program = xelatex
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=23mm,top=22mm,bottom=22mm,headheight=15pt,headsep=12pt,footskip=29pt]{geometry}
+\usepackage{fontspec,xeCJK,fix-cm,amsmath,amssymb,booktabs,array,tabularx,xcolor,tikz,fancyhdr}
+\usepackage[unicode,bookmarksnumbered=false]{hyperref}
+\IfFontExistsTF{SimSun}{
+\setCJKmainfont{SimSun}[BoldFont=Microsoft YaHei Bold]
+\setCJKsansfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]
+\setCJKmonofont{SimSun}
+}{
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{jade}{HTML}{006269}
+\definecolor{rust}{HTML}{AD5029}
+\definecolor{fog}{HTML}{E9F3F4}
+\definecolor{mute}{HTML}{476075}
+\definecolor{hair}{HTML}{BFCECE}
+\hypersetup{pdftitle={辨别的代价——联合观测、四色编码与算术张量几何},pdfauthor={问题提出 马凯 / 推演与核验 OpenAI Codex},colorlinks=true,urlcolor=jade,linkcolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{mute}辨别的代价\quad / \quad 第二份研究报告}
+\fancyhead[R]{\small\sffamily\color{jade}联合观测与尺度}
+\fancyfoot[L]{\sffamily\footnotesize\color{mute}观测与构造\quad\textcolor{hair}{/}\quad 2026.12.18}
+\fancyfoot[R]{\sffamily\bfseries\color{jade}\thepage}
+\renewcommand{\headrule}{\color{hair}\hrule height 0.5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\tabcolsep}{4pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.20}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\B}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\T}[1]{{\sffamily\bfseries\color{jade}#1}}
+\newcommand{\R}[1]{{\sffamily\bfseries\color{rust}#1}}
+\newcommand{\subt}[1]{\par\vspace{6pt}{\sffamily\bfseries\fontsize{13}{19}\selectfont\color{jade}#1}\par\nobreak}
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#1 #3}{sect#1}\phantomsection\label{p#1}
+{\sffamily\small\bfseries\color{rust}#1\hspace{9pt}\textcolor{hair}{/}\hspace{9pt}#2}\par\vspace{3pt}
+{\sffamily\bfseries\color{ink}\fontsize{21}{28}\selectfont #3\par}\vspace{6pt}}
+\newcommand{\boxnote}[1]{\par\addvspace{6pt}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{ink}\fontsize{11.35}{18.8}\selectfont #1}}\par\endgroup\addvspace{3pt}}
+\newcommand{\tailnote}[1]{\par\vfill\noindent\textcolor{hair}{\rule{\linewidth}{0.6pt}}\par\nobreak
+{\fontsize{9.5}{14.3}\selectfont\raggedright\color{mute}#1\par}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\goto}[2]{\hyperref[p#1]{#2}}
+\newcommand{\pub}[2]{\href{https://github.com/openai/math/blob/main/#1}{#2}}
+\newcommand{\art}[2]{\pub{preprints/#1/build/main.tex}{#2}}
+\newcommand{\catalog}[1]{\pub{lean/docs/#1.md}{第 #1 组}}
+\newcommand{\eqv}{\Longleftrightarrow}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\RR}{\mathbb R}
+\newcommand{\sm}{\fontsize{10.45}{16.25}\selectfont}
+\newcommand{\bodyfont}{\fontsize{12.45}{21.7}\selectfont}
+\newcommand{\ruleline}{\par{\color{hair}\hrule height .6pt}\par}
+
+
+\newcommand{\sx}{\oplus}
+\newcommand{\ii}{\mathbf1}
+\newcommand{\obs}{\mathcal Q}
+\newcommand{\lnk}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\annulus}[2]{
+\begin{scope}[shift={(#1,0)}]
+\foreach \i/\ang in {0/135,1/45,2/-45,3/-135}{
+\coordinate (o\i) at (\ang:2.62);
+\coordinate (i\i) at (\ang:1.13);}
+\fill[fog] (o0)--(o1)--(o2)--(o3)--cycle;
+\fill[white] (i0)--(i1)--(i2)--(i3)--cycle;
+\foreach \i/\j in {0/1,1/2,2/3,3/0}{
+\draw[mute,line width=.9pt] (o\i)--(i\i);
+\draw[jade,line width=1.8pt] (o\i)--(o\j) (i\i)--(i\j);
+\draw[rust,line width=1pt] (o\i)--(i\j);}
+\ifnum#2=1
+\draw[rust,line width=1.8pt] (o1)--(o2) (i1)--(i2);
+\draw[jade,line width=1pt] (o1)--(i2);
+\fi
+\foreach \i in {0,...,3}{\fill[ink] (o\i) circle (2.2pt) (i\i) circle (2.2pt);}
+\node[above] at (0,1.85) {$a$};\node[below] at (0,-1.85) {$a$};
+\node[left] at (-1.85,0) {$a$};
+\ifnum#2=1
+\node[right,rust] at (1.85,0) {$b$};
+\node[rust] at (0,0) {$H=c$};
+\else
+\node[right] at (1.85,0) {$a$};
+\node[jade] at (0,0) {$H=0$};
+\fi
+\end{scope}}
+\begin{document}
+\color{ink}\bodyfont\raggedbottom
+\thispagestyle{empty}
+\pdfbookmark[0]{辨别的代价}{cover}
+{\sffamily\bfseries\color{jade}观测与构造\quad / \quad 研究报告二\hfill 2026 年 12 月 18 日}
+\vspace{11mm}
+
+{\fontsize{36}{47}\selectfont\sffamily\bfseries 辨别的代价\par}
+{\fontsize{18.6}{28}\selectfont\sffamily\color{jade}从联合观测与四色编码到算术张量几何\par}
+\vspace{4mm}
+{\large 两个过程留下了相同的记录。最少还需知道什么？}
+\vspace{6mm}
+
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=1.04cm]
+\annulus{0}{0}\annulus{7.4}{1}
+\node[jade] at (0,-2.76) {\B{八个三角形合格，能拼合}};
+\node[rust] at (7.4,-2.76) {\B{八个三角形合格，不能拼合}};
+\end{tikzpicture}
+\end{center}
+{\sm\color{mute}线条表示三种非零差值。青色为 $a$，橙色为 $b$，灰色为 $c=a\sx b$。沿外圈把差值逐个异或得到 $H$。两幅图的每个小三角形都用了三种差值。右图绕洞一周却回不到出发的颜色。详见第 10 节。\par}
+\vspace{4mm}
+\boxnote{\B{给马凯的回答}\quad 若我们只留下每一处是否合格，就会把这两种来历记成同一个结果。要找回差别，可以追问同一个单元在哪些地方重复出现，也可以沿闭路再走一遍。两种办法测量的资源不同。这一点既能给出精确的下界，也能检验从组合关系走向物理度量还缺什么。}
+\vfill\ruleline
+{\sm\color{mute}原始问题与思路\quad 马凯\hfill 数学重建、对抗审查与核验\quad OpenAI Codex\\
+承接《方向、复用与尺度》第 18 节\hfill Lean 4.36.0\quad / \quad 131 条定理及辅助引理}
+\input{observations}
+\input{color}
+\input{calibration}
+\input{arithmetic}
+\input{physics}
+\input{audit}
+\end{document}
+
+

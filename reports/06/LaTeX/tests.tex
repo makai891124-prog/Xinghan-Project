@@ -1,0 +1,126 @@
+\pg{24}{看得见的反例\quad 罕见的历史可以支配价格}{千分之一的路径能改变什么？}
+取 $n$ 个等分半圆的方向，即角度 $j\pi/n$，$0\le j<n$。将半径 $r$ 上的这些点各坐标舍入最近整数，记为一批格点 $E(n,r)$。同一批内权重均分。比较下面两套历史，$n\ge4$。
+
+\B{甲组}\quad 权重 $1-1/n$ 的路径始终乘 1，其余 $1/n$ 乘 $E(n,n^3)$ 中的数。绝大多数路径根本没动。长路径对 $L_n$ 的贡献约为 $n^2$，按伸长加权后它们占据几乎全部份额。
+
+\B{乙组}\quad 权重 $1-1/n$ 的路径乘 $E(n,n)$ 中的数，其余 $1/n$ 只乘正整数 $n^3$。大部分观测方向均匀，定价却由极少的同向路径控制。
+
+\begin{center}
+{\sm\renewcommand{\arraystretch}{1.21}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}\toprule
+&\multicolumn{3}{c}{\T{甲组}}&\multicolumn{2}{c}{\R{乙组}}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+$n$&原频数&加权后&纵横价比&加权后&纵横价比\\\midrule
+\pathrows\bottomrule\end{tabular*}\par}
+\end{center}
+{\sm\color{mute}“原频数”和“加权后”两列均为第二频率的模，分别按 $\lambda$ 和 $q$ 计算。纵横价比为第 20 节的 $P_n(i)/P_n(1)$。数值保留五位小数，表中的零是舍入结果。}
+
+\subt{为什么能判断全部偶频率？}
+固定 $k\ge1$。只要 $n>k$，等分点的第 $2k$ 次幂之和就精确为零，这是有限等比和。取整引起的相对长度与方向误差均为 $O(1/r)$，固定频率下也趋于零。于是甲组所有非零偶频率消失，普遍标定成功。乙组的加权方向集中到 1，纵横价比趋于 2。
+
+\tailnote{\T{数值复核}\quad \code{source/paths.tsv} 同时保留两组原始及加权第二频率、加权第四频率、伸长和价比。角度样本使用浮点数。收敛结论由本页的有限等比和估计与定理九给出。}
+
+\pg{25}{把选轴和价格放进同一台装置}{不知道换轴，能否从操作结果把它找回来？}
+给装置输入一份可以复用的历史 $x$，在同一条件下重复测试。假设可以用连续的二元询问追回两个可达输出，先不标记它们的正负。记无序对为 $\{y_1(x),y_2(x)\}$。以下检验只用加法、撤销和群元素是否相等。
+
+\subt{第一问\quad 哪一部分沿用原来的单元？}
+检查是否有同一个非负整数 $m$，使 $y_1(x)+y_2(x)=2mx$ 对所有被允许的输入成立。只要存在非零输入，无挠性就保证这样的 $m$ 唯一。撤去 $mx$ 后，两项必互为相反数，记作 $\{\pm t(x)\}$。
+
+\subt{第二问\quad 能否一致地给这对输出加上正反？}
+先取任意记账基 $a,b$，对 $t(a),t(b)$ 各挑一个符号，共四种可能。按加法延拓成 $J$，再检查 $J^2=-I$ 和 $\{\pm Jx\}=\{\pm t(x)\}$。若通过，就得到两个操作 $mI\pm J$。有限测试只保证通过了所测输入。
+
+\boxnote{\B{唯一性}\quad 若两个候选 $J,K$ 都通过，$Ka=\pm Ja$ 且 $Kb=\pm Jb$。若两处取相反符号，$K(a+b)$ 就不可能等于 $\pm J(a+b)$，因为 $Ja,Jb$ 均非零且没有二阶挠元。所以 $K=J$ 或 $-J$。基的选择没有影响。}
+
+\subt{什么时候需要时间？}
+若两条输出都能逐项追回，连选择的先后次序都无需知道，就已经可以锁定无向单位。若仪器只保留平均输出，而两支等权，平均值只剩 $mx$。第 06 节的方法在这种读数下会丢失全部跨轴信息。把上一轮的选择作为条件，可能重新看见这项区别。
+
+\paper{此处用“同一输入允许两种结果、两者和沿原方向、余项可按加法延拓”提出可证伪的生成假说。仅从可以复用和可以询问，并不能保证装置通过这些检验。}
+
+\pg{26}{一个可计算的联立模型\quad 选择与均匀化的区别}{记忆越强，选轴与标定就都越好吗？}
+固定 $m\ge2$。每一步使用 $mI+\sigma_jJ$，$\sigma_j\in\{+1,-1\}$。初始符号公平，此后以概率 $p$ 保留前一符号，以 $1-p$ 翻转，一阶马尔可夫。假设可以固定装置的前一符号，重新输入同一试件 $x$。其条件平均操作为
+\[
+       B_{\pm}=mI\pm(2p-1)J .
+\]
+若 $p=1/2$，两套平均都看不出换轴。若 $p\ne1/2$，它们都能识别无向单位。现在对另一项实验，实际完整路径的价格，结果恰有不同。
+
+\boxnote{\B{定理十\quad 对称二态链}\quad 在这个模型中，任意合格初价都能恢复欧氏标定，当且仅当 $0<p<1$。两支的边际比例在所有情形下都为一半。}
+
+\B{证明。} 各路径伸长相同。记 $w=(m+i)/|m+i|$。固定全部奇数位置的符号，内部偶数位置就条件独立。左右邻居相同时，正号概率是 $p^2/(p^2+(1-p)^2)$ 或其补数。左右不同时，正号概率是 $1/2$。三种概率 $a$ 在开区间内。
+
+固定 $k\ge1$。因 $w^{4k}\ne1$，每种 $|a w^{2k}+(1-a)w^{-2k}|$ 均小于 1。取三者最大值 $\rho_k<1$。每个内部偶数位贡献一次收缩，若最后一位没有右邻居，因子仍至多为 1。对奇数位再求平均，有
+\[
+              |M_{2k,n}|\le\rho_k^{\lfloor(n-1)/2\rfloor}\to0 .
+\]
+当 $p=0$，每两步精确抵消。$p=1$ 时 $M_{2,n}=\Re(w^{2n})$，若它趋零，则 $M_{2,2n}=2M_{2,n}^2-1$ 趋于 $-1$，矛盾。两端都失败。
+
+\boxnote{取 $p=1/2$，只有平均读数时，选轴失败而标定成功。取 $p=0$ 或 1，知道上一轮的符号就能从条件响应选轴，标定却失败。取 $p=3/4$，两项检验同时通过。}
+\paper{无共振源于 $w^2+w^{-2}=2-4/(m^2+1)$ 是非整数有理数，而单位根与其逆之和若为有理数必为整数。马尔可夫条件化估计为本册纸面推导，最后一步应用 Lean 已证的定理九。}
+
+\pg{27}{物理含义与多智能体对抗结果}{什么证据才足以称为物理标尺？}
+三组推演分别检查了带权方向极限、单一仪器与时间响应、整数单位与换基。几次反向检验实际改变了结论。
+
+\begin{center}
+{\sm\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{\linewidth}{@{}P{44mm}Y@{}}\toprule
+\thd{待检验的主张}&\thd{对抗结果}\\\midrule
+选轴必须依靠时间。&若同一试件的两支输出可复原，第 25 节只用无序对就能选出无向单位。\\
+时间反演只会改变正反。&第 10 节的平稳链使同一步的长度从 1 变为 $\sqrt2$。\\
+一阶响应一致足以确定几何。&第 13 节只加一位历史，得到两组不同的条件方格。\\
+尺度和方向要分别假设。&第 23 节利用非零整数格的有限性，证明方向条件已蕴含尺度条件。\\\bottomrule
+\end{tabularx}\par}
+\end{center}
+
+\subt{先声明实验中什么应当保持不变}
+例如，若要检验一台二维装置的空间标尺，可以先用转移表推断 $J$。把另一次独立采集的同向复用、换向复用和共享测试费用留作核对。先检验第 14 节的交换关系，再预报 $u+Ju$ 的相对费用是否趋于 $\sqrt2$。还应固定记录的时间间隔，区分主动改变输入和事后筛选历史。
+
+若只要求描述给定介质中的迁移，倒放、改变条件后出现不同标尺可能正是待测现象。若主张找到了与介质无关的物理空间，则还需跨装置、时标和材料的独立检验。这里未给出实验数据，也没有推出物理时空维数、时间单位、光速或因果结构。
+
+\subt{与算术张量几何相接的准确位置}
+同一方格、同一参考价下，对固定有限组共享索引取价格之和，定理九给出极限 $\sum_j\half\per(\cp{I_j})\log_2 d_j$。这重现平面共享索引模型中的目标价格。改变方格就会改变站点安放，故不能把坐标选择藏在公式里。算术逼近的限制与误差下界仍需独立证明。
+\tailnote{关于几何信息，最有辨识力的实验是让初始读数相同，改变一项允许的后续操作，再检查候选单位是否仍然一致。张量目标的原始定义见第 29 节。}
+
+\pg{28}{Lean 4 审计\quad 哪些断言交给了内核？}{从原始定理走到第六份的联合结论}
+从前册沿用 260 个公开定理及引理，本册在 \code{Sixth} 命名空间新增 101 个。全部 361 项完成公理检查。下表省略共同前缀 \code{Sixth.}，精确位置见 \code{source/proofs.tsv}。
+\begin{center}
+{\sm\renewcommand{\arraystretch}{1.23}
+\begin{tabularx}{\linewidth}{@{}P{19mm}P{66mm}Y@{}}\toprule
+\thd{节次}&\thd{主要声明}&\thd{形式化内容}\\\midrule
+02、06&\code{Frame.no_static}\newline\code{Response.primitive_iff}\newline\code{Response.response_conj}&静态阻碍、整数换轴判据、换基协变。\\
+07--08&\code{Frame.intrinsic_cross}\newline\code{Frame.same_index_iff}&生成整格的四个单位、平方计数与正反唯一性。\\
+11&\code{Response.lag_trichotomy}&矩阵幂在去掉标量部分后的三分法。\\
+16--19&\code{even_uniform}\newline\code{history_suffices}&偶频率混合、短路径误差及全部有限集极限。\\
+20--22&\code{gate_circle}\newline\code{probe_fourier_ne}\newline\code{even_of_pairs}&单套真实仪器检验、谐波非零与所有偶频率的恢复。\\
+17、23&\code{history_limit}\newline\code{scale_of_even}\newline\code{history_exact}&前册两个方向、删去伸长假设的加强版。\\
+联合&\code{response_to_calibration}&从整数响应通过判据及偶频率消失，推出单位集合与内在两点价格。\\\bottomrule
+\end{tabularx}\par}
+\end{center}
+
+\B{联合结论的量词}\quad 在选出的 $u,Ju$ 坐标中执行第 16 节的路径实验。若条件满足，对每种合格初价、每个固定 $x=au+bJu$，相对于 $u$ 的价格趋于 $\sqrt{Q_J(x)}$。这里的 $J$ 来自给定响应，偶频率条件仍需另验。
+
+\boxnote{\B{纸面与数值范围}\quad 第 03 节的对称性分类、条件平均模型、反读与窗口反例、第 14--15 节、第 24--27 节的新推论没有整体形式化。有限样本由脚本另验。机器核验并不承担这些假设是否适用于物理装置的判断。}
+\tailnote{Lean 4.36.0 与 Mathlib v4.36.0。完整工程有 49 个证明及汇总模块，另附 \code{Audit.lean}，公理依赖限于 \code{propext}、\code{Classical.choice}、\code{Quot.sound}。}
+
+\pg{29}{原始资料与复现\quad 蓝色文献名可以点击}{如何从头复核？}
+\subt{沿着形式化主线阅读}
+先打开 \code{Lean/History.lean} 阅读批次、角度份额与普遍标定的定义。再看 \code{HistoryLimit.lean} 第 45 行的前册定理和第 52 行的加强版。若关注换轴，先看 \code{Response.lean}，再读 \code{UnitFrame.lean} 和 \code{FrameCovariant.lean}。两条线汇合在 \code{Sixth.lean} 第 12 行。
+
+\subt{与已有工作的对应范围}
+\B{观测等价与响应}\quad \link{https://www.irif.fr/~jep/PDF/HandBook.pdf\#page=10}{Pin 的句法同余}用于对照前后文替换。\link{https://arxiv.org/pdf/1408.4408\#page=21}{Williams、Kevrekidis 与 Rowley 关于随机观测演化的讨论}可对照一步预测。本文直接检验条件平均是否线性，不要求预先选定拟合范数。
+
+\B{均匀分布}\quad \link{https://terrytao.wordpress.com/wp-content/uploads/2011/03/higher-book.pdf\#page=14}{Tao 的 Higher Order Fourier Analysis，命题 1.1.2} 给出经典等分布判据。\link{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Fourier/AddCircle.html}{Mathlib 圆周傅里叶分析}提供连续函数逼近。本文使用随批次改变的有限概率表，并将正反方向合并。
+
+\B{共享价格}\quad OpenAI 的 \art{Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry} 公开文本第 164--177 行定义共享索引及其半周长价格。更多位置见 \code{source/references.md}。
+
+\subt{复算步骤}
+解压后在根目录执行以下两行。第一行只检查已有结果，第二行生成 \code{pdf/main.pdf}。
+\begin{quote}\sm
+\code{python -X utf8 source/experiments.py}\\
+\code{tectonic LaTeX/main.tex --outdir pdf}
+\end{quote}
+进入 \code{Lean} 文件夹执行
+\begin{quote}\sm
+\code{lake exe cache get}\\
+\code{python -X utf8 verify.py}
+\end{quote}
+\boxnote{下一次最有区分力的检验，是在同一批可重复操作上，分别用分支输出、条件平均和远期价格独立恢复单位。若三次给出不同答案，就逐项查找是哪一种历史被合并了。}
+\tailnote{外部依赖缓存未打包。安装要求、命令说明和校验清单见 \code{README.md}。实验脚本只用 Python 标准库。}

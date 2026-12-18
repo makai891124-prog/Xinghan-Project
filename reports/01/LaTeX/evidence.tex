@@ -1,0 +1,64 @@
+\pg{20}{外部证据的范围}{从张量到数论，哪些结果能互相支持}
+\href{https://github.com/openai/math}{OpenAI 数学仓库}说明成果来自未具名的内部模型，并说明不同文稿的验证阶段不一。按\pub{history.md}{发布记录}，2026 年 11 月 24 日为欧氏张量几何，12 月 12 日为算术张量几何及多个数论方向，12 月 14 日进一步用于幂和等问题。目录版本日期与公布日期有别。没有证据据此主张本次对话模型是发明者，或早年文稿直接影响了这些论文。
+
+\subt{用原稿真正问到的对象交叉核对}
+{\sm\begin{tabularx}{\linewidth}{@{}P{28mm}Y@{}}
+\toprule
+\B{官方验证说明}&\B{能查到的命题，以及它没有替我们完成的工作}\\\midrule
+\catalog{379}\newline 欧氏几何 & 目录列出有限维欧氏放置的代价构造，以及满足联合凸性等条件时的平均宽度结论。三点给出半周长。无限维实 Hilbert 空间扩展未列为已形式化。它支持给定距离后的标定，无法选择第 09 节的原始距离。\\
+\catalog{382}\newline 超越性 & \pub{lean/OAI/NumberTheory/Transcendence/MixedTate/HoffmanBasis.lean}{解答入口}列出 $\pi,\zeta(3),\zeta(5),\dots$ 在代数数域上的联合代数独立性。这里没有 $\zeta(2)$，事实上 $6\zeta(2)-\pi^2=0$。该组明确排除一般张量界和霍奇滤过的阿代尔比较等目标。\\
+\catalog{383}\newline 加法与乘法 & \pub{lean/OAI/NumberTheory/ABC/Main.lean}{abc 解答入口}对两两互素正整数 $a+b=c$ 和任意 $\varepsilon>0$，给出存在 $K_\varepsilon$ 使 $c<K_\varepsilon\operatorname{rad}(abc)^{1+\varepsilon}$ 的陈述。加法约束与乘法支持同场出现。它给大小上界，不提供由支持直接计算加法的规则。\\
+\catalog{384}\newline 零点位置 & \pub{lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean}{扩展黎曼假设入口}与目录涉及数域 Dedekind $\zeta$ 函数在临界带的零点。这里的结论无法反向证明素数稿第 2 页写的几何等价，亦未给出原稿孪生素数的推理。\\
+\catalog{385}\newline 幂和迁移 & \pub{lean/OAI/NumberTheory/Beal/Main.lean}{Beal 解答入口}陈述正整数 $a^x+b^y=c^z$、指数均至少 3 时底数有公共素因子。目录明说形式证明与论文走法不同，另三篇主结果未覆盖，含同时比较稿。\\
+\bottomrule
+\end{tabularx}\par}
+
+\boxnote{\T{例子}\quad $1+8=9$，而 $1\cdot 8\cdot9=2^3 3^2$。根基数 6 只给两种素数各一次权重。第 10 节的反例表明，支持不能确定和。这里的数学问题则是加上方程和互素性以后，支持能把大小限制到什么程度。两种判断可以同时成立。}
+\tailnote{截至 2026 年 12 月 18 日，已对照公开稿件、范围说明与列出的源码入口，未在本地重建 OpenAI 全库。比对题面使用占位符时应另查解答文件。以上为外部仓库的陈述与覆盖记录，不作独立验收或同行评审结论。}
+
+\pg{21}{复核与复现}{哪些话经过了机器检查}
+\subt{先说明对抗审查怎样改变了结论}
+\B{文本重建方}逐页定位发问，发现第 9 页给的是有条件的方向选择，$2d$ 来自回答。\B{数学反方}要求提供能区分解释的最小例子，发现对合只能反复读出至多两个状态，等长轴也无法定出对角长度。\B{外部证据方}对照预印本和验证目录，将共享索引、定价和格上的距离拆开。最后把这些挑战改写为下列形式命题。多个智能体的同意本身没有证明效力。
+
+{\sm\begin{tabularx}{\linewidth}{@{}P{38mm}cY@{}}
+\toprule
+\B{文件}&\B{条数}&\B{主要核验内容}\\\midrule
+\code{Observation.lean}&10&纤维不变、二元运算降到读数的条件、增加记录、复用、可行读数包含关系和有限试验的判据。\\
+\code{Arithmetic.lean}&16&正反操作、计数、加乘、次数与净量、绝对值反例、同余及二值相等检验。\\
+\code{SquareMetric.lean}&9&四状态不变度量的刻度分类、非唯一性、加上路径条件后的唯一性。\\
+\code{Threshold.lean}&7&整数阈值的二阶差分、恢复到重排、方向抵消、两阶矩不足。\\
+\code{Direction.lean}&6&问题族分离与联合样本恢复、两列反例、$2d=2^d$ 的全部自然数解、三步种类的可达性。\\\bottomrule
+\end{tabularx}\par}
+\B{合计 48 条，含辅助引理。} 采用 Lean 4.36.0 和标准库 Std。进入附件的 \code{Lean} 目录，依次执行 \code{lake build} 与 \code{lake env lean Audit.lean}。后者对全部 48 条声明逐一打印公理依赖，随包记录见 \code{axioms.txt}。依赖至多为 \code{propext}、\code{Classical.choice}、\code{Quot.sound}。无自设公理或未完成证明。
+
+\subt{文献与原件怎样复核}
+{\sm
+五份原件的完整文件名、物理页数与 SHA-256 在 \code{source/sources.json}。影印件以原图核对，提问转录统一空格与换行。外部文献的名称与定位见本报告各节下方和 \code{source/references.md}。主要原文可点击下列链接。\par
+\B{E}\quad \art{Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{Euclidean geometry in the asymptotic spectrum of tensors}，2026.11.24。\\
+\B{A}\quad \art{Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry}，2026.12.11 目录版。\\
+\B{H}\quad \art{Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026}{Adelic comparison for tensors and Hodge filtrations}，2026.12.11 目录版。\\
+\B{S}\quad \art{Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}{Simultaneous adelic comparison and arithmetic tensor geometry}，2026.12.14。\par}
+\tailnote{机器验明“给定定义和假设能推出什么”。本次数学模型是否忠实表达你的意图，仍由能否解释原问题、是否有更好的反例和实际读数共同判断。}
+
+\pg{22}{结语\quad 回到《宣言》}{怎样知道自己真的多看见了一点？}
+第 8 页写下的出发点，是连接自己的主观经验与客观世界。第 32 页你提醒回答者，各维应当先平等对待。第 73 页你又把问题拉回层级之间怎样转化。我把这三处连起来读，得到一个比“世界究竟有几维”更早的问题。
+
+\boxnote{\B{如果两段不同的生成过程留下了同一条记录，下一次应该怎样观察，才能知道它们到底哪里不同？}}
+
+\subt{两轮试验就能辨认四个来源}
+假如有四个可独立控制的源 $A,B,C,D$，许多灯各接其中一个。我们看得见灯，看不见接线。给四个源分配两位编码 $00,01,10,11$，第一轮按第一位开关，第二轮按第二位开关。每盏灯的两轮记录恰是其来源的编码。两轮足够，一轮最多产生两种不同响应，因而不够。
+
+{\sm\begin{tabularx}{\linewidth}{@{}YccccY@{}}
+\toprule
+\B{记录}&$A$&$B$&$C$&$D$&\B{得到的区分}\\\midrule
+第一轮 &0&0&1&1&先分成两组\\
+第二轮 &0&1&0&1&各组再分开\\
+同一灯的两次读数 &$00$&$01$&$10$&$11$&恢复来源\\\bottomrule
+\end{tabularx}\par}
+一般地，$k\ge1$ 个可独立设定的来源在无噪声、直接读出、不反相且接线固定时，恰需 $\lceil\log_2 k\rceil$ 轮二值试验来保证辨别。因为 $t$ 轮最多有 $2^t$ 种响应，反过来不同的编码总能实现。这个纸笔推论把第 05 节的条件变成一件真的能做的事。若两轮各只记下“亮了几盏”，这个方案就失效了。
+
+\subt{有限性的价值，在于说清楚查遍了什么}
+汇编第 2 页把“无穷系统不完备”转作“有限系统完备”。即便把前句简化为 $P\Rightarrow\neg Q$，逆否也是 $Q\Rightarrow\neg P$。有限维的实线仍有无限多点。固定有限表可穷检一个明确性质，和一个形式理论是否能判定自身语言中的每个句子，是两种承诺。
+
+\B{我愿意保留的核心。} 先记清哪些位置共用一次选择，哪些选择可以独立改变，再决定哪些差别允许消去。只要怀疑两次观察说的是不同的事，就试着找一对旧读数相同而新读数不同的对象。这对对象会告诉你，究竟多知道了什么。
+\tailnote{逻辑背景见 \href{https://plato.stanford.edu/entries/goedel-incompleteness/}{Stanford Encyclopedia of Philosophy，Gödel’s Incompleteness Theorems}。相关定理对一致性、有效公理化和表达足够算术等条件有明确要求。本报告没有推出物理大统一、观察者必然少一维，或无度量方向唯一决定算术几何。}

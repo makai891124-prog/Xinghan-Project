@@ -1,0 +1,107 @@
+% !TEX program = xelatex
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=23mm,top=22mm,bottom=22mm,headheight=15pt,headsep=12pt,footskip=29pt]{geometry}
+\usepackage{fontspec,xeCJK,fix-cm,amsmath,amssymb,booktabs,array,tabularx,xcolor,tikz,fancyhdr}
+\usepackage[unicode,bookmarksnumbered=false]{hyperref}
+\IfFontExistsTF{SimSun}{
+\setCJKmainfont{SimSun}[BoldFont=Microsoft YaHei Bold]
+\setCJKsansfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]
+\setCJKmonofont{SimSun}
+}{
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{jade}{HTML}{006D65}
+\definecolor{rust}{HTML}{AD4E2A}
+\definecolor{fog}{HTML}{EBF5F2}
+\definecolor{mute}{HTML}{476075}
+\definecolor{hair}{HTML}{BFCECE}
+\hypersetup{pdftitle={方向、复用与尺度——一次观测究竟保留了什么},pdfauthor={原始材料 马凯等；重建与核验 OpenAI Codex},colorlinks=true,urlcolor=jade,linkcolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{mute}方向、复用与尺度\quad / \quad 数学重建}
+\fancyhead[R]{\small\sffamily\color{jade}马凯文稿研读\quad 2025--2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{mute}观测与构造\quad\textcolor{hair}{/}\quad 2026.12.18}
+\fancyfoot[R]{\sffamily\bfseries\color{jade}\thepage}
+\renewcommand{\headrule}{\color{hair}\hrule height 0.5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\tabcolsep}{4pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.20}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\B}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\T}[1]{{\sffamily\bfseries\color{jade}#1}}
+\newcommand{\R}[1]{{\sffamily\bfseries\color{rust}#1}}
+\newcommand{\subt}[1]{\par\vspace{6pt}{\sffamily\bfseries\fontsize{13}{19}\selectfont\color{jade}#1}\par\nobreak}
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#1 #3}{sect#1}\phantomsection\label{p#1}
+{\sffamily\small\bfseries\color{rust}#1\hspace{9pt}\textcolor{hair}{/}\hspace{9pt}#2}\par\vspace{3pt}
+{\sffamily\bfseries\color{ink}\fontsize{21}{28}\selectfont #3\par}\vspace{6pt}}
+\newcommand{\boxnote}[1]{\par\addvspace{6pt}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{ink}\fontsize{11.35}{18.8}\selectfont #1}}\par\endgroup\addvspace{3pt}}
+\newcommand{\tailnote}[1]{\par\vfill\noindent\textcolor{hair}{\rule{\linewidth}{0.6pt}}\par\nobreak
+{\fontsize{9.5}{14.3}\selectfont\raggedright\color{mute}#1\par}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\goto}[2]{\hyperref[p#1]{#2}}
+\newcommand{\pub}[2]{\href{https://github.com/openai/math/blob/main/#1}{#2}}
+\newcommand{\art}[2]{\pub{preprints/#1/build/main.tex}{#2}}
+\newcommand{\catalog}[1]{\pub{lean/docs/#1.md}{第 #1 组}}
+\newcommand{\eqv}{\Longleftrightarrow}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\RR}{\mathbb R}
+\newcommand{\sm}{\fontsize{10.45}{16.25}\selectfont}
+\newcommand{\bodyfont}{\fontsize{11.95}{20.3}\selectfont}
+\newcommand{\ruleline}{\par{\color{hair}\hrule height .6pt}\par}
+\begin{document}
+\color{ink}\bodyfont\raggedbottom
+\thispagestyle{empty}
+\pdfbookmark[0]{方向、复用与尺度}{cover}
+{\sffamily\bfseries\color{jade}研究报告\quad /\quad 原文考证、数学重建与 Lean 4 核验\hfill 2026 年 12 月}
+\vspace{13mm}
+
+{\fontsize{33}{45}\selectfont\sffamily\bfseries 方向、复用与尺度\par}
+{\fontsize{19}{29}\selectfont\sffamily\color{jade}一次观测究竟保留了什么？\par}
+\vspace{3mm}
+{\large 马凯的五份文稿与 OpenAI 算术张量几何的交叉分析}
+\vspace{9mm}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,thick]
+\foreach \x/\lab in {0/{同一单元，写两次},5.35/{两个单元，各选一次},10.7/{只保留两个值的和}}{
+\node[font=\sffamily\bfseries,color=ink] at (\x,2.6) {\lab};}
+\foreach \x in {0,5.35}{
+  \draw[hair] (\x-1.1,-.4) rectangle (\x+1.1,1.8);
+  \foreach \i in {-1.1,1.1}{\foreach \j in {-.4,1.8}{\fill[white] (\x+\i,\j) circle(.115);\draw[hair] (\x+\i,\j) circle(.115);}}
+  \foreach \dx/\dy/\lab in {-1.1/-.4/00,1.1/1.8/11}{\fill[jade] (\x+\dx,\dy) circle(.12);\node[font=\small] at (\x+1.37*\dx,\dy){$\lab$};}}
+\draw[jade,line width=1pt] (-1.1,-.4)--(1.1,1.8);
+\foreach \dx/\dy/\lab in {-1.1/1.8/01,1.1/-.4/10}{\fill[rust] (5.35+\dx,\dy) circle(.12);\node[font=\small] at (5.35+1.37*\dx,\dy){$\lab$};}
+\draw[hair] (10.7,-.4)--(10.7,1.8);
+\foreach \y/\lab in {-.4/0,1.8/2}{\fill[jade] (10.7,\y) circle(.12);\node[right=6pt] at (10.7,\y){$\lab$};}
+\draw[mute,->] (1.8,.7)--(3.45,.7);
+\draw[mute,->] (7.3,.7)--(9.35,.7);
+\fill[rust] (10.7,.7) circle(.145);\node[right=6pt,rust] at (10.7,.7){$1$};
+\node[font=\sffamily,color=jade] at (0,-1.12){2 种配置};
+\node[font=\sffamily,color=jade] at (5.35,-1.12){4 种配置};
+\node[font=\sffamily,color=jade] at (10.7,-1.12){3 种读数};
+\end{tikzpicture}
+\end{center}
+
+\vspace{3mm}
+\B{两个位置都写着 1。}可能是同一个开关接了两盏灯，也可能是两个开关恰巧都打开了。只看这一刻，两种来历完全相容。如果下次能只拨动一个开关，看另一盏灯是否跟着熄灭，就有了区分两种接线的方法。
+
+\boxnote{\T{本文的判断}\quad 你在反复追问，观察者能否从留下的记录中，分清一次选择的多次出现、多个自由选择和这些选择的数值总和。答案取决于允许怎样改变输入、保留哪些标签，以及用什么规则测量变化。三项都能写成可检验的条件。}
+
+\vspace{5mm}
+{\sm\color{mute}读图\quad 左图到中图，放开了“两个位置必须相同”的约束。中图到右图，记录只剩总和。前一步增加了可能，后一步让两种不同的来历共用一个答案。\par}
+\vfill
+\ruleline
+{\sm\color{mute}原始问题与文稿\quad 马凯及所编对话材料\hfill 独立重建与核验\quad OpenAI Codex\\
+资料范围\quad 五份 PDF 共 114 页，含 28 个提问框\hfill 本地验证\quad Lean 4.36.0\\
+本报告是一次新的解释与审查。新增定义、反例与证明由本次分析承担。}
+\input{origins}
+\input{models}
+\input{arithmetic}
+\input{cross}
+\input{tests}
+\input{evidence}
+\end{document}
+

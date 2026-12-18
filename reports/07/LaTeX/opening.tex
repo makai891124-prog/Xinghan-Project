@@ -1,0 +1,56 @@
+
+{\sffamily\bfseries\color{jade}观测与构造\quad / \quad 第七份研究报告\hfill 2026.12.18}
+\vspace{21mm}
+
+{\sffamily\bfseries\fontsize{32}{45}\selectfont 为什么转两次会反向\par}
+\vspace{3mm}
+{\sffamily\fontsize{15}{22}\selectfont\color{mute}从二元方向势、单元复用到换轴的可检验条件\par}
+\vspace{11mm}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\foreach \dx/\Nn/\ang/\col/\name/\ct in {0/4/90/jade/方格/{2\quad 2\quad 5},7.5/6/60/rust/三角格/{3\quad 1\quad 7}}{
+\begin{scope}[xshift=\dx cm]
+\draw[hair,dashed] (0,0) circle(2.02);
+\foreach \a in {1,...,\Nn}{
+ \draw[hair!75] (0,0) -- (\a*\ang:2.02);
+ \draw[->,very thick,\col] (\a*\ang:2.02) -- ({(\a+1)*\ang}:2.02);
+ \fill[\col] (\a*\ang:2.02) circle(2.5pt);
+}
+\fill[ink] (0,0) circle(1.6pt);
+\node[above right,ink] at (2.02,0) {$u$};
+\node[above left,\col] at (\ang:2.02) {$Tu$};
+\node[left,\col] at (180:2.02) {$-u$};
+\node[\col] at (0,-2.75) {\sffamily\bfseries\name\quad $T^{\ifnum\Nn=4 2\else 3\fi}=-I$};
+\node[ink] at (0,-3.46) {\large $\ct$};
+\end{scope}}
+\end{tikzpicture}
+
+\smcap{两种操作都可逆，都能经过若干步到达反向。下排依次给出 $I+T,\ I-T,\ 2I+T$ 的余类数。}
+\end{center}
+\vspace{6mm}
+\ruleline
+\B{一个区分几何与时间的实验}\quad
+令两台装置都复用两份原件，驱动它们的符号独立且公平。两种格都能得到圆形的宏观等距线。要知道装置究竟用了哪种换轴，还得问它哪些状态能互相替代，哪些不能。
+
+\vfill
+{\sffamily\color{mute}\small 问题提出\quad 马凯\hfill 多智能体对抗推演与 Lean 4 核验\quad OpenAI Codex}
+
+\pg{01}{研究摘要与阅读路径}{什么时候有理由相信两次操作等于反向？}
+把“换轴”暂时叫作 $T$。只要求它对可重复的单元相加、对相反方向取反。先做两次，再把原件加回去。如果有一件非零试件恰好归零，能否断言每件试件都会归零？
+
+\boxnote{\B{能，条件很具体。} 若可见状态恰为自由秩二交换群，且两次用的是同一个可加操作，一个完整的非零见证就能推出 $T^2=-I$。如果仪器只亮灭四拍，这个推论可能彻底失效。}
+
+\subt{本册给出三个层次的回答}
+\B{哪些关系能推出换轴律？}\quad 三项原始思想允许相互冲突的模型。若加上可逆和一次正支无碰撞，比较两支覆盖格点需要多少种补偿，就有一个极小化原理。复用至少三次时，最优者恰是平方为负恒等的操作。它选出一种关系，仍允许不同方格。
+
+\B{时间何时帮忙？}\quad 看同一试件的连续状态，可以认证循环。看条件平均，可以读出被平均抵消的操作。看许多历史合成的费用，却可能把微观差异一并抹去。本册给出三者分离的精确例子。
+
+\B{哪些极限已经证明？}\quad 第六份第 26 节给出了对称模型的纸面证明。这里给出从实际路径到全部合格二元费用的 Lean 双向定理，并允许正负号的留存概率不同。
+
+\subt{按兴趣跳读}
+\idx{02}{09}{从不可区分性到四种检验，再到最坏分支的代价}\par
+\idx{10}{15}{其他几何、同一张计数表的歧义与费用定义}\par
+\idx{16}{25}{马尔可夫极限定理、时间读数和被隐藏的方向}\par
+\idx{26}{31}{不等长分支与三角格也能得到的圆形极限}\par
+\idx{32}{35}{物理解释、对抗记录、形式化范围与复核方法}
+\tailnote{本册沿第六份第 3、6--8、13--15、25--27 节推进。每节页脚区分机器核验、纸面证明和物理假说。封面将格点按推得的二次型画出，画法没有参与出发公理。}

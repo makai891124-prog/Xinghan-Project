@@ -1,0 +1,12 @@
+name = "ninthstudy"
+version = "1.0.0"
+defaultTargets = ["Ninth"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Ninth"
+roots = ["Angle", "Angular", "BalancePoint", "Bridge", "Calibration", "Chart", "Choice", "Correlated", "CountTest", "Counting", "Criterion", "Cycle", "Diffusion", "Distinct", "Dynamics", "EdgeBase", "EdgeChoice", "EdgeExpect", "EdgeMode", "EdgeStep", "Eighth", "Escape", "EvenMix", "Fee", "Fifth", "First", "FourCycle", "Fourth", "FrameCovariant", "FreeBatch", "FreeMix", "FreeMoment", "FreePathCosts", "FreePaths", "Grid", "HexPhase", "History", "HistoryGate", "HistoryLimit", "HistorySuff", "Hull", "Integer", "Integral", "Intrinsic", "LatticeLimit", "LibraryAny", "LibraryBasic", "LibraryBridge", "LibraryCapacity", "LibraryFactors", "LibraryGrids", "LibraryLimit", "LibraryReverse", "LibraryRoll", "MarkovBoundary", "MarkovCore", "MarkovDecay", "MarkovLimit", "MarkovPaths", "MarkovRate", "Mean", "Minimax", "Mixing", "Moments", "Necessity", "Ninth", "ObliqueProbe", "ObliqueSuff", "Obstruction", "Origin", "Packed", "Policy", "PositiveVector", "Preview", "PreviewJoint", "ProbeFourier", "PullProfile", "Quantile", "QuotientGrowth", "Rank", "RealProbe", "RealProbeChoice", "RealProbeCover", "RealProbeParity", "Residual", "Response", "Rigidity", "RiskArchive", "RiskArchiveLimit", "RiskGrowth", "RiskMemory", "RiskPeak", "RiskSlope", "RiskThreshold", "RiskUndo", "Schedule", "Seventh", "SixStates", "Sixth", "Spectral", "Stable", "Sufficiency", "Synthesis", "Tax", "Tilted", "Transfer", "TriChart", "TriLimit", "TurnExamples", "TurnLaw", "TypicalBand", "TypicalFeedback", "TypicalFull", "TypicalGeometry", "TypicalHardware", "TypicalIndependent", "TypicalLimit", "TypicalMass", "TypicalMemory", "TypicalOpt", "TypicalPolicy", "TypicalResponse", "TypicalTrial", "TypicalWindow", "UnitFrame", "WeightedDecay", "WordRank", "Words"]

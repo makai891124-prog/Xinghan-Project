@@ -1,0 +1,125 @@
+
+\pg{31}{临界例外\quad 进入一个符号后再也出不来}{只允许翻一次，为什么也可能成功？}
+\boxnote{\B{定理七\quad 不等长椭圆模型的精确分界}\quad 在第 29 节的格、两种复乘子和 $r,s>1$ 条件下，全部合格费用得到该节极限，当且仅当两相位之比不是单位根，且下列三行中有一行成立。
+\[
+\begin{array}{lll}
+ p<1,\ q<1,\ p+q>0 && \text{两支都能离开},\\
+ p=1,\ q<1,\ qs=r && \text{正号吸收，负支较长},\\
+ q=1,\ p<1,\ pr=s && \text{负号吸收，正支较长}.
+\end{array}
+\]}
+第 29、30 节已处理第一行和所有失败情形。剩下的两行彼此对称。取 $p=1$、$qs=r$。沿用上页的权重，全正、先负后正的每个内部翻转位置、全负的相对质量依次为
+\[
+                        1,\quad (s-r)/r,\quad s/r .
+\]
+内部有 $n-1$ 个位置。每个正频的相位沿这些位置呈等比数列，公比 $\xi=(\phi(y)/\phi(x))^k\ne1$。其和的模至多 $2/|1-\xi|$，端点贡献也有界。总质量随 $n$ 线性增长，因此每个加权模式趋零。接上第 29 节的费用证明即可。
+
+\subt{三角格给出一组具体参数}
+取 $x=2+\tau,\ y=2-\tau$，则 $r=\sqrt7,\ s=\sqrt3$。令 $q=1,\ p=\sqrt{3/7}$。负号一旦出现就再也不会离开。实际路径几乎必然最终全负，长时间的总费用却包含近乎等权的全部转换位置。两种统计给出不同回答。
+
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=1.42cm]
+\foreach \k in {0,...,9}{
+ \pgfmathsetmacro{\amp}{pow(sqrt(3/7),\k)}
+ \fill[jade] ({.59*\k},0) rectangle +(.37,\amp);
+ \fill[rust] ({7.45+.59*\k},0) rectangle +(.37,1);
+}
+\draw[hair] (-.15,0)--(5.88,0);
+\draw[hair] (7.30,0)--(13.33,0);
+\node[below,jade,font=\small] at (2.85,-.04){翻转越晚，概率越小};
+\node[below,rust,font=\small] at (10.30,-.04){乘上伸长，十项等权};
+\end{tikzpicture}
+
+\smcap{长为 11 的路径，按开头连续正号从 1 至 10 排列。只画发生一次翻转的路径，两图各以第一项为 1。}
+\end{center}
+$r=s$ 时，两条额外条件都不可能成立，故没有改动第 16 节方格结论。
+\formal{补篇 \code{BalancePoint.lean} 中 \code{critical_mix} 和 \code{critical_swap} 检查两种临界位置的加权相位衰减。完整的异格费用充要定理为纸面证明。}
+
+\pg{32}{物理问题\quad 从代数上可能到自然界实际采用}{为什么自然界会选择这一关系？}
+可以先问得更窄一些。若系统保存可逆的独立构造，同时容许正负两支，什么额外机制会奖励四周期？本册给出三种彼此可独立验证的回答。
+
+\B{动力学。} 若一次操作稳定地重复，一个完整非零状态的最短四周期就足以决定二维可见商上的全局平方律。应独立验证可加性、秩二、复位和状态读出，尤其要排除隐藏时钟替换了第二次操作。
+
+\B{资源限制。} 如果补偿库有明确实物成本，必须预先对两支作准备，并能比较不同可逆操作，那么第 07 节的极小值可给出选择压力。第 08 节还预测提前透露符号会改变最优解。若成本按平均能量、位宽或器件总数结算，应先重新推导代价函数。
+
+\B{对称性。} 若先已有定向欧氏平面，再要求实线性操作保长度、保持定向、与所有方向成直角，则当然得到相差符号的两个 $J$。这回答既有几何如何允许换轴，不能代替前面的无度量推导。
+
+\boxnote{本册能解释四周期在某些约束下为何占优。没有证据说明所有基础物理系统都具有自由秩二的可见状态群，或都在最小化补偿标签数。也没有从这些假设推出量子相位、时空维数、粒子种类或普适光速。}
+
+\subt{物理学里可以接上哪种实验？}
+\link{https://arxiv.org/abs/2301.11869}{可编程光晶格实验}曾在同一套装置实现方格、三角格等不同结构。它说明比较多种几何有实验着力点。那项实验没有测量本文的余类费用。若要检验这里的解释，还须规定格上状态的制备、复用、正反分支控制、补偿种类与真实成本的对应。
+\tailnote{晶体周期性允许多种旋转阶数，参见 \link{https://www.iucr.org/__data/assets/pdf_file/0019/15823/22.pdf\#page=36}{国际晶体学联合会教学册第 22 号}。第 11 节直接由秩二整数矩阵推导本模型的允许周期。}
+
+\pg{33}{多智能体对抗推演\quad 在反例中收窄论断}{哪些原本有吸引力的推断被否决了？}
+本册分三路独立推演。第一路从回链和余类数寻找最弱识别条件，第二路逐条构造历史并检查非方格相位，第三路研究不等概率与不等伸长的收缩。合并时再用竞争模型和边界参数反查结论。
+
+\begingroup\msp
+\begin{tabularx}{\linewidth}{P{38mm}Y P{35mm}}
+\toprule
+待检验的说法 & 反例或交叉检查 & 保留下来的条件 \\ \midrule
+四拍就能认出换轴 & 剪切和单灯永久输出 $0011$ & 可见状态本身四周期，见第 03 节\\[6pt]
+倒用一次就能认证方格 & 三角格正用再倒用也回链 & 保持同一复用数并取负输出\\[6pt]
+两笔余类数足够 & 任意两个横坐标上都能伪造绝对行列式 & 三笔精确指标，或另给可逆等条件\\[6pt]
+最节省的一定是方格 & $F$ 在两份时并列，按平均更便宜 & 较重一支的代价及 $m\ge3$\\[6pt]
+每个前态都必须有随机性 & $p=0,\ q=3/4$ 仍收缩 & 两支可离开且允许至少一种留存\\[6pt]
+吸收必然毁掉标定 & 长度比与留存概率相消，翻转位置等权 & 等长模型成立，异格另查临界\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subt{最值得继续追问的实验}
+固定同一坐标 $e,f$，隐藏装置的操作矩阵。先只给观察者终点费用，再依次允许保留三个时刻的符号、指定试件和检测余类。每开放一种询问，都先列出仍不可区分的模型。这样能定位哪一种新读数真正排除了哪个反例。
+
+\boxnote{一个几何规律的可观测内容，取决于能把什么操作接在什么历史之后。时间既能使信息出现，也能使我们关心的微观差异从平均中消失。}
+\tailnote{对抗推演用于发现漏洞。形式证明只核验明列的数学命题，不能替代实验数据或独立同行评议。}
+
+\pg{34}{证明索引\quad 可在源文件中逐名定位}{Lean 内核究竟检查到了哪一步？}
+主工程包含 66 个证明模块，共 462 项公开定理和引理，其中本册新增 17 个模块、101 项声明。另附一份临界边界补篇，含 2 项公开定理。数量包含辅助引理，与独立研究成果数无关。
+
+\begingroup\msp
+\begin{tabularx}{\linewidth}{P{36mm}Y}
+\toprule
+问题 & 核心声明，默认命名空间 \code{Seventh}\\ \midrule
+最短四周期与回链 & \code{Turn.four_cycle_iff}、\code{Turn.return_law}\\[4pt]
+商群计数、两问下界 & \code{Turn.count_exact}、\code{Turn.three_counts}、\code{Turn.two_actual}\\[4pt]
+最坏支代价 & \code{Turn.small_load}、\code{Turn.minimax}\\[4pt]
+实际路径与收缩 & \code{paths_coeff}、\code{dissipation}、\code{two_step_bound}\\[4pt]
+失败的全部边界 & \code{boundary}、\code{square_phases}、\code{mode_criterion}\\[4pt]
+第六份第 26 节 & \code{symmetric_limit} 与推广 \code{markov_limit}\\[4pt]
+选轴接到点对标尺 & \code{identification_and_price}\\[4pt]
+三角格及临界 & \code{tilted_mix}、\code{Hex.paid_hex}、\code{critical_mix}、\code{critical_swap}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subt{怎样核对两侧的量词？}
+先看 \code{MarkovLimit.lean} 中的 \code{markov_limit}，再打开 \code{HistoryLimit.lean} 的 \code{AllBinary} 和 \code{History.lean} 的 \code{Calibrates}。这三处共同确定概率、费用和极限的范围。最后看 \code{MarkovPaths.lean} 如何从所有有限历史算出每个模式。
+
+\boxnote{\B{尚属纸面。} 第 08 节预告成本、第 24 节隐藏时间方向、第 29--31 节一般格上的点集费用与完整边界分类，以及物理诠释，均未声称已由 Lean 全部验证。}
+\tailnote{主工程的索引与逐项公理清单是 \code{source/proofs.tsv} 和 \code{source/axioms.txt}。补篇另保留检查输出。只允许常用基础公理 \code{propext}、\code{Classical.choice}、\code{Quot.sound}。}
+
+\pg{35}{参照与复核\quad 读者可独立重做}{与算术张量几何接在什么位置？}
+\link{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L164-L177}{OpenAI《Arithmetic tensor geometry》引言的共享指标构造}在辅助欧氏平面上给出共享一位的权重，取相关点凸包周长的一半。对线段取长度，单点取零。该文把几何费用用于张量表达及下界问题。本册从二元询问初价出发，在指定的生成操作与时间条件下，得到了相同形式的标定函数。
+
+\boxnote{重合处是对有限点集的极限赋值。这里没有推出张量限制定理、逼近误差下界或算术场所的绝对值。原文的辅助平面也不替本册选择微观换轴。}
+\subt{从压缩包根目录重做}
+\msp
+安装与项目 \code{lean-toolchain} 一致的 Lean 4.36.0，首次取得锁定的数学库和缓存需要网络。在主目录下依次运行
+\begin{quote}\ttfamily\small
+cd Lean\\
+lake exe cache get\\
+python -X utf8 verify.py\\
+lake env lean ../source/BalancePoint.lean\\
+cd ..
+\end{quote}
+主工程脚本检查清单、运行构建，再逐项检查定理所依赖的公理。补篇最后两行打印临界定理依赖。在项目根目录运行
+\begin{quote}\ttfamily\small
+python -X utf8 source/experiments.py\\
+tectonic LaTeX/main.tex --outdir pdf
+\end{quote}
+数值脚本独立核验图表与小规模枚举。若要更新绘图数据，追加 \code{--write}。中文字体优先使用宋体及微软雅黑，也提供 Fandol 回退。不同环境换行可能有别。
+
+\subt{建议交叉阅读}
+前册第 3、6--8 节对应本册第 02、10--14 节。前册第 13--15 节的记忆与噪声问题在本册第 22--25 节展开。前册第 25--27 节对应本册第 03--09、16--21、26--32 节。
+\tailnote{圆周三角多项式方法可参照 \link{https://terrytao.wordpress.com/wp-content/uploads/2011/03/higher-book.pdf\#page=14}{T. Tao，Higher Order Fourier Analysis}。完整资料链接与用途见 \code{source/references.md}。}
+

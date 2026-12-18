@@ -1,0 +1,88 @@
+\pg{23}{与算术张量几何的交点}{换一对生成元，价格会不会变？}
+先设 $e,f$ 是刚刚识别出的两根整数基。相同的群也可以用 $e,e+f$ 作基。两张计数表都是二次增长。若在各自表内重新规定相同形式的换轴，最后得到的两把尺，写回原坐标分别为
+\[
+           \sqrt{x^2+y^2},\qquad \sqrt{(x-y)^2+y^2}.
+\]
+它们都把 $e$ 定为一单位，却把 $f$ 分别定为 $1$ 和 $\sqrt2$。即使仪器只问“是否为零”，任何整数可逆换基都保持这项询问。若长度也必须尊重这些对称性，$f$ 与 $f+ke$ 就要一样长，与任何正定范数矛盾。
+
+\subt{究竟是哪一步留下了几何信息？}
+若保留同一个实际操作 $T$，满足 $T^2=-I$，取非零向量 $v$，以 $v,Tv$ 为实基。任何使 $T$ 保长的内积，都必须使两者等长，而且
+\[
+             \langle v,Tv\rangle=\langle Tv,-v\rangle=0 .
+\]
+于是相容内积只差一个比例常数。换轴固定了候选圆的形状。仍有许多非欧氏范数也尊重换轴，例如横竖门槛的价格。要让任一合格初价都走向那把内积尺，还需定理五的累积条件。
+
+\subt{同一参考价下的共享索引}
+对于固定有限组格点站点集 $I_j$，每组共享一个 $d_j$ 值索引。独立选择的种数相乘，以比特计算的信息量相加。由定理五取有限和得到
+\[
+ \frac{\sum_j D_n(I_j)\log_2 d_j}{b_n}
+       \ \longrightarrow\ 
+       \sum_j \half\per(\cp{I_j})\log_2 d_j .
+\]
+右端与 \art{Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry} 中平面共享索引积的价格一致。反过来，若要求所有这类价格对每种合格初价都成功，只取一个二值共享索引，便回到定理五。
+\paper{本页讨论有限加权求和与模型对接。共享索引的乘法、信息单位与生成规则各有独立含义。这里只恢复指定目标价格，未处理一般张量限制、分母控制或不同数域赋值之间的比较。}
+
+\pg{24}{多智能体对抗推演\quad 记录改变结论的反例}{删掉哪条条件，结论会在哪一步断开？}
+三组推演分别从观测与连续平均、频率乘积、门槛反例与扩散入手。合并时让一方给出最强的候选结论，另一方选择最不利的仪器或日程。下面列出决定最终表述的几次检验。
+
+\subt{第一轮\quad 两种回答，能否就此生成两个方向？}
+只问记录长度的奇偶性。任何长度的记录都能继续拼接、复用，甚至能在观测意义下交换和撤销。所有后续询问却只分出两个状态。改问有向净步数是否为零，能得到一条整数链。再让两项计数分别撤销，问两项是否同时归零，才可得到整个整数平面。
+
+\B{裁决}\quad 固定回答种数，状态数仍可从有限变成一维、二维乃至更多。需要比较可区分记录随操作预算的增长。
+
+\subt{第二轮\quad 能唯一恢复记录，能否就此给出价格？}
+取第 20 节的单点询问，每行收费 $1/2$，去掉横竖门槛。每个点都能唯一定位，两点价格平移不变，但任意不同两点始终只付 1。对任何单射生成路径，$2e$ 和 $e$ 的相对价都等于 1。
+
+\B{裁决}\quad 可追溯性解决的是辨认问题。第 09 节要求至少一个方向有正的长期单位价，正是为了排除这类饱和仪器。
+
+\subt{第三轮\quad 每一步都看起来公平，是否足够？}
+把两条日程都设成每步复用两次。一台装置每轮重新独立选择，另一台每两轮强制抵消。它们的单轮统计完全相同。第一台的对角线相对价趋于 $\sqrt2$，第二台在 $2$ 和 $4/3$ 之间永久交替。
+
+\boxnote{\B{裁决}\quad 检验时间的影响，可以让两台装置接受同样的单轮输入分布，只改变相邻选择的依赖关系。判别信号是两轮后的剩余转角，以及远期对角线的相对价。}
+\tailnote{第一轮用定理一、二检验可导性。第二轮直接构造退化初价。第三轮用定理五与第 18 节的 Lean 反例正面对照。对抗推演用于寻找反例，结论以给出的证明为准。}
+
+\pg{25}{Lean 4 核验范围}{哪些结论可以交给内核逐项检查？}
+完整材料含 36 个证明及汇总模块，另有一份自动生成的公理检查文件。下表省略共同前缀 \code{Fifth.}。若只想核对最重要的一条，直接打开 \code{Criterion.lean} 第 51 行，顺着 \code{variable_limit} 的两条证明分支往回读。
+\begin{center}
+{\sm\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}P{18mm}P{63mm}Y@{}}\toprule
+\thd{节次}&\thd{Lean 声明}&\thd{核验对象}\\\midrule
+02--04&\code{Words.representation}\newline\code{Words.count_criterion}&字母串替换、交换与撤销，从增长识别整数平面。\\
+04--05&\code{observable_criterion}\newline\code{Origin.finite_imitation}&含冗余指令的商群，有限实验漏掉隐藏周期。\\
+06--07&\code{Origin.observable_cross}&可区分记录、独立性与换轴选择。\\
+09--14&\code{variable_limit}\newline\code{fourth_mode}\newline\code{single_pair_family}&任意日程下，二元测度初价的极限、第四频率与一套门槛的等价性。\\
+14--15&\code{fixed_pair_fails}\newline\code{synthesis}&固定格点反证，四种候选换轴的联合刻画。\\
+18&\code{Correlated.counterexample}&公平边际下的两步抵消和价格振荡。\\
+21&\code{diffusion}\newline\code{fair_probe_uniform}&偏权的幅度平方、等权的方向探针极限。\\\bottomrule
+\end{tabularx}\par}
+\end{center}
+
+\B{核验结果}\quad Lean 4.36.0 与同版本 Mathlib。逐条检查了 260 个公开定理和引理，其中本册新增 125 个，前册沿用 135 个。独立目录重编全部模块后，公理清单逐项一致。只出现 \code{propext}、\code{Classical.choice}、\code{Quot.sound}。未使用占位证明或另设公理。
+
+\boxnote{\B{尚属纸面论证}\quad 第 08 节的决策树，第 16 节的常数与分段极限，第 17 节的幂次分类，第 19--20 节任意相关历史的定理七，第 21--22 节的物理解释与第 23 节的换基、张量推论。图表为可复算的数值例子。}
+\tailnote{逐条入口见 \code{source/proofs.tsv}，公理依赖见 \code{source/axioms.txt}。核验的是形式陈述及其证明。二元读数怎样对应原始哲学直觉，仍是读者可以质疑的建模决定。}
+
+\pg{26}{资料与复现\quad 蓝色文献名可以点击}{如何独立复核这份报告？}
+\subt{观测与增长}
+\link{https://www.irif.fr/~jep/PDF/HandBook.pdf\#page=10}{Jean-Éric Pin，Syntactic semigroups} 介绍双侧语境与句法同余。\link{https://theory.stanford.edu/~trevisan/cs103-14/lecture15.pdf}{Luca Trevisan，Notes on the Myhill--Nerode theorem} 可对照只允许追加实验的情形。本文允许可观测状态有无限多种。
+
+\link{https://loeh.app.uni-regensburg.de/teaching/ggt_ss22/lecture_notes.pdf\#page=148}{Clara Löh，Geometric Group Theory} 提供群增长背景。本文只用有限生成交换群。整数模自由性见 \link{https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/FreeModule/PID.html}{Mathlib 的主理想整环模理论}。
+
+\subt{方向平均、物理参照与目标价格}
+\link{https://math.hmc.edu/su/wp-content/uploads/sites/10/2019/06/Convergence-of-random-walks.pdf}{Francis E. Su，Convergence of random walks on the circle} 讨论固定转角的圆周随机游走。本文逐轮可变的判据见第 09--14 节。圆周逼近的形式化背景见 \link{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Fourier/AddCircle.html}{Mathlib 的圆周傅里叶分析}。
+
+\link{https://arxiv.org/abs/1804.09027}{Active Brownian Motion in Two Dimensions} 与 \link{https://arxiv.org/abs/1602.00081}{Active Particles in Complex and Crowded Environments} 用于对照角扩散。OpenAI 的 \art{Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry} 用于核对共享索引定义及其价格。更精确的位置列于 \code{source/references.md}。
+
+\subt{从解压目录复现}
+安装 Python、Git、Lean 工具链管理器 elan 和 Tectonic。首次运行需下载依赖。先在解压目录执行
+\begin{quote}\sm
+\code{python -X utf8 source/experiments.py}\\
+\code{tectonic LaTeX/main.tex --outdir pdf}
+\end{quote}
+进入 \code{Lean} 目录，再执行
+\begin{quote}\sm
+\code{lake exe cache get}\\
+\code{python -X utf8 verify.py}
+\end{quote}
+\boxnote{整条论证中最值得重新实验的一步，是把换轴操作换掉，保留同一台二元仪器。若可区分历史的增长不变，而价格变了，就可以直接定位哪些几何信息由操作带入。}
+\tailnote{完整材料附带锁定的依赖清单和文件校验值，不含外部 Mathlib 缓存。核验脚本、目录约定和复现说明见根目录的 \code{README.md}。}

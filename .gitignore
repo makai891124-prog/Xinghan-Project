@@ -1,0 +1,13 @@
+**/.lake/
+**/__pycache__/
+*.pyc
+*.aux
+*.log
+*.xdv
+*.out
+*.synctex.gz
+**/pdf/main.pdf
+**/tex/main.pdf
+**/LaTeX/main.pdf
+.DS_Store
+Thumbs.db

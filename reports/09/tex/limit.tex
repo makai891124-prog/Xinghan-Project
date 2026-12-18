@@ -1,0 +1,67 @@
+\pg{24}{第八份第 23 节\quad 开关固定时的极限}{极少数失败，究竟允许丢掉什么？}
+本页回到开关固定的实验。首符号公平，正负各以同一个概率 $p$ 保持，$0<p<1$。共 $n$ 个符号，令 $R_n$ 为正号数。允许事先放弃总概率不超过 $\delta$ 的整条历史，$0<\delta<1$ 固定。对任何保留的历史，所有目标均须成功。
+
+\subt{先把时间相关性完整保留}
+将符号写成 $\sigma_i=\pm1$，$\rho=2p-1$，则相距 $j$ 的两符号乘积期望为 $\rho^j$。由 $2R_n-n=\sum_i\sigma_i$ 得
+\[
+ \var R_n=\tfrac14\left[n+2\sum_{j=1}^{n-1}(n-j)\rho^j\right]
+ \le \frac{n(1+|\rho|)}{4(1-|\rho|)} .
+\]
+因此对任何固定的 $\epsilon>0$，偏离 $n/2$ 超过 $\epsilon n$ 的路径总概率趋向零。即使留存很强，只要 $p$ 固定在开区间，上述系数仍然有限。
+
+\boxnote{\B{定理十一\quad 固定开关的容量极限}\quad 记 $K_n$ 为所有合格保留集中的最小标签数或最小晚选公共库。两种时序都满足
+\[
+                     \lim_{n\to\infty}K_n^{1/n}=\sqrt{PQ}.
+\]
+允许对同一个 $R_n$ 层中的路径分别取舍。}
+
+与第 16 节不同，这一次中心在 $1/2$。故三角格的底数为 $\sqrt{AB}$，不会因 $p$ 从 $1/4$ 升到 $3/4$ 而改变。这是固定正容限、长块和不控制支号这三个条件共同产生的现象。
+\formal{\code{Ninth.Typical.second_bound}、\code{outside_small}、\code{typical_window}。形式证明按末端两行递推给出二阶矩上界，不需要展开本页的协方差闭式。}
+
+\pg{25}{从实际路径到最少件数\quad 如何防止把答案写进假设？}{算出上下端点，距离证明最优还差几步？}
+对保留集 $E$ 记其正号数端点为 $\ell,h$。按照第 19--20 节，两个协议可以统一写成
+\[
+      K(E)=P^hQ^{n-h}v^{h-\ell},
+      \qquad v=\begin{cases}Q/g&\text{提前编码},\\1&\text{事后选件}.\end{cases}
+\]
+这里必须先证明这个数字是实际装置能达到的整数最小值，才可把它送入极限。提前编码时，译码器可观察整条真实历史，仍不能把不同交集余类装进同一个码。晚选时，必须交出一张共同的实物表。
+
+\subt{上界和下界不能互换量词}
+\entry{上界找一组}{保留 $|R_n-n/2|\le\epsilon n$ 的中心带。最终其概率足够大。此时 $h-\ell\le2\epsilon n$，且 $h/n\le1/2+\epsilon$，从而}
+\[
+ \frac{\log K(E)}n\le
+ \tfrac12\log(PQ)+\epsilon[\log(P/Q)+2\log v].
+\]
+\entry{下界查所有组}{任意可行 $E$ 都与中心带相交，否则其概率小于 $1-\delta$。只取其中一条历史，就有}
+\[
+ \frac{\log K(E)}n\ge \tfrac12\log(PQ)-\epsilon\log(P/Q).
+\]
+令 $\epsilon$ 下降到零，得到定理十一。整个优化只在有限条路径的子集上进行，所以最小值一定能取到。
+
+\boxnote{若 $\delta=0$，全正与全负路径不能丢。此时晚选恰为 $P^n$，提前编码恰为 $(PQ/g)^n$。把容限设为很小的正数，和从一开始就把它设为零，可能选出不同的格。}
+\formal{\code{Ninth.Library.feasible_iff}、\code{hardware_iff}、\code{minimum_limit}、\code{zero_failure} 从真实整数装置接到概率极限。闭环版本为 \code{Ninth.Typical.capacity_limit}。}
+
+\pg{26}{记录也收费\quad 怎样的记忆会进入指数底数？}{记了很多步，是否必然需要很多单元？}
+若每条成功历史都要求另外取回 $M_n$ 种任意独立的记录，且这些记录能与全部补偿组合，联合码最少有 $M_nK_n$ 种。当 $M_n^{1/n}\to R$，正容限底数就从 $\sqrt{PQ}$ 变为 $R\sqrt{PQ}$。
+
+\begin{center}\msp
+\begin{tabularx}{\linewidth}{Y P{43mm} r}
+\toprule
+同时必须恢复的内容 & 额外种数 & 底数乘数\\\midrule
+一个独立标志 & $2$ & $1$\\
+固定 $d$ 个独立计数器 & $(n+1)^d$ & $1$\\
+每一步附带独立一位 & $2^n$ & $2$\\
+每个正号附带独立一位，预留到最高层 & $2^{h}$ & $\sqrt 2$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+最后一行按保留集的最高正号数 $h$ 预留。即使少用某些槽，仍要求槽位能装任意值。它对应一个长方形的可读空间。实际优化也会发生变化，但存在代换
+\[
+       2^h P^h Q^{n-h}v^{h-\ell}=(2P)^h Q^{n-h}v^{h-\ell}.
+\]
+在全部保留集上重新优化，就得到最后一个因子。
+
+\boxnote{\B{最容易重复计费的地方}\quad 若已能读回原始符号串，正号数就是它的函数，没有任何理由再乘一个 $n+1$。若下一次开关由上一次读数唯一决定，也无须额外保存一位独立预测。只有真实可实现的联合回答才进入计数。}
+
+例如连续记录一百万次符号，保存正号总数只需二十位。要求每一次都能回放，最坏情况下就须一百万位。两项任务的保存时长相同，区别来自未来可询问的内容。
+\formal{\code{Ninth.Typical.retained_register}、\code{record_counters}、\code{record_all}、\code{charged_min}、\code{positive_records}。若额外记录就是路径本身，转到第 31--32 节的依赖计数。}

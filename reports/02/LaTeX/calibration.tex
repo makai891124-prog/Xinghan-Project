@@ -1,0 +1,117 @@
+\pg{12}{第二种几何\quad 每个切分上的恢复任务}{一个索引用了许多次，应当付几次钱？}
+第 07 节在能分开的实验中挑最便宜的一个。现在改变任务。一个索引在几个站点被复用，系统必须分别通过一系列检查。每次把站点分成两边，要求完整辨认在两边都出现的索引。只选一道最容易的检查已不能交差。
+\subt{只给定组合数据}
+站点集 $S$ 上有一张二值表，每行 $q:S\to\{0,1\}$ 给出一道切分，收费权重 $w_q\ge0$。每个独立索引 $\nu$ 有 $d_\nu$ 种选择，原样写到站点集 $I_\nu$ 的每一处。如果 $q$ 在 $I$ 上有两种取值，记 $a_q(I)=1$，否则为零。无需先知道哪两个站点相距多远。
+
+\B{明确的计费约定。} 每道切分分别提交定长二进制答案。可任意编码活跃索引的整个元组，须保证零误差。一个索引在同一切分只报一次。不同切分的答案不能抵扣费用。整数权重可解释为单位切分的重复次数。
+\boxnote{\B{定理六\quad 最低总价}\quad 若 $d_\nu=2^{b_\nu}$，则
+\[
+ \min\text{总费用}=\sum_q w_q\sum_\nu a_q(I_\nu)b_\nu
+  =\sum_\nu b_\nu\Delta(I_\nu),\qquad
+ \Delta(I)=\sum_q w_q a_q(I).
+\]
+活跃元组有 $\prod_{\nu:a_q(I_\nu)=1} d_\nu$ 种。少一位就有两种无法分开，按顺序写下各索引便达到下界。交换两次求和可得右式。}
+\B{非二幂字母表。} 将 $n$ 份独立输入一起编码，则最小费用为
+\[
+ B_n=\sum_q w_q\left\lceil n\sum_\nu a_q(I_\nu)\log_2d_\nu\right\rceil .
+\]
+所以 $B_n/n$ 与 $\sum_\nu\Delta(I_\nu)\log_2 d_\nu$ 的差介于 0 和 $\sum_qw_q/n$ 之间。这解释了对数从何而来，也点明了独立选择在何处进入乘法。
+\tailnote{\T{Lean}\quad \code{Meter.bits_iff}、\code{exchange}、\code{optimum}、\code{price_for_one} 核验二幂字母表、自然数权重的有限精确最优值。一般字母表为纸笔推导。这里没有承诺存在一套同时实现所有切分的物理网络。}
+
+\pg{13}{距离\quad 一次跨越与多次跨越}{为什么三点恰好等于半周长？}
+只在两处复用一位，按上节规则最低总价为
+\[
+          d(x,y)=\Delta(\{x,y\})
+              =\sum_q w_q\,\ii[q(x)\ne q(y)].
+\]
+这正是加权汉明距离。若一道题分开 $x,z$，它必分开 $x,y$ 或 $y,z$，所以逐题求和便有三角不等式。不同站点可能距离为零。正权问题分开所有站点时才是度量，否则将所有正权问题同答的站点归为一类，可在类之间得到度量。
+
+\B{复用带来的差别。} 如果一个索引已在 $I$ 的两边出现，再写到新站点不会给这道切分添费用。于是 $\Delta(I\cup\{x\})-\Delta(I)$ 恰是先前在 $I$ 上同答、现在因 $x$ 而首次分开的那些题的总权重。使用次数与覆盖范围可以独立变化。
+\subt{沿一圈数答案变化}
+把要复用的所有站点排成一圈，沿圈走一遍，周长 $P$ 是每步距离之和。记题 $q$ 沿这圈变号的次数为 $m_q$。回到原点时答案复原，所以 $m_q$ 为偶数。活跃题最少变两次。
+\[
+  P-2\Delta(I)=\sum_{q:\,a_q(I)=1}w_q(m_q-2)\ \ge 0 .
+\]
+等号当且仅当每个正权活跃题恰好变两次。三点绕一圈最多只能变两次，因而
+\[
+ \Delta(\{A,B,C\})=\tfrac12\bigl(d(A,B)+d(B,C)+d(C,A)\bigr).
+\]
+\boxnote{\B{一个可操作的“中间”定义}\quad 把共用位从两端 $A,C$ 多抄到 $B$，新增费用为 $\bigl(d(A,B)+d(B,C)-d(A,C)\bigr)/2$。当且仅当 $d(A,B)+d(B,C)=d(A,C)$ 时，复用免费。这给出无坐标的介于关系，未要求存在一条连续直线。}
+\tailnote{\T{Lean}\quad \code{Cuts.dist_triangle}、\code{zero_iff}、\code{triple}、\code{cycle_exact}。多点量可与 \lnk{https://www.maths.otago.ac.nz/~dbryant/Papers/14Hypergraph.pdf}{Bryant 与 Tupper 的切分表示}对读。把每个问题反向不会改变这些价格。}
+
+\pg{14}{反例\quad 对同一份距离表作两种解释}{矩形的四个角共用一位，付六还是七？}
+\begin{minipage}[c]{.41\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,thick]
+\coordinate(A)at(0,0);\coordinate(B)at(3,0);\coordinate(C)at(3,4);\coordinate(D)at(0,4);
+\draw[ink](A)--node[below]{$3$}(B)--node[right]{$4$}(C)--node[above]{$3$}(D)--node[left]{$4$}(A);
+\draw[jade] (A)--node[pos=.28,above left]{$5$}(C);
+\draw[rust] (B)--node[pos=.28,above right]{$5$}(D);
+\foreach \v/\col/\anchor in {A/jade/below left,B/rust/below right,C/jade/above right,D/rust/above left}{
+\fill[\col] (\v) circle (3pt) node[\anchor] {$\v$};}
+\end{tikzpicture}
+\end{minipage}\hfill\begin{minipage}[c]{.56\linewidth}
+观察者知道四条边长为 $3,4,3,4$，两条对角线长为 5。每组三点都要付 6。图中的对角点同色，表示一个可能的二元切分 $AC\mid BD$。
+
+沿 $A,B,C,D$ 的顺序，这种切分翻转四次。其他非平凡切分都只翻转两次。若把这种交替切分的总权重记为 $W$，必有
+\[
+              \Delta(ABCD)=7-W .
+\]
+\end{minipage}
+
+\subt{给出全部可实现的总价}
+把图中所有长度乘正整数 $n$。四个单点切分各取权重 $t$，其余三个切分照表赋权。取 $0\le t\le n$。
+\begin{center}
+{\sm\begin{tabular}{@{}lccccr@{}}\toprule
+ &\B{各单点}&$AB\mid CD$&$AD\mid BC$&$AC\mid BD$&$\Delta(ABCD)$\\\midrule
+一般情形&$t$&$3n-t$&$2n-t$&$n-t$&$6n+t$\\
+$n=1,\ t=0$&0&3&2&1&\R{6}\\
+$n=1,\ t=1$&1&2&1&0&\T{7}\\\bottomrule
+\end{tabular}\par}
+\end{center}
+例如 $AB$ 费用为 $2t+(2n-t)+(n-t)=3n$，$AC$ 费用为 $2t+(3n-t)+(2n-t)=5n$。其余同算。总价至少是任意三点的 $6n$，至多是半周长 $7n$。表中构造达到中间每个整数。允许实权重时得到整个闭区间。
+\boxnote{\B{辨别实验}\quad 当 $n=1$，只用两点、三点总价，重复任意次也分不开表中后两行。允许询问“四点共用一位，预算 6 能否通过”，一次就够了。这两套系统只在四个已知站点上复现欧氏距离。}
+\tailnote{\T{Lean}\quad \code{Cuts.quartet}、\code{attainable}、\code{equal_pairs_different_cost} 与 \code{Meter.operational_gap}。画成矩形是为了读数方便，证明没有假设全部平面点都已经存在。}
+
+\pg{15}{补测\quad 把缺失的费用转化为绕行量}{一处新探针，能补回哪一项信息？}
+假定可以添加一个参考站 $O$，为每道二元题各赋一个新答案。旧站的答案与权重保持不动。测量两条对角线经过它时多出的长度
+\[
+ \varepsilon_{AC}=d(A,O)+d(O,C)-d(A,C),\qquad
+ \varepsilon_{BD}=d(B,O)+d(O,D)-d(B,D).
+\]
+\boxnote{\B{定理七\quad 最优共同探针}\quad 对任意四站，按 $A,B,C,D$ 绕行有
+\[
+ \min_O(\varepsilon_{AC}+\varepsilon_{BD})=2W=P-2\Delta(ABCD).
+\]
+若只能使用已有站点，右侧仍是每次测量的下界。}
+\subt{为什么恰好只有交替切分造成损失}
+逐题考虑。若 $A,C$ 不同答，给 $O$ 哪个答案都只跨越一次，不会绕路。若 $A,C$ 同答，$O$ 就得跟它们同答，否则要多跨越两次。$B,D$ 也提出同样的条件。
+
+只有 $A,C$ 同在一侧且 $B,D$ 同在另一侧时，两项要求才冲突，无论如何都要多付两次。可以在 $A,C$ 同答时取 $O$ 与 $A$ 同答，否则跟随 $B$。逐题都达到下界。把代价相加，再用第 13 节的翻转恒等式，即得结论。
+\subt{如何用在不完美的测量中}
+若一个可用站点使两条对角线的绕行量之和不超过 $\eta$，即使无法自由指定答案，仍有
+\[
+               \frac{P-\eta}{2}\le\Delta(ABCD)\le\frac P2 .
+\]
+矩形例中，费用 6 至少要绕行 2。若发现一个站点能同时落在两条对角线的最短路径上，便强制费用为 7。这里没要求它必须在两条线的正中点。
+\tailnote{\T{Lean}\quad \code{Cuts.best_probe}、\code{crossing_slack}、\code{crossing_exact}。增设一个站点可能涉及许多读数。存在性作为二值问题是一位，寻找、制造及检验这个站点的实际费用不包含在内。}
+
+\pg{16}{进一步推演\quad 复用费用的奇偶规律}{为什么新信息会出现在偶数阶？}
+把二值表的角色调换来看。之前一行是一次生成记录，现在一行是一道切分，一列是一个站点。多点费用就是在指定列上同时出现 0 和 1 的行数。先用重复行表示整数权重。
+
+\boxnote{\B{定理八\quad 首次差异只能在偶数阶}\quad 若两套切分费用在 $I$ 的每个真子集上相同，在 $I$ 上不同，则 $k=|I|$ 必为偶数。若每套至多有 $N$ 个单位切分，且 $I$ 上费用相差 $D>0$，还必有
+\[
+                         2^{k-2}D\le N .
+\]
+每个偶数 $k\ge2$ 都有达到等号的例子。}
+\B{证明。} 两表先补恒定行至各 $N$ 行，不改变费用。把每行的逐位反面也加入，成为各 $2N$ 行。在非空子集 $T$ 上，全 1 行数都等于 $N-\Delta(T)$。所以第一处费用差正是第 04 节的极小见证，全 1 计数差的绝对值恰为 $D$。
+
+反面成对使全 0 与全 1 的次数差相等。第 04 节却给出它们相差因子 $(-1)^k$，故 $k$ 必为偶数，且 $2^k D\le4N$。证毕。
+
+\B{等号例。} 取全部 $k$ 位串，按奇偶分成两边。因为 $k$ 偶，互为反面的串必在同边。每一对只留一个当作切分，每边有 $2^{k-2}$ 个。漏掉一列时，翻转该列可在两边成对匹配，且不改变所看列是否混合。看全体时，常量对只在偶侧，费用恰差 1。
+\subt{一个直接的恢复公式}
+对单个切分，求和所有同时选到两侧的子集的 $(-1)^{|T|}$，等于两个非空侧各自交错和的乘积 $(-1)(-1)=1$，未切开则为 0。故任意实权重均有
+\[
+       \Delta(I)=\sum_{T\subseteq I}(-1)^{|T|}\Delta(T),\qquad\Delta(\varnothing)=0 .
+\]
+奇数阶时移项即可恢复。在已知全部两点费用后，四点是首个可能有歧义的阶数。
+\tailnote{\T{Lean}\quad \code{Hierarchy.first_even}、\code{price_volume}、\code{even_example}。机器对等长且正反平衡的差表核验证明，例子保留两种方向。补行、折半与上面的实权重公式为纸笔步骤。}

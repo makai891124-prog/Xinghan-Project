@@ -1,0 +1,48 @@
+'Directional.free_reverse' does not depend on any axioms
+'Directional.involution_collision' does not depend on any axioms
+'Directional.reflections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directional.tally_append' depends on axioms: [propext, Quot.sound]
+'Directional.tally_mass' depends on axioms: [propext, Quot.sound]
+'Directional.value_add' depends on axioms: [propext, Quot.sound]
+'Directional.value_mul' depends on axioms: [propext, Quot.sound]
+'Directional.mass_mul' depends on axioms: [propext, Quot.sound]
+'Directional.merge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directional.complete_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directional.lost_order' does not depend on any axioms
+'Directional.repetition' does not depend on any axioms
+'Directional.no_abs_add' depends on axioms: [propext, Quot.sound]
+'Directional.abs_mul' depends on axioms: [propext]
+'Directional.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directional.no_separated_test' depends on axioms: [propext]
+'Joint.score_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.peak_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.recovery_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.margins_fail' does not depend on any axioms
+'Directional.axis_or_config' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Directional.three_moves' depends on axioms: [propext, Quot.sound]
+'Observation.descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.refine_reading' does not depend on any axioms
+'Observation.redundant' does not depend on any axioms
+'Observation.possible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.trace_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.independent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.faithful_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.trials_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observation.binary_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareMetric.flip_self' does not depend on any axioms
+'SquareMetric.flip_flip' does not depend on any axioms
+'SquareMetric.invariant_dist' depends on axioms: [propext]
+'SquareMetric.normal_form' depends on axioms: [propext, Quot.sound]
+'SquareMetric.cost_triangle' depends on axioms: [propext, Quot.sound]
+'SquareMetric.metric_dist' depends on axioms: [propext, Quot.sound]
+'SquareMetric.classify' depends on axioms: [propext, Quot.sound]
+'SquareMetric.nonunique' depends on axioms: [propext, Quot.sound]
+'SquareMetric.calibrate' depends on axioms: [propext, Quot.sound]
+'Threshold.single_diff' depends on axioms: [propext, Quot.sound]
+'Threshold.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Threshold.tail_perm' depends on axioms: [propext, Quot.sound]
+'Threshold.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Threshold.opposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Threshold.moments_insufficient' does not depend on any axioms
+'Threshold.lost_labels' depends on axioms: [propext, Quot.sound]

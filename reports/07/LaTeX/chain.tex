@@ -1,0 +1,158 @@
+
+\pg{16}{第六份第 26 节\quad 从对称模型推进到两种留存概率}{哪些历史恰好能把每一把初尺磨圆？}
+选定 $J^2=-I$ 及一组 $u,Ju$ 坐标。每一步执行 $mI+\sigma_jJ$，$m\in\N$ 固定。第一个符号公平，此后按如下矩阵转移，行表示前一符号，列依次为下一符号的正、负。
+\[
+                   P=\mat p{1-p}{1-q}q,\qquad 0\le p,q\le1 .
+\]
+\boxnote{\B{定理六\quad 两态马尔可夫极限定理}\quad 对每种合格二元初价，参考费用最终为正，且对每个固定有限输入 $S$ 都有
+\[
+       \frac{D_n(S)}{D_n(\{0,u\})}
+            \ \longrightarrow\  \tfrac12\per\bigl(\cp S\bigr)
+\]
+的充要条件是
+\[
+                 \boxed{m\ge2,\quad p<1,\quad q<1,\quad p+q>0.}
+\]}
+周长按 $u,Ju$ 坐标计算。空集与单点取零，线段计往返两次。因此两点极限恰为两点距离。只要求第 15 节的那一把检验器对所有从零出发的点对成功，条件也完全相同。
+
+\subt{原问题如何包含在内？}
+在 $m\ge2,\ p=q$ 下，条件精确化为 $0<p<1$。两端尽管每一步单独看仍有一半正号、一半负号，却都失败。推广后，$p=0,\ q=3/4$ 可以成功。每次遇正号必翻转，负号仍给出足够的不确定性。
+
+“失败”指全体初价的承诺不成立，且上述检验器至少有一个点对不能按要求标定。某一把恰好各向同性的初尺可能在失败参数下也给出正确距离。
+\formal{\code{symmetric_limit} 完成前册原命题。\code{markov_limit}、\code{markov_closure}、\code{markov_meter} 分别处理二元积分费用、其所在的合格费用类和单检验器。}
+
+\pg{17}{证明之一\quad 从真实符号串到两个复数}{一条历史的权重是怎样进入证明的？}
+把 $xu+yJu$ 写成 $x+\ii y$。正负操作就成为乘 $m\pm\ii$。一条长为 $n$ 的路径具有
+\[
+ \pi_\sigma=\tfrac12\prod_{j=1}^{n-1}P_{\sigma_j,\sigma_{j+1}},
+ \quad v_\sigma=\prod_{j=1}^{n}(m+\ii\sigma_j),\quad
+ |v_\sigma|=(m^2+1)^{n/2}.
+\]
+平移不变的两点稳定费用不区分 $x$ 与 $-x$。于是第六份第 17--23 节的任意相关历史定理告诉我们，全部标定等价于每个正偶频都消失。各路径等长，所以这里直接用原概率。
+\[
+       M_{2k,n}=\sum_\sigma\pi_\sigma
+            \left(\frac{v_\sigma}{|v_\sigma|}\right)^{2k}
+            \longrightarrow 0,\qquad k=1,2,\ldots
+\]
+
+\subt{不用枚举全部路径也能算}
+令 $a=(m+\ii)/\sqrt{m^2+1}$，取 $z=a^{2k},\ w=\bar a^{2k}$。按第一个符号分组，把给定首符号的条件和记为 $X_n,Y_n$。
+\[
+\begin{aligned}
+    (X_1,Y_1)&=(z,w),\\
+    X_{n+1}&=z\bigl(pX_n+(1-p)Y_n\bigr),\\
+    Y_{n+1}&=w\bigl((1-q)X_n+qY_n\bigr),\\
+    M_{2k,n}&=(X_n+Y_n)/2 .
+\end{aligned}
+\]
+先固定第一个符号，再对下一符号求和就得到递推。Lean 把第一次选择后的转移次数作为下标，所以程序的第 0 项对应本页的 $n=1$。
+
+\boxnote{这一步保留了初始分布、所有转移概率和每条路径的实际复乘子。对称性、平稳初态、各位独立都没有在递推中额外假定。}
+\formal{\code{MarkovPaths.lean} 含 \code{full_mass}、\code{paths_scale}、\code{paths_q}、\code{paths_coeff}。费用与偶频等价调用 \code{Sixth.history_exact}。}
+
+\pg{18}{证明之二\quad 充分性}{两条条件平均靠近后，为何都会消失？}
+先固定两个不同的单位复数 $z,w$。假定 $p,q<1$ 且 $p+q>0$。为两个条件和定义一个辅助量
+\[
+ E_n=(1-q)|X_n|^2+(1-p)|Y_n|^2,\quad B_n=X_n-Y_n.
+\]
+这里的平方用于控制复数平均值，发生在格上操作已经确定之后。由
+\[
+ |rX+(1-r)Y|^2
+ =r|X|^2+(1-r)|Y|^2-r(1-r)|X-Y|^2
+\]
+分别处理两行，得到精确恒等式
+\[
+  \boxed{ E_n-E_{n+1}=c|B_n|^2,\qquad c=(1-p)(1-q)(p+q). }
+\]
+\subt{第一步\quad 混合抹掉条件差}
+$E_n$ 非负递减，所以相邻差趋零。$c>0$ 保证 $B_n\to0$。这一步只得到两个条件和趋于相同。若它们共同接近一个非零数，还没有实现标定。
+
+\subt{第二步\quad 两种动作把共同值重新分开}
+把下一步的差改写成
+\[
+ B_{n+1}=(z-w)X_n+\bigl(qw-(1-p)z\bigr) B_n .
+\]
+两边的差项都趋零。由于 $z\ne w$，只能有 $X_n\to0$。再由 $Y_n=X_n-B_n$ 得 $Y_n\to0$，公平平均也就趋零。
+
+\boxnote{使差缩小的是条件混合，使共同值无法幸存的是动作差异。它们分别对应时间概率与代数共振，缺少任何一个，证明都会停下来。}
+\formal{\code{MarkovDecay.lean} 中的 \code{dissipation}、\code{rows_sync}、\code{walk_decay} 和 \code{signal_decay}。这个证明允许一个对角概率恰为零。}
+
+\pg{19}{定量结果\quad 两步收缩}{有限时间能看出多少均匀化？}
+令 $s=2-p-q$，沿用上页的 $c,E_n,B_n$。在非退化参数下，
+\[
+     E_{n+2}\le\left(1-\frac{c|z-w|^2}{2s}\right)E_n.
+\]
+\B{推导。} 写 $a=qw-(1-p)z,\ b=pz-(1-q)w$。于是
+\[
+  (z-w)X_n=B_{n+1}-aB_n,\quad
+  (z-w)Y_n=B_{n+1}-bB_n .
+\]
+用 $|r-t|^2\le2(|r|^2+|t|^2)$，乘对应的权重后相加。因
+\[
+\begin{aligned}
+  (1-q)|a|^2+(1-p)|b|^2
+  &\le(1-q)(1+q-p)^2+(1-p)(1+p-q)^2\\
+  &=s-(p+q)(p-q)^2\le s ,
+\end{aligned}
+\]
+可得 $|z-w|^2 E_n\le2s(|B_{n+1}|^2+|B_n|^2)$。将两步耗散相加即得结论。
+
+\subt{在整数格上，这个界还能直接计算}
+对方格 $m\ge2$，第 20 节证明 $z\ne w$。于是
+\[
+        |z-w|=\frac{2|\Im(m+\ii)^{2k}|}{(m^2+1)^k}
+                    \ \ge\ \frac{2}{(m^2+1)^k}.
+\]
+分子里非零的虚部是整数。对任何固定的有限频率表，可取其中最坏的界，进而从 $|M_{2k,n}|^2\le E_n/(2\min(1-p,1-q))$ 计算所需步数。
+
+\boxnote{这个估计随频率升高可能非常保守。能对每个固定频率给出指数收缩，尚不足以给所有初价、所有输入同时指定一个统一收敛速度。}
+\formal{\code{MarkovRate.lean} 的 \code{pair_estimate}、\code{two_step_bound} 对任意单位相位成立。下方依整数虚部给出的粗界是纸面推论。}
+
+\pg{20}{证明之三\quad 必要性与共振}{哪些边界不可能被长时间挽救？}
+\B{相位重合。} 若某个频率上 $z=w$，那么每一条路径的相位都是 $z^n$，模始终为 1。对方格，$m=0,1$ 都在 $k=2$ 时发生重合。$m\ge2$ 时，若 $a^{4k}=1$，则
+\[
+               a^2+a^{-2}=2-\frac4{m^2+1}
+\]
+是有理的代数整数，必为整数。但右侧严格介于 1 与 2 之间。于是所有正偶频都能使用第 18 节。这个代数整数步骤也可用递推 $P_{j+1}=XP_j-P_{j-1}$、$P_0=2,P_1=X$ 说明，单位根给出首一方程 $P_{2k}(X)=2$。
+
+\B{每步必翻。} $p=q=0$ 时，长为 $2r$ 的每条历史都恰有 $r$ 个正号、$r$ 个负号，给出 $(zw)^r$，仍然不衰减。
+
+\B{正号吸收。} 令 $p=1$，写 $M_n=(X_n+Y_n)/2$。因为 $X_n=z^n$，
+\[
+       2(M_{n+1}-qw M_n)=[z+(1-2q)w]X_n .
+\]
+若这个平均趋零，方括号必须为零。要求全部偶频成功，前两项就要求
+\[
+             z+(1-2q)w=0,\qquad z^2+(1-2q)w^2=0 ,
+\]
+这里 $z,w$ 取第一项的相位。第二式减第一式的 $w$ 倍得 $z(z-w)=0$，只能相位重合，又与成功矛盾。$q=1$ 时交换正负即可。
+
+\boxnote{上述情形覆盖参数方块内全部失败方式。即使只观察两支合并后的公平平均，吸收态也无法靠相消让全部模式一起消失。至此第 16 节两向均证完。}
+\formal{\code{MarkovBoundary.lean} 处理吸收、交替和重合。\code{mode_criterion}、\code{square_phases}、\code{markov_modes} 将它们与整数复用数连接。}
+
+\pg{21}{数值读图\quad 横轴为已执行操作的次数}{同样一半正号，为什么曲线相差这么大？}
+取 $m=2,\ p=q$，只画最低正偶频 $|M_{2,n}|$，纵轴从 0 到 1。每一条曲线的每个时刻都有相同的一步边际分布。图上的差异全部来自先后依赖。
+\begin{center}
+\begin{tikzpicture}[x=.40cm,y=3.2cm]
+\foreach \h/\captiontext in {4.55/{随机翻转},0/{确定边界}}{
+\begin{scope}[yshift=\h cm]
+\foreach \r in {0,0.5,1}{\draw[hair] (1,\r)--(32,\r);\node[left,mute,font=\footnotesize] at (1,\r){$\r$};}
+\foreach \n in {1,4,8,12,16,20,24,28,32}{\draw[hair] (\n,0)--(\n,1);\node[below,mute,font=\scriptsize] at (\n,0){$\n$};}
+\end{scope}}
+\begin{scope}[yshift=4.55cm]
+\draw[rust,very thick] plot coordinates {\plotHigh};
+\draw[jade,very thick] plot coordinates {\plotHalf};
+\node[above right,jade] at (1,1) {$p=0.50$};
+\node[above right,rust] at (21,1) {$p=0.95$};
+\end{scope}
+\draw[jade,thick,densely dashed] plot coordinates {\plotFlip};
+\draw[rust,thick] plot coordinates {\plotStay};
+\node[above right,jade] at (1,1){$p=0$};
+\node[above right,rust] at (21,1){$p=1$};
+\end{tikzpicture}
+\end{center}
+
+$p=1/2$ 时每步独立，相位均值为 $3/5$，所以曲线精确为 $(3/5)^n$。$p=0.95$ 时前几步的振荡和 $p=1$ 有些相像，却仍满足定理六。第 32 步两者读数约为 $0.045$ 和 $0.171$。
+
+$p=0$ 的偶数步一直回到 1。$p=1$ 时一条路径从头到尾都用同一支，曲线可以偶然靠近零，但不会一直待在那里。单看某个很小的读数不能宣布已经标定。
+\tailnote{随附 \code{source/experiments.py} 用递推绘制这 32 步，并逐条枚举长度至 9 的历史独立核对。连接线仅为读图方便。全频率结论依赖证明。}

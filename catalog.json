@@ -1,0 +1,74 @@
+[
+  {
+    "volume": 1,
+    "title": "方向、复用与尺度",
+    "pages": 23,
+    "file": "reports/01/pdf/方向、复用与尺度.pdf",
+    "sha256": "d236a6767efa571d1f5579ed88fbaea5eca4eb2dc573e2919a0ffa4b988383a8",
+    "topic": "从人类提问到观测等价、加乘、联合恢复与算术张量几何对照"
+  },
+  {
+    "volume": 2,
+    "title": "辨别的代价",
+    "pages": 27,
+    "file": "reports/02/pdf/辨别的代价.pdf",
+    "sha256": "e510661dda20c25e3df4bf720b59518442f34995626084aba025fee1c355c772",
+    "topic": "最小观测代价、平面着色和接续实验"
+  },
+  {
+    "volume": 3,
+    "title": "历史怎样给出尺度",
+    "pages": 27,
+    "file": "reports/03/pdf/历史怎样给出尺度.pdf",
+    "sha256": "75816f62fb224a816cc9d4bff475145b29dbd5e7b4eb039a424ff17c915d1af9",
+    "topic": "偶数阶差异、共同测地条件与历史拼接"
+  },
+  {
+    "volume": 4,
+    "title": "方向何时生成圆",
+    "pages": 25,
+    "file": "reports/04/pdf/方向何时生成圆.pdf",
+    "sha256": "32fb33d6e89f2c79e7968b8ce6016f7ea667fb5edb7b1a4d7eb9a22a93d40166",
+    "topic": "换轴规则、任意固定复用次数与方向平均"
+  },
+  {
+    "volume": 5,
+    "title": "从一个比特到两个方向",
+    "pages": 27,
+    "file": "reports/05/pdf/从一个比特到两个方向.pdf",
+    "sha256": "934083523004bdb5f2bbc79be591c42c54c57ab3c3117accb23da1dc5f80cc72",
+    "topic": "无碰撞可追溯性、换基反例与变复用次数"
+  },
+  {
+    "volume": 6,
+    "title": "时间怎样选出一把尺",
+    "pages": 30,
+    "file": "reports/06/pdf/时间怎样选出一把尺.pdf",
+    "sha256": "98ef8de092cf9a395f11b89486b9d7378ce4a92d64634449fb9a3b73194463f6",
+    "topic": "时间相关性、生成元识别与任意相关历史"
+  },
+  {
+    "volume": 7,
+    "title": "为什么转两次会反向",
+    "pages": 36,
+    "file": "reports/07/pdf/为什么转两次会反向.pdf",
+    "sha256": "ff0a089392218fcd87f9a404724d168082d7958a1ed6d9e7c94544cd9c2b9de3",
+    "topic": "换轴平方、最小补偿与马尔可夫标定"
+  },
+  {
+    "volume": 8,
+    "title": "先知道哪一支，会改变几何吗",
+    "pages": 42,
+    "file": "reports/08/pdf/先知道哪一支，会改变几何吗.pdf",
+    "sha256": "45b67afeefb43b8e7b5ffb926acba0a529ad5cbed669e9adbb8f7fa87347b19b",
+    "topic": "多步补偿、预告次序与一般格的极限"
+  },
+  {
+    "volume": 9,
+    "title": "记住过去要占多少个单元",
+    "pages": 42,
+    "file": "reports/09/pdf/记住过去要占多少个单元.pdf",
+    "sha256": "31e2d512c6f2b0322da8fde68ffd2c095f22723ed206fd15d6dbc70742f1b057",
+    "topic": "记忆与预测的联合编码、反馈标定与可逆档案"
+  }
+]

@@ -1,0 +1,86 @@
+
+\pg{24}{把不同的代价放在同一张图上}{看重稀有的大负担，分界怎样移动？}
+把整条路径的补偿数记作 $N_n$。对 $t>0$，比较
+\[
+       R_t(n)=(\E N_n^t)^{1/t},\qquad
+       G_t=\lim_{n\to\infty}R_t(n)^{1/n}.
+\]
+$t=1$ 对应平均种类数。$t=1/2$ 先取每条路径指标的平方根，恰好得到椭圆坐标里的伸长。$t$ 越大，高负担路径的影响越大。固定 $n$ 时令 $t$ 趋无穷，$R_t(n)$ 趋于有正概率的最大指标。
+
+\subt{对称链的精确增长率}
+方格总有 $G_t=C$。三角格令 $a=A^t,b=B^t$，取 $0<p<1$。按首符号分组，第 13 节递推矩阵变成
+\[
+            M_t=\mat{pa}{(1-p)a}{(1-p)b}{pb}.
+\]
+两行初值为 $a,b$。矩阵较大的特征值为
+\[
+   \Lambda_t=\tfrac12\left[p(a+b)+
+        \sqrt{p^2(a-b)^2+4(1-p)^2ab}\right].
+\]
+非对角元严格为正，因此 $\Lambda_t>pa,pb$，特征向量可取 $((1-p)a,\Lambda_t-pa)$，两项都正。用它的两个正常数倍从上下夹住初值。矩阵作用保序，迭代后仍能上下夹住，再取公平平均及 $n$ 次根即得
+\[
+                              G_t=\Lambda_t^{1/t}.
+\]
+\boxnote{直接按每条路径记录对数，则 $\E\log N_n(H)=\tfrac n2\log(AB)$，只需每个时刻的符号公平。它不随 $p$ 改变。先平均再取对数却会保留相关性。}
+\paper{这里的 $G_t$ 是成本比较指标。$t=1/2$ 时 $R_t(n)$ 是平均伸长的平方。分析宏观距离时还要除以参考对费用，增长快慢本身不能决定标定是否成功。}
+
+\pg{25}{一条随损失函数变化的分界线}{最坏与平均之间有连续过渡吗？}
+写 $\alpha=A/C>1,\ \beta=B/C<1$，且 $\alpha\beta<1$。把第 24 节矩阵除以 $C^t$，用 $x=\alpha^t,\ y=\beta^t$ 表示归一化后的两支。较小特征值小于 $py<1$。所以较大特征值与 1 的比较，由特征多项式在 1 处的符号完全决定。
+\[
+                 F(1)=1-xy-p(x+y-2xy).
+\]
+因 $0<xy<1$，有 $x+y\ge 2\sqrt{xy}>2xy$。又 $(x-1)(1-y)>0$，故下式严格介于 0 和 1。
+
+\boxnote{\B{定理八\quad 代价分界}
+\[
+             p_*(t)=\frac{1-(\alpha\beta)^t}
+                  {\alpha^t+\beta^t-2(\alpha\beta)^t}.
+\]
+$p<p_*(t)$ 时三角格的增长率较低，$p>p_*(t)$ 时方格较低，取等时两者相同。}
+\subt{为什么分界只向一个方向移动？}
+令 $a=\log\alpha,\ b=-\log\beta$，则 $0<a<b$。有
+\[
+ \frac{p_*}{1-p_*}
+        =\frac1{e^{at}-1}-\frac1{e^{bt}-1}.
+\]
+右侧导数是 $-a/[4\sinh^2(at/2)]+b/[4\sinh^2(bt/2)]$，严格为负。因为固定 $t>0$ 时，$u/\sinh^2(ut/2)$ 随 $u>0$ 严格递减。直接求导只需 $2v\cosh v>\sinh v$，由 $v\cosh v-\sinh v$ 从零递增可知。
+
+因此 $p_*(t)$ 随 $t$ 从零右侧走向无穷，由 1 严格降至 0。在 $t=1$ 处恰为 $1/2$，与第 12 节每个有限长度的比较吻合。
+\paper{本节比较长期指数底数，未把第 12 节的有限步精确分界推广到每个 $t$。极限 $t\downarrow0$ 用 $(e^v-1)/v\to1$。}
+
+\pg{26}{一张读图实验\quad 同一装置可以换几次判断？}{平均伸长与平均补偿会偏爱不同的格吗？}
+设 $m=2$，于是 $\alpha=7/5,\ \beta=3/5$。横轴是第 24 节的幂次 $t$，纵轴是留存概率 $p$。曲线上方方格增长较慢，下方三角格增长较慢。
+\begin{center}
+\begin{tikzpicture}[x=2.08cm,y=6.2cm]
+\fill[fog] (0,0) -- plot coordinates {\phasecurve} -- (6,0) -- cycle;
+\foreach \v in {0,0.25,0.5,0.75,1}{
+ \draw[hair] (0,\v)--(6,\v);
+ \node[left,font=\scriptsize,mute] at (0,\v) {$\v$};}
+\foreach \v in {0,1,2,3,4,5,6}{
+ \draw[hair] (\v,0)--(\v,1);
+ \node[below,font=\scriptsize,mute] at (\v,0){$\v$};}
+\draw[ink,very thick] plot coordinates {\phasecurve};
+\draw[rust,dashed,thick] (0,.55)--(6,.55);
+\fill[jade] (.5,.55) circle(2.7pt);
+\fill[rust] (1,.55) circle(2.7pt);
+\node[above right,rust] at (4.6,.55){$p=0.55$};
+\node[rust] at (3.55,.79){\sffamily 方格较省};
+\node[jade] at (1.28,.16){\sffamily 三角格较省};
+\node[above,mute] at (0,1){$p$};
+\node[right,mute] at (6,0){$t$};
+\end{tikzpicture}
+\end{center}
+沿虚线看 $p=0.55$。前一点 $t=1/2$ 的分界约 $0.6690$，后一点 $t=1$ 的分界恰为 $0.5$。两种装置的长期比较如下。
+\begin{center}\msp
+\begin{tabular}{l r r}
+\toprule
+$G_t$ 的定义 & 方格 & 三角格\\\midrule
+平均伸长的平方，$t=1/2$ & 5 & \T{4.83753}\\
+平均补偿种类数，$t=1$ & \T{5} & 5.08720\\
+最大可能补偿种类数的每步底数 & \T{5} & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+两者的角向标定在这个参数下都能成功。可见计量一维伸长还是二维覆盖数，已经足以改变哪一方增长较慢。把这种差异笼统地称作“时间选出几何”，就漏掉了实际被计量的对象。
+\tailnote{由 \code{source/experiments.py} 计算解析曲线与数表。$t=0$ 处的点取右极限。图中按代价越低越好着色，未指定真实物理系统的效用函数。}
+

@@ -1,0 +1,118 @@
+% !TEX program = xelatex
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=23mm,top=22mm,bottom=22mm,headheight=15pt,headsep=12pt,footskip=29pt]{geometry}
+\usepackage{fontspec,xeCJK,fix-cm,amsmath,amssymb,booktabs,array,tabularx,xcolor,tikz,fancyhdr}
+\usepackage[unicode,bookmarksnumbered=false]{hyperref}
+\IfFontExistsTF{SimSun}{
+\setCJKmainfont{SimSun}[BoldFont=Microsoft YaHei Bold]
+\setCJKsansfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]
+\setCJKmonofont{SimSun}
+}{
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{jade}{HTML}{135E89}
+\definecolor{rust}{HTML}{AB4219}
+\definecolor{fog}{HTML}{E8F2F8}
+\definecolor{mute}{HTML}{476075}
+\definecolor{hair}{HTML}{BFCECE}
+\hypersetup{pdftitle={从一个比特到两个方向——可区分历史的增长与变复用次数极限},pdfauthor={问题提出 马凯 / 推演与核验 OpenAI Codex},colorlinks=true,urlcolor=jade,linkcolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{mute}从一个比特到两个方向\quad / \quad 第五份研究报告}
+\fancyhead[R]{\small\sffamily\color{jade}历史、方向与标定}
+\fancyfoot[L]{\sffamily\footnotesize\color{mute}观测与构造\quad\textcolor{hair}{/}\quad 2026.12.18}
+\fancyfoot[R]{\sffamily\bfseries\color{jade}\thepage}
+\renewcommand{\headrule}{\color{hair}\hrule height 0.5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\tabcolsep}{4pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.20}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\B}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\T}[1]{{\sffamily\bfseries\color{jade}#1}}
+\newcommand{\R}[1]{{\sffamily\bfseries\color{rust}#1}}
+\newcommand{\subt}[1]{\par\vspace{6pt}{\sffamily\bfseries\fontsize{13}{19}\selectfont\color{jade}#1}\par\nobreak}
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#1 #3}{sect#1}\phantomsection\label{p#1}
+{\sffamily\small\bfseries\color{rust}#1\hspace{9pt}\textcolor{hair}{/}\hspace{9pt}#2}\par\vspace{3pt}
+{\sffamily\bfseries\color{ink}\fontsize{21}{28}\selectfont #3\par}\vspace{6pt}}
+\newcommand{\boxnote}[1]{\par\addvspace{6pt}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{ink}\fontsize{12.2}{19.6}\selectfont #1}}\par\endgroup\addvspace{3pt}}
+\newcommand{\tailnote}[1]{\par\vfill\noindent\textcolor{hair}{\rule{\linewidth}{0.6pt}}\par\nobreak
+{\fontsize{9.95}{15.3}\selectfont\raggedright\color{mute}#1\par}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\goto}[2]{\hyperref[p#1]{#2}}
+\newcommand{\pub}[2]{\href{https://github.com/openai/math/blob/main/#1}{#2}}
+\newcommand{\art}[2]{\pub{preprints/#1/build/main.tex}{#2}}
+\newcommand{\catalog}[1]{\pub{lean/docs/#1.md}{第 #1 组}}
+\newcommand{\eqv}{\Longleftrightarrow}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\RR}{\mathbb R}
+\newcommand{\sm}{\fontsize{10.45}{16.25}\selectfont}
+\newcommand{\bodyfont}{\fontsize{12.9}{22.25}\selectfont}
+\newcommand{\ruleline}{\par{\color{hair}\hrule height .6pt}\par}
+
+
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\cp}[1]{\operatorname{conv}(#1)}
+\newcommand{\thd}[1]{\leavevmode\B{#1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\len}[1]{\lVert #1\rVert_2}
+\newcommand{\half}{\tfrac12}
+\newcommand{\per}{\operatorname{Per}}
+\newcommand{\sph}{\mathbb S^1}
+\newcommand{\formal}[1]{\tailnote{\T{Lean 4}\quad #1}}
+\newcommand{\paper}[1]{\tailnote{\R{纸面推导}\quad #1}}
+\newcommand{\idx}[3]{\goto{#1}{\B{#1--#2}\quad #3}}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\NA}{\mathcal A}
+\newcommand{\Cal}{\operatorname{Cal}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\wgt}{\mathcal E}
+\newcommand{\at}[1]{\langle #1\rangle}
+\input{values}
+\begin{document}
+\color{ink}\bodyfont\raggedbottom
+\thispagestyle{empty}
+\pdfbookmark[0]{从一个比特到两个方向}{cover}
+
+{\sffamily\bfseries\color{jade}观测与构造\quad / \quad 研究报告五\hfill 2026 年 12 月 18 日}
+\vspace{14mm}
+
+{\fontsize{31.5}{42}\selectfont\sffamily\bfseries 从一个比特到两个方向\par}
+{\fontsize{17.8}{29}\selectfont\sffamily\color{jade}可区分历史的增长与变复用次数极限\par}
+\vspace{6mm}
+{\large 每次只得到一个二元回答，凭什么说有两个独立方向？}
+\vspace{9mm}
+
+\begin{center}
+\begin{tikzpicture}[x=.275cm,y=.275cm]
+\foreach \s/\t in {0/输入记录,19/普通互换,38/带符号换轴}{
+\begin{scope}[shift={(\s,0)}]
+\draw[hair,rounded corners=3pt](-1,-1) rectangle (15,15);
+\node at (7,17) {\B{\t}};
+\end{scope}}
+\foreach \a in {0,2,...,14}{\foreach \b in {0,2,...,14}{\fill[mute](\a,\b)circle(.26);}}
+\begin{scope}[shift={(19,0)}]\pointsMirror\end{scope}
+\begin{scope}[shift={(45,0)}]\pointsActual\end{scope}
+\node[mute] at (7,-3.6){$8\times8$};
+\node[rust] at (26,-3.6){\B{15 种输出}};
+\node[jade] at (45,-3.6){\B{64 种输出}};
+\end{tikzpicture}
+\end{center}
+{\sm\color{mute}每份记录只写两项操作各用了几次，从 0 到 7。把原记录与换轴记录相加，普通互换会合并许多输入，点越大表示合并得越多。右图则保留了全部 64 种。只要能在输出后追加操作，单个“是否回到原点”的测试便能读出这种区别。图按实际整数映射生成。\par}
+
+\vspace{5mm}
+\boxnote{\B{给马凯的简答}\quad 一个回答有几种取值，与一段历史有几个独立变化方向，是两个问题。可以从可区分历史数的增长识别第二个方向，也可以用同一种计数方法检查复用会不会抹掉历史。即使这两关都通过，最终能否得到欧氏标尺，还取决于每一代留下多少方向记忆。}
+\vfill\ruleline
+{\sm\color{mute}问题与原始思路\quad 马凯\hfill 重建、对抗推演与核验\quad OpenAI Codex\\
+承接第四份报告第 14--18 节\hfill 中文研究报告\quad / \quad Lean 4 与 Mathlib}
+\input{origin}
+\input{cost}
+\input{time}
+\input{review}
+\end{document}

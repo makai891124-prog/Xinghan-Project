@@ -1,0 +1,90 @@
+\pg{08}{定义\quad 把中间点翻译成可替换性}{插入一个位置，后续复用费都不变}
+给定 $A,C$，另添一个位置 $O$。若对每个正权问题都有
+\[
+                    q(A)=q(C)\quad\Longrightarrow\quad q(O)=q(A),
+\]
+就称 $O$ 介于 $A,C$ 之间。这里没有距离。它只说两端已经同意的事，中途不推翻。若两端不同答，$O$ 可任取其一。
+\boxnote{\B{定理四\quad 同一条件的三种说法}\quad 在二元切分和自由重放下，下面三项等价。
+\[
+ \begin{aligned}
+ &O\text{ 介于 }A,C\text{ 之间},\\
+ &\Delta(AOC\,K)=\Delta(AC\,K)\quad\text{对任意后续历史 }K,\\
+ &d(A,O)+d(O,C)=d(A,C),\qquad d(x,y)=\HD(x,y).
+ \end{aligned}
+\]}
+第一项恰好保证没有改变任何行的三种记忆。反之，只要破坏一项同意，当前就多收费，不能由其他行抵消。对于第三项，逐行计算绕行量。两端同答而 $O$ 异答，多走两个单位，其他情况恰不多走。因此
+\[
+ d(A,O)+d(O,C)-d(A,C)=2\bigl[\Delta(AOC)-\Delta(AC)\bigr].
+\]
+\subt{两条路径能否共用一个这样的点？}
+让 $O$ 同时介于 $A,C$ 和 $B,D$ 之间。只有一种冲突，某行上两端各自同答，却要求 $O$ 取相反的值。沿 $A,B,C,D$ 读就得到 $0101$ 或 $1010$。以下称为交替行。
+
+若允许独立指定一个新站点的所有答案，\B{没有交替行是存在共同中间答型的充要条件}。这是组合关系自然导出的测地判据。给出四个位置本身，并没有保证它通过。
+\tailnote{\T{Lean}\quad \code{Replay.between}、\code{Geodesic.diagonal_criterion}、\code{Third.insertion} 和 \code{silent_iff}。介于只要求长度相加，不要求两半等长。本文说“共同测地”时指共同满足两条距离可加式。}
+
+\pg{09}{次序\quad 让二元答案依次作用}{为什么有的闭路还会留下一枚负号？}
+现在增添一种合成法则。每行同一张卡经过 $A,B,C,D$。答 0 就执行 $X$，答 1 就执行 $Z$。在两种基态上规定
+\[
+ X|i\rangle=|i\mathbin{\oplus}1\rangle,\qquad
+ Z|i\rangle=(-1)^i|i\rangle .
+\]
+$X^2=Z^2=I$，但 $ZX=-XZ$。按时间顺序写词，先出现的门先作用。每个词的作用可整理成 $(-1)^sX^xZ^z$。若先执行 $(x,z,s)$，再执行 $(x',z',s')$，合成结果为
+\[
+ (x\oplus x',\ z\oplus z',\ s\oplus s'\oplus xz').
+\]
+\B{哪一层开始记得先后？} 忽略 $s$ 时只剩两位异或。交换两段历史，结果标签相同，符号却可能相差 $(-1)^{xz'+zx'}$。删掉合成式中的 $xz'$ 也能得到结合的法则，两者甚至对每个前缀报告同一对粗标签。仅凭粗标签无法决定哪条法则成立。
+\begin{center}
+{\sm\begin{tabular}{@{}llcl@{}}\toprule
+\thd{四次答位}&\thd{时间顺序}&\thd{最终作用}&\thd{结论}\\\midrule
+0000、1111&四个同类门&$I$&回返\\
+0011、0110 及其反面&两对相邻，可消去&$I$&回返\\
+0101、1010&$XZXZ$ 或 $ZXZX$&$-I$&负号回返\\
+一个或三个 1&各门出现奇数次&$\pm XZ$&粗标签未回返\\\bottomrule
+\end{tabular}\par}
+\end{center}
+\boxnote{\B{严格联系}\quad 四步中，负号回返恰好识别第 08 节的交替行。四个位置中的联合复用、两条路径对中间点的冲突、带顺序的符号实验，在这个构造里可以互相翻译。}
+\tailnote{\T{Lean}\quad \code{Chronology.execute}、\code{seq_assoc}、\code{interchange}、\code{coarse_blind}、\code{Helix.negative_iff}。参考 \link{https://arxiv.org/pdf/quant-ph/0703278\#page=2}{Elliott 等的 Pauli 关系}。本页对二元值到门的映射作了选择，未由色标本身推出这些算子。}
+
+\pg{10}{干涉\quad 反方审查后修正的读出方案}{怎样把回返符号变成可观察的一位？}
+给整个态乘 $-1$ 不改变独立测量的概率。把一段固定演化夹在相同前后操作之间，也不能使整体负号可见。必须另有一条相干支路，才可能观察相对符号。
+
+\B{先排除一个错误方案。} 若参考臂什么都不做，信号臂未回返时，两臂的目标分别为 $|0\rangle$、$|1\rangle$。联合态为 $(|0,0\rangle\pm|1,1\rangle)/\sqrt2$。测得目标 0 且控制为负端口的概率有 $1/4$。把该事件一律解释成负号回返，会误报。
+
+\subt{让两臂拥有相同的终点}
+控制位从 $|+\rangle$ 出发，0 为参考、1 为信号。数据位和辅助位都从 0 开始。每次 $X$ 对两臂的数据位都起作用。每次 $Z$ 在信号臂作用于数据位，在参考臂作用于固定为 0 的辅助位。可用受控交换、同一脉冲、再交换来实现。两臂看到同一行，且同用每个脉冲一次，交换本身不附加路径相位。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\foreach \y/\l in {1/信号臂,0/参考臂}{
+\node[left] at (0,\y) {\small\l}; \draw[->,mute] (0,\y)--(10.5,\y);}
+\foreach \x in {1,5.7}{\foreach \y in {0,1}{\node[fill=fog,draw=jade] at (\x,\y){\small $X$ 数据};}}
+\foreach \x in {3.35,8.05}{\node[fill=fog,draw=jade] at (\x,1){\small $Z$ 数据};\node[fill=rust!8,draw=rust] at (\x,0){\small $Z$ 辅助};}
+\node[right] at (10.5,1){$-|0\rangle$};\node[right]at (10.5,0){$+|0\rangle$};
+\end{tikzpicture}
+\end{center}
+图示为 0101。一般地，忽略两臂共同相位，末态为
+\[
+     \frac{|0\rangle+(-1)^s|1\rangle}{\sqrt2}
+               \otimes|x\rangle\otimes|0\rangle.
+\]
+四步时 $x=z$。先看数据，1 表示未回返。数据为 0 且控制在 $X$ 基为负才是 $-I$。理想模型下不再有上面的误报。若额外相对相位未校准、路径泄漏或同一行被中途重抽，判据可能失效。
+\tailnote{\T{Lean}\quad \code{Routing.arbitrary_input}、\code{terminal}、\code{ports_calibrated}、\code{minus_four} 核验有符号基矢与端口系数。须能识别并路由指令。可参照\link{https://arxiv.org/abs/1412.4006}{相干异序实验}与\link{https://arxiv.org/abs/1309.7976}{未知操作的控制限制}。本装置是条件模型，并未宣称已经实施。}
+
+\pg{11}{统一判据\quad 同一组四位回答的三种读法}{哪种回返事件妨碍两条路径共用中间站？}
+记 $P=d(A,B)+d(B,C)+d(C,D)+d(D,A)$，令 $W_-$ 是第 10 节理想装置检测到负号回返的所有行的总权重。切分不活跃时绕圈变号零次。活跃时变两次，唯独交替行变四次。因此
+\[
+ P-2\Delta(ABCD)=2W_-,
+ \qquad 4\Delta(ABCD)=\sum_{i<j}d(i,j)+\Pi(ABCD).
+\]
+第二式是第 06 节取四个位置的结果，右边的 $\Pi$ 又恰是第 09 节未回返的行权重。
+\boxnote{\B{定理五\quad 同一个可以否证的判断}\quad 对有限的正权行，允许补入任意二元答型，并采用上述有符号合成与理想读数。以下三件事等价。
+
+一、两条对角历史 $AC,BD$ 可以插入同一个 $O$，在任意后续复用计费中都不留痕迹。
+
+二、四点复用费恰为指定绕行次序的半周长。
+
+三、每一行都没有产生负号回返事件。}
+\subt{把第 02 节的两袋卡再算一遍}
+六个距离都是 2，所以 $P=8$。甲袋出现一次 0101，$W_-=1$，四点费用 3。乙袋四行都未回返，$W_-=0$，费用 4，存在共同答型。两套系统的六个距离都是等距四点，不能嵌入欧氏平面。可见这项检验只判断共同中间答型。
+
+若两袋的六个距离完全相同，四点费用相差 $D$，则未回返权重相差 $4D$，负号回返权重反向相差 $D$。若按权重抽行，事件概率为 $W_-/\sum_qw_q$。独立抽 $m$ 次都没看到事件的概率是 $(1-W_-/\sum_qw_q)^m$，有限次未见不能证明绝无。
+\tailnote{\T{Lean}\quad \code{Helix.meter_four}、\code{Routing.no_click_iff}、\code{Third.bridge}。最后一条把所有后续拼接、共同中间答型和两臂读数合为一条定理。任意自然数权可重复行。正实权与抽样说明为纸笔推论。}

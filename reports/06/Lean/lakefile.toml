@@ -1,0 +1,12 @@
+name = "sixthstudy"
+version = "1.0.0"
+defaultTargets = ["Sixth"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Sixth"
+roots = ["Angle", "Angular", "Bridge", "Calibration", "Choice", "Correlated", "Criterion", "Cycle", "Diffusion", "Distinct", "Dynamics", "Escape", "EvenMix", "Fee", "Fifth", "First", "Fourth", "FrameCovariant", "Grid", "History", "HistoryGate", "HistoryLimit", "HistorySuff", "Hull", "Integer", "Integral", "Intrinsic", "Mean", "Mixing", "Moments", "Necessity", "Obstruction", "Origin", "ProbeFourier", "QuotientGrowth", "Rank", "Response", "Rigidity", "Schedule", "Sixth", "Spectral", "Stable", "Sufficiency", "Synthesis", "Tax", "Transfer", "UnitFrame", "WordRank", "Words"]

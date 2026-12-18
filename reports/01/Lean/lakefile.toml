@@ -1,0 +1,6 @@
+name = "direction"
+version = "1.0.0"
+defaultTargets = ["Direction"]
+[[lean_lib]]
+name = "Direction"
+roots = ["Direction","Observation","SquareMetric","Threshold","Arithmetic"]

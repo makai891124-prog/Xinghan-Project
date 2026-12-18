@@ -1,0 +1,61 @@
+
+{\sffamily\bfseries\color{jade}观测与构造\quad / \quad 第八份研究报告\hfill 2026.12.18}
+
+\vspace{18mm}
+{\sffamily\bfseries\fontsize{29}{42}\selectfont 先知道哪一支，会改变几何吗？\par}
+\vspace{3mm}
+{\sffamily\fontsize{15}{23}\selectfont\color{mute}最小补偿原则的由来与一般格的费用极限\par}
+
+\vspace{14mm}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[mute] at (2.6,5.8) {\sffamily\bfseries 先知道分支，再选补偿件};
+\node[mute] at (10.3,5.8) {\sffamily\bfseries 先贴标签，再知道分支};
+\draw[hair] (6.45,0)--(6.45,6.25);
+\foreach \dx/\nr/\nc/\co in {1/1/5/jade,0.2/1/7/rust,8.7/5/5/jade,7.9/3/7/rust}{
+\foreach \i in {1,...,\nr}{
+\foreach \j in {1,...,\nc}{
+\ifnum\nr=1
+ \ifnum\nc=5 \def\cy{4.1}\else\def\cy{1.45}\fi
+\else
+ \ifnum\nc=5 \def\cy{3.23}\else\def\cy{1.02}\fi
+\fi
+\fill[\co] ({\dx+.8*(\j-1)},{\cy+.42*(\i-1)}) circle (3.9pt);
+}}}
+\node[jade] at (2.6,2.56) {\sffamily 方格\quad $\mathbf{5}$};
+\node[rust] at (2.6,.24) {\sffamily 三角格\quad $\mathbf{7}$};
+\node[jade] at (10.3,2.56) {\sffamily 方格\quad $\mathbf{25}$};
+\node[rust] at (10.3,.24) {\sffamily 三角格\quad $\mathbf{21}$};
+\end{tikzpicture}
+
+\smcap{每个圆点代表一种必须能区分的选择。两组实验使用相同的两份原件与同一对换轴装置。}
+\end{center}
+\vspace{7mm}
+\ruleline
+\B{同一套生成关系，两种答案}\quad
+给目标贴标签之前，如果能看见这一步走的是哪一支，方格所需种类较少。如果必须先贴好标签，事后才能看见分支，三角格所需种类较少。改变这道手续，不需要改变任何格点的物理位置。
+
+\vfill
+{\sffamily\color{mute}\small 问题提出\quad 马凯\hfill 多智能体对抗推演与 Lean 4 核验\quad OpenAI Codex}
+
+\pg{01}{摘要与阅读路径}{最小补偿究竟从哪里来？}
+假设每一个目标都必须达成。若两个目标的差能靠重做操作消去，就能共用一件补偿。若不能，硬要给它们同一件，至少有一个会失败。由此能数出最少需要多少种补偿。再往前走一步，问自然界是否偏爱需要种类最少的装置，就已经多问了一个问题。
+
+\boxnote{\B{本册的判断}\quad 观测等价与复用关系可以决定给定任务的最低需求。要从最低需求推到现实选择，还须知道何时给信息、何时作承诺、谁承担失败损失，以及不同装置之间是否存在选择机制。}
+
+\subt{三个可以用反例检验的结论}
+\B{信息次序。} 对任意两个有限指标的子群，若使用补偿件时已知分支，固定公共库的精确下界是两个指标的较大值。若编码时未知分支，即使之后允许两套译码器，也得付交集指标。方格与三角格的排序会随复用次数的奇偶改变。
+
+\B{时间相关性。} 若初始符号公平，随后以概率 $p$ 保持原符号，任何至少两步的终点补偿种数期望都在 $p=1/2$ 处换序。若改为预留容量或容许小概率失败，分界再次改变。
+
+\B{度量标定。} 第七份第 29--31 节的一般格极限定理已完成 Lean 4 形式化。三角格同样可以出现欧氏费用极限，甚至在符号过程最终被吸收时也有一个精确的成功点。
+
+\subt{按问题跳读}
+\idx{02}{07}{二元询问能推出什么，最大值又是怎样出现的}\par
+\idx{08}{11}{封面实验、奇偶反转与非椭圆竞争者}\par
+\idx{12}{17}{公平边际、相关历史与三次读数恢复的信息}\par
+\idx{18}{26}{整段补偿、有限预告、失败容限与代价选择}\par
+\idx{27}{36}{一般格费用极限的双向证明和三角格实例}\par
+\idx{37}{41}{物理检验、对抗复盘、形式化索引及复现}
+\tailnote{本册接续第七份第 3、7--8、24、29--32 节。页脚说明哪些结论已交给 Lean，哪些仍为纸面证明或物理假说。}
+

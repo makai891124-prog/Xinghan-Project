@@ -1,0 +1,9 @@
+name = "secondstudy"
+version = "1.0.0"
+defaultTargets = ["Study"]
+[[lean_lib]]
+name = "Study"
+roots = ["Study","JointCost","Braid","Color","Cuts","Meter","Resolution","AnnulusCost","Hierarchy","Intervene"]
+
+
+

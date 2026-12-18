@@ -1,0 +1,23 @@
+\pg{26}{审查与复现\quad 哪些结论已经机器核验}{三组反方检验与证明边界}
+\B{第一组检查历史与最优性。} 把两段历史合并后需要的总位置数重新记回，排除了“只看一半数据就够”的错误解释。加入记忆过期后，首次可见可以只持续一拍。
+
+\B{第二组检查中间站与尺度。} 用多数闭合但无法欧氏化的五站系统检验必要条件。再把双份复用换成单份，得到永久振荡。还复核了定理七由固定方向推广到全部分支，以及凸包内部点没有额外费用的论证。
+
+\B{第三组检查可观测性。} 发现空置参考臂会把未回返事件误报为负号回返，改用同脉冲路由并重新核验，保留对可控性、相对相位及同一行复用的要求。
+\subt{Lean 4.36.0\quad 逐条核验范围}
+{\sm\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{\linewidth}{@{}P{54mm}rY@{}}\toprule
+\thd{模块}&\B{条数}&\thd{直接覆盖的内容}\\\midrule
+\code{JointCost}、\code{Hierarchy}&30&上一份的极小差异、反面配对、奇偶表\\
+\code{Replay}、\code{Visibility}&32&最大未来差、可替换性与双段换算\\
+\code{Deadline}&12&到达时刻、窗口保留和可行门槛\\
+\code{Helix}、\code{Third}&11&有符号差值、四位恒等式与综合等价\\
+\code{Chronology}、\code{Routing}&35&顺序合成、符号与理想端口\\
+\code{Geodesic}&22&共同答型、多数闭包与两列判据\\
+\code{Obstruction}&24&五站反例、整数权限制与畸变代数\\
+\code{Renorm}、\code{Boundary}&22&整数替换、非周期、振荡、有限误差证书\\\bottomrule
+\end{tabularx}\par}
+\B{合计 188 条，含 158 条新增定理及辅助引理。} 工程只依赖 Lean 标准库。逐条打印公理依赖，仅允许 \code{propext}、\code{Quot.sound} 和 \code{Classical.choice}。
+
+\boxnote{\B{证明边界}\quad 第 15 节的极限定理有完整纸笔论证。连续延拓、三角逼近、几何插值证书的选取与张量极限没有在 Lean 中形式化。物理门的可实现性是实验前提。报告不声称重新证明了 OpenAI 的一般张量谱点及算术比较定理。}
+\tailnote{解压后在 \code{Lean} 目录运行 \code{python -X utf8 verify.py}。逐条源码与公理见 \code{source/proofs.tsv} 和 \code{source/axioms.txt}。独立数值复现、外部文献及具体运行方法见材料包说明。}

@@ -1,0 +1,25 @@
+\pg{26}{核验记录\quad 结论成立到哪里}{三组反方检验与证明范围}
+{\sm\renewcommand{\arraystretch}{1.40}
+\begin{tabularx}{\linewidth}{@{}P{40mm}YY@{}}\toprule
+\leavevmode\B{待检验的判断}&\leavevmode\B{反方提出的挑战}&\leavevmode\B{保留的结论}\\\midrule
+局部一致足以恢复整体&环带里八项检查全过，外圈环量仍可非零。&须检查生成闭路。局部读取与直接问整环的最优代价为 4 与 1。\\
+两点标定决定复用费&六个距离和每个三点费都相同，四点费仍差 1。&补入交叉测地条件。平面延伸时恢复凸包半周长。\\
+粒子融合规则决定过程&两个相的融合表相同，拓扑自旋不同。&限定标签权限和相干绕行后，可以证明一次或两次查询的最优性。\\\bottomrule
+\end{tabularx}\par}\vspace{2pt}
+\subt{本地 Lean 4.36.0 核验}
+三组独立审查分别处理四色与决策树、几何标定、物理反例。主报告把它们与联合统计、偶数阶规律及可替换性证明合并。下表计入辅助引理。\par\vspace{3pt}
+{\sm\renewcommand{\arraystretch}{1.26}
+\begin{tabularx}{\linewidth}{@{}P{55mm}rY@{}}\toprule
+\leavevmode\B{Lean 模块}&\B{条数}&\leavevmode\B{直接核验内容}\\\midrule
+\code{JointCost}、\code{Resolution}&31&联合频数、最小见证、奇偶族、预算与余数层\\
+\code{Color}、\code{AnnulusCost}&45&冲突编码、边差积分、环带与自适应树\\
+\code{Cuts}、\code{Meter}&31&切分、多点价格、矩形区间、探针、最优位数\\
+\code{Hierarchy}&6&正反平衡表首次差异、体积限制与偶数阶例\\
+\code{Braid}、\code{Study}&11&给定读数表的最优策略、结点群表和计数\\
+\code{Intervene}&7&操作后的等价、停止判据和任意延迟\\\bottomrule
+\end{tabularx}\par}\vspace{2pt}
+\B{共 131 条。} 仅依赖 Lean 标准库。逐条检查公理依赖，至多使用 \code{propext}、\code{Classical.choice}、\code{Quot.sound}。在材料包的 \code{Lean} 目录执行 \code{python verify.py}，可核对构建、声明索引和公理清单。
+\subt{报告引用的外部结果}
+四色定理、欧氏积分、张量谱点和物理读数的理论依据另列在相关页。OpenAI 公开验证说明中，\catalog{379}、\catalog{382} 与 \catalog{385} 的覆盖范围各有差别。本文未重跑其完整仓库，也没有将局部模型的核验算作对外部理论的验证。
+\tailnote{完整包附有可编辑的 LaTeX 工程、Lean 项目、逐条声明位置、核验记录和文献链接。正文青色文献名称可点击。报告日期为 2026 年 12 月 18 日。}
+

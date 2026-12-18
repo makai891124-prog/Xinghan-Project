@@ -1,0 +1,5 @@
+# Preserve the published byte streams on every platform.
+* -text
+*.pdf binary
+*.zip binary
+*.lean linguist-language=Lean

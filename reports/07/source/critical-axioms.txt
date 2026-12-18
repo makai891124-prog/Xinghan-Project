@@ -1,0 +1,2 @@
+'Seventh.critical_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seventh.critical_swap' depends on axioms: [propext, Classical.choice, Quot.sound]

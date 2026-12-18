@@ -1,0 +1,108 @@
+% !TEX program = xelatex
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=23mm,top=22mm,bottom=22mm,headheight=15pt,headsep=12pt,footskip=29pt]{geometry}
+\usepackage{fontspec,xeCJK,fix-cm,amsmath,amssymb,booktabs,array,tabularx,xcolor,tikz,fancyhdr}
+\usepackage[unicode,bookmarksnumbered=false]{hyperref}
+\IfFontExistsTF{SimSun}{
+\setCJKmainfont{SimSun}[BoldFont=Microsoft YaHei Bold]
+\setCJKsansfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]
+\setCJKmonofont{SimSun}
+}{
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{jade}{HTML}{185D71}
+\definecolor{rust}{HTML}{A04423}
+\definecolor{fog}{HTML}{E9F3F6}
+\definecolor{mute}{HTML}{476075}
+\definecolor{hair}{HTML}{BFCECE}
+\hypersetup{pdftitle={历史怎样给出尺度——单元复用、共同测地与算术张量几何},pdfauthor={问题提出 马凯 / 推演与核验 OpenAI Codex},colorlinks=true,urlcolor=jade,linkcolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{mute}历史怎样给出尺度\quad / \quad 第三份研究报告}
+\fancyhead[R]{\small\sffamily\color{jade}复用、历史与标定}
+\fancyfoot[L]{\sffamily\footnotesize\color{mute}观测与构造\quad\textcolor{hair}{/}\quad 2026.12.18}
+\fancyfoot[R]{\sffamily\bfseries\color{jade}\thepage}
+\renewcommand{\headrule}{\color{hair}\hrule height 0.5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\tabcolsep}{4pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.20}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\B}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\T}[1]{{\sffamily\bfseries\color{jade}#1}}
+\newcommand{\R}[1]{{\sffamily\bfseries\color{rust}#1}}
+\newcommand{\subt}[1]{\par\vspace{6pt}{\sffamily\bfseries\fontsize{13}{19}\selectfont\color{jade}#1}\par\nobreak}
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#1 #3}{sect#1}\phantomsection\label{p#1}
+{\sffamily\small\bfseries\color{rust}#1\hspace{9pt}\textcolor{hair}{/}\hspace{9pt}#2}\par\vspace{3pt}
+{\sffamily\bfseries\color{ink}\fontsize{21}{28}\selectfont #3\par}\vspace{6pt}}
+\newcommand{\boxnote}[1]{\par\addvspace{6pt}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{ink}\fontsize{11.35}{18.8}\selectfont #1}}\par\endgroup\addvspace{3pt}}
+\newcommand{\tailnote}[1]{\par\vfill\noindent\textcolor{hair}{\rule{\linewidth}{0.6pt}}\par\nobreak
+{\fontsize{9.5}{14.3}\selectfont\raggedright\color{mute}#1\par}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\goto}[2]{\hyperref[p#1]{#2}}
+\newcommand{\pub}[2]{\href{https://github.com/openai/math/blob/main/#1}{#2}}
+\newcommand{\art}[2]{\pub{preprints/#1/build/main.tex}{#2}}
+\newcommand{\catalog}[1]{\pub{lean/docs/#1.md}{第 #1 组}}
+\newcommand{\eqv}{\Longleftrightarrow}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\RR}{\mathbb R}
+\newcommand{\sm}{\fontsize{10.45}{16.25}\selectfont}
+\newcommand{\bodyfont}{\fontsize{12.32}{21.45}\selectfont}
+\newcommand{\ruleline}{\par{\color{hair}\hrule height .6pt}\par}
+
+
+\newcommand{\ii}{\mathbf 1}
+\newcommand{\cl}[1]{\mathcal{#1}}
+\newcommand{\defi}{\mathrel{:=}}
+\newcommand{\sg}{\sigma}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\HD}{D_{\rm f}}
+\newcommand{\Pp}{P}
+\newcommand{\cp}[1]{\operatorname{conv}(#1)}
+\newcommand{\indic}[1]{\mathbf 1[#1]}
+\newcommand{\cost}{\Delta}
+\newcommand{\thd}[1]{\leavevmode\B{#1}}
+\input{balls}
+\input{numbers}
+\begin{document}
+\color{ink}\bodyfont\raggedbottom
+\thispagestyle{empty}
+\pdfbookmark[0]{历史怎样给出尺度}{cover}
+{\sffamily\bfseries\color{jade}观测与构造\quad / \quad 研究报告三\hfill 2026 年 12 月 18 日}
+\vspace{11mm}
+
+{\fontsize{34}{44}\selectfont\sffamily\bfseries 历史怎样给出尺度\par}
+{\fontsize{18.5}{29}\selectfont\sffamily\color{jade}单元复用、共同测地与算术张量几何\par}
+\vspace{4mm}
+{\large 今天看起来相同的两个过程，明天还能够相互替换吗？}
+\vspace{7mm}
+
+\begin{center}
+\begin{tikzpicture}[x=1.92cm,y=1.92cm,>=stealth]
+\foreach \p/\n/\k/\price in {0/Start/0/2.0000,2.9/Two/2/1.5000,5.8/Late/32/1.4266}{
+\begin{scope}[shift={(\p,0)}]
+\draw[draw=jade,fill=fog,line width=1.3pt] plot coordinates {\csname ball\n\endcsname} --cycle;
+\draw[thin,hair] (-1.1,0)--(1.1,0) (0,-1.1)--(0,1.1);
+\draw[thin,rust,dashed] (0,0) circle (1);
+\fill[ink] (0,0) circle (.025);
+\node at (0,-1.35) {\B{第 \k\ 轮}};
+\node[mute] at (0,-1.68) {$d(0,(1,1))=\price$};
+\end{scope}}
+\foreach \p in {1.45,4.35}{\draw[->,thick,rust] (\p-.19,0)--(\p+.19,0);}
+\end{tikzpicture}
+\end{center}
+{\sm\color{mute}蓝色实线是相对费用为 1 的边界，橙色虚线是用于比较的圆。初始只计横竖方向跨过几道二值门槛，随后重复同一对整数操作。每一轮都以第一轴的一步为单位。边界由实际递推数据绘制，详见第 15--21 节。\par}
+\vspace{4mm}
+\boxnote{\B{给马凯的简答}\quad 可以用未来的读数定义两段历史相差多少，也可以在没有尺子的二元答案中检验两条路径能否共享一个中间状态。再加入一条明确的重复生成规则，归一化费用可以趋于欧氏尺度。改变那条规则，尺度可能一直振荡。哪一步引入了新的结构，正是本文要查清的问题。}
+\vfill\ruleline
+{\sm\color{mute}问题与原始思路\quad 马凯\hfill 重建、对抗推演与形式核验\quad OpenAI Codex\\
+承接第二份报告第 16、22、24 节\hfill Lean 4.36.0\quad / \quad 188 条声明}
+\input{history}
+\input{process}
+\input{geometry}
+\input{limit}
+\input{price}
+\input{checks}
+\end{document}

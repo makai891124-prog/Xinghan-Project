@@ -1,0 +1,112 @@
+% !TEX program = xelatex
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=23mm,top=22mm,bottom=22mm,headheight=15pt,headsep=12pt,footskip=29pt]{geometry}
+\usepackage{fontspec,xeCJK,fix-cm,amsmath,amssymb,booktabs,array,tabularx,xcolor,tikz,fancyhdr}
+\usepackage[unicode,bookmarksnumbered=false]{hyperref}
+\IfFontExistsTF{SimSun}{
+\setCJKmainfont{SimSun}[BoldFont=Microsoft YaHei Bold]
+\setCJKsansfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]
+\setCJKmonofont{SimSun}
+}{
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{jade}{HTML}{006660}
+\definecolor{rust}{HTML}{AA4221}
+\definecolor{fog}{HTML}{EAF4EF}
+\definecolor{mute}{HTML}{476075}
+\definecolor{hair}{HTML}{BFCECE}
+\hypersetup{pdftitle={先知道哪一支，会改变几何吗——补偿原则的由来与一般格的费用极限},pdfauthor={问题提出 马凯 / 推演与核验 OpenAI Codex},colorlinks=true,urlcolor=jade,linkcolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{mute}先知道哪一支，会改变几何吗\quad / \quad 第八份研究报告}
+\fancyhead[R]{\small\sffamily\color{jade}补偿、信息次序与几何选择}
+\fancyfoot[L]{\sffamily\footnotesize\color{mute}观测与构造\quad\textcolor{hair}{/}\quad 2026.12.18}
+\fancyfoot[R]{\sffamily\bfseries\color{jade}\thepage}
+\renewcommand{\headrule}{\color{hair}\hrule height 0.5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\tabcolsep}{4pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.20}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\B}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\T}[1]{{\sffamily\bfseries\color{jade}#1}}
+\newcommand{\R}[1]{{\sffamily\bfseries\color{rust}#1}}
+\newcommand{\subt}[1]{\par\vspace{6pt}{\sffamily\bfseries\fontsize{13}{19}\selectfont\color{jade}#1}\par\nobreak}
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#1 #3}{sect#1}\phantomsection\label{p#1}
+{\sffamily\small\bfseries\color{rust}#1\hspace{9pt}\textcolor{hair}{/}\hspace{9pt}#2}\par\vspace{3pt}
+{\sffamily\bfseries\color{ink}\fontsize{21}{28}\selectfont #3\par}\vspace{6pt}}
+\newcommand{\boxnote}[1]{\par\addvspace{6pt}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{ink}\fontsize{12.2}{19.6}\selectfont #1}}\par\endgroup\addvspace{3pt}}
+\newcommand{\tailnote}[1]{\par\vfill\noindent\textcolor{hair}{\rule{\linewidth}{0.6pt}}\par\nobreak
+{\fontsize{9.95}{15.3}\selectfont\raggedright\color{mute}#1\par}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\goto}[2]{\hyperref[p#1]{#2}}
+\newcommand{\pub}[2]{\href{https://github.com/openai/math/blob/main/#1}{#2}}
+\newcommand{\art}[2]{\pub{preprints/#1/build/main.tex}{#2}}
+\newcommand{\catalog}[1]{\pub{lean/docs/#1.md}{第 #1 组}}
+\newcommand{\eqv}{\Longleftrightarrow}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\RR}{\mathbb R}
+\newcommand{\sm}{\fontsize{10.45}{16.25}\selectfont}
+\newcommand{\bodyfont}{\fontsize{12.9}{22.25}\selectfont}
+\newcommand{\ruleline}{\par{\color{hair}\hrule height .6pt}\par}
+
+
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\cp}[1]{\operatorname{conv}(#1)}
+\newcommand{\thd}[1]{\leavevmode\B{#1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\len}[1]{\lVert #1\rVert_2}
+\newcommand{\half}{\tfrac12}
+\newcommand{\per}{\operatorname{Per}}
+\newcommand{\sph}{\mathbb S^1}
+\newcommand{\formal}[1]{\tailnote{\T{Lean 4}\quad #1}}
+\newcommand{\paper}[1]{\tailnote{\R{纸面推导}\quad #1}}
+\newcommand{\idx}[3]{\goto{#1}{\B{#1--#2}\quad #3}}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\NA}{\mathcal A}
+\newcommand{\Cal}{\operatorname{Cal}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\wgt}{\mathcal E}
+\newcommand{\at}[1]{\langle #1\rangle}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\GL}{\mathrm{GL}_2(\Z)}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\nt}{N_T}
+\newcommand{\qt}{Q_T}
+\newcommand{\ms}{\mathcal M}
+\newcommand{\rg}{\mathcal R}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\msp}{\fontsize{11.9}{19.3}\selectfont}
+\newcommand{\smcap}[1]{{\small\sffamily\color{mute}#1}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\pa}{\mathbb P}
+\newcommand{\wt}{\widetilde}
+\newcommand{\GM}{\mathcal G}
+\newcommand{\late}{K_{\mathrm{late}}}
+\newcommand{\early}{K_{\mathrm{early}}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\entry}[2]{\par\B{#1}\quad #2\par}
+\input{values}
+\begin{document}
+\color{ink}\bodyfont\raggedbottom
+\thispagestyle{empty}
+\pdfbookmark[0]{先知道哪一支，会改变几何吗}{cover}
+
+\input{opening}
+\input{principles}
+\input{grids}
+\input{time}
+\input{blocks}
+\input{risk}
+\input{limit}
+\input{conclusion}
+\end{document}
