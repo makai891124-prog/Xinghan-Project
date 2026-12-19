@@ -1,0 +1,49 @@
+{
+  "repositories": [
+    "H2Q-MicroStream",
+    "H2Q-Transformer",
+    "H2Q-Evo",
+    "rlm",
+    "das-tensegrity-os",
+    "DAS-AGI",
+    "das-self-evolving-orchestrator",
+    "das-hypercomplex-matrix-agi",
+    "gr-qc",
+    "qwen4-hyperstream",
+    "quat-qec-sim",
+    "das-distinction-foundations",
+    "das-mathpy-universal-toolkit",
+    "das-quantum-advantage",
+    "manhua-agi-roadmap-and-audits",
+    "das-unified-ql-agi",
+    "mathpy",
+    "das-mobius-forcing-confinement",
+    "finite-simple-group-obstruction-forcing",
+    "HyperSSM",
+    "das-vital-agi",
+    "das-autoevolve-agi",
+    "hyperssm-massive-qsim",
+    "QRLM-CUDA",
+    "quat-qft-sim",
+    "goldbach-verified-lean4-proofs",
+    "Xinghan-Project"
+  ],
+  "files": [
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/README.md",
+      "blob": "21c51be7e9ba369f673b7c296974a3b1c3870602"
+    },
+    {
+      "url": "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/lean/M03_FourierBooleanInfo.lean",
+      "blob": "61479e1a0d599df0cdf6589d30a2faeb6e12acd6"
+    },
+    {
+      "url": "https://github.com/makai891124-prog/Xinghan-Project/blob/main/README.md",
+      "blob": "c5a635e352ea65d082a751a7583d426642bda071"
+    },
+    {
+      "url": "https://github.com/makai891124-prog/goldbach-verified-lean4-proofs/blob/main/README.md",
+      "blob": "15ff8bdcaae36bb42740acc7f803df298aa8ac09"
+    }
+  ]
+}

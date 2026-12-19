@@ -5,7 +5,19 @@ Xinghan Project · Observation and Construction
 
 如果没有预先给定长度，只知道两个方向、单元可以复用，以及哪些差别暂时观察不到，能从这些条件中确定什么？为什么接上一段未来，原本看起来相同的两个过程又能被区分？九册报告从这些问题出发，逐步研究计数、记忆、时间相关性与几何标定。
 
-[读第一册](reports/01/pdf/方向、复用与尺度.pdf) · [读最新一册](reports/09/pdf/记住过去要占多少个单元.pdf) · [原始文稿](originals/) · [全套下载](https://github.com/makai891124-prog/Xinghan-Project/releases/tag/v1.0.0) · [许可证与署名](LICENSE-DOCS.md)
+[读第一册](reports/01/pdf/方向、复用与尺度.pdf) · [读第九册](reports/09/pdf/记住过去要占多少个单元.pdf) · [原始文稿](originals/) · [九册原版下载](https://github.com/makai891124-prog/Xinghan-Project/releases/tag/v1.0.0) · [许可证与署名](LICENSE-DOCS.md)
+
+## 新辑 · [算术与观测](arithmetic/README.md)
+
+[下载 v2.0.0](https://github.com/makai891124-prog/Xinghan-Project/releases/tag/v2.0.0) · [25 份中文报告](arithmetic/README.md#报告与分轮索引) · [分轮研究稿与代码](arithmetic/index.md) · [已核验的八项关联引理](arithmetic/verified.md) · [复核步骤](arithmetic/REPRODUCE.md)
+
+在两个各有 720 条记录的样本中，80 个格子逐格等大，额外素数在每一层出现的次数也完全一致。改变它与哪些位置同时出现，最小筛权能量就从 144/65 降到 0。这个[换轴实验](arithmetic/r27shape.md)展示了观测频数、交互关系与乘积预算之间的差别。可直接阅读[第 27 轮报告第 7 页](arithmetic/reports/星汉计划-四轴差分与并行奇偶.pdf#page=7)，或在仓库根目录运行以下程序。
+
+~~~sh
+python -X utf8 arithmetic/r27swap.py
+~~~
+
+新辑从[低次插值](arithmetic/interpolation.md)出发，研究[奇偶判定](arithmetic/r27red.md)、[平行四边形的局部合流](arithmetic/r27hard.md)和[算术张量几何](arithmetic/r26atg.md)，另附[偶数中心带归约](arithmetic/even-band/README.md)及[第 28 轮阶段性引理](arithmetic/r28.md)。**窗口筛权的全权统一下界与平行四边形的逆向蕴含仍未解决。** 原九册共 279 页，新辑 250 页，共 34 份中文报告、529 页。原始文稿另计。
 
 ## 九册报告
 
@@ -52,6 +64,6 @@ python -X utf8 verify.py
 
 马凯提出问题和早期思路。原稿含与 DeepSeek 等工具的讨论，后续九册由马凯提出研究方向，OpenAI Codex 协助分析、对抗推演、编程和核验。报告分别标示原始主张、重建模型、纸面论证、有限实验和已形式化结论。Lean 核验覆盖明确写出的命题和假设。几何比较依赖所选操作、允许的观测与收费方式，物理解释有待实验检验。
 
-引用时请给出“马凯，星汉计划，册号及标题，节号，v1.0.0”以及对应链接。可下载 [CITATION.cff](CITATION.cff) 与 [机器可读目录](catalog.json)。欢迎通过 [Issues](https://github.com/makai891124-prog/Xinghan-Project/issues) 提交反例、复核结果或勘误，注明册号、节号或 Lean 声明名。
+引用时请标明马凯、星汉计划、册号或研究轮次、标题、节号及所用版本。原九册可引用 v1.0.0，算术新辑可引用 v2.0.0。可下载 [CITATION.cff](CITATION.cff) 与 [九册目录](catalog.json)或[算术新辑目录](arithmetic/catalog.json)。欢迎通过 [Issues](https://github.com/makai891124-prog/Xinghan-Project/issues) 提交反例、复核结果或勘误，注明册号、节号或 Lean 声明名。
 
 原创软件采用 [MIT](LICENSE)，原创报告和图表采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)。历史档案及第三方材料的范围见[许可说明](LICENSE-DOCS.md)。

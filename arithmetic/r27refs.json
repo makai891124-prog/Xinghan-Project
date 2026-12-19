@@ -1,0 +1,308 @@
+{
+  "date": "2026-12-19",
+  "prior": "r26refs.json",
+  "repositories": [
+    "H2Q-MicroStream",
+    "H2Q-Transformer",
+    "H2Q-Evo",
+    "rlm",
+    "das-tensegrity-os",
+    "DAS-AGI",
+    "das-self-evolving-orchestrator",
+    "das-hypercomplex-matrix-agi",
+    "gr-qc",
+    "qwen4-hyperstream",
+    "quat-qec-sim",
+    "das-distinction-foundations",
+    "das-mathpy-universal-toolkit",
+    "das-quantum-advantage",
+    "goldbach-verified-lean4-proofs",
+    "manhua-agi-roadmap-and-audits",
+    "das-unified-ql-agi",
+    "Xinghan-Project",
+    "mathpy",
+    "das-mobius-forcing-confinement",
+    "finite-simple-group-obstruction-forcing",
+    "HyperSSM",
+    "das-vital-agi",
+    "das-autoevolve-agi",
+    "hyperssm-massive-qsim",
+    "QRLM-CUDA",
+    "quat-qft-sim"
+  ],
+  "note": "本轮按账号含 fork 重新检索 27 库，复核 r26refs.json 记录的说明与直接文件。comparison 的布尔值依次为能读取及对象编号相同。另检索已核验模块，下列十项比对命题。列出链接不意味着依赖。",
+  "files": [
+    {
+      "name": "Hpz75mDrawdown",
+      "blob": "d2814af1aba5fc01fadbeb7ad016324ee8bc8e31",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz75mDrawdown.lean"
+    },
+    {
+      "name": "Hpz78vCut",
+      "blob": "ec6b761800961b14495818847fc053b8149cdce5",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz78vCut.lean"
+    },
+    {
+      "name": "Hpz76mUniversal",
+      "blob": "00edb0bb06dbf3a424dc6dd46af405ee73d9bdc4",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz76mUniversal.lean"
+    },
+    {
+      "name": "Hpz77vSharp",
+      "blob": "5995bc5900042c7b7a0b1f9584d694da0fa3703b",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz77vSharp.lean"
+    },
+    {
+      "name": "Hpz77sFailures",
+      "blob": "2cb7fa4e5e0e10057f98fcad9aecbb186d1ef4f8",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz77sFailures.lean"
+    },
+    {
+      "name": "Hpz77vRepair",
+      "blob": "cf3709401c39958f7ef60cca46f48bad2576380f",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz77vRepair.lean"
+    },
+    {
+      "name": "Hpz75aMinimum",
+      "blob": "2a54e2c62ea93a482c453e9c368e63b180288272",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz75aMinimum.lean"
+    },
+    {
+      "name": "SieveSelbergLambda2AndBuchstab",
+      "blob": "dcac8eee6a790f6269006fbdc5a22075333e7309",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/SieveSelbergLambda2AndBuchstab.lean"
+    },
+    {
+      "name": "WheelLocalParityCountermodel",
+      "blob": "180d8fdce4ac4caaf54925f1f6b8e90bbce3671b",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/WheelLocalParityCountermodel.lean"
+    },
+    {
+      "name": "WeakChenLi2026S2SieveLower.WeightedDistribution",
+      "blob": "50f70838e90b1b2bdb3aa07231a3f4439d7a1dbc",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/WeakChenLi2026S2SieveLower/WeightedDistribution.lean"
+    },
+    {
+      "name": "atg",
+      "url": "https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex",
+      "blob": "0a77d073455e0aad605714aed0fc009598b633a6"
+    },
+    {
+      "name": "atgintro",
+      "url": "https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md",
+      "blob": "eb8f8bab8b4d80b6169caa324271ba1ae3c5320d"
+    },
+    {
+      "name": "ant",
+      "url": "https://github.com/anthropics/formal-math/blob/main/README.md",
+      "blob": "21c51be7e9ba369f673b7c296974a3b1c3870602"
+    }
+  ],
+  "comparison": [
+    [
+      "H2Q-MicroStream",
+      true,
+      true
+    ],
+    [
+      "H2Q-Transformer",
+      true,
+      true
+    ],
+    [
+      "H2Q-Evo",
+      true,
+      true
+    ],
+    [
+      "rlm",
+      true,
+      true
+    ],
+    [
+      "das-tensegrity-os",
+      true,
+      true
+    ],
+    [
+      "DAS-AGI",
+      true,
+      true
+    ],
+    [
+      "das-self-evolving-orchestrator",
+      true,
+      true
+    ],
+    [
+      "das-hypercomplex-matrix-agi",
+      true,
+      true
+    ],
+    [
+      "gr-qc",
+      true,
+      true
+    ],
+    [
+      "qwen4-hyperstream",
+      true,
+      true
+    ],
+    [
+      "quat-qec-sim",
+      true,
+      true
+    ],
+    [
+      "das-distinction-foundations",
+      true,
+      true
+    ],
+    [
+      "das-mathpy-universal-toolkit",
+      true,
+      true
+    ],
+    [
+      "das-quantum-advantage",
+      true,
+      true
+    ],
+    [
+      "goldbach-verified-lean4-proofs",
+      true,
+      true
+    ],
+    [
+      "manhua-agi-roadmap-and-audits",
+      true,
+      true
+    ],
+    [
+      "das-unified-ql-agi",
+      true,
+      true
+    ],
+    [
+      "Xinghan-Project",
+      true,
+      true
+    ],
+    [
+      "mathpy",
+      true,
+      true
+    ],
+    [
+      "das-mobius-forcing-confinement",
+      true,
+      true
+    ],
+    [
+      "finite-simple-group-obstruction-forcing",
+      true,
+      true
+    ],
+    [
+      "HyperSSM",
+      true,
+      true
+    ],
+    [
+      "das-vital-agi",
+      true,
+      true
+    ],
+    [
+      "das-autoevolve-agi",
+      true,
+      true
+    ],
+    [
+      "hyperssm-massive-qsim",
+      true,
+      true
+    ],
+    [
+      "QRLM-CUDA",
+      true,
+      true
+    ],
+    [
+      "quat-qft-sim",
+      true,
+      true
+    ],
+    [
+      "reports/01/Lean/Arithmetic.lean",
+      true,
+      true
+    ],
+    [
+      "reports/09/Lean/TypicalGeometry.lean",
+      true,
+      true
+    ],
+    [
+      "lean/BinaryPrecision.lean",
+      true,
+      true
+    ],
+    [
+      "lean/DistinctionCore.lean",
+      true,
+      true
+    ],
+    [
+      "lean/RepresentationTheory.lean",
+      true,
+      true
+    ],
+    [
+      "lean/LLMEmergenceMatrix.lean",
+      true,
+      true
+    ],
+    [
+      "lean/M03_FourierBooleanInfo.lean",
+      true,
+      true
+    ],
+    [
+      "lean/M04_ConvexDualityPolytope.lean",
+      true,
+      true
+    ],
+    [
+      "lean/M01_TensorBilinearRank.lean",
+      true,
+      true
+    ],
+    [
+      "preprints/Arithmetic-tensor-geometry-December-11-2026/README.md",
+      true,
+      true
+    ],
+    [
+      "lean/Conjectures/Goldbach/Hpz79sBudget.lean",
+      true,
+      true
+    ],
+    [
+      "atg",
+      true,
+      true
+    ],
+    [
+      "atgintro",
+      true,
+      true
+    ],
+    [
+      "ant",
+      true,
+      true
+    ]
+  ]
+}

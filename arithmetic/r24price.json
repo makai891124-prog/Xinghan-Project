@@ -1,0 +1,78 @@
+{
+  "counts": {
+    "centers": 19494,
+    "centers_flip": 16271,
+    "centers_independent": 470,
+    "centers_less": 19441,
+    "centers_more": 19437,
+    "centers_reversed": 4942,
+    "centers_tie": 1662,
+    "comparisons": 917276,
+    "contexts": 2351989,
+    "flip": 46618,
+    "independent": 596,
+    "legal_pairs": 441578,
+    "less": 220791,
+    "more": 220191,
+    "reversed": 5442,
+    "rows": 38156183,
+    "tie": 1705
+  },
+  "first": {
+    "less": [
+      22028,
+      784,
+      3,
+      5,
+      394,
+      198,
+      98
+    ],
+    "more": [
+      22028,
+      784,
+      3,
+      11,
+      394,
+      77,
+      41
+    ],
+    "tie": [
+      22028,
+      784,
+      17,
+      19,
+      46,
+      46
+    ],
+    "flip": [
+      22032,
+      784,
+      11,
+      13,
+      5,
+      79,
+      65,
+      197,
+      17,
+      18
+    ],
+    "reversed": [
+      22148,
+      791,
+      17,
+      19,
+      48,
+      49
+    ],
+    "independent": [
+      22472,
+      804,
+      5,
+      7,
+      204,
+      134,
+      34
+    ]
+  }
+}

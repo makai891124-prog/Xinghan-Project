@@ -1,0 +1,202 @@
+[
+  {
+    "round": 3,
+    "title": "联合观测与最小代价",
+    "file": "reports/星汉计划-联合观测与最小代价.pdf",
+    "pages": 5,
+    "sha256": "126f7c8b1216927fec4b841a469edd9080e224c53d0238d69320f79ad60ef253",
+    "source": "typesetting/r3pdf.py"
+  },
+  {
+    "round": 4,
+    "title": "乘积预算与算术标定",
+    "file": "reports/星汉计划-乘积预算与算术标定.pdf",
+    "pages": 7,
+    "sha256": "001b07c5d9b84256cdecfa41f5e385e095263b15f9aa026d852c975385558078",
+    "source": "typesetting/r4pdf.py"
+  },
+  {
+    "round": 5,
+    "title": "奇偶证书与统一下界",
+    "file": "reports/星汉计划-奇偶证书与统一下界.pdf",
+    "pages": 8,
+    "sha256": "a24b937733ac9ff70356bc550aa523778b2c66d3370da2643ad5d1aca90fd590",
+    "source": "typesetting/r5pdf.py"
+  },
+  {
+    "round": 6,
+    "title": "复用阈值与素数分叉",
+    "file": "reports/星汉计划-复用阈值与素数分叉.pdf",
+    "pages": 7,
+    "sha256": "a99ba1d95e90cc51fe10527d9d93f5735dc520234d8114b1b7d01e93dd9d88dc",
+    "source": "typesetting/r6pdf.py"
+  },
+  {
+    "round": 7,
+    "title": "奇偶分层与六步下降",
+    "file": "reports/星汉计划-奇偶分层与六步下降.pdf",
+    "pages": 8,
+    "sha256": "442d843d141e0cca454a2d128c61e41ebdece0acd662b878c3effc8d99c4a8ef",
+    "source": "typesetting/r7pdf.py"
+  },
+  {
+    "round": 8,
+    "title": "方向例外与复用代价",
+    "file": "reports/星汉计划-方向例外与复用代价.pdf",
+    "pages": 8,
+    "sha256": "85941545c6dcfb2ad9f74108e1be50a28d0a2f89fa54896cc20805dd2af78bf4",
+    "source": "typesetting/r8pdf.py"
+  },
+  {
+    "round": 9,
+    "title": "二元记录与四分之一次方",
+    "file": "reports/星汉计划-二元记录与四分之一次方.pdf",
+    "pages": 9,
+    "sha256": "1766035b326fb4eca48e9baafff4275f0d8ee1582771f32471e07bdeeb44c981",
+    "source": "typesetting/r9pdf.py"
+  },
+  {
+    "round": 10,
+    "title": "五轴九标签与窗口能量",
+    "file": "reports/星汉计划-五轴九标签与窗口能量.pdf",
+    "pages": 7,
+    "sha256": "fafaa015f7c1d73b787971026125c3928e0d90a9ef51197ed4d0ae05431a80ab",
+    "source": "typesetting/r10pdf.py"
+  },
+  {
+    "round": 11,
+    "title": "反射消元与例外中心",
+    "file": "reports/星汉计划-反射消元与例外中心.pdf",
+    "pages": 9,
+    "sha256": "8ea596f7d72922033a5e2c1cfcf45338b5f5304482f1decf9bc02d6b8ea844f3",
+    "source": "typesetting/r11pdf.py"
+  },
+  {
+    "round": 12,
+    "title": "八行证书与奇偶识别",
+    "file": "reports/星汉计划-八行证书与奇偶识别.pdf",
+    "pages": 10,
+    "sha256": "daabc88d4a44ee77627d03a9acaf3bbb62f9bb8bb33c860918384e2f28e5d8d4",
+    "source": "typesetting/r12pdf.py"
+  },
+  {
+    "round": 13,
+    "title": "逐中心下界与奇偶查询代价",
+    "file": "reports/星汉计划-逐中心下界与奇偶查询代价.pdf",
+    "pages": 10,
+    "sha256": "bb41b76fd1b1e60b2559bbcbc4f5132e13eedaf99d2a4d1461bc29a4f0d90389",
+    "source": "typesetting/r13pdf.py"
+  },
+  {
+    "round": 14,
+    "title": "单元复用与能量门槛",
+    "file": "reports/星汉计划-单元复用与能量门槛.pdf",
+    "pages": 10,
+    "sha256": "54287dc4e1f072f93d9a5fcaa18c0b32383771091794f20ff5f10b28858297a8",
+    "source": "typesetting/r14pdf.py"
+  },
+  {
+    "round": 15,
+    "title": "双投影与八行证书",
+    "file": "reports/星汉计划-双投影与八行证书.pdf",
+    "pages": 10,
+    "sha256": "80e53cae0f2cde0e786c420984b99eef4bd3a6d2bb48d75c471dda3da888615e",
+    "source": "typesetting/r15pdf.py"
+  },
+  {
+    "round": 16,
+    "title": "同奇偶的五十行证书",
+    "file": "reports/星汉计划-同奇偶的五十行证书.pdf",
+    "pages": 10,
+    "sha256": "cceb7e8cb27cea1a75ac83e9a432b19dd3e4ccbc7632177ea6201d0a22f6b265",
+    "source": "typesetting/r16pdf.py"
+  },
+  {
+    "round": 17,
+    "title": "十二行与单元复用",
+    "file": "reports/星汉计划-十二行与单元复用.pdf",
+    "pages": 10,
+    "sha256": "b1600b23f5614394cd4fbbd16113bf5703c9836aac22755409f48509d2ef85ec",
+    "source": "typesetting/r17pdf.py"
+  },
+  {
+    "round": 18,
+    "title": "一个单元能复用几次",
+    "file": "reports/星汉计划-一个单元能复用几次.pdf",
+    "pages": 10,
+    "sha256": "4b3be7bedf7dbc3f93aeda9217f624c6d5e98674ed702463a8e6ed766069bfc5",
+    "source": "typesetting/r18pdf.py"
+  },
+  {
+    "round": 19,
+    "title": "窄带观测的平方律与对数修正",
+    "file": "reports/星汉计划-窄带观测的平方律与对数修正.pdf",
+    "pages": 10,
+    "sha256": "bcf08dfe5394e8d6f066c0e52d2c477e5ff6c00eaccf16c68ab691dadc9389ee",
+    "source": "typesetting/r19pdf.py"
+  },
+  {
+    "round": 20,
+    "title": "双端筛法与观测的真实代价",
+    "file": "reports/星汉计划-双端筛法与观测的真实代价.pdf",
+    "pages": 11,
+    "sha256": "7ecb22d86d8aec6a77053f98b7596441b7ac1bce4596fe08c359a620331e613b",
+    "source": "typesetting/r20pdf.py"
+  },
+  {
+    "round": 21,
+    "title": "秩下界与观测代价的标定",
+    "file": "reports/星汉计划-秩下界与观测代价的标定.pdf",
+    "pages": 11,
+    "sha256": "060df62e106f9bead9d1d2220daec9f7468bf0b5abbb28eac61d50c826de1903",
+    "source": "typesetting/r21pdf.py"
+  },
+  {
+    "round": 22,
+    "title": "独立方向能否抵消常数",
+    "file": "reports/星汉计划-独立方向能否抵消常数.pdf",
+    "pages": 12,
+    "sha256": "58ccaaf51104da5609e338617cf5f3910c52447b8ed95ff69840cb4fc3ff417a",
+    "source": "typesetting/r22pdf.py"
+  },
+  {
+    "round": 23,
+    "title": "五条观测与全列能量",
+    "file": "reports/星汉计划-五条观测与全列能量.pdf",
+    "pages": 12,
+    "sha256": "209f9184eb8a19d784cf09c9efe2154d33fbccabe43c9ed9a619e2fafe941a59",
+    "source": "typesetting/r23pdf.py"
+  },
+  {
+    "round": 24,
+    "title": "共同观测与奇偶判定",
+    "file": "reports/星汉计划-共同观测与奇偶判定.pdf",
+    "pages": 14,
+    "sha256": "1e65990791f0c583d5afef12ced25cd1ffef7128ea9c888c3bd158a34e095c28",
+    "source": "typesetting/r24pdf.py"
+  },
+  {
+    "round": 25,
+    "title": "八行下界与单元复用",
+    "file": "reports/星汉计划-八行下界与单元复用.pdf",
+    "pages": 15,
+    "sha256": "8ea653de65d715efa1278c7043a63c0b9c491a4b7afc7a211aa26206e84bd7ed",
+    "source": "typesetting/r25pdf.py"
+  },
+  {
+    "round": 26,
+    "title": "算术张量与并行观测",
+    "file": "reports/星汉计划-算术张量与并行观测.pdf",
+    "pages": 15,
+    "sha256": "278f4d36160a01238786a8b29cf514e0846ac35288e4ccec971be97fcd598840",
+    "source": "typesetting/r26doc.py"
+  },
+  {
+    "round": 27,
+    "title": "四轴差分与并行奇偶",
+    "file": "reports/星汉计划-四轴差分与并行奇偶.pdf",
+    "pages": 12,
+    "sha256": "7db673b8b090d411dd4145e533314178de129f6f2af07661a9ad3f221bfa4e46",
+    "source": "typesetting/r27doc.py"
+  }
+]

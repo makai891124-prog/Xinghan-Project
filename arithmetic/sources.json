@@ -1,0 +1,468 @@
+{
+  "scope": "2026-12-18 公开仓库 README 筛查、重点源码与论证方法复核。未逐库编译，未引入外部公理。SHA 是 Git blob 标识。",
+  "repositories": [
+    {
+      "repo": "makai891124-prog/H2Q-Evo",
+      "url": "https://github.com/makai891124-prog/H2Q-Evo",
+      "readme_blob": "64735ddff67046b07391595b9498cbe75f348eb7",
+      "note": "能力边界和回归说明，提供验证思路",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/H2Q-Transformer",
+      "url": "https://github.com/makai891124-prog/H2Q-Transformer",
+      "readme_blob": "e9c929b15e2686ee99f2dfce0d2bf349ef7a176d",
+      "note": "序列模型，未作素数分布输入",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/H2Q-MicroStream",
+      "url": "https://github.com/makai891124-prog/H2Q-MicroStream",
+      "readme_blob": "3f955fc9569fbd73e1f437ee49d8fddbd3c312aa",
+      "note": "可复用状态和逐步编码的对照",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/rlm",
+      "url": "https://github.com/makai891124-prog/rlm",
+      "readme_blob": "96820a7ad6a4cd10d4af778381e4f066c9780e6d",
+      "note": "递归任务组织，未用作数学前提",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/DAS-AGI",
+      "url": "https://github.com/makai891124-prog/DAS-AGI",
+      "readme_blob": "3942afb82d8c7133365646e09ce75d05287f7cde",
+      "note": "旋转类比修正，提醒分离代数假设与物理假设",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/das-tensegrity-os",
+      "url": "https://github.com/makai891124-prog/das-tensegrity-os",
+      "readme_blob": "6c0050085598136616d9736eb7cc01123dc8b368",
+      "note": "因果次序的建模对照",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/das-hypercomplex-matrix-agi",
+      "url": "https://github.com/makai891124-prog/das-hypercomplex-matrix-agi",
+      "readme_blob": "066c3a020f245887ce96a61860525f4af6f268a4",
+      "note": "矩阵表示与代数选取的对照",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/das-self-evolving-orchestrator",
+      "url": "https://github.com/makai891124-prog/das-self-evolving-orchestrator",
+      "readme_blob": "146af3294feac2682f4852e237bbce1941ba6bab",
+      "note": "检验流程参考",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/qwen4-hyperstream",
+      "url": "https://github.com/makai891124-prog/qwen4-hyperstream",
+      "readme_blob": "f30fe33dfede445296fb4d210aed233397e93adc",
+      "note": "并行工程，未在证明中使用",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/quat-qec-sim",
+      "url": "https://github.com/makai891124-prog/quat-qec-sim",
+      "readme_blob": "c6d3db0e28f4278479b0fb2fdb2191db92c5185f",
+      "note": "奇偶检查与误差检验类比",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/das-distinction-foundations",
+      "url": "https://github.com/makai891124-prog/das-distinction-foundations",
+      "readme_blob": "e09bc0191ad26d22848bad720548acf80b153728",
+      "note": "四体奇偶与低阶可见量的区别，推广到完整有限布尔格",
+      "focus": [
+        "https://github.com/makai891124-prog/das-distinction-foundations/blob/main/lean/QuantumHighDimManifoldAndQwen4Boost.lean#L81-L92",
+        "https://github.com/makai891124-prog/das-distinction-foundations/blob/main/lean/UnifiedPhysicsEmergence.lean#L551"
+      ]
+    },
+    {
+      "repo": "makai891124-prog/gr-qc",
+      "url": "https://github.com/makai891124-prog/gr-qc",
+      "readme_blob": "934c13de36bcdaaf678ab37a271d0aca5ac79dd4",
+      "note": "物理背景，不用于证明",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/manhua-agi-roadmap-and-audits",
+      "url": "https://github.com/makai891124-prog/manhua-agi-roadmap-and-audits",
+      "readme_blob": "f8020432e94c8b9a395203e01520adcecc66b479",
+      "note": "资源目录与审查记录",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/das-mathpy-universal-toolkit",
+      "url": "https://github.com/makai891124-prog/das-mathpy-universal-toolkit",
+      "readme_blob": "448d373d68e92153bd502231b5f8653c8ed453a5",
+      "note": "整数整除、阶乘工具对照；在本地 Mathlib 重证",
+      "focus": [
+        "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/lean/M14_NumberTheoryArithmetic.lean"
+      ]
+    },
+    {
+      "repo": "makai891124-prog/das-quantum-advantage",
+      "url": "https://github.com/makai891124-prog/das-quantum-advantage",
+      "readme_blob": "5a72748ebdcf54832c42c4e3985925c54ba0f3af",
+      "note": "可区分性任务背景",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/das-unified-ql-agi",
+      "url": "https://github.com/makai891124-prog/das-unified-ql-agi",
+      "readme_blob": "74e3c06b2592e10cd3f875174a3164816deda790",
+      "note": "传播与符号记账背景",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/HyperSSM",
+      "url": "https://github.com/makai891124-prog/HyperSSM",
+      "readme_blob": "8b39145ff3f9747a2916ec6603f7faf43f7e1fc2",
+      "note": "状态空间及记忆模型背景",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/das-mobius-forcing-confinement",
+      "url": "https://github.com/makai891124-prog/das-mobius-forcing-confinement",
+      "readme_blob": "1800e880905a0222c1dd3461195d5ab64132f86d",
+      "note": "射影变换与子集反演分开处理",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/finite-simple-group-obstruction-forcing",
+      "url": "https://github.com/makai891124-prog/finite-simple-group-obstruction-forcing",
+      "readme_blob": "a3c3068cbab8c2de688ad999c02c68eb0f782416",
+      "note": "离散 Möbius 反演的类比，子集偏序上的反演独立证明",
+      "focus": [
+        "https://github.com/makai891124-prog/finite-simple-group-obstruction-forcing/blob/main/lean/SpectralSieveAndSingleCrossing.lean"
+      ]
+    },
+    {
+      "repo": "makai891124-prog/mathpy",
+      "url": "https://github.com/makai891124-prog/mathpy",
+      "readme_blob": "31e8183f53a829f316a5f6e2881c8c12b3e92c3b",
+      "note": "文稿核对，未把拟黎曼猜想当作 localGRH",
+      "focus": [
+        "https://github.com/makai891124-prog/mathpy/blob/main/CONTENTS.md"
+      ]
+    },
+    {
+      "repo": "makai891124-prog/QRLM-CUDA",
+      "url": "https://github.com/makai891124-prog/QRLM-CUDA",
+      "readme_blob": "b13fa51c40a09daf38bb6f0fa1c64e688900c73a",
+      "note": "计算模型的秩与宽度背景",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/das-vital-agi",
+      "url": "https://github.com/makai891124-prog/das-vital-agi",
+      "readme_blob": "de42f33db3ea2bf8c5ecac907fc18f74d18d725e",
+      "note": "在线记忆背景",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/hyperssm-massive-qsim",
+      "url": "https://github.com/makai891124-prog/hyperssm-massive-qsim",
+      "readme_blob": "28b8f350591e8e148d20ed4ed8d0633cabc590ba",
+      "note": "量子态传播模拟参考",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/das-autoevolve-agi",
+      "url": "https://github.com/makai891124-prog/das-autoevolve-agi",
+      "readme_blob": "a0bce414e79e82206475a4479012afa729e5e096",
+      "note": "回归及因果约束参考",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/quat-qft-sim",
+      "url": "https://github.com/makai891124-prog/quat-qft-sim",
+      "readme_blob": "8d2199c33d82573949a1da27716822028813621d",
+      "note": "状态折叠与观测等价的类比",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/Xinghan-Project",
+      "url": "https://github.com/makai891124-prog/Xinghan-Project",
+      "readme_blob": "c5a635e352ea65d082a751a7583d426642bda071",
+      "note": "第九份中可复用策略库与费用的区分，延伸为可记录输出位数",
+      "focus": [
+        "https://github.com/makai891124-prog/Xinghan-Project/blob/main/reports/09/Lean/LibraryAny.lean"
+      ]
+    }
+  ],
+  "anthropic": [
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/README.md",
+      "blob": "21c51be7e9ba369f673b7c296974a3b1c3870602"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/README.md",
+      "blob": "302fa9094863279d0ec83fca012d2b7bf59d5ccd"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/Challenge.lean",
+      "blob": "6da17cdcf6ca29c831279867fc9908850df90f8b"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/Solution.lean",
+      "blob": "bd5dd641b10983884cafb0a4d7d964a10de32d11"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/Zeta23/ZeroSide/RankTraceMult.lean",
+      "blob": "56727106c5990a07e3f7e29eae3122be737a1cbc"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/Zeta23/ZeroSide/TightMult.lean",
+      "blob": "78d32636c75713a9abf67ded8af47bd416e4dc00"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/Zeta23/ZeroSide/Mult.lean",
+      "blob": "f53b61b1cf916bf7d51eed333567a22bb011e0d4"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/README.md",
+      "blob": "471d1819e34e3f618c354a8e97b75da693e6e86b"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/Challenge.lean",
+      "blob": "ba59b1407a4c4bebec4d4e04c0ea063959c1f068"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/vp-vnp/README.md",
+      "blob": "20bb96a82948c9e04ebba09a7b3ee46929cbda8b"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/3sum-apsp/README.md",
+      "blob": "577dd1bcddc310471920a4c51205a975628cb7be"
+    }
+  ],
+  "further_reading": [
+    "https://www.anthropic.com/research/riemann-zeta",
+    "https://arxiv.org/abs/2302.04037",
+    "https://arxiv.org/abs/2612.04463",
+    "https://www.goldbach.tech/join-zh.txt",
+    "https://www.goldbach.tech/verified-imports.json",
+    "https://github.com/Goldbach-Proofs/goldbach-proofs-cli",
+    "https://www.suzuyu1729.com/notes/NagoyaSeminar2022/RosserIwaniec.pdf#page=98",
+    "https://ford126.web.illinois.edu/sieve2023.pdf#page=35",
+    "https://arxiv.org/pdf/2006.08250#page=3",
+    "https://arxiv.org/pdf/1405.2593#page=2",
+    "https://arxiv.org/abs/2212.09635",
+    "https://kokunoyumeto.github.io/open-math-courses-public/courses/NT-DIRL/NT-DIRL-08.html",
+    "https://www.giovannicoppola.name/files/articoli/8_giovanni_coppola_number_theory_seminar_politecnico_torino_245.pdf#page=2",
+    "https://arxiv.org/pdf/2212.09635#page=2",
+    "https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/weighted-sieves-with-switching/986429394BA969687D48224E177E2F1C",
+    "https://mathdept.byu.edu/~nick/ucla/205a/205a-notes.pdf#page=89",
+    "https://kskedlaya.org/18.785/largesieve2.pdf#page=1",
+    "https://arxiv.org/abs/2612.04863",
+    "https://raw.githubusercontent.com/anthropics/formal-math/main/README.md",
+    "https://arxiv.org/abs/2610.15559",
+    "https://arxiv.org/pdf/1405.6592#page=2",
+    "https://arxiv.org/pdf/2006.07088#page=1",
+    "https://arxiv.org/pdf/2208.11123#page=2",
+    "https://arxiv.org/pdf/2208.11123#page=4",
+    "https://ford126.web.illinois.edu/sieve2023.pdf",
+    "https://ford126.web.illinois.edu/sieve_notes_large_sieve.pdf#page=18",
+    "https://github.com/anthropics/formal-math",
+    "https://github.com/anthropics/formal-math/tree/main/3sum-apsp",
+    "https://github.com/anthropics/formal-math/tree/main/zeta23",
+    "https://github.com/makai891124-prog/Xinghan-Project",
+    "https://github.com/makai891124-prog/das-distinction-foundations",
+    "https://github.com/makai891124-prog/das-mathpy-universal-toolkit",
+    "https://github.com/makai891124-prog/finite-simple-group-obstruction-forcing",
+    "https://github.com/makai891124-prog/mathpy",
+    "https://github.com/openai/math/blob/main/lean/docs/003.md",
+    "https://github.com/openai/math/blob/main/lean/docs/382.md",
+    "https://github.com/openai/math/blob/main/lean/docs/384.md",
+    "https://github.com/openai/math/blob/main/overview.tex",
+    "https://github.com/openai/math/blob/main/preprints/Prime-Predecessors-with-an-Even-Number-of-Prime-Factors-September-17-2026/paper.pdf",
+    "https://github.com/openai/math/blob/main/preprints/The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026/paper.pdf",
+    "https://github.com/openai/math/blob/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf",
+    "https://github.com/openai/math/blob/main/preprints/Weighted-Dilation-Graphs-Smooth-Shifted-Primes-and-Totient-Fibers-September-24-2026/paper.pdf",
+    "https://kskedlaya.org/18.785/errorbounds.pdf#page=4",
+    "https://people.math.harvard.edu/~landesman/assets/analytic-number-theory-notes.pdf#page=38",
+    "https://www.suzuyu1729.com/notes/NagoyaSeminar2022/RosserIwaniec.pdf",
+    "https://www.suzuyu1729.com/notes/NagoyaSeminar2022/RosserIwaniec.pdf#page=8",
+    "https://github.com/anthropics/formal-math/blob/main/README.md",
+    "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/lean/M03_FourierBooleanInfo.lean",
+    "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/LICENSE",
+    "https://github.com/lsernau/grh-lean/blob/main/README.md",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/README.md",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/STATEMENTS.md",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/Semiprime.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/Unconditional/Core.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/Unconditional/DoubleSieve.lean",
+    "https://github.com/alpha-squared-labs/Lean-Goldbach/blob/main/LeanGoldbach/FromGRH.lean",
+    "https://github.com/alpha-squared-labs/Lean-Goldbach/blob/main/README.md",
+    "https://github.com/alpha-squared-labs/Lean-Goldbach/blob/main/lakefile.toml",
+    "https://github.com/makai891124-prog/das-hypercomplex-matrix-agi/blob/main/README.md",
+    "https://github.com/makai891124-prog/gr-qc/blob/main/README.md",
+    "https://github.com/makai891124-prog/quat-qec-sim/blob/main/README.md",
+    "https://github.com/makai891124-prog/das-distinction-foundations/blob/main/README.md",
+    "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/README.md",
+    "https://github.com/makai891124-prog/das-quantum-advantage/blob/main/README.md",
+    "https://github.com/makai891124-prog/mathpy/blob/main/README.md",
+    "https://github.com/makai891124-prog/das-mobius-forcing-confinement/blob/main/README.md",
+    "https://github.com/makai891124-prog/finite-simple-group-obstruction-forcing/blob/main/README.md",
+    "https://github.com/makai891124-prog/quat-qft-sim/blob/main/README.md",
+    "https://github.com/makai891124-prog/goldbach-verified-lean4-proofs/blob/main/README.md",
+    "https://github.com/makai891124-prog/Xinghan-Project/blob/main/README.md",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/Defs.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/PowerSavingDefs.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/GeneralDefs.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/GeneralShell.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/GeneralHighShell.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/GeneralRows.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/GeneralCoefficient.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/GeneralWeighted.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/GeneralModel.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/GeneralAsymptotic.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/ModelCount.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6Defs.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6GapGuard.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6GapModel.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6GapAssembly.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6AnalyticEnergy.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6AnalyticEnergyBranch.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6AnalyticEnergyPieces.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6AnalyticEnergyGrid.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6AnalyticEnergyMass.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6AnalyticEnergyJoin.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6Compact225.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6Pieces.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6Compare.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6MeanAbel.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6GapProduct.lean",
+    "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6VarianceAssembly.lean",
+    "https://hexagonmath.org/pdf/2611.01394v1#page=19",
+    "https://arxiv.org/pdf/2407.08636#page=33",
+    "https://arxiv.org/pdf/2407.08636#page=7",
+    "https://arxiv.org/pdf/2405.12190#page=12",
+    "https://arxiv.org/pdf/2107.02158#page=9",
+    "https://ford126.web.illinois.edu/sieve2023.pdf#page=38",
+    "https://arxiv.org/abs/1206.2459",
+    "https://github.com/anthropics/formal-math/blob/main/zeta23/README.md",
+    "https://github.com/anthropics/formal-math/blob/main/3sum-apsp/README.md",
+    "https://github.com/anthropics/formal-math/blob/main/eth/README.md",
+    "https://arxiv.org/pdf/2411.05770#page=4",
+    "https://arxiv.org/pdf/2405.20552#page=2",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz53vBridge.lean",
+    "https://github.com/anthropics/formal-math/blob/main/zeta23/Zeta23/FromPNTPlus/Mertens.lean",
+    "https://github.com/anthropics/formal-math/blob/main/zeta23/Zeta23/ThmE/ChebCoprime.lean",
+    "https://github.com/anthropics/formal-math/blob/main/zeta23/Zeta23/Chebyshev.lean",
+    "https://github.com/anthropics/formal-math/blob/main/zeta23/Zeta23/Hypotheses.lean",
+    "https://github.com/anthropics/formal-math/blob/main/zeta23/LICENSE",
+    "https://github.com/anthropics/formal-math/blob/main/zeta23/NOTICE",
+    "https://www.math.tugraz.at/~lapkova/teaching/ANT2020/Number_Theory_lecturenotes.pdf#page=50",
+    "https://arxiv.org/pdf/1910.05187#page=12",
+    "https://arxiv.org/pdf/1910.05187#page=8",
+    "https://arxiv.org/pdf/1707.01315#page=8",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz53mAdaptive.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz53mMixture.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz53aForbidden.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz52aCompress.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz53vTransport.lean",
+    "https://www.anthropic.com/research/progress-on-flashprove",
+    "https://jtnb.centre-mersenne.org/item/10.5802/jtnb.1098.pdf#page=4",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpi18vProjection.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpo18mProjectionRank.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz27sPeelRank.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz33vRank.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz34mProject.lean",
+    "https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/Minimal/Limit.lean",
+    "https://github.com/makai891124-prog/goldbach-verified-lean4-proofs",
+    "https://kskedlaya.org/18.785/largesieve2.pdf",
+    "https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/plms.12520",
+    "https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz57mRows.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz58aFit.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz56mEscape.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz58mLens.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz56mRepair.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz57aPrune.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz58sSpread.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz56mDefect.lean",
+    "https://arxiv.org/pdf/1004.4389#page=3",
+    "https://arxiv.org/pdf/2112.11412#page=27",
+    "https://arxiv.org/pdf/2112.11412#page=6",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpi18vPatternDegree.lean",
+    "https://github.com/makai891124-prog",
+    "https://www.epfl.ch/labs/tan/wp-content/uploads/2018/10/Parkcitylectures.pdf#page=20",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz67mKernel.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz68aOverlap.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz64mAngle.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz63vCompress.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz62aBasis.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz68sQuadratic.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz65aPressure.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz63vOrient.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz70aCuts.lean",
+    "https://github.com/makai891124-prog/das-mobius-forcing-confinement",
+    "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/lean/M04_ConvexDualityPolytope.lean",
+    "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/lean/M05_OperatorStabilityUlam.lean",
+    "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/lean/M07_LogicSearchMemoryBarriers.lean",
+    "https://arxiv.org/pdf/1311.4600#page=5",
+    "https://arxiv.org/pdf/1405.2593#page=3",
+    "https://arxiv.org/pdf/1405.2593#page=6",
+    "https://arxiv.org/pdf/2208.11123#page=1",
+    "https://personal.science.psu.edu/rcv4/571s25/Class571-06.pdf#page=48",
+    "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz72mPacking.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz69mParity.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz71vStar.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz74sEnergy.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz68mConditional.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz71sRepair.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz70mChains.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz73mRobust.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz70vHalf.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz69mResidual.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz70sMixture.lean",
+    "https://arxiv.org/abs/2309.02353",
+    "https://arxiv.org/pdf/2309.02353#page=1",
+    "https://github.com/makai891124-prog/H2Q-MicroStream/blob/main/README.md",
+    "https://github.com/makai891124-prog/H2Q-Transformer/blob/main/README.md",
+    "https://github.com/makai891124-prog/H2Q-Evo/blob/main/README.md",
+    "https://github.com/makai891124-prog/rlm/blob/main/README.md",
+    "https://github.com/makai891124-prog/das-tensegrity-os/blob/main/README.md",
+    "https://github.com/makai891124-prog/DAS-AGI/blob/main/README.md",
+    "https://github.com/makai891124-prog/das-self-evolving-orchestrator/blob/main/README.md",
+    "https://github.com/makai891124-prog/qwen4-hyperstream/blob/main/README.md",
+    "https://github.com/makai891124-prog/manhua-agi-roadmap-and-audits/blob/main/README.md",
+    "https://github.com/makai891124-prog/das-unified-ql-agi/blob/main/README.md",
+    "https://github.com/makai891124-prog/HyperSSM/blob/main/README.md",
+    "https://github.com/makai891124-prog/das-vital-agi/blob/main/README.md",
+    "https://github.com/makai891124-prog/das-autoevolve-agi/blob/main/README.md",
+    "https://github.com/makai891124-prog/hyperssm-massive-qsim/blob/main/README.md",
+    "https://github.com/makai891124-prog/QRLM-CUDA/blob/main/README.md",
+    "https://github.com/makai891124-prog/Xinghan-Project/blob/main/reports/01/Lean/Arithmetic.lean",
+    "https://github.com/makai891124-prog/Xinghan-Project/blob/main/reports/09/Lean/TypicalGeometry.lean",
+    "https://github.com/makai891124-prog/das-distinction-foundations/blob/main/lean/BinaryPrecision.lean",
+    "https://github.com/makai891124-prog/das-distinction-foundations/blob/main/lean/DistinctionCore.lean",
+    "https://github.com/makai891124-prog/das-distinction-foundations/blob/main/lean/RepresentationTheory.lean",
+    "https://github.com/makai891124-prog/das-distinction-foundations/blob/main/lean/LLMEmergenceMatrix.lean",
+    "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/lean/M01_TensorBilinearRank.lean",
+    "https://github.com/makai891124-prog/mathpy/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz79sBudget.lean",
+    "https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex",
+    "https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz75mDrawdown.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz78vCut.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz76mUniversal.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz77vSharp.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz77sFailures.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz77vRepair.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz75aMinimum.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/SieveSelbergLambda2AndBuchstab.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/WheelLocalParityCountermodel.lean",
+    "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/WeakChenLi2026S2SieveLower/WeightedDistribution.lean",
+    "https://arxiv.org/pdf/2610.14127#page=4",
+    "https://arxiv.org/pdf/2612.11137#page=2",
+    "https://arxiv.org/pdf/2612.11137#page=4"
+  ]
+}

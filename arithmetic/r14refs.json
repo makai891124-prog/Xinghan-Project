@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-19",
+  "account": "makai891124-prog",
+  "repositories": [
+    "H2Q-MicroStream",
+    "H2Q-Transformer",
+    "H2Q-Evo",
+    "rlm",
+    "das-tensegrity-os",
+    "DAS-AGI",
+    "das-self-evolving-orchestrator",
+    "das-hypercomplex-matrix-agi",
+    "gr-qc",
+    "qwen4-hyperstream",
+    "quat-qec-sim",
+    "das-distinction-foundations",
+    "das-mathpy-universal-toolkit",
+    "das-quantum-advantage",
+    "manhua-agi-roadmap-and-audits",
+    "das-unified-ql-agi",
+    "mathpy",
+    "das-mobius-forcing-confinement",
+    "finite-simple-group-obstruction-forcing",
+    "HyperSSM",
+    "das-vital-agi",
+    "das-autoevolve-agi",
+    "hyperssm-massive-qsim",
+    "QRLM-CUDA",
+    "quat-qft-sim",
+    "goldbach-verified-lean4-proofs",
+    "Xinghan-Project"
+  ],
+  "files": [
+    {
+      "role": "anth14",
+      "url": "https://github.com/anthropics/formal-math/blob/main/README.md",
+      "blob": "21c51be7e9ba369f673b7c296974a3b1c3870602"
+    },
+    {
+      "role": "M0314",
+      "url": "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/lean/M03_FourierBooleanInfo.lean",
+      "blob": "61479e1a0d599df0cdf6589d30a2faeb6e12acd6"
+    },
+    {
+      "role": "LIC14",
+      "url": "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/LICENSE",
+      "blob": "4f48f02f17dec194bb2fa17f7c7bf613086ec705"
+    },
+    {
+      "role": "grh14",
+      "url": "https://github.com/lsernau/grh-lean/blob/main/README.md",
+      "blob": "fdca72cbfa3557506543b662317267897e0058a0"
+    },
+    {
+      "role": "gfr14readme",
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/README.md",
+      "blob": "2f720865bd5ef935f8d3591eb05a9995fcd614db"
+    },
+    {
+      "role": "gf14STATEMENTS.md",
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/STATEMENTS.md",
+      "blob": "720d735293f836b98258ca77685b8f05a7e1e399"
+    },
+    {
+      "role": "semi14",
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/Semiprime.lean",
+      "blob": "a21f45b06260f64c81847b1fab2a87d05752c1c8"
+    },
+    {
+      "role": "ag14Unconditional/Core",
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/Unconditional/Core.lean",
+      "blob": "2d9a06fa55f3a637298baa0c6902ee46f7e9d9e7"
+    },
+    {
+      "role": "ag14Unconditional/DoubleSieve",
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/Unconditional/DoubleSieve.lean",
+      "blob": "563e2c8a382450c989f50bde5e77251259d45c64"
+    },
+    {
+      "role": "agl14LeanGoldbach/FromGRH.lean",
+      "url": "https://github.com/alpha-squared-labs/Lean-Goldbach/blob/main/LeanGoldbach/FromGRH.lean",
+      "blob": "f3a212fb73b1581a166758e3bd92a41d055d4d19"
+    },
+    {
+      "role": "agl14README.md",
+      "url": "https://github.com/alpha-squared-labs/Lean-Goldbach/blob/main/README.md",
+      "blob": "97374dc9dbfbfac8f98b1046aacd219799d701fb"
+    },
+    {
+      "role": "agl14lakefile.toml",
+      "url": "https://github.com/alpha-squared-labs/Lean-Goldbach/blob/main/lakefile.toml",
+      "blob": "9ac9b496edf671756721a7645621644357b97e36"
+    },
+    {
+      "role": "pers14das-hypercomplex-matrix-agi",
+      "url": "https://github.com/makai891124-prog/das-hypercomplex-matrix-agi/blob/main/README.md",
+      "blob": "066c3a020f245887ce96a61860525f4af6f268a4"
+    },
+    {
+      "role": "pers14gr-qc",
+      "url": "https://github.com/makai891124-prog/gr-qc/blob/main/README.md",
+      "blob": "934c13de36bcdaaf678ab37a271d0aca5ac79dd4"
+    },
+    {
+      "role": "pers14quat-qec-sim",
+      "url": "https://github.com/makai891124-prog/quat-qec-sim/blob/main/README.md",
+      "blob": "c6d3db0e28f4278479b0fb2fdb2191db92c5185f"
+    },
+    {
+      "role": "pers14das-distinction-foundations",
+      "url": "https://github.com/makai891124-prog/das-distinction-foundations/blob/main/README.md",
+      "blob": "e09bc0191ad26d22848bad720548acf80b153728"
+    },
+    {
+      "role": "pers14das-mathpy-universal-toolkit",
+      "url": "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/README.md",
+      "blob": "448d373d68e92153bd502231b5f8653c8ed453a5"
+    },
+    {
+      "role": "pers14das-quantum-advantage",
+      "url": "https://github.com/makai891124-prog/das-quantum-advantage/blob/main/README.md",
+      "blob": "5a72748ebdcf54832c42c4e3985925c54ba0f3af"
+    },
+    {
+      "role": "pers14mathpy",
+      "url": "https://github.com/makai891124-prog/mathpy/blob/main/README.md",
+      "blob": "31e8183f53a829f316a5f6e2881c8c12b3e92c3b"
+    },
+    {
+      "role": "pers14das-mobius-forcing-confinement",
+      "url": "https://github.com/makai891124-prog/das-mobius-forcing-confinement/blob/main/README.md",
+      "blob": "1800e880905a0222c1dd3461195d5ab64132f86d"
+    },
+    {
+      "role": "pers14finite-simple-group-obstruction-forcing",
+      "url": "https://github.com/makai891124-prog/finite-simple-group-obstruction-forcing/blob/main/README.md",
+      "blob": "a3c3068cbab8c2de688ad999c02c68eb0f782416"
+    },
+    {
+      "role": "pers14quat-qft-sim",
+      "url": "https://github.com/makai891124-prog/quat-qft-sim/blob/main/README.md",
+      "blob": "8d2199c33d82573949a1da27716822028813621d"
+    },
+    {
+      "role": "pers14goldbach-verified-lean4-proofs",
+      "url": "https://github.com/makai891124-prog/goldbach-verified-lean4-proofs/blob/main/README.md",
+      "blob": "15ff8bdcaae36bb42740acc7f803df298aa8ac09"
+    },
+    {
+      "role": "pers14Xinghan-Project",
+      "url": "https://github.com/makai891124-prog/Xinghan-Project/blob/main/README.md",
+      "blob": "c5a635e352ea65d082a751a7583d426642bda071"
+    }
+  ]
+}

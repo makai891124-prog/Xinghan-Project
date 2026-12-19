@@ -1,0 +1,277 @@
+import CrossPair
+import LowWalk
+import TensorFlow
+import FirstSeed
+import FixedFamily
+import OldBudget
+import SeedBalance
+import ShiftBridge
+import ShiftCube
+import ShiftTable
+import ShiftTensor
+import StarEcho
+import Arithmetic
+import BinaryPrecision
+import DistinctionCore
+import HoleCriterion
+import MaskEnergy
+import PriceBand
+import RepresentationTheory
+import ReuseTensor
+import SupportMemory
+import WindowBarrier
+import HiddenDecision
+import ParallelRead
+import PriceSlices
+
+#print axioms Xinghan.CrossPair.block
+#print axioms Xinghan.CrossPair.pin
+#print axioms Xinghan.CrossPair.block_lower
+#print axioms Xinghan.CrossPair.one_block
+#print axioms Xinghan.CrossPair.fortyseven_identity
+#print axioms Xinghan.CrossPair.charge_bound
+#print axioms Xinghan.CrossPair.fortyseven_energy
+#print axioms Xinghan.CrossPair.attained
+#print axioms Xinghan.CrossPair.realize_block
+#print axioms Xinghan.CrossPair.family_trial
+#print axioms Xinghan.CrossPair.uniform_aux
+#print axioms Xinghan.CrossPair.minimum_rows
+#print axioms Xinghan.CrossPair.balanced
+#print axioms Xinghan.CrossPair.abc
+#print axioms Xinghan.CrossPair.walk
+#print axioms Xinghan.CrossPair.chain
+#print axioms Xinghan.CrossPair.chain_lower
+#print axioms Xinghan.CrossPair.chain_trial
+#print axioms Xinghan.CrossPair.aux_chain
+#print axioms Xinghan.CrossPair.chain_min
+#print axioms Xinghan.CrossPair.obstruction
+#print axioms Xinghan.TensorFlow.no_trans
+#print axioms Xinghan.TensorFlow.first_trans
+#print axioms Xinghan.TensorFlow.last_trans
+#print axioms Xinghan.TensorFlow.two_trans
+#print axioms Xinghan.TensorFlow.cancellation
+#print axioms Xinghan.TensorFlow.one_correction
+#print axioms Xinghan.TensorFlow.cost
+#print axioms Xinghan.TensorFlow.squared_load
+#print axioms Xinghan.TensorFlow.energy
+#print axioms Xinghan.TensorFlow.global
+#print axioms Xinghan.StarBirth.cap_seen
+#print axioms Xinghan.StarBirth.alone
+#print axioms Xinghan.StarBirth.fresh_test
+#print axioms Xinghan.StarBirth.fresh_break
+#print axioms Xinghan.StarBirth.seed_quiet
+#print axioms Xinghan.StarBirth.seed_no
+#print axioms Xinghan.StarBirth.descend
+#print axioms Xinghan.StarBirth.reduce_seen
+#print axioms Xinghan.StarBirth.immediate
+#print axioms Xinghan.StarBirth.reach_seed
+#print axioms Xinghan.StarBirth.force_first
+#print axioms Xinghan.StarBirth.gap_family
+#print axioms Xinghan.StarBirth.older
+#print axioms Xinghan.StarBirth.marked
+#print axioms Xinghan.StarBirth.gone
+#print axioms Xinghan.StarBirth.cross_fee
+#print axioms Xinghan.StarBirth.pick_child
+#print axioms Xinghan.StarBirth.fee_cross
+#print axioms Xinghan.StarBirth.fee_unique
+#print axioms Xinghan.StarBirth.fee_budget
+#print axioms Xinghan.StarBirth.old_budget
+#print axioms Xinghan.StarBirth.split
+#print axioms Xinghan.StarBirth.seal_bridge
+#print axioms Xinghan.StarBirth.born
+#print axioms Xinghan.StarBirth.retire
+#print axioms Xinghan.StarBirth.conserved
+#print axioms Xinghan.StarBirth.seen_conserved
+#print axioms Xinghan.StarBirth.all_retire
+#print axioms Xinghan.StarBirth.stars_only
+#print axioms Xinghan.StarBirth.tensor_bridge
+#print axioms Xinghan.StarBirth.finite_gap
+#print axioms Xinghan.StarBirth.one_gap
+#print axioms Xinghan.StarBirth.revive
+#print axioms Xinghan.StarBirth.no_first_echo
+#print axioms Xinghan.StarBirth.ready
+#print axioms Xinghan.StarBirth.include_original
+#print axioms Xinghan.StarBirth.enough
+#print axioms Xinghan.StarBirth.recover
+#print axioms Xinghan.StarBirth.detects
+#print axioms Xinghan.StarBirth.parse
+#print axioms Xinghan.StarBirth.thin_step
+#print axioms Xinghan.StarBirth.thin
+#print axioms Xinghan.StarBirth.table
+#print axioms Xinghan.StarBirth.uniform
+#print axioms Xinghan.StarBirth.unique_code
+#print axioms Xinghan.StarBirth.zero_code
+#print axioms Xinghan.StarBirth.signal
+#print axioms Xinghan.StarBirth.tensor_test
+#print axioms Xinghan.StarBirth.prior_test
+#print axioms Xinghan.StarBirth.echo_test
+#print axioms Xinghan.StarBirth.same_row
+#print axioms Xinghan.StarBirth.old_labels
+#print axioms Xinghan.StarBirth.no_echo_seed
+#print axioms Xinghan.StarBirth.no_seed_equiv
+#print axioms Xinghan.StarBirth.distinct
+#print axioms Xinghan.StarBirth.sum_load
+#print axioms Xinghan.StarBirth.first_contact_test
+#print axioms Directional.free_reverse
+#print axioms Directional.involution_collision
+#print axioms Directional.reflections
+#print axioms Directional.tally_append
+#print axioms Directional.tally_mass
+#print axioms Directional.value_add
+#print axioms Directional.value_mul
+#print axioms Directional.mass_mul
+#print axioms Directional.merge_iff
+#print axioms Directional.complete_counts
+#print axioms Directional.lost_order
+#print axioms Directional.repetition
+#print axioms Directional.no_abs_add
+#print axioms Directional.abs_mul
+#print axioms Directional.depth
+#print axioms Directional.no_separated_test
+#print axioms DASFoundations.BinaryPrecision.div2_bounds
+#print axioms DASFoundations.BinaryPrecision.refine_adj_coarsenFloor
+#print axioms DASFoundations.BinaryPrecision.coarsenCeil_adj_refine
+#print axioms DASFoundations.BinaryPrecision.coarsen_refine_section
+#print axioms DASFoundations.BinaryPrecision.binary_cell_dichotomy
+#print axioms DASFoundations.BinaryPrecision.coarsenFloor_mono
+#print axioms DASFoundations.BinaryPrecision.refineInt_mono_iff
+#print axioms DASFoundations.BinaryPrecision.pow2Int_pos
+#print axioms DASFoundations.BinaryPrecision.pow2Int_zero
+#print axioms DASFoundations.BinaryPrecision.pow2Int_succ
+#print axioms DASFoundations.BinaryPrecision.pow2Int_add
+#print axioms DASFoundations.BinaryPrecision.mul_pow2Int_cancel
+#print axioms DASFoundations.BinaryPrecision.Dyadic.eqv_refl
+#print axioms DASFoundations.BinaryPrecision.Dyadic.eqv_symm
+#print axioms DASFoundations.BinaryPrecision.Dyadic.eqv_trans
+#print axioms DASFoundations.BinaryPrecision.Dyadic.refineStep_eqv
+#print axioms DASFoundations.BinaryPrecision.Dyadic.neg_eqv_compat
+#print axioms DASFoundations.BinaryPrecision.Dyadic.add_eqv_compat
+#print axioms DASFoundations.BinaryPrecision.Dyadic.mul_eqv_compat
+#print axioms DASFoundations.BinaryPrecision.Dyadic.add_comm
+#print axioms DASFoundations.BinaryPrecision.Dyadic.add_assoc
+#print axioms DASFoundations.BinaryPrecision.Dyadic.add_zero
+#print axioms DASFoundations.BinaryPrecision.Dyadic.add_neg
+#print axioms DASFoundations.BinaryPrecision.Dyadic.mul_comm
+#print axioms DASFoundations.BinaryPrecision.Dyadic.mul_assoc
+#print axioms DASFoundations.BinaryPrecision.Dyadic.mul_one
+#print axioms DASFoundations.BinaryPrecision.Dyadic.left_distrib
+#print axioms DASFoundations.BinaryPrecision.Dyadic.midpoint_strictly_between
+#print axioms DASFoundations.BinaryPrecision.PrecStream.cauchy_rate
+#print axioms DASFoundations.BinaryPrecision.PrecStream.ediv_double_coherence
+#print axioms DASFoundations.BinaryPrecision.Adic2.one_add_negOne_eqv_zero
+#print axioms DASFoundations.Dist.flip_involutive
+#print axioms DASFoundations.Dist.flip_ne_self
+#print axioms DASFoundations.Dist.xor_lo_left
+#print axioms DASFoundations.Dist.xor_lo_right
+#print axioms DASFoundations.Dist.xor_self
+#print axioms DASFoundations.Dist.xor_comm
+#print axioms DASFoundations.Dist.xor_assoc
+#print axioms DASFoundations.Dist.toSign_xor
+#print axioms DASFoundations.Dist.toSign_sq
+#print axioms DASFoundations.single_involution_orbit_bounded
+#print axioms DASFoundations.ref0_involutive
+#print axioms DASFoundations.ref1_involutive
+#print axioms DASFoundations.ref0_ref1_noncomm
+#print axioms DASFoundations.trans_eq_succ
+#print axioms DASFoundations.transInv_eq_pred
+#print axioms DASFoundations.trans_transInv
+#print axioms DASFoundations.transInv_trans
+#print axioms DASFoundations.dihedral_conjugation
+#print axioms DASFoundations.trans_iterate_eq_add
+#print axioms DASFoundations.transInv_iterate_eq_sub
+#print axioms DASFoundations.int_generated_by_two_involutions
+#print axioms DASFoundations.decode_encodeNat
+#print axioms DASFoundations.decodeNat_append
+#print axioms Xinghan.HoleCriterion.divisor_readout
+#print axioms Xinghan.HoleCriterion.contrast
+#print axioms Xinghan.HoleCriterion.missing
+#print axioms Xinghan.HoleCriterion.maximal
+#print axioms Xinghan.HoleCriterion.down_holes
+#print axioms Xinghan.MaskEnergy.sum_nonneg
+#print axioms Xinghan.MaskEnergy.zero_readout
+#print axioms Xinghan.MaskEnergy.exact_gap
+#print axioms Xinghan.MaskEnergy.paid_energy
+#print axioms Xinghan.MaskEnergy.mask_attains
+#print axioms Xinghan.PriceBand.positive_blend
+#print axioms Xinghan.PriceBand.bounded
+#print axioms Xinghan.PriceBand.split_left
+#print axioms Xinghan.PriceBand.discharge
+#print axioms Xinghan.PriceBand.transfer
+#print axioms Xinghan.PriceBand.numeric
+#print axioms DASFoundations.RepresentationTheory.BVec.xor_zero_left
+#print axioms DASFoundations.RepresentationTheory.BVec.xor_zero_right
+#print axioms DASFoundations.RepresentationTheory.BVec.xor_self
+#print axioms DASFoundations.RepresentationTheory.BVec.xor_comm
+#print axioms DASFoundations.RepresentationTheory.BVec.xor_assoc
+#print axioms DASFoundations.RepresentationTheory.BVec.sumAll_add
+#print axioms DASFoundations.RepresentationTheory.BVec.sumAll_const_mul
+#print axioms DASFoundations.RepresentationTheory.BVec.sumAll_const
+#print axioms DASFoundations.RepresentationTheory.BVec.sumAll_shift_invariant
+#print axioms DASFoundations.RepresentationTheory.BVec.sumAll_swap
+#print axioms DASFoundations.RepresentationTheory.BVec.bitPairSign_symm
+#print axioms DASFoundations.RepresentationTheory.BVec.bitPairSign_sq
+#print axioms DASFoundations.RepresentationTheory.BVec.bitPairSign_xor_right
+#print axioms DASFoundations.RepresentationTheory.BVec.chi_sq_one
+#print axioms DASFoundations.RepresentationTheory.BVec.chi_symm
+#print axioms DASFoundations.RepresentationTheory.BVec.chi_hom_right
+#print axioms DASFoundations.RepresentationTheory.BVec.chi_hom_left
+#print axioms DASFoundations.RepresentationTheory.BVec.chi_zero_right
+#print axioms DASFoundations.RepresentationTheory.BVec.chi_orthogonality
+#print axioms DASFoundations.RepresentationTheory.BVec.sumAll_ite_eq
+#print axioms DASFoundations.RepresentationTheory.BVec.wht_inversion
+#print axioms DASFoundations.RepresentationTheory.BVec.wht_parseval
+#print axioms DASFoundations.RepresentationTheory.BVec.wht_shift_rigidity
+#print axioms DASFoundations.RepresentationTheory.BVec.discrete_noether_zero_mode
+#print axioms DASFoundations.RepresentationTheory.V4.mul_comm
+#print axioms DASFoundations.RepresentationTheory.V4.mul_assoc
+#print axioms DASFoundations.RepresentationTheory.V4.cocycle_unit
+#print axioms DASFoundations.RepresentationTheory.V4.cocycle_assoc_condition
+#print axioms DASFoundations.RepresentationTheory.V4.cocycle_anticomm
+#print axioms DASFoundations.RepresentationTheory.V4.cocycle_sq_neg_one
+#print axioms DASFoundations.RepresentationTheory.TwistedQuat.ext
+#print axioms DASFoundations.RepresentationTheory.TwistedQuat.hamilton_relations
+#print axioms DASFoundations.RepresentationTheory.TwistedQuat.mul_assoc
+#print axioms DASFoundations.RepresentationTheory.TwistedQuat.normSq_mul
+#print axioms DASFoundations.RepresentationTheory.TwistedQuat.rotate_neg
+#print axioms DASFoundations.RepresentationTheory.TwistedQuat.rotate_pure
+#print axioms Xinghan.ReuseTensor.cancellation
+#print axioms Xinghan.ReuseTensor.onto
+#print axioms Xinghan.ReuseTensor.well_defined
+#print axioms Xinghan.ReuseTensor.repeated_key
+#print axioms Xinghan.ReuseTensor.resolve
+#print axioms Xinghan.ReuseTensor.shared_index
+#print axioms Xinghan.ReuseTensor.diagonal_error
+#print axioms Xinghan.ReuseTensor.no_hidden_gain
+#print axioms Xinghan.ReuseTensor.cubebound
+#print axioms Xinghan.SupportMemory.witness
+#print axioms Xinghan.SupportMemory.budget
+#print axioms Xinghan.SupportMemory.exact_memory
+#print axioms Xinghan.SupportMemory.pair_gain
+#print axioms Xinghan.SupportMemory.spare
+#print axioms Xinghan.SupportMemory.deficit
+#print axioms Xinghan.WindowBarrier.two_point
+#print axioms Xinghan.WindowBarrier.cubic
+#print axioms Xinghan.WindowBarrier.recover
+#print axioms Xinghan.WindowBarrier.transfer
+#print axioms Xinghan.WindowBarrier.surplus
+#print axioms Xinghan.WindowBarrier.next_price
+#print axioms Xinghan.HiddenDecision.selected_loss
+#print axioms Xinghan.HiddenDecision.pair_by_leaf
+#print axioms Xinghan.HiddenDecision.leaf_risk
+#print axioms Xinghan.HiddenDecision.risk
+#print axioms Xinghan.HiddenDecision.opposite
+#print axioms Xinghan.HiddenDecision.lift_mod
+#print axioms Xinghan.ParallelRead.capacity
+#print axioms Xinghan.ParallelRead.power_bound
+#print axioms Xinghan.ParallelRead.parity
+#print axioms Xinghan.ParallelRead.joint
+#print axioms Xinghan.ParallelRead.postprocess
+#print axioms Xinghan.ParallelRead.retained
+#print axioms Xinghan.ParallelRead.scale
+#print axioms Xinghan.ParallelRead.duplicate
+#print axioms Xinghan.ParallelRead.truncate
+#print axioms Xinghan.ParallelRead.discount
+#print axioms Xinghan.ParallelRead.global_bound
+#print axioms Xinghan.PriceSlices.read_roots
+#print axioms Xinghan.PriceSlices.impossible
+#print axioms Xinghan.PriceSlices.rigid

@@ -1,0 +1,16 @@
+{
+  "lo": 22028,
+  "hi": 1000000000,
+  "step": 4,
+  "centers": 249994494,
+  "blocks": 542,
+  "max_triples_tried": 281,
+  "fast": 249974120,
+  "slow_success": 1565,
+  "eight": 249975685,
+  "first_eight": 24404,
+  "old_eight": 8011,
+  "old_missed": 11483,
+  "misses": 18809,
+  "last_miss": 1027316
+}

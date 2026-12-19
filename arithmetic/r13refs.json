@@ -1,0 +1,34 @@
+{
+  "repo": "openai/math",
+  "files": [
+    {
+      "url": "https://github.com/openai/math/blob/main/lean/docs/003.md",
+      "sha": "cf794e93da2e1a494434153f5b91f2990fe9fd60"
+    },
+    {
+      "url": "https://github.com/openai/math/blob/main/lean/docs/382.md",
+      "sha": "fda2e1a45472986b29b51ec52db4eb5a02de941c"
+    },
+    {
+      "url": "https://github.com/openai/math/blob/main/lean/docs/384.md",
+      "sha": "24f6658bd9f95773b93de399c0a75d5659f6093f"
+    },
+    {
+      "url": "https://github.com/openai/math/blob/main/preprints/Weighted-Dilation-Graphs-Smooth-Shifted-Primes-and-Totient-Fibers-September-24-2026/paper.pdf",
+      "sha": "3acecffeba75121b28efd194c4c2b266a9f6d77b"
+    },
+    {
+      "url": "https://github.com/openai/math/blob/main/preprints/The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026/paper.pdf",
+      "sha": "c46ae43eabf76a9c1cc53655414567ba4e5b60ae"
+    },
+    {
+      "url": "https://github.com/openai/math/blob/main/preprints/Prime-Predecessors-with-an-Even-Number-of-Prime-Factors-September-17-2026/paper.pdf",
+      "sha": "73d9d9f5ed478e1c0ba049fa00a55fafea4b48a5"
+    }
+  ],
+  "official_tree": "75bb6912c2d391e47935edb89d8fedce51c18a05",
+  "wrappers": {
+    "Conjectures.Goldbach.OaiDec12B04GeneralizedRiemannHypothesis": "bb11a7b668b42d693136f025335c94d940529909b46bbfe3196c427c900959d7",
+    "Conjectures.EmberEdisonNumberTheory.OaiDirichletSevenEighthsZeroFree": "7d88d6662fb9b032a1b114f75afa8e35e04f4aa20fb79674305ad983d091f52e"
+  }
+}

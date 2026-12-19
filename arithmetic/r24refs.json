@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-19",
+  "repositories": [
+    "H2Q-MicroStream",
+    "H2Q-Transformer",
+    "H2Q-Evo",
+    "rlm",
+    "das-tensegrity-os",
+    "DAS-AGI",
+    "das-self-evolving-orchestrator",
+    "das-hypercomplex-matrix-agi",
+    "gr-qc",
+    "qwen4-hyperstream",
+    "quat-qec-sim",
+    "das-distinction-foundations",
+    "das-mathpy-universal-toolkit",
+    "das-quantum-advantage",
+    "goldbach-verified-lean4-proofs",
+    "manhua-agi-roadmap-and-audits",
+    "das-unified-ql-agi",
+    "Xinghan-Project",
+    "mathpy",
+    "das-mobius-forcing-confinement",
+    "finite-simple-group-obstruction-forcing",
+    "HyperSSM",
+    "das-vital-agi",
+    "das-autoevolve-agi",
+    "hyperssm-massive-qsim",
+    "QRLM-CUDA",
+    "quat-qft-sim"
+  ],
+  "prior": "r23refs.json",
+  "files": [
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz67mKernel.lean",
+      "blob": "3acaf14ec2791d8b3a745ecd69a8ef8638f6ef5a",
+      "used": false
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz68aOverlap.lean",
+      "blob": "362a3a65e4e769fc7338a99d410f1e8954c2b0a0",
+      "used": true
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz64mAngle.lean",
+      "blob": "cb3327ea9904db03b218f59a7feea98a81e6bb3c",
+      "used": false
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz63vCompress.lean",
+      "blob": "bc4c5a4a3e8eba951c56ea89d2fe7e4bbd3a7eb7",
+      "used": false
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz62aBasis.lean",
+      "blob": "8b4b6e815a6e13b409eb64dabef4a56f021a15c2",
+      "used": false
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz68sQuadratic.lean",
+      "blob": "885e0fa5eed7349fad1ccfe04cbcbf08fe8061b6",
+      "used": false
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz65aPressure.lean",
+      "blob": "cbd7a81af174e1000a6e4352f8bd337f0ce2f710",
+      "used": false
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz63vOrient.lean",
+      "blob": "e9ff27ee148689025c83c7b48c416343d902cd1d",
+      "used": false
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz70aCuts.lean",
+      "blob": "2cd665cacc76b8665bc9f63b81cf14e866474393",
+      "used": false
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/README.md",
+      "blob": "21c51be7e9ba369f673b7c296974a3b1c3870602",
+      "used": "reference"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/Minimal/Limit.lean",
+      "blob": "60103320b516e200275c209c1d4d3b7d6e6371df",
+      "used": "reference"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/Zeta23/FromPNTPlus/Mertens.lean",
+      "blob": "fa1774ae9ecb334b91d963bbfdadd6ead018e022",
+      "used": "reference"
+    },
+    {
+      "url": "https://github.com/makai891124-prog/das-distinction-foundations",
+      "blob": "e09bc0191ad26d22848bad720548acf80b153728",
+      "used": "readme"
+    },
+    {
+      "url": "https://github.com/makai891124-prog/das-mobius-forcing-confinement",
+      "blob": "1800e880905a0222c1dd3461195d5ab64132f86d",
+      "used": "readme"
+    },
+    {
+      "url": "https://github.com/makai891124-prog/Xinghan-Project",
+      "blob": "c5a635e352ea65d082a751a7583d426642bda071",
+      "used": "readme"
+    },
+    {
+      "url": "https://github.com/makai891124-prog/goldbach-verified-lean4-proofs",
+      "blob": "15ff8bdcaae36bb42740acc7f803df298aa8ac09",
+      "used": "readme"
+    },
+    {
+      "url": "https://github.com/makai891124-prog/das-mathpy-universal-toolkit",
+      "blob": "448d373d68e92153bd502231b5f8653c8ed453a5",
+      "used": "readme"
+    },
+    {
+      "url": "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/lean/M04_ConvexDualityPolytope.lean",
+      "blob": "61023c9f85b664189a2e52819faacad3210b14ed",
+      "used": "reference"
+    },
+    {
+      "url": "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/lean/M05_OperatorStabilityUlam.lean",
+      "blob": "4ef9f1d3c0b8455f72d9408371b990e143ba16d0",
+      "used": "reference"
+    },
+    {
+      "url": "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/lean/M07_LogicSearchMemoryBarriers.lean",
+      "blob": "dda9967003375e2244a1b329d561bb1b3f3af68f",
+      "used": "reference"
+    }
+  ]
+}

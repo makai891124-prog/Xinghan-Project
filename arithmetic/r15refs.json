@@ -1,0 +1,48 @@
+{
+  "files": [
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/Defs.lean",
+      "blob": "0ad125446fa8b339dd7bd6131929ea2d3c6716ae"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/PowerSavingDefs.lean",
+      "blob": "e42bed4d9a5d012d1c5a0c2828897db988576b7f"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/GeneralDefs.lean",
+      "blob": "27ef7fd16043959527cc3eed3cc34a69050bb55f"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/GeneralShell.lean",
+      "blob": "3c98e372150ab99af0bfd8fc4d4b726629aa4eb5"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/GeneralHighShell.lean",
+      "blob": "25b3320f8f01ab015c6279df1a31bd99e3a35a1c"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/GeneralRows.lean",
+      "blob": "c28c9e999095900aede6b69cbf379b66fff46c2e"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/GeneralCoefficient.lean",
+      "blob": "97cfc981af0569087adc82156b9559c2224da38c"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/GeneralWeighted.lean",
+      "blob": "a63297f24d0bf7b35c386f42611d1c6e6414ab9b"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/GeneralModel.lean",
+      "blob": "40bfbea30d14e00e3db08ecd5289bf7533310b55"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/GeneralAsymptotic.lean",
+      "blob": "cd7c0663e97a7b879ed239faafd3f3c02cb71a05"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/ModelCount.lean",
+      "blob": "c28cf878117dd697f111e1dabffd043991753596"
+    }
+  ]
+}

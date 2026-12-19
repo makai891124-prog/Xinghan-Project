@@ -1,0 +1,240 @@
+{
+  "date": "2026-12-19",
+  "repositories": [
+    "H2Q-MicroStream",
+    "H2Q-Transformer",
+    "H2Q-Evo",
+    "rlm",
+    "das-tensegrity-os",
+    "DAS-AGI",
+    "das-self-evolving-orchestrator",
+    "das-hypercomplex-matrix-agi",
+    "gr-qc",
+    "qwen4-hyperstream",
+    "quat-qec-sim",
+    "das-distinction-foundations",
+    "das-mathpy-universal-toolkit",
+    "das-quantum-advantage",
+    "goldbach-verified-lean4-proofs",
+    "manhua-agi-roadmap-and-audits",
+    "das-unified-ql-agi",
+    "Xinghan-Project",
+    "mathpy",
+    "das-mobius-forcing-confinement",
+    "finite-simple-group-obstruction-forcing",
+    "HyperSSM",
+    "das-vital-agi",
+    "das-autoevolve-agi",
+    "hyperssm-massive-qsim",
+    "QRLM-CUDA",
+    "quat-qft-sim"
+  ],
+  "prior": "r25refs.json",
+  "files": [
+    {
+      "name": "H2Q-MicroStream",
+      "url": "https://github.com/makai891124-prog/H2Q-MicroStream/blob/main/README.md",
+      "blob": "3f955fc9569fbd73e1f437ee49d8fddbd3c312aa"
+    },
+    {
+      "name": "H2Q-Transformer",
+      "url": "https://github.com/makai891124-prog/H2Q-Transformer/blob/main/README.md",
+      "blob": "e9c929b15e2686ee99f2dfce0d2bf349ef7a176d"
+    },
+    {
+      "name": "H2Q-Evo",
+      "url": "https://github.com/makai891124-prog/H2Q-Evo/blob/main/README.md",
+      "blob": "64735ddff67046b07391595b9498cbe75f348eb7"
+    },
+    {
+      "name": "rlm",
+      "url": "https://github.com/makai891124-prog/rlm/blob/main/README.md",
+      "blob": "96820a7ad6a4cd10d4af778381e4f066c9780e6d"
+    },
+    {
+      "name": "das-tensegrity-os",
+      "url": "https://github.com/makai891124-prog/das-tensegrity-os/blob/main/README.md",
+      "blob": "6c0050085598136616d9736eb7cc01123dc8b368"
+    },
+    {
+      "name": "DAS-AGI",
+      "url": "https://github.com/makai891124-prog/DAS-AGI/blob/main/README.md",
+      "blob": "3942afb82d8c7133365646e09ce75d05287f7cde"
+    },
+    {
+      "name": "das-self-evolving-orchestrator",
+      "url": "https://github.com/makai891124-prog/das-self-evolving-orchestrator/blob/main/README.md",
+      "blob": "146af3294feac2682f4852e237bbce1941ba6bab"
+    },
+    {
+      "name": "das-hypercomplex-matrix-agi",
+      "url": "https://github.com/makai891124-prog/das-hypercomplex-matrix-agi/blob/main/README.md",
+      "blob": "066c3a020f245887ce96a61860525f4af6f268a4"
+    },
+    {
+      "name": "gr-qc",
+      "url": "https://github.com/makai891124-prog/gr-qc/blob/main/README.md",
+      "blob": "934c13de36bcdaaf678ab37a271d0aca5ac79dd4"
+    },
+    {
+      "name": "qwen4-hyperstream",
+      "url": "https://github.com/makai891124-prog/qwen4-hyperstream/blob/main/README.md",
+      "blob": "f30fe33dfede445296fb4d210aed233397e93adc"
+    },
+    {
+      "name": "quat-qec-sim",
+      "url": "https://github.com/makai891124-prog/quat-qec-sim/blob/main/README.md",
+      "blob": "c6d3db0e28f4278479b0fb2fdb2191db92c5185f"
+    },
+    {
+      "name": "das-distinction-foundations",
+      "url": "https://github.com/makai891124-prog/das-distinction-foundations/blob/main/README.md",
+      "blob": "e09bc0191ad26d22848bad720548acf80b153728"
+    },
+    {
+      "name": "das-mathpy-universal-toolkit",
+      "url": "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/README.md",
+      "blob": "448d373d68e92153bd502231b5f8653c8ed453a5"
+    },
+    {
+      "name": "das-quantum-advantage",
+      "url": "https://github.com/makai891124-prog/das-quantum-advantage/blob/main/README.md",
+      "blob": "5a72748ebdcf54832c42c4e3985925c54ba0f3af"
+    },
+    {
+      "name": "goldbach-verified-lean4-proofs",
+      "url": "https://github.com/makai891124-prog/goldbach-verified-lean4-proofs/blob/main/README.md",
+      "blob": "5ceed2bbcd5b077597c7bc15dd25aee4511a30f4"
+    },
+    {
+      "name": "manhua-agi-roadmap-and-audits",
+      "url": "https://github.com/makai891124-prog/manhua-agi-roadmap-and-audits/blob/main/README.md",
+      "blob": "f8020432e94c8b9a395203e01520adcecc66b479"
+    },
+    {
+      "name": "das-unified-ql-agi",
+      "url": "https://github.com/makai891124-prog/das-unified-ql-agi/blob/main/README.md",
+      "blob": "74e3c06b2592e10cd3f875174a3164816deda790"
+    },
+    {
+      "name": "Xinghan-Project",
+      "url": "https://github.com/makai891124-prog/Xinghan-Project/blob/main/README.md",
+      "blob": "c5a635e352ea65d082a751a7583d426642bda071"
+    },
+    {
+      "name": "mathpy",
+      "url": "https://github.com/makai891124-prog/mathpy/blob/main/README.md",
+      "blob": "31e8183f53a829f316a5f6e2881c8c12b3e92c3b"
+    },
+    {
+      "name": "das-mobius-forcing-confinement",
+      "url": "https://github.com/makai891124-prog/das-mobius-forcing-confinement/blob/main/README.md",
+      "blob": "1800e880905a0222c1dd3461195d5ab64132f86d"
+    },
+    {
+      "name": "finite-simple-group-obstruction-forcing",
+      "url": "https://github.com/makai891124-prog/finite-simple-group-obstruction-forcing/blob/main/README.md",
+      "blob": "a3c3068cbab8c2de688ad999c02c68eb0f782416"
+    },
+    {
+      "name": "HyperSSM",
+      "url": "https://github.com/makai891124-prog/HyperSSM/blob/main/README.md",
+      "blob": "8b39145ff3f9747a2916ec6603f7faf43f7e1fc2"
+    },
+    {
+      "name": "das-vital-agi",
+      "url": "https://github.com/makai891124-prog/das-vital-agi/blob/main/README.md",
+      "blob": "de42f33db3ea2bf8c5ecac907fc18f74d18d725e"
+    },
+    {
+      "name": "das-autoevolve-agi",
+      "url": "https://github.com/makai891124-prog/das-autoevolve-agi/blob/main/README.md",
+      "blob": "a0bce414e79e82206475a4479012afa729e5e096"
+    },
+    {
+      "name": "hyperssm-massive-qsim",
+      "url": "https://github.com/makai891124-prog/hyperssm-massive-qsim/blob/main/README.md",
+      "blob": "28b8f350591e8e148d20ed4ed8d0633cabc590ba"
+    },
+    {
+      "name": "QRLM-CUDA",
+      "url": "https://github.com/makai891124-prog/QRLM-CUDA/blob/main/README.md",
+      "blob": "b13fa51c40a09daf38bb6f0fa1c64e688900c73a"
+    },
+    {
+      "name": "quat-qft-sim",
+      "url": "https://github.com/makai891124-prog/quat-qft-sim/blob/main/README.md",
+      "blob": "8d2199c33d82573949a1da27716822028813621d"
+    },
+    {
+      "name": "reports/01/Lean/Arithmetic.lean",
+      "url": "https://github.com/makai891124-prog/Xinghan-Project/blob/main/reports/01/Lean/Arithmetic.lean",
+      "blob": "de65d2a3653e063d5281af38c243e015d620cba2"
+    },
+    {
+      "name": "reports/09/Lean/TypicalGeometry.lean",
+      "url": "https://github.com/makai891124-prog/Xinghan-Project/blob/main/reports/09/Lean/TypicalGeometry.lean",
+      "blob": "4259538aab91115a263289dd634f90f71a0ec6a7"
+    },
+    {
+      "name": "lean/BinaryPrecision.lean",
+      "url": "https://github.com/makai891124-prog/das-distinction-foundations/blob/main/lean/BinaryPrecision.lean",
+      "blob": "4ba364c36d432203b519f9406f520b8f1aaca491"
+    },
+    {
+      "name": "lean/DistinctionCore.lean",
+      "url": "https://github.com/makai891124-prog/das-distinction-foundations/blob/main/lean/DistinctionCore.lean",
+      "blob": "7588e412e953f0bae293b54f264f53fcdcba8d31"
+    },
+    {
+      "name": "lean/RepresentationTheory.lean",
+      "url": "https://github.com/makai891124-prog/das-distinction-foundations/blob/main/lean/RepresentationTheory.lean",
+      "blob": "5151154e71bb1bb1b182c0023c45a9cefa267b61"
+    },
+    {
+      "name": "lean/LLMEmergenceMatrix.lean",
+      "url": "https://github.com/makai891124-prog/das-distinction-foundations/blob/main/lean/LLMEmergenceMatrix.lean",
+      "blob": "cf29481f59cf6c2c980d17c9f15e85030b5c2a5a"
+    },
+    {
+      "name": "lean/M03_FourierBooleanInfo.lean",
+      "url": "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/lean/M03_FourierBooleanInfo.lean",
+      "blob": "61479e1a0d599df0cdf6589d30a2faeb6e12acd6"
+    },
+    {
+      "name": "lean/M04_ConvexDualityPolytope.lean",
+      "url": "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/lean/M04_ConvexDualityPolytope.lean",
+      "blob": "61023c9f85b664189a2e52819faacad3210b14ed"
+    },
+    {
+      "name": "lean/M01_TensorBilinearRank.lean",
+      "url": "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/lean/M01_TensorBilinearRank.lean",
+      "blob": "c8907914af86aeb591011ef00d3af9da8b9848c5"
+    },
+    {
+      "name": "preprints/Arithmetic-tensor-geometry-December-11-2026/README.md",
+      "url": "https://github.com/makai891124-prog/mathpy/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md",
+      "blob": "eb8f8bab8b4d80b6169caa324271ba1ae3c5320d"
+    },
+    {
+      "name": "lean/Conjectures/Goldbach/Hpz79sBudget.lean",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz79sBudget.lean",
+      "blob": "2bbeb7d63f087997ec2ff3dc39799142eeb46b12"
+    },
+    {
+      "name": "atg",
+      "url": "https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex",
+      "blob": "0a77d073455e0aad605714aed0fc009598b633a6"
+    },
+    {
+      "name": "atgintro",
+      "url": "https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md",
+      "blob": "eb8f8bab8b4d80b6169caa324271ba1ae3c5320d"
+    },
+    {
+      "name": "ant",
+      "url": "https://github.com/anthropics/formal-math/blob/main/README.md",
+      "blob": "21c51be7e9ba369f673b7c296974a3b1c3870602"
+    }
+  ]
+}

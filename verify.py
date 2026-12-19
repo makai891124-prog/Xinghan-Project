@@ -34,6 +34,13 @@ def main():
     for row in catalog:
         verify(root/row["file"], row["sha256"])
     print("OK", len(sources), "primary documents,",len(catalog),"volumes,",sum(r['pages'] for r in catalog),"report pages.",flush=True)
+    arithmetic = root / "arithmetic"
+    if (arithmetic/"catalog.json").exists():
+        reports = json.loads((arithmetic/"catalog.json").read_text(encoding="utf-8"))
+        for report in reports:
+            verify(arithmetic/report["file"], report["sha256"])
+        subprocess.run([sys.executable,"-B","-X","utf8",str(arithmetic/"verify.py"),"--manifest"],check=True)
+        print("OK",len(reports),"arithmetic reports,",sum(r["pages"] for r in reports),"pages.",flush=True)
     if args.examples:
         tests = sorted((root/"reports").glob("*/source/*.py"))
         for script in tests:

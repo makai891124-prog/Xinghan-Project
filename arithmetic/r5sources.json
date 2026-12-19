@@ -1,0 +1,252 @@
+{
+  "scope": "2026-12-18 公开仓库 README 筛查、重点源码与论证方法复核。未逐库编译，未引入外部公理。SHA 是 Git blob 标识。",
+  "repositories": [
+    {
+      "repo": "makai891124-prog/H2Q-Evo",
+      "url": "https://github.com/makai891124-prog/H2Q-Evo",
+      "readme_blob": "64735ddff67046b07391595b9498cbe75f348eb7",
+      "note": "能力边界和回归说明，提供验证思路",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/H2Q-Transformer",
+      "url": "https://github.com/makai891124-prog/H2Q-Transformer",
+      "readme_blob": "e9c929b15e2686ee99f2dfce0d2bf349ef7a176d",
+      "note": "序列模型，未作素数分布输入",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/H2Q-MicroStream",
+      "url": "https://github.com/makai891124-prog/H2Q-MicroStream",
+      "readme_blob": "3f955fc9569fbd73e1f437ee49d8fddbd3c312aa",
+      "note": "可复用状态和逐步编码的对照",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/rlm",
+      "url": "https://github.com/makai891124-prog/rlm",
+      "readme_blob": "96820a7ad6a4cd10d4af778381e4f066c9780e6d",
+      "note": "递归任务组织，未用作数学前提",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/DAS-AGI",
+      "url": "https://github.com/makai891124-prog/DAS-AGI",
+      "readme_blob": "3942afb82d8c7133365646e09ce75d05287f7cde",
+      "note": "旋转类比修正，提醒分离代数假设与物理假设",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/das-tensegrity-os",
+      "url": "https://github.com/makai891124-prog/das-tensegrity-os",
+      "readme_blob": "6c0050085598136616d9736eb7cc01123dc8b368",
+      "note": "因果次序的建模对照",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/das-hypercomplex-matrix-agi",
+      "url": "https://github.com/makai891124-prog/das-hypercomplex-matrix-agi",
+      "readme_blob": "066c3a020f245887ce96a61860525f4af6f268a4",
+      "note": "矩阵表示与代数选取的对照",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/das-self-evolving-orchestrator",
+      "url": "https://github.com/makai891124-prog/das-self-evolving-orchestrator",
+      "readme_blob": "146af3294feac2682f4852e237bbce1941ba6bab",
+      "note": "检验流程参考",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/qwen4-hyperstream",
+      "url": "https://github.com/makai891124-prog/qwen4-hyperstream",
+      "readme_blob": "f30fe33dfede445296fb4d210aed233397e93adc",
+      "note": "并行工程，未在证明中使用",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/quat-qec-sim",
+      "url": "https://github.com/makai891124-prog/quat-qec-sim",
+      "readme_blob": "c6d3db0e28f4278479b0fb2fdb2191db92c5185f",
+      "note": "奇偶检查与误差检验类比",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/das-distinction-foundations",
+      "url": "https://github.com/makai891124-prog/das-distinction-foundations",
+      "readme_blob": "e09bc0191ad26d22848bad720548acf80b153728",
+      "note": "四体奇偶与低阶可见量的区别，推广到完整有限布尔格",
+      "focus": [
+        "https://github.com/makai891124-prog/das-distinction-foundations/blob/main/lean/QuantumHighDimManifoldAndQwen4Boost.lean#L81-L92",
+        "https://github.com/makai891124-prog/das-distinction-foundations/blob/main/lean/UnifiedPhysicsEmergence.lean#L551"
+      ]
+    },
+    {
+      "repo": "makai891124-prog/gr-qc",
+      "url": "https://github.com/makai891124-prog/gr-qc",
+      "readme_blob": "934c13de36bcdaaf678ab37a271d0aca5ac79dd4",
+      "note": "物理背景，不用于证明",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/manhua-agi-roadmap-and-audits",
+      "url": "https://github.com/makai891124-prog/manhua-agi-roadmap-and-audits",
+      "readme_blob": "f8020432e94c8b9a395203e01520adcecc66b479",
+      "note": "资源目录与审查记录",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/das-mathpy-universal-toolkit",
+      "url": "https://github.com/makai891124-prog/das-mathpy-universal-toolkit",
+      "readme_blob": "448d373d68e92153bd502231b5f8653c8ed453a5",
+      "note": "整数整除、阶乘工具对照；在本地 Mathlib 重证",
+      "focus": [
+        "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/lean/M14_NumberTheoryArithmetic.lean"
+      ]
+    },
+    {
+      "repo": "makai891124-prog/das-quantum-advantage",
+      "url": "https://github.com/makai891124-prog/das-quantum-advantage",
+      "readme_blob": "5a72748ebdcf54832c42c4e3985925c54ba0f3af",
+      "note": "可区分性任务背景",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/das-unified-ql-agi",
+      "url": "https://github.com/makai891124-prog/das-unified-ql-agi",
+      "readme_blob": "74e3c06b2592e10cd3f875174a3164816deda790",
+      "note": "传播与符号记账背景",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/HyperSSM",
+      "url": "https://github.com/makai891124-prog/HyperSSM",
+      "readme_blob": "8b39145ff3f9747a2916ec6603f7faf43f7e1fc2",
+      "note": "状态空间及记忆模型背景",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/das-mobius-forcing-confinement",
+      "url": "https://github.com/makai891124-prog/das-mobius-forcing-confinement",
+      "readme_blob": "1800e880905a0222c1dd3461195d5ab64132f86d",
+      "note": "射影变换与子集反演分开处理",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/finite-simple-group-obstruction-forcing",
+      "url": "https://github.com/makai891124-prog/finite-simple-group-obstruction-forcing",
+      "readme_blob": "a3c3068cbab8c2de688ad999c02c68eb0f782416",
+      "note": "离散 Möbius 反演的类比，子集偏序上的反演独立证明",
+      "focus": [
+        "https://github.com/makai891124-prog/finite-simple-group-obstruction-forcing/blob/main/lean/SpectralSieveAndSingleCrossing.lean"
+      ]
+    },
+    {
+      "repo": "makai891124-prog/mathpy",
+      "url": "https://github.com/makai891124-prog/mathpy",
+      "readme_blob": "31e8183f53a829f316a5f6e2881c8c12b3e92c3b",
+      "note": "文稿核对，未把拟黎曼猜想当作 localGRH",
+      "focus": [
+        "https://github.com/makai891124-prog/mathpy/blob/main/CONTENTS.md"
+      ]
+    },
+    {
+      "repo": "makai891124-prog/QRLM-CUDA",
+      "url": "https://github.com/makai891124-prog/QRLM-CUDA",
+      "readme_blob": "b13fa51c40a09daf38bb6f0fa1c64e688900c73a",
+      "note": "计算模型的秩与宽度背景",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/das-vital-agi",
+      "url": "https://github.com/makai891124-prog/das-vital-agi",
+      "readme_blob": "de42f33db3ea2bf8c5ecac907fc18f74d18d725e",
+      "note": "在线记忆背景",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/hyperssm-massive-qsim",
+      "url": "https://github.com/makai891124-prog/hyperssm-massive-qsim",
+      "readme_blob": "28b8f350591e8e148d20ed4ed8d0633cabc590ba",
+      "note": "量子态传播模拟参考",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/das-autoevolve-agi",
+      "url": "https://github.com/makai891124-prog/das-autoevolve-agi",
+      "readme_blob": "a0bce414e79e82206475a4479012afa729e5e096",
+      "note": "回归及因果约束参考",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/quat-qft-sim",
+      "url": "https://github.com/makai891124-prog/quat-qft-sim",
+      "readme_blob": "8d2199c33d82573949a1da27716822028813621d",
+      "note": "状态折叠与观测等价的类比",
+      "focus": []
+    },
+    {
+      "repo": "makai891124-prog/Xinghan-Project",
+      "url": "https://github.com/makai891124-prog/Xinghan-Project",
+      "readme_blob": "c5a635e352ea65d082a751a7583d426642bda071",
+      "note": "第九份中可复用策略库与费用的区分，延伸为可记录输出位数",
+      "focus": [
+        "https://github.com/makai891124-prog/Xinghan-Project/blob/main/reports/09/Lean/LibraryAny.lean"
+      ]
+    }
+  ],
+  "anthropic": [
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/README.md",
+      "blob": "21c51be7e9ba369f673b7c296974a3b1c3870602"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/README.md",
+      "blob": "302fa9094863279d0ec83fca012d2b7bf59d5ccd"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/Challenge.lean",
+      "blob": "6da17cdcf6ca29c831279867fc9908850df90f8b"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/Solution.lean",
+      "blob": "bd5dd641b10983884cafb0a4d7d964a10de32d11"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/Zeta23/ZeroSide/RankTraceMult.lean",
+      "blob": "56727106c5990a07e3f7e29eae3122be737a1cbc"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/Zeta23/ZeroSide/TightMult.lean",
+      "blob": "78d32636c75713a9abf67ded8af47bd416e4dc00"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/Zeta23/ZeroSide/Mult.lean",
+      "blob": "f53b61b1cf916bf7d51eed333567a22bb011e0d4"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/README.md",
+      "blob": "471d1819e34e3f618c354a8e97b75da693e6e86b"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/Challenge.lean",
+      "blob": "ba59b1407a4c4bebec4d4e04c0ea063959c1f068"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/vp-vnp/README.md",
+      "blob": "20bb96a82948c9e04ebba09a7b3ee46929cbda8b"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/3sum-apsp/README.md",
+      "blob": "577dd1bcddc310471920a4c51205a975628cb7be"
+    }
+  ],
+  "further_reading": [
+    "https://www.anthropic.com/research/riemann-zeta",
+    "https://arxiv.org/abs/2302.04037",
+    "https://arxiv.org/abs/2612.04463",
+    "https://www.goldbach.tech/join-zh.txt",
+    "https://www.goldbach.tech/verified-imports.json",
+    "https://github.com/Goldbach-Proofs/goldbach-proofs-cli"
+  ]
+}

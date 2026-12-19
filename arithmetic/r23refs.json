@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-19",
+  "repositories": [
+    "H2Q-MicroStream",
+    "H2Q-Transformer",
+    "H2Q-Evo",
+    "rlm",
+    "das-tensegrity-os",
+    "DAS-AGI",
+    "das-self-evolving-orchestrator",
+    "das-hypercomplex-matrix-agi",
+    "gr-qc",
+    "qwen4-hyperstream",
+    "quat-qec-sim",
+    "das-distinction-foundations",
+    "das-mathpy-universal-toolkit",
+    "das-quantum-advantage",
+    "goldbach-verified-lean4-proofs",
+    "manhua-agi-roadmap-and-audits",
+    "das-unified-ql-agi",
+    "Xinghan-Project",
+    "mathpy",
+    "das-mobius-forcing-confinement",
+    "finite-simple-group-obstruction-forcing",
+    "HyperSSM",
+    "das-vital-agi",
+    "das-autoevolve-agi",
+    "hyperssm-massive-qsim",
+    "QRLM-CUDA",
+    "quat-qft-sim"
+  ],
+  "prior": "r22refs.json",
+  "files": [
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz57mRows.lean",
+      "blob": "b8b0457410a0899783e6636d4aec341b8afd6b71",
+      "used": true
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz58aFit.lean",
+      "blob": "d7136ee72c12671d6aa6595dc599b939dd3e14eb",
+      "used": false
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz56mEscape.lean",
+      "blob": "2141fea1868b64e939544343625d968833b54f40",
+      "used": false
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz58mLens.lean",
+      "blob": "6a15be554b8585db25be11501f296e7f7a78d4d3",
+      "used": false
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz56mRepair.lean",
+      "blob": "8201cc408f0b6e10b73d0eed71d4173fbb93592b",
+      "used": false
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz57aPrune.lean",
+      "blob": "cd8d58a54e1291fb2320a9d8eaf43614247d33f3",
+      "used": false
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz58sSpread.lean",
+      "blob": "2d5430e33e1ec9f0b3c8b1802532032cf888856a",
+      "used": false
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz56mDefect.lean",
+      "blob": "45cac24a5cb7fb1e09230ed492b9face4df2740f",
+      "used": false
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math",
+      "blob": "21c51be7e9ba369f673b7c296974a3b1c3870602",
+      "object": "README.md"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/Minimal/Limit.lean",
+      "blob": "60103320b516e200275c209c1d4d3b7d6e6371df",
+      "used": "comparison"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/Zeta23/FromPNTPlus/Mertens.lean",
+      "blob": "fa1774ae9ecb334b91d963bbfdadd6ead018e022",
+      "used": "comparison"
+    }
+  ]
+}

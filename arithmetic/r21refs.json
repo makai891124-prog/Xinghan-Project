@@ -1,0 +1,103 @@
+{
+  "repositories": [
+    "H2Q-MicroStream",
+    "H2Q-Transformer",
+    "H2Q-Evo",
+    "rlm",
+    "das-tensegrity-os",
+    "DAS-AGI",
+    "das-self-evolving-orchestrator",
+    "das-hypercomplex-matrix-agi",
+    "gr-qc",
+    "qwen4-hyperstream",
+    "quat-qec-sim",
+    "das-distinction-foundations",
+    "das-mathpy-universal-toolkit",
+    "das-quantum-advantage",
+    "manhua-agi-roadmap-and-audits",
+    "das-unified-ql-agi",
+    "mathpy",
+    "das-mobius-forcing-confinement",
+    "finite-simple-group-obstruction-forcing",
+    "HyperSSM",
+    "das-vital-agi",
+    "das-autoevolve-agi",
+    "hyperssm-massive-qsim",
+    "QRLM-CUDA",
+    "quat-qft-sim",
+    "goldbach-verified-lean4-proofs",
+    "Xinghan-Project"
+  ],
+  "files": [
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/README.md",
+      "blob": "21c51be7e9ba369f673b7c296974a3b1c3870602"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/README.md",
+      "blob": "302fa9094863279d0ec83fca012d2b7bf59d5ccd"
+    },
+    {
+      "url": "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/lean/M03_FourierBooleanInfo.lean",
+      "blob": "61479e1a0d599df0cdf6589d30a2faeb6e12acd6"
+    },
+    {
+      "url": "https://github.com/makai891124-prog/Xinghan-Project/blob/main/README.md",
+      "blob": "c5a635e352ea65d082a751a7583d426642bda071"
+    },
+    {
+      "url": "https://github.com/makai891124-prog/goldbach-verified-lean4-proofs/blob/main/README.md",
+      "blob": "15ff8bdcaae36bb42740acc7f803df298aa8ac09"
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz53vBridge.lean",
+      "blob": "581bf2d75f5fa5d73372cc4cecd2f9452a4c0a0e"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/Zeta23/FromPNTPlus/Mertens.lean",
+      "blob": "fa1774ae9ecb334b91d963bbfdadd6ead018e022"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/Zeta23/ThmE/ChebCoprime.lean",
+      "blob": "242ddd0dc8878e093738083a2baf71fbd53260a1"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/Zeta23/Chebyshev.lean",
+      "blob": "5f527e07a44c44619e45eb142a7aa0d20a239b39"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/Zeta23/Hypotheses.lean",
+      "blob": "9f5b868e26ecc1e9d33afd56b11b123c931c3638"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/LICENSE",
+      "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/NOTICE",
+      "blob": "8de3803673ccab52dd029d6b9942f4f410c57fe4"
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz53mAdaptive.lean",
+      "blob": "661d8fc69db600d8ae858d3b05a86bfe547bfe33"
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz53mMixture.lean",
+      "blob": "a0e7d6732f419945c3f948c87ce8477b227c59c4"
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz53aForbidden.lean",
+      "blob": "ab257688b873687adca458c972a0fa176dedd733"
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz52aCompress.lean",
+      "blob": "44e7fbab060063181798a9c98ea98cb65840a0bf"
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz53vTransport.lean",
+      "blob": "0fa63e9438ec00ecca3bd387dfe3b233b484858b"
+    }
+  ],
+  "imported": "Conjectures.Goldbach.Hpz52aCompress",
+  "sha256": "4e2eeda1e2c5bcb2d57987103eb9e4f9ea64f29e45dd21f47fd30089f9220980"
+}

@@ -1,0 +1,5 @@
+Residual before digit tests: 436927/1817101755
+Residual after digit tests: 436927/2897047121336865
+Modular certificates: 19
+Finite checks: 1615 maximal index 16
+First residual in scan (a,r) and candidate (j,k): 4032163881 24192983286 (10, 59051)

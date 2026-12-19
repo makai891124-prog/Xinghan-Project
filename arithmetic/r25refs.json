@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-19",
+  "repositories": [
+    "H2Q-MicroStream",
+    "H2Q-Transformer",
+    "H2Q-Evo",
+    "rlm",
+    "das-tensegrity-os",
+    "DAS-AGI",
+    "das-self-evolving-orchestrator",
+    "das-hypercomplex-matrix-agi",
+    "gr-qc",
+    "qwen4-hyperstream",
+    "quat-qec-sim",
+    "das-distinction-foundations",
+    "das-mathpy-universal-toolkit",
+    "das-quantum-advantage",
+    "goldbach-verified-lean4-proofs",
+    "manhua-agi-roadmap-and-audits",
+    "das-unified-ql-agi",
+    "Xinghan-Project",
+    "mathpy",
+    "das-mobius-forcing-confinement",
+    "finite-simple-group-obstruction-forcing",
+    "HyperSSM",
+    "das-vital-agi",
+    "das-autoevolve-agi",
+    "hyperssm-massive-qsim",
+    "QRLM-CUDA",
+    "quat-qft-sim"
+  ],
+  "prior": "r24refs.json",
+  "files": [
+    {
+      "name": "mod25Hpz72mPacking",
+      "blob": "a7a2c930f05474b44488adf68f64dc486e819169",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz72mPacking.lean",
+      "method": "reference"
+    },
+    {
+      "name": "mod25Hpz69mParity",
+      "blob": "77aa0d475e243fbe05beb2218d7ab04a47dc4b14",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz69mParity.lean",
+      "method": "reference"
+    },
+    {
+      "name": "mod25Hpz71vStar",
+      "blob": "99afec9cbde0562340fdb9d4ebad129b6ba08bfc",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz71vStar.lean",
+      "method": "reference"
+    },
+    {
+      "name": "mod25Hpz74sEnergy",
+      "blob": "ed2d90697ae7e2159e1c4a27f41562ea6f9f39f8",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz74sEnergy.lean",
+      "method": "reference"
+    },
+    {
+      "name": "mod25Hpz68mConditional",
+      "blob": "0f0457ba9a565b6c891e6f90ce5e6f72669774af",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz68mConditional.lean",
+      "method": "direct import"
+    },
+    {
+      "name": "mod25Hpz71sRepair",
+      "blob": "82a01d74376725f9fe602e724c8a79fd26e09e7f",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz71sRepair.lean",
+      "method": "reference"
+    },
+    {
+      "name": "mod25Hpz70mChains",
+      "blob": "f4c4e203947ee70c49b75705f79ed016cbaefa58",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz70mChains.lean",
+      "method": "reference"
+    },
+    {
+      "name": "mod25Hpz73mRobust",
+      "blob": "cdb276e6ba38306b9c1cc062c66081d05351ba6d",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz73mRobust.lean",
+      "method": "reference"
+    },
+    {
+      "name": "mod25Hpz70vHalf",
+      "blob": "41cafdb9067ad0e3ada4dcca954ce7658c9575a2",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz70vHalf.lean",
+      "method": "reference"
+    },
+    {
+      "name": "mod25Hpz69mResidual",
+      "blob": "2dc015144e2a12f427a0f7bd80434b051640154e",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz69mResidual.lean",
+      "method": "reference"
+    },
+    {
+      "name": "mod25Hpz70sMixture",
+      "blob": "c15c9c05233b70d415e5579d1843842666a32783",
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz70sMixture.lean",
+      "method": "reference"
+    },
+    {
+      "name": "an25b",
+      "blob": "21c51be7e9ba369f673b7c296974a3b1c3870602",
+      "url": "https://github.com/anthropics/formal-math/blob/main/README.md",
+      "method": "reference"
+    },
+    {
+      "name": "an23isp-hilbert-spaces",
+      "blob": "60103320b516e200275c209c1d4d3b7d6e6371df",
+      "url": "https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/Minimal/Limit.lean",
+      "method": "reference"
+    },
+    {
+      "name": "an23zeta23",
+      "blob": "fa1774ae9ecb334b91d963bbfdadd6ead018e022",
+      "url": "https://github.com/anthropics/formal-math/blob/main/zeta23/Zeta23/FromPNTPlus/Mertens.lean",
+      "method": "reference"
+    },
+    {
+      "name": "M04_ConvexDualityPolytope24",
+      "blob": "61023c9f85b664189a2e52819faacad3210b14ed",
+      "url": "https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/main/lean/M04_ConvexDualityPolytope.lean",
+      "method": "reference"
+    }
+  ],
+  "unavailable": [
+    "Hpz74vHoles"
+  ]
+}

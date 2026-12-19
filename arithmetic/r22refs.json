@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-19",
+  "prior": "r21refs.json",
+  "files": [
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/README.md",
+      "blob": "21c51be7e9ba369f673b7c296974a3b1c3870602"
+    },
+    {
+      "url": "https://www.anthropic.com/research/progress-on-flashprove"
+    },
+    {
+      "url": "https://jtnb.centre-mersenne.org/item/10.5802/jtnb.1098.pdf#page=4"
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpi18vProjection.lean",
+      "blob": "827ba786cf1e1117d5bb8c65c9d99f1f7ffa542d",
+      "used": true
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpo18mProjectionRank.lean",
+      "blob": "025a370e19e10abf3bef43dc07cef02847328ed1",
+      "used": false
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz27sPeelRank.lean",
+      "blob": "a5807e37e9c568c942f23f80c34f45666baa8654",
+      "used": false
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz33vRank.lean",
+      "blob": "c70e413eba474d4e3d72e652a76d90ce4852275c",
+      "used": false
+    },
+    {
+      "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/Hpz34mProject.lean",
+      "blob": "cf9300a3d23a0d6b121e413d003b8ace06fcd406",
+      "used": false
+    },
+    {
+      "url": "https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/Minimal/Limit.lean",
+      "blob": "60103320b516e200275c209c1d4d3b7d6e6371df",
+      "used": false
+    }
+  ],
+  "account_recheck": {
+    "name": "makai891124-prog",
+    "count": 27,
+    "identical_to": "r21refs.json"
+  }
+}

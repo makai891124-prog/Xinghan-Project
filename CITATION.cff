@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "引用星汉计划时，请同时标注对应卷名、节号与版本。"
-title: "星汉计划：观测与构造"
+title: "星汉计划：观测与构造、算术与观测"
 type: software
 authors:
   - family-names: "马"
     given-names: "凯"
 repository-code: "https://github.com/makai891124-prog/Xinghan-Project"
-version: "1.0.0"
-date-released: "2026-12-18"
+version: "2.0.0"
+date-released: "2026-12-19"
 license:
   - MIT
   - CC-BY-4.0
@@ -17,3 +17,5 @@ keywords:
   - "lattice geometry"
   - "observational equivalence"
   - "memory and prediction"
+  - "combinatorial number theory"
+  - "sieve weights"

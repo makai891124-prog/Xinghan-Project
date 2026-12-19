@@ -1,0 +1,54 @@
+{
+ "counts": {
+  "centers": 19494,
+  "active": 9082235,
+  "equations": 352763,
+  "mod2_full": 19494,
+  "mod2_with_const_full": 19494,
+  "zeros": 0,
+  "exact_two": 0,
+  "rank_loss": 0,
+  "max_coeff_over_one": 121,
+  "without_pairs": 137
+ },
+ "minmax": {
+  "minimum_energy_min": [
+   23276,
+   "2709/1585"
+  ],
+  "minimum_energy_max": [
+   98700,
+   "6499119557871845409148090378606/63964315975633222589220569531"
+  ],
+  "relative_energy_min": [
+   23460,
+   "10284/697921"
+  ],
+  "relative_energy_max": [
+   36344,
+   "573279410/4588724377"
+  ],
+  "coefficient_min": [
+   30576,
+   "84100409/107934759"
+  ],
+  "coefficient_max": [
+   28976,
+   "365238185/245944753"
+  ],
+  "columns_min": [
+   23408,
+   "3"
+  ],
+  "columns_max": [
+   90604,
+   "28"
+  ]
+ },
+ "below_two": [
+  [
+   23276,
+   "2709/1585"
+  ]
+ ]
+}

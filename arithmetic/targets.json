@@ -1,0 +1,28 @@
+[
+  {
+    "id": "L-goldbach-li-liu-window-sieve-obstruction",
+    "module": "Conjectures.Goldbach.LiLiuWindowSieveObstruction",
+    "file": "lean/Conjectures/Goldbach/LiLiuWindowSieveObstruction.lean",
+    "statement": "by\n  classical\n  exact\n    let localGRH : ℕ → Prop := fun N =>\n      ∀ (d : ℕ) (_ : NeZero d), d ∣ N → ∀ χ : DirichletCharacter ℂ d, χ.IsPrimitive →\n        ∀ s : ℂ, 0 < s.re → s.re < 1 → χ.LFunction s = 0 → s.re = 1 / 2\n    let primes := fun (N j : ℕ) => (Finset.range N).filter (fun p =>\n      Nat.Prime p ∧ N ≤ j * p ∧ j * p ≤ (j - 1) * N)\n    let semis := fun (N j : ℕ) => (primes N j).filter (fun p =>\n      ∃ r s : ℕ, r.Prime ∧ s.Prime ∧ r ≤ s ∧ N < r ^ 3 ∧ r * s = N - p)\n    let upper := fun (N j : ℕ) (w : ℕ →₀ ℚ) =>\n      ∑ p ∈ primes N j, (∑ d ∈ (N - p).divisors, w d) ^ 2\n    ∀ j : ℕ, 3 ≤ j → ∀ K : ℕ, ∃ (N : ℕ) (_ : NeZero N),\n      K ≤ N ∧ j ^ 3 < N ∧ 4 ∣ N ∧ Real.exp 10 < (N : ℝ) ∧ localGRH N ∧\n      ∃ w : ℕ →₀ ℚ, w 1 = 1 ∧\n        (∀ d ∈ w.support, d ^ 2 ≤ N ∧ Squarefree d ∧ ∀ r ∈ d.primeFactors, r ^ 3 ≤ N) ∧\n        upper N j w < (↑(semis N j).card : ℚ) + 2",
+    "takes_cuts": false,
+    "imports": [],
+    "status": "open_reduction_only",
+    "catalogue": {
+      "proved": false
+    },
+    "source": "lean/Reduction.lean"
+  },
+  {
+    "id": "L-goldbach-agf-gring-parallelogram-even-uniqueness-bridge",
+    "module": "Conjectures.Goldbach.AgfGringParallelogramEvenUniquenessBridge",
+    "file": "lean/Conjectures/Goldbach/AgfGringParallelogramEvenUniquenessBridge.lean",
+    "statement": "by\n  classical\n  exact (∀ m : ℕ, 2 ≤ m → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ q ≤ p ∧ p + q = 2 * m) ↔\n    (∀ m : ℕ, 2 ≤ m →\n      ∀ (f : ℕ → ℤ),\n        (∀ r : ℕ, r.Prime → f r = (r : ℤ) ^ 2) →\n        (∀ k : ℕ, k < m → f (2 * k) = (2 * (k : ℤ)) ^ 2) →\n        (∀ p q : ℕ, p.Prime → q.Prime → q ≤ p → f (p + q) + f (p - q) = 2 * f p + 2 * f q) →\n        f (2 * m) = (2 * (m : ℤ)) ^ 2)",
+    "takes_cuts": false,
+    "imports": [],
+    "status": "open_reduction_only",
+    "catalogue": {
+      "proved": false
+    },
+    "source": "lean/HardBridge.lean"
+  }
+]

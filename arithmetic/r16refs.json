@@ -1,0 +1,71 @@
+{
+  "files": [
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6Defs.lean",
+      "blob": "ec0ba4674124b00f10847f7a4611af654d6c0496"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6GapGuard.lean",
+      "blob": "5c1e00a9e15238bc272a17b79762c370f5dead8b"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6GapModel.lean",
+      "blob": "353e03f0e41d155fdedaea5429e58f12fc2325ae"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6GapAssembly.lean",
+      "blob": "692c9f6d2fcc618b3e3af152d588098496aba83f"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6AnalyticEnergy.lean",
+      "blob": "3354bef8561bd76c1112f0adc8b11fe6f7ddae60"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6AnalyticEnergyBranch.lean",
+      "blob": "1b7f3a2c838c42f8b95f614c42bfcbd06a2ed6b2"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6AnalyticEnergyPieces.lean",
+      "blob": "c52c4dc51b61918417445d10a4df3720131f8ccf"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6AnalyticEnergyGrid.lean",
+      "blob": "0a0d94bae72fd1e7e28430251823d4c204eac435"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6AnalyticEnergyMass.lean",
+      "blob": "d36b75fa015d890ce718ad4c922b906052db66fa"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6AnalyticEnergyJoin.lean",
+      "blob": "6f398c2fcfe46e9215ebfe0f9ae05bf9011566b2"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6Compact225.lean",
+      "blob": "a0ca5a8e026d22281bea575296c18c5f80519d78"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6Pieces.lean",
+      "blob": "a961b59bc84e798bbf22a2e2069d73636d136cb9"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6Compare.lean",
+      "blob": "aab156c26b8f2b19522f5cbef7c2310275d10a42"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6MeanAbel.lean",
+      "blob": "15cac5ec729bffd3b647fa7ce7f77788e7a3eb0a"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6GapProduct.lean",
+      "blob": "d9b5708e1d44ebddad28fd08ea9204f68538aecf"
+    },
+    {
+      "url": "https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/main/lean/Goldbach/DoubleSieve6VarianceAssembly.lean",
+      "blob": "e8073c852aef14328af2396234722bdbaaaa207f"
+    },
+    {
+      "url": "https://hexagonmath.org/pdf/2611.01394v1#page=19"
+    }
+  ]
+}
