@@ -17,6 +17,8 @@ Xinghan Project · Observation and Construction
 
 五个位置上，每一对允许同色的点都能分别找到一份合适的着色。能否找到一份着色，同时兑现两次复用？这次尝试从边界观察出发，用 Lean 4 推出边数界和一般五色定理，证明一般四色与五邻点复用条件等价。**绕开构型分类的四色证明仍未完成。**
 
+[第二次推演 · 五步以后，色名也换回来了，还是原来那幅着色吗？](four-color/same-graph.md)　固定一张实际平面图。若五邻点连成圈且中心始终补不上，从任一删点着色出发，五次交换再统一还原色名，五个邻点逐点复原，圈外却必有点变色。沿指定两点之间的每一条旧 B、C 双色路都能检验这处差别。
+
 [数学推导](four-color/proof.md) · [从观测、同一性到闭环](four-color/observer.md) · [Lean 4 源码](four-color/Lean/Study.lean) · [定理索引](four-color/checks/proofs.tsv) · [公理依赖](four-color/checks/axioms.tsv)
 
 ## 新辑 · [算术与观测](arithmetic/README.md)

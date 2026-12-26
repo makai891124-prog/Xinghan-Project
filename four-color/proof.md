@@ -1,6 +1,6 @@
 # 从一条短弦到五个邻点
 
-[观测与四色](README.md) · [认知工具的迁移](observer.md) · [每条证明的位置](checks/proofs.tsv)
+[观测与四色](README.md) · [认知工具的迁移](observer.md) · [续篇 · 同一张图上的五次交换](same-graph.md) · [每条证明的位置](checks/proofs.tsv)
 
 **读者约定**　以下“平面图”取有限简单图的禁子式表述。令 $G$ 没有 $K_5$ 或 $K_{3,3}$ 子式。这和几何上的平面可嵌入性之间用到 [Wagner 定理](https://www.norbertwiener.umd.edu/Research/lectures/2016/BegueDefense.pdf#page=36)。本工程从禁子式条件起步。所有邻点均指不同的顶点，区域只接触一个点时不自动加边。
 

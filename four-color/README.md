@@ -8,6 +8,10 @@
 
 > **研究进度**　这次尝试没有得到绕开构型分类的一般四色证明。Lean 已验证一般五色定理、四色有时必要、若干情形的四色延拓，以及一般四色与一个五邻点命题的双向等价。后者仍需独立证明。这里的缺口属于本路线，经典四色定理已有证明。
 
+### [第二次推演　五步以后，色名也换回来了，还是原来那幅着色吗？](same-graph.md)
+
+在同一张图上，若五个邻点有实际圈边，删点图可四色而中心始终补不上，那么每份完整着色经过五步交换、统一还原色名后，五个邻点都回到原色，圈外却必有实点变色。每条旧 B、C 路上都能找到这样的点。这给出了一个更弱的补色判据。只要有一条这样的路，其上的圈外旧 C 点被这份边界完全固定，便能补色。我们还不能保证总能找到它。
+
 ### 先在同一幅图上试两步
 
 删掉中心，只看五边形与外面两条弧。沿圈读到红、蓝、绿、金、蓝。目标是给中心留出一种颜色。允许选两个色，沿这两色组成的连通分量，把这两个色整块互换。这是 Kempe 交换。
@@ -46,6 +50,10 @@
 | [four_of_low](Lean/Bridge.lean#L73) | 排除五点完全图子式且每个非空子式都有度数至多四的点，便可用四色。 |
 | [independent_iff](Lean/Quadrangle.lean#L186) | 两侧满足交替端点不交叉条件的四圈分割，分别匹配两条对角线即可拼色。 |
 | [Critical.hub_all](Lean/Chordless.lean#L144) | 在假想的临界平面图中，若五个邻点确实组成五圈，五个起点各有一份带干扰边的着色见证。 |
+| [fixed_boundary_permutation](Lean/Fiber.lean#L63) | 在五圈始终不能补色的假设下，五步后统一还原色名，在每个有名边界的实现集合上给出无不动点置换。 |
+| [aligned_every](Lean/Residue.lean#L159) | 同一份新着色使每条旧 B、C 路上至少一个圈外旧 C 点变色。 |
+| [overlap_role](Lean/OverlapRole.lean#L95) | 前两步与后两步的换色分量并集在圈外必有交点，交点的角色变化受两种情形限制。 |
+| [critical_counts](Lean/Consequence.lean#L70) | 对具备上述五圈的假想临界图，删点着色数至少为 240，且为 120 的倍数。 |
 | [four_iff_five](Lean/Closure.lean#L32) | 一般四色命题与[五邻点复用条件](Lean/Bridge.lean#L110)等价。 |
 | [obstruction_iff](Lean/Closure.lean#L66) | 具有指定边界性质的真实障碍图存在，当且仅当一般四色命题失败。 |
 | [profiles_iff_futures](Lean/Boundary.lean#L288) | 允许任意外接图时，两段结构的边界同色图样集合完全相同，等价于所有后续着色试验同答。 |
@@ -70,7 +78,7 @@ cd four-color/Lean
 python -B -X utf8 verify.py --replay
 ~~~
 
-[声明索引](checks/proofs.tsv)与[公理依赖表](checks/axioms.tsv)覆盖 271 条定理和辅助引理。复核脚本只读取源码、调用 Lean、核对输出。修改证明后可用 `--generate` 更新两张表和 [Audit.lean](Lean/Audit.lean)。重放使用 Lean 自带的 `leanchecker --fresh`，它会从空环境重放导入的声明，需要比增量编译更长的时间。
+[声明索引](checks/proofs.tsv)与[公理依赖表](checks/axioms.tsv)覆盖 516 条定理和辅助引理，其中第二次推演新增 245 条。复核脚本只读取源码、调用 Lean、核对输出。修改证明后可用 `--generate` 更新两张表和 [Audit.lean](Lean/Audit.lean)。重放使用 Lean 自带的 `leanchecker --fresh`，它会从空环境重放导入的声明，需要比增量编译更长的时间。
 
 本次把“不靠计算机辅助分类”理解为不生成或穷举平面图的构型库，不导入可约性证书，不把搜索器的回答作为证明。允许结构归纳、反证、等式改写、自然数线性算术，以及对布尔位和固定小例子的手工分情况。代码中有 `cases`、`simp`、`omega`，也用 `decide` 定义邻点筛选等布尔读数。没有使用 `sorry`、`admit`、自定义公理或 `native_decide`。审计只接受 Lean 标准的 `propext`、`Classical.choice` 和 `Quot.sound`。这些检查不负责判断形式定义与人的意图是否相符。
 
