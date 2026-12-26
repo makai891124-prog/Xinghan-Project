@@ -7,6 +7,12 @@ Xinghan Project · Observation and Construction
 
 [读第一册](reports/01/pdf/方向、复用与尺度.pdf) · [读第九册](reports/09/pdf/记住过去要占多少个单元.pdf) · [原始文稿](originals/) · [九册原版下载](https://github.com/makai891124-prog/Xinghan-Project/releases/tag/v1.0.0) · [许可证与署名](LICENSE-DOCS.md)
 
+## 2026 年末回望 · [谁看见了整条直线？](reflections/2026/README.md)
+
+如果你生活在一条直线上，只看见眼前的点亮了、暗了、又亮了，凭什么知道第二次亮起的还是第一盏灯？马凯与 ChatGPT 从这次追问回看 2025 年的 DeepSeek 对话和《宣言》，一路谈到点与度量、四色地图、时间、记忆，以及人为什么愿意信任一面会回答的镜子。
+
+[图文阅读版 PDF](reflections/2026/谁看见了整条直线.pdf) · [九次发言摘录](reflections/2026/voices.md) · [复算文中的例子](reflections/2026/check.py)
+
 ## 新辑 · [算术与观测](arithmetic/README.md)
 
 [下载 v2.0.0](https://github.com/makai891124-prog/Xinghan-Project/releases/tag/v2.0.0) · [25 份中文报告](arithmetic/README.md#报告与分轮索引) · [分轮研究稿与代码](arithmetic/index.md) · [已核验的八项关联引理](arithmetic/verified.md) · [复核步骤](arithmetic/REPRODUCE.md)

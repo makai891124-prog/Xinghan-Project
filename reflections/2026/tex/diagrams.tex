@@ -1,0 +1,125 @@
+% Original diagrams for the December dialogue. Each one fits the 16 cm text area.
+\newcommand{\blink}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\l in {0/A,1.7/B,3.4/A}{
+ \fill[jade!10] (\x,1.47) rectangle (\x+1.66,2.25);
+ \node at (\x+.83,1.86){$\l$};}
+\node[below,mute] at (2.54,1.32){画图的人已认出了两处 A};
+\draw[hair] (6,.72)--(6,2.64);
+\foreach \x/\l in {7.35/亮,9.85/暗,12.35/亮}{
+ \draw[jade,line width=1.1pt] (\x,1.86) circle (.23);
+ \node[below] at (\x,1.38){\l};}
+\fill[jade] (7.35,1.86) circle(.23);
+\fill[jade] (12.35,1.86) circle(.23);
+\node[mute,above] at (9.85,2.36){局部的一次次读数};
+\node[mute,above] at (2.54,2.36){一整行的空间标记};
+\end{tikzpicture}}
+\newcommand{\nest}{%
+\begin{tikzpicture}
+\foreach \ys/\l/\rr/\nn in {2/0/10/1,1/3/8/2,0/4.5/7/3}{
+ \node[mute,anchor=east] at (-.5,\ys){第 \nn{} 次};
+ \draw[hair] (0,\ys)--(10,\ys);
+ \draw[jade,line width=3pt] (\l,\ys)--(\rr,\ys);
+ \foreach \q in {\l,\rr}{\draw[ink] (\q,\ys-.13)--(\q,\ys+.13);}}
+\draw[rust,dashed] (6,-.3)--(6,2.34);
+\node[anchor=west,rust] at (6.17,2.51){要定位的同一个目标};
+\end{tikzpicture}}
+\newcommand{\rulers}{%
+\begin{tikzpicture}
+\foreach \y/\x/\l/\r/\n in {1.65/5.7/0.50/0.50/一,0/2.85/0.25/0.75/二}{
+\node[anchor=east,mute] at (-.5,\y){量法\n};
+\draw[jade,line width=2.5pt] (0,\y)--(\x,\y);
+\draw[rust,line width=2.5pt] (\x,\y)--(11.4,\y);
+\foreach \a/\b in {0/0,11.4/1}{\draw[ink] (\a,\y-.13)--(\a,\y+.13);\node[above] at (\a,\y+.06){$\b$};}
+\fill[ink] (\x,\y) circle(.085);
+\node[jade,above] at ({\x/2},\y+.01){$\l$};
+\node[rust,above] at ({(11.4+\x)/2},\y+.01){$\r$};}
+\draw[mute,dashed] (5.7,1.6)--(2.85,.06);
+\node[anchor=west] at (4.9,.88){同一标号 $1/2$};
+\end{tikzpicture}}
+\newcommand{\axiscount}{%
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+\textcolor{jade}{每次选择的内容}&规则&一维&二维&三维\\\midrule
+选一条轴，再选正反&$2d$&2&4&\textcolor{rust}{6}\\
+每条轴同时选正反&$2^d$&2&4&\textcolor{rust}{8}\\\bottomrule
+\end{tabular*}}
+\newcommand{\maps}{%
+\begin{tikzpicture}
+\foreach \s/\w/\n in {0/4.65/四,7.7/3.3/三}{
+ \begin{scope}[xshift=\s cm]
+ \draw[ink,fill=bluegray] (0,0) rectangle (6.6,3.8);
+ \draw[ink,fill=jade!20] (1,.65) rectangle (3.3,1.9);
+ \draw[ink,fill=rust!22] (3.3,.65) rectangle (5.6,1.9);
+ \ifdim\w pt>4pt
+ \draw[ink,fill=gold!35] (1,1.9) rectangle (\w,3.15);
+ \draw[redbrown,line width=2.8pt] (3.3,1.9)--(\w,1.9);
+ \else
+ \draw[ink,fill=rust!22] (1,1.9) rectangle (\w,3.15);
+ \fill[redbrown] (3.3,1.9) circle(.088);
+ \fi
+ \node at (.45,2.45){A};\node at (6.11,2.45){A};
+ \node at ({(1+\w)/2},2.5){B};
+ \node at (2.15,1.26){C};\node at (4.45,1.26){D};
+ \node[below,jade] at (3.3,-.08){至少\n 色};
+ \end{scope}}
+\end{tikzpicture}}
+\newcommand{\rings}{%
+\begin{tikzpicture}
+\foreach \s/\e/\n in {0/01/复原,7.5/10/反转两位}{
+ \begin{scope}[xshift=\s cm]
+ \foreach \i/\x/\y in {0/0/3.14,1/4.55/3.14,2/4.55/0,3/0/0}{
+ \coordinate (a\i) at (\x,\y);
+ \coordinate (b\i) at ({.48*\x+1.183},{.48*\y+.8164});}
+ \fill[bluegray] (a0) rectangle (a2);
+ \fill[white] (b0) rectangle (b2);
+ \foreach \i/\j in {0/1,1/2,2/3,3/0}{
+  \draw[ink,thick] (a\i)--(a\j) (b\i)--(b\j);
+  \draw[jade,thick] (a\i)--(b\i);
+  \draw[mute,dashed] (a\i)--(b\j);}
+ \foreach \i in {0,...,3}{\fill[ink] (a\i) circle(.058);\fill[ink] (b\i) circle(.058);}
+ \node[above] at (2.275,3.16){$10$};\node[right,rust] at (4.6,1.57){$\e$};
+ \node[below] at (2.275,-.02){$10$};\node[left] at (-.05,1.57){$01$};
+ \node[rust] at (2.275,1.57){\n};
+ \end{scope}}
+\end{tikzpicture}}
+\newcommand{\scales}{%
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lccr@{}}
+\toprule
+\textcolor{jade}{距离范围}&形状近似&场强近似&距离加倍后剩余\\\midrule
+$0.01\to0.02$ & 面 & 常数 & 99.36\%\\
+$5\to10$ & 线 & $1/z$ & 50.30\%\\
+$1000\to2000$ & 点 & $1/z^2$ & 25.09\%\\\bottomrule
+\end{tabular*}}
+\newcommand{\fieldpair}{%
+\begin{tikzpicture}
+\node[anchor=east,mute] at (1,2.32){长方形};
+\node[anchor=east,mute] at (1,.77){圆盘};
+\foreach \y/\w/\v in {2.32/5.817/58.17,.77/4.858/48.58}{
+ \fill[bluegray] (1.3,\y-.20) rectangle (11.3,\y+.20);
+ \fill[jade] (1.3,\y-.20) rectangle ({1.3+\w},\y+.20);
+ \node[anchor=west,ink] at ({1.47+\w},\y){\v\%};
+ \node[anchor=west,mute] at (11.55,\y){0.496848};}
+\node[anchor=west,jade] at (1.3,3.07){距离为 2 时，保留初值的比例};
+\node[anchor=west,mute] at (11.55,3.07){共同初值};
+\end{tikzpicture}}
+\newcommand{\memories}{%
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+旧窗口&此刻猜测&再接两拍&新窗口&新猜测\\\midrule
+$++-$&$+$&$-,+$&$--+$&\textcolor{jade}{$+$}\\
+$--+$&$+$&$-,+$&$+-+$&\textcolor{rust}{$-$}\\\bottomrule
+\end{tabular*}}
+\newcommand{\returns}{%
+\begin{tikzpicture}[>=stealth]
+\foreach \x/\l in {0/出发,5/一圈,10/两圈}{
+ \node[mute] at (\x,1.55){\l};
+ \draw[hair,densely dashed,thick] (\x,-.09)--(\x,1.16);
+ \draw[hair] (\x-.76,.55)--(\x+.76,.55);
+ \fill[ink] (\x,.55) circle (.068);}
+\draw[jade,->,line width=1.45pt] (0,.55)--(0,1.23);
+\draw[rust,->,line width=1.45pt] (5,.55)--(5,-.13);
+\draw[jade,->,line width=1.45pt] (10,.55)--(10,1.23);
+\foreach \x in {0,5}{\draw[->,mute] (\x+.94,.55)--(\x+4.05,.55);}
+\node[jade] at (0,-.48){原方向};\node[rust] at (5,-.48){同处，反向};\node[jade] at (10,-.48){同处，同向};
+\end{tikzpicture}}
