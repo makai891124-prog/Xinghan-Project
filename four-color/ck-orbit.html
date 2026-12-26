@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一张图上的阻挡路与出口 · 星汉计划</title>
+<style>
+:root {color-scheme: light dark; --background:Canvas; --foreground:CanvasText;
+  --viz-series-1:light-dark(#2067bf,#87bbff); --viz-series-2:light-dark(#ab5011,#ffae66);
+  --viz-series-3:light-dark(#00806c,#4ad5b8); --viz-series-4:light-dark(#9143ae,#dc9aff)}
+body {max-width:704px; padding:16px; margin:2rem auto; font:16px/1.6 system-ui,sans-serif; color:var(--foreground); background:var(--background)}
+h3 {margin:6px 0;font-size:1.4rem}
+.viz-row {display:flex; flex-wrap:wrap; gap:8px}
+.btn {background:var(--background); color:var(--foreground); border:1px solid color-mix(in srgb,var(--foreground) 30%,transparent); border-radius:8px; padding:8px 12px; min-height:44px; font:inherit}
+.btn[aria-pressed=true] {background:var(--foreground);color:var(--background)}
+.btn:disabled {opacity:.4}
+.text-small {font-size:14px}
+.text-muted {color:color-mix(in srgb,var(--foreground) 75%,var(--background))}
+.tabular-nums {font-variant-numeric:tabular-nums}
+.form-range {accent-color:var(--foreground)}
+</style>
+<body>
+<div class="text-muted text-small">星汉计划　/　观测与四色　/　第三次推演</div>
+<div id="ck-five-steps">
+  <style>
+    #ck-five-steps {display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+    #ck-five-steps .ck-main {display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center}
+    #ck-five-steps .ck-picture {flex: 1 1 280px; min-width:0;max-width:396px}
+    #ck-five-steps .ck-key {flex:1 1 187px;min-width:0;display:grid;gap:12px}
+    #ck-five-steps .ck-field {display:grid;gap:4px}
+    #ck-five-steps .ck-ring {display:flex;align-items:center;gap:6px}
+    #ck-five-steps .ck-color {display:inline-grid;place-items:center;min-width:27px;height:27px;border-radius:50%;font-weight:500}
+    #ck-five-steps .ck-line {display:flex;align-items:center;gap:8px}
+    #ck-five-steps .ck-route {overflow-wrap:anywhere;line-height:1.6;font-variant-numeric:tabular-nums}
+    #ck-five-steps svg {display:block;width:100%}
+    #ck-five-steps .ck-picture text {font-weight:500;font-family:inherit}
+    #ck-five-steps .ck-line label {min-width:74px}
+  </style>
+  <h3>同一张图上的阻挡路与出口</h3>
+  <div class="viz-row" role="group" aria-label="换色方式">
+    <button type="button" class="btn" data-mode="0" aria-pressed="true">五步截面</button>
+    <button type="button" class="btn" data-mode="1" aria-pressed="false">完整周期</button>
+    <button type="button" class="btn" data-mode="2" aria-pressed="false">内部换色</button>
+  </div>
+  <div class="ck-main">
+    <div class="ck-picture"><svg role="img" aria-label="三层五边形删点图"></svg></div>
+    <div class="ck-key" aria-live="polite">
+      <div class="ck-field"><div class="text-small text-muted">外圈 0 至 4 的实色</div><div class="ck-ring"></div></div>
+      <div class="ck-field"><div class="text-small text-muted" id="ck-name"></div><div id="ck-trail" class="ck-route"></div></div>
+      <div class="ck-field"><div class="text-small text-muted">待补点可用色</div><div id="ck-free"></div></div>
+      <div class="text-small text-muted" id="ck-tag"></div>
+    </div>
+  </div>
+  <div class="ck-line">
+    <label class="form-label tabular-nums" for="ck-n" id="ck-output"></label>
+    <input type="range" class="form-range" id="ck-n" min="0" max="4" step="1" value="0" style="width:0;min-width:0;flex:1">
+    <button class="btn" type="button" data-d="-1" aria-label="上一步">←</button>
+    <button class="btn" type="button" data-d="1" aria-label="下一步">→</button>
+  </div>
+  <div class="text-small text-muted">圆内数字为固定顶点编号，色环表示实色。最内点 15 保留，待补点在外圈另一侧。</div>
+</div>
+<script>
+(() => {
+const box=document.getElementById('ck-five-steps'), get=q=>box.querySelector(q);
+const svg=get('svg'), slide=get('#ck-n'), buttons=Array.from(box.querySelectorAll('[data-mode]'));
+const edges=[], adj=Array.from({length:16},()=>[]);
+function edge(i,j){edges.push([i,j]);adj[i].push(j);adj[j].push(i)}
+for(let j=0;j<15;j++){
+  const layer=5*Math.floor(j/5);
+  edge(j,layer+(j+1)%5);
+  if(j<10){edge(j,j+5);edge(j,layer+5+(j+4)%5)}
+  else edge(j,15)
+}
+function swap(c,i,b){
+  const a=c[i], seen=new Set([i]);
+  for(const v of seen)for(const u of adj[v])if(c[u]===a||c[u]===b)seen.add(u);
+  return c.map((x,j)=>seen.has(j)?a^b^x:x)
+}
+const cycle=[Array.from('0102323101023231',Number)];
+for(let i=0;i<20;i++){
+  const c=cycle[i], p=(3*i)%5;
+  cycle.push(swap(c,p,c[(p+3)%5]))
+}
+const branch=[cycle[0],cycle[1],swap(cycle[1],6,2)];
+branch.push(swap(branch[2],2,3));
+const trails=[[1,5,9,13,15,11,7,3],[4,9,14,15,12,7,6,1],[2,6,11,12,8,4],[0,5,10,11,7,2]];
+const short=[[0,5,10,11],[6,10,14,13,12],[2],[]];
+const tones=[1,2,3,4].map(k=>'var(--viz-series-'+k+')');
+let mode=0, index=0;
+const limits=[4,20,3];
+function render(){
+  const n=mode===0?index*5:index, side=mode===2;
+  const c=side?branch[n]:cycle[n];
+  const path=side?short[n]:trails[n%4].map(v=>v===15?15:5*Math.floor(v/5)+(v+2*Math.floor(n/4))%5);
+  const name=side?['第 1 次交换 · 0 与 2','第 2 次交换 · 2 与 3','第 3 次交换 · 0 与 3','补回中心'][n]:'粗线 · 双色阻挡路';
+  get('#ck-name').textContent=name;
+  get('#ck-trail').textContent=path.length?path.join(' → '):'两对同色位置为 0 与 3、2 与 4';
+  const free=[0,1,2,3].filter(a=>!c.slice(0,5).includes(a));
+  get('#ck-free').textContent=free.length?free.join('、'):'无';
+  get('#ck-tag').textContent=side?['首步沿用原轨道','下一步只改动圈内五点','外圈仍为 21023','外圈只用三色'][n]:n===20?'整张着色回到起点':n%5===0?'顶点 11 是四次截面的共同必经点':'五个实点固定，起读点已移动';
+  get('.ck-ring').innerHTML=c.slice(0,5).map(v=>'<span class="ck-color" style="background:color-mix(in srgb,'+tones[v]+' 18%,var(--background));box-shadow:inset 0 0 0 3px '+tones[v]+'">'+v+'</span>').join('');
+  get('#ck-output').textContent='第 '+n+' 步';
+  slide.max=limits[mode];slide.value=index;slide.setAttribute('aria-valuetext','第 '+n+' 步');
+  buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(mode===k)));
+  get('[data-d="-1"]').disabled=index===0;get('[data-d="1"]').disabled=index===limits[mode];
+  const w=Math.max(244,Math.floor(get('.ck-picture').clientWidth)),r=w*.438,h=Math.ceil(r*1.82+50);
+  const xy=c.map((v,j)=>{
+    const layer=Math.floor(j/5),a=(2*(j%5)+layer)*Math.PI/5-Math.PI/2,R=r*[1,.64,.32,0][layer];
+    return [w/2+R*Math.cos(a),r+24+R*Math.sin(a)]
+  });
+  const rad=Math.min(16,Math.max(11.3,r*.099));
+  const line=(i,j,style)=>'<line x1="'+xy[i][0]+'" y1="'+xy[i][1]+'" x2="'+xy[j][0]+'" y2="'+xy[j][1]+'" '+style+'/>';
+  let scene=edges.map(([i,j])=>line(i,j,'stroke="var(--foreground)" stroke-opacity=".24" stroke-width="1.35"')).join('');
+  for(let i=1;i<path.length;i++)scene+=line(path[i-1],path[i],'stroke="var(--foreground)" stroke-width="4.2"');
+  xy.forEach(([x,y],i)=>{
+    const ink=tones[c[i]],marked=path.includes(i);
+    scene+='<g transform="translate('+x+' '+y+')">';
+    if(marked)scene+='<circle r="'+(rad+3.6)+'" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.5"/>';
+    scene+='<circle r="'+rad+'" fill="color-mix(in srgb,'+ink+' 16%,var(--background))" stroke="'+ink+'" stroke-width="3.4"/><text text-anchor="middle" dy=".34em" font-size="'+Math.min(rad,14)+'" fill="var(--foreground)">'+i+'</text></g>'
+  });
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  svg.setAttribute('aria-label','第 '+n+' 步，顶点 0 至 15 的实色为 '+c.join('、')+'。'+name+' '+path.join('、'));
+  svg.innerHTML=scene;
+}
+function commit(){render()}
+buttons.forEach((b,m)=>b.addEventListener('click',()=>{if(m!==mode){mode=m;index=0;commit()}}));
+for(const b of box.querySelectorAll('[data-d]'))b.addEventListener('click',()=>{index=Math.min(limits[mode],Math.max(0,index+Number(b.dataset.d)));commit()});
+slide.addEventListener('input',()=>{index=slide.valueAsNumber;commit()});
+render();
+new ResizeObserver(render).observe(get('.ck-picture'));
+})();
+</script>
+</body>
+</html>

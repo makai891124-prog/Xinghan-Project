@@ -8,6 +8,10 @@
 
 > **研究进度**　这次尝试没有得到绕开构型分类的一般四色证明。Lean 已验证一般五色定理、四色有时必要、若干情形的四色延拓，以及一般四色与一个五邻点命题的双向等价。后者仍需独立证明。这里的缺口属于本路线，经典四色定理已有证明。
 
+### [第三次推演　阻挡路真的能永远改道吗？](whole-cycle.md)
+
+可以。CK 图的指定轨道有 20 步，全部六对颜色在每一帧都有阻挡路。任意起点每隔五步取出的四个截面，两两没有一条可以沿用的完整 B、C 路。改变所选的分量，从此轨道任一帧至多三步即可补色。[交互图](ck-orbit.html)可下载后在浏览器中打开。另有对一般五圈的容斥判据、闭轨势函数限制和两处缩并的回填定理。
+
 ### [第二次推演　五步以后，色名也换回来了，还是原来那幅着色吗？](same-graph.md)
 
 在同一张图上，若五个邻点有实际圈边，删点图可四色而中心始终补不上，那么每份完整着色经过五步交换、统一还原色名后，五个邻点都回到原色，圈外却必有实点变色。每条旧 B、C 路上都能找到这样的点。这给出了一个更弱的补色判据。只要有一条这样的路，其上的圈外旧 C 点被这份边界完全固定，便能补色。我们还不能保证总能找到它。
@@ -54,6 +58,11 @@
 | [aligned_every](Lean/Residue.lean#L159) | 同一份新着色使每条旧 B、C 路上至少一个圈外旧 C 点变色。 |
 | [overlap_role](Lean/OverlapRole.lean#L95) | 前两步与后两步的换色分量并集在圈外必有交点，交点的角色变化受两种情形限制。 |
 | [critical_counts](Lean/Consequence.lean#L70) | 对具备上述五圈的假想临界图，删点着色数至少为 240，且为 120 的倍数。 |
+| [loop_with_exits](Lean/ExitCK.lean#L100) | 给定的 CK 轨道可无限改道，每一帧均有至多三步的出口。 |
+| [no_rim_update](Lean/EscapeCK.lean#L159) | 对这张固定图上的指定命令，当前五点实色无法唯一决定后继五点实色。 |
+| [diagonal_iff](Lean/DiagonalSum.lean#L173) | 在五圈完整着色清单上，五条对角线的合并次数之和超过清单长度，恰好等价于可以补色。 |
+| [switch_sieve_product](Lean/SwitchSieve.lean#L411) | 内部换色的选择若没有全被阻挡路覆盖，则可补色。每个交事件的计数可写成局部乘积。 |
+| [two_site_step](Lean/Surgery.lean#L263) | 指定的两处缩并满足邻接和度数条件时，能从较小子式恢复一份双重复用着色。 |
 | [four_iff_five](Lean/Closure.lean#L32) | 一般四色命题与[五邻点复用条件](Lean/Bridge.lean#L110)等价。 |
 | [obstruction_iff](Lean/Closure.lean#L66) | 具有指定边界性质的真实障碍图存在，当且仅当一般四色命题失败。 |
 | [profiles_iff_futures](Lean/Boundary.lean#L288) | 允许任意外接图时，两段结构的边界同色图样集合完全相同，等价于所有后续着色试验同答。 |
@@ -78,7 +87,7 @@ cd four-color/Lean
 python -B -X utf8 verify.py --replay
 ~~~
 
-[声明索引](checks/proofs.tsv)与[公理依赖表](checks/axioms.tsv)覆盖 516 条定理和辅助引理，其中第二次推演新增 245 条。复核脚本只读取源码、调用 Lean、核对输出。修改证明后可用 `--generate` 更新两张表和 [Audit.lean](Lean/Audit.lean)。重放使用 Lean 自带的 `leanchecker --fresh`，它会从空环境重放导入的声明，需要比增量编译更长的时间。
+[声明索引](checks/proofs.tsv)与[公理依赖表](checks/axioms.tsv)覆盖 742 条定理和辅助引理。第一轮 271 条，第二次推演新增 245 条，第三次推演新增 226 条。复核脚本只读取源码、调用 Lean、核对输出。修改证明后可用 `--generate` 更新两张表和 [Audit.lean](Lean/Audit.lean)。重放使用 Lean 自带的 `leanchecker --fresh`，它会从空环境重放导入的声明，需要比增量编译更长的时间。
 
 本次把“不靠计算机辅助分类”理解为不生成或穷举平面图的构型库，不导入可约性证书，不把搜索器的回答作为证明。允许结构归纳、反证、等式改写、自然数线性算术，以及对布尔位和固定小例子的手工分情况。代码中有 `cases`、`simp`、`omega`，也用 `decide` 定义邻点筛选等布尔读数。没有使用 `sorry`、`admit`、自定义公理或 `native_decide`。审计只接受 Lean 标准的 `propext`、`Classical.choice` 和 `Quot.sound`。这些检查不负责判断形式定义与人的意图是否相符。
 
