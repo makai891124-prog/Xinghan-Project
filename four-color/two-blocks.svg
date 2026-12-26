@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="969" viewBox="0 0 1500 969"
+     role="img" aria-labelledby="title description" xml:lang="zh-CN">
+  <title id="title">相同五圈的两份着色中，阻挡路改道，干扰边保留</title>
+  <desc id="description">两图均有十一点和二十五条边，省略待补轮心。从 p 到 t 顺时针读五圈，均为 A B A C D。左图 x 是 C，z 是 D，右图两点换色。蓝绿色实线从 q 经 C 色点、b、y、e 到 s。橙色虚线从 q 经 D 色点、b、d、e 到 t。紫线所标的干扰边 y 到 d 不变。各圆上行小写为顶点名，下行大写为色名。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif; fill: #173448; }
+    .title { font-size: 34px; font-weight: 700; }
+    .rule { stroke: #d4dfe4; stroke-width: 2; }
+    .key { font-size: 20px; fill: #365169; }
+    .panel { text-anchor: middle; }
+    .heading { font-size: 26px; font-weight: 700; }
+    .num { font-family: "Cambria Math", "DejaVu Serif", serif; font-style: italic; }
+    .edge, .bc, .bd, .contact { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .edge { stroke: #80939e; stroke-width: 3.3; }
+    .bc { stroke: #008174; stroke-width: 8; }
+    .bd { stroke: #c56613; stroke-width: 8; stroke-dasharray: 14 12; }
+    .contact { stroke: #8b367d; stroke-width: 9; }
+    .mark { fill: #fff; stroke: #173448; stroke-width: 3.4; }
+    .A { fill: #b63640; }
+    .B { fill: #215f9e; }
+    .C { fill: #08725b; }
+    .D { fill: #f1be46; stroke: #bd8621; stroke-width: 1.6; }
+    .node text { font-family: "Cambria", "DejaVu Serif", serif; font-size: 27px; font-style: italic; font-weight: 700; fill: #fff; }
+    .node .ink { font-family: "Segoe UI", "DejaVu Sans", sans-serif; font-size: 17px; font-style: normal; font-weight: 600; }
+    .gold text { fill: #192e3b; }
+    .route { font-family: "Segoe UI", "DejaVu Sans", sans-serif; font-size: 23px; font-weight: 600; text-anchor: start; }
+    .focus { fill: #8b367d; font-weight: 700; font-size: 23px; }
+    .note { font-size: 22px; fill: #365169; }
+  </style>
+
+  <rect width="1500" height="969" fill="#fff"/>
+  <text class="title" x="42" y="57">阻挡路改道，干扰边仍在</text>
+  <path class="bc" d="M638 45 H696"/>
+  <text class="key" x="713" y="52">BC 路</text>
+  <path class="bd" d="M837 45 H903"/>
+  <text class="key" x="918" y="52">BD 路</text>
+  <path class="contact" d="M1043 45 H1101"/>
+  <text class="key" x="1118" y="52">干扰边</text>
+  <circle class="mark" cx="1272" cy="45" r="15"/>
+  <circle cx="1272" cy="45" r="9" fill="#597282"/>
+  <text class="key" x="1303" y="52">交换的顶点</text>
+  <path class="rule" d="M40 88 H1460 M750 114 V844 M40 872 H1460"/>
+
+  <!-- Shared vertex positions. Vertex names are lowercase, color labels uppercase. -->
+  <g id="first" class="panel" transform="translate(50 196)">
+    <text class="heading" x="325" y="-55"><tspan class="num">d₀</tspan>　x 取 C，z 取 D</text>
+    <path class="edge" d="M36 195 L325 24 L614 195 L550 535 L100 535 Z
+      M36 195 L325 244 L614 195 M36 195 L174 328 L100 535
+      M36 195 L216 160 L434 160 L614 195 M416 328 L614 195 L398 444"/>
+    <path class="bc" d="M325 24 L434 160 L325 244 L174 328 L398 444 L550 535"/>
+    <path class="bd" d="M325 24 L216 160 L325 244 L416 328 L398 444 L100 535"/>
+    <path class="contact" d="M174 328 L416 328"/>
+    <circle class="mark" cx="216" cy="160" r="39"/>
+    <circle class="mark" cx="434" cy="160" r="39"/>
+    <g class="node" transform="translate(36 195)">
+      <circle class="A" r="32"/><text y="-2">p</text><text class="ink" y="21">A</text>
+    </g>
+    <g class="node" transform="translate(325 24)">
+      <circle class="B" r="32"/><text y="-2">q</text><text class="ink" y="21">B</text>
+    </g>
+    <g class="node" transform="translate(614 195)">
+      <circle class="A" r="32"/><text y="-2">r</text><text class="ink" y="21">A</text>
+    </g>
+    <g class="node" transform="translate(550 535)">
+      <circle class="C" r="32"/><text y="-2">s</text><text class="ink" y="21">C</text>
+    </g>
+    <g class="node gold" transform="translate(100 535)">
+      <circle class="D" r="32"/><text y="-2">t</text><text class="ink" y="21">D</text>
+    </g>
+    <g class="node" transform="translate(325 244)">
+      <circle class="B" r="32"/><text y="-2">b</text><text class="ink" y="21">B</text>
+    </g>
+    <g class="node" transform="translate(434 160)">
+      <circle class="C" r="32"/><text y="-2">x</text><text class="ink" y="21">C</text>
+    </g>
+    <g class="node" transform="translate(398 444)">
+      <circle class="B" r="32"/><text y="-2">e</text><text class="ink" y="21">B</text>
+    </g>
+    <g class="node" transform="translate(174 328)">
+      <circle class="C" r="32"/><text y="-2">y</text><text class="ink" y="21">C</text>
+    </g>
+    <g class="node gold" transform="translate(216 160)">
+      <circle class="D" r="32"/><text y="-2">z</text><text class="ink" y="21">D</text>
+    </g>
+    <g class="node gold" transform="translate(416 328)">
+      <circle class="D" r="32"/><text y="-2">d</text><text class="ink" y="21">D</text>
+    </g>
+    <path class="bc" d="M105 600 H165"/><text class="route" x="190" y="608">q → x → b → y → e → s</text>
+    <path class="bd" d="M105 640 H165"/><text class="route" x="190" y="648">q → z → b → d → e → t</text>
+  </g>
+
+  <g id="second" class="panel" transform="translate(800 196)">
+    <text class="heading" x="325" y="-55"><tspan class="num">d₁</tspan>　x 取 D，z 取 C</text>
+    <path class="edge" d="M36 195 L325 24 L614 195 L550 535 L100 535 Z
+      M36 195 L325 244 L614 195 M36 195 L174 328 L100 535
+      M36 195 L216 160 L434 160 L614 195 M416 328 L614 195 L398 444"/>
+    <path class="bc" d="M325 24 L216 160 L325 244 L174 328 L398 444 L550 535"/>
+    <path class="bd" d="M325 24 L434 160 L325 244 L416 328 L398 444 L100 535"/>
+    <path class="contact" d="M174 328 L416 328"/>
+    <circle class="mark" cx="216" cy="160" r="39"/>
+    <circle class="mark" cx="434" cy="160" r="39"/>
+    <g class="node" transform="translate(36 195)">
+      <circle class="A" r="32"/><text y="-2">p</text><text class="ink" y="21">A</text>
+    </g>
+    <g class="node" transform="translate(325 24)">
+      <circle class="B" r="32"/><text y="-2">q</text><text class="ink" y="21">B</text>
+    </g>
+    <g class="node" transform="translate(614 195)">
+      <circle class="A" r="32"/><text y="-2">r</text><text class="ink" y="21">A</text>
+    </g>
+    <g class="node" transform="translate(550 535)">
+      <circle class="C" r="32"/><text y="-2">s</text><text class="ink" y="21">C</text>
+    </g>
+    <g class="node gold" transform="translate(100 535)">
+      <circle class="D" r="32"/><text y="-2">t</text><text class="ink" y="21">D</text>
+    </g>
+    <g class="node" transform="translate(325 244)">
+      <circle class="B" r="32"/><text y="-2">b</text><text class="ink" y="21">B</text>
+    </g>
+    <g class="node gold" transform="translate(434 160)">
+      <circle class="D" r="32"/><text y="-2">x</text><text class="ink" y="21">D</text>
+    </g>
+    <g class="node" transform="translate(398 444)">
+      <circle class="B" r="32"/><text y="-2">e</text><text class="ink" y="21">B</text>
+    </g>
+    <g class="node" transform="translate(174 328)">
+      <circle class="C" r="32"/><text y="-2">y</text><text class="ink" y="21">C</text>
+    </g>
+    <g class="node" transform="translate(216 160)">
+      <circle class="C" r="32"/><text y="-2">z</text><text class="ink" y="21">C</text>
+    </g>
+    <g class="node gold" transform="translate(416 328)">
+      <circle class="D" r="32"/><text y="-2">d</text><text class="ink" y="21">D</text>
+    </g>
+    <path class="bc" d="M105 600 H165"/><text class="route" x="190" y="608">q → z → b → y → e → s</text>
+    <path class="bd" d="M105 640 H165"/><text class="route" x="190" y="648">q → x → b → d → e → t</text>
+  </g>
+  <text text-anchor="middle" x="750" y="927"><tspan class="focus">干扰边 y–d</tspan><tspan class="note">　两图中，p 都能沿 AC 路到达 y，r 都能沿 AD 路到达 d。</tspan></text>
+</svg>

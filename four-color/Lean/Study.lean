@@ -16,6 +16,9 @@ import FiberSpectrum
 import ThreeCount
 import LaneWeight
 import SeamCount
+import NoSpectrum
+import TwinOrbit
+import TenExit
 
 /-!
 星汉计划 · 观测与四色
@@ -29,4 +32,6 @@ import SeamCount
 第四次推演见 Xinghan.LockedFiber.coverage_counts。单步阻挡可以盖住每份同边界实现。
 精确分层、真实可达性、联合检验与半数界分别见 Xinghan.BitFiber.decompose、
 actual_iff_readings、gap_surgery、pivotal_move 与 Xinghan.Fixed.lane_weight。
+第五次推演见 Xinghan.Twin.minimal_signal、q_core 与 joint_obstruction。
+旧检验的两块等重反例见 NoSpectrum。十步三角面障碍见 Xinghan.Ten.no_ten_bc 与 integer_lift。
 -/

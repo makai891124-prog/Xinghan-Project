@@ -8,6 +8,12 @@
 
 > **研究进度**　这次尝试没有得到绕开构型分类的一般四色证明。Lean 已验证一般五色定理、四色有时必要、若干情形的四色延拓，以及一般四色与一个五邻点命题的双向等价。后者仍需独立证明。这里的缺口属于本路线，经典四色定理已有证明。
 
+### [第五次推演　两块一样大，哪一种观察还能看出出口？](two-blocks.md)
+
+[十一点图上的两份实现](two-blocks.svg)迫使两路改道，却仍让原来三个投影下的出口系数全部为零。把五步受阻的条件拉回同一份起点，若 BC 仅有两块，其他投影只要还有一个自由分量，该起点就能走出去。靠近指定边界点的自由位还给出一族精确的带符号系数。
+
+[十步回返的三角面障碍](ten-lift.md)　把十次读数压成每个顶点读到 D 的时刻集。若两轮受阻且 B、C 分别复原，三角面的整数环和全是零，外圈却得到 10。证明需要一张额外的三角面抵消证书。同块内 BC 分量仍可翻转，是尚未排除的情况。
+
 ### [第四次推演　所有阻挡路能一起堵住每一种选择吗？](fixed-fiber.md)
 
 一个无弦五圈的两份内部实现都能挡住任一色对的直接腾色。再加入旧分量之间的干扰条件，恰好一份通过检验。若每一步重算分量，两份都能补色。一般情形下，三种二值投影精确刻画保边界换色的可达性。任意两份都共享阻挡路的一组实现，若占整份边界表一半以上，就能在本文的平面五轮假设下推出双重复用。
@@ -68,6 +74,10 @@
 | [decompose](Lean/FiberSize.lean#L120) 与 [minimum_steps](Lean/BitMove.lean#L259) | 按第一位精确分组，同组的受限换色距离等于差异自由分量数。 |
 | [actual_iff_readings](Lean/ThreeReadings.lean#L245) 与 [three_weights](Lean/ThreeCount.lean#L101) | 全部保边界 Kempe 操作可由三种共享投影关系接成，三组大小有精确容斥恒等式。 |
 | [gap_surgery](Lean/FiberGlue.lean#L40) 与 [obstruction](Lean/FiberGlue.lean#L96) | 对联合阻挡做逐位消元。若整图不能补色，每个可行组都留下事件数多于受限位数的不可删减覆盖。 |
+| [response_zero_for](Lean/NoSpectrum.lean#L120) 与 [fourth_exit](Lean/JamWitness.lean#L465) | 旧联合检验在三种投影下都看不到出口，改用另一串实际分量交换就能补色。 |
+| [minimal_signal](Lean/TwinSignal.lean#L75) 与 [q_core](Lean/StarSignal.lean#L156) | 两块时由跨块交换推出五步出口，并从受阻者在邻域的共同取值计算给定方向的系数。 |
+| [integer_lift](Lean/TenLift.lean#L55) 与 [no_ten_bc](Lean/TenChain.lean#L321) | 十步时刻集上的整数边权，三角面与五圈的环和矛盾。 |
+| [ten_signal](Lean/TenExit.lean#L109) 与 [joint_obstruction](Lean/TenExit.lean#L148) | 两轮后若仍无出口，给出自由 BC 分量必翻转等一组同时成立的条件。 |
 | [lane_hall](Lean/LaneHall.lean#L84) 与 [lane_weight](Lean/LaneWeight.lean#L103) | 由同边界内的五步配对，限制共路子表以及 BC 投影组的大小。 |
 | [pivotal_move](Lean/FiberSpectrum.lean#L57) 与 [recover_unique](Lean/SignedUnion.lean#L118) | 非零频率上的容斥和若不为零，可指认改变结果的实际交换，唯一出口的坐标可由单个方向的符号还原。 |
 | [profiles_iff_futures](Lean/SeamCount.lean#L443) | 接缝计数表相等，当且仅当允许逐点固定外侧色名的所有指定环境都读到相等计数。 |
@@ -100,9 +110,9 @@ cd four-color/Lean
 python -B -X utf8 verify.py --replay
 ~~~
 
-[声明索引](checks/proofs.tsv)与[公理依赖表](checks/axioms.tsv)覆盖 1053 条定理和辅助引理。第一轮 271 条，第二次推演新增 245 条，第三次推演新增 226 条，第四次推演新增 311 条。复核脚本只读取源码、调用 Lean、核对输出。修改证明后可用 `--generate` 更新两张表和 [Audit.lean](Lean/Audit.lean)。重放使用 Lean 自带的 `leanchecker --fresh`，它会从空环境重放导入的声明，需要比增量编译更长的时间。
+[声明索引](checks/proofs.tsv)与[公理依赖表](checks/axioms.tsv)覆盖 1338 条定理和辅助引理。第一轮 271 条，第二次推演新增 245 条，第三次推演新增 226 条，第四次推演新增 311 条，第五次推演新增 285 条。复核脚本只读取源码、调用 Lean、核对输出。修改证明后可用 `--generate` 更新两张表和 [Audit.lean](Lean/Audit.lean)。重放使用 Lean 自带的 `leanchecker --fresh`，它会从空环境重放导入的声明，需要比增量编译更长的时间。
 
-本次把“不靠计算机辅助分类”理解为不生成或穷举平面图的构型库，不导入可约性证书，不把搜索器的回答作为证明。允许结构归纳、反证、等式改写、自然数线性算术，以及对布尔位和固定小例子的手工分情况。代码中有 `cases`、`simp`、`omega`，也用 `decide` 定义邻点筛选等布尔读数。没有使用 `sorry`、`admit`、自定义公理或 `native_decide`。审计只接受 Lean 标准的 `propext`、`Classical.choice` 和 `Quot.sound`。这些检查不负责判断形式定义与人的意图是否相符。
+本次把“不靠计算机辅助分类”理解为不生成或穷举平面图的构型库，不导入可约性证书，不把搜索器的回答作为证明。允许结构归纳、反证、等式改写、自然数线性算术，以及对布尔位和固定小例子的手工分情况。代码中有 `cases`、`simp`、`omega`，也用 `decide` 定义邻点筛选等布尔读数。第五轮在探索阶段用有限计算寻找候选图例和边权，正式证明不用搜索表。没有使用 `sorry`、`admit`、自定义公理或 `native_decide`。审计只接受 Lean 标准的 `propext`、`Classical.choice` 和 `Quot.sound`。这些检查不负责判断形式定义与人的意图是否相符。
 
 ### 与已有证明的关系
 

@@ -4,7 +4,7 @@
 
 马凯提出问题与观测视角，OpenAI Codex 协助推演、Lean 4 形式化与复核。
 
-[研究首页](README.md) · [上次的回返周期](whole-cycle.md) · [本次的工具与哲学讨论](tools-of-analysis.md) · [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv)
+[研究首页](README.md) · [继续读第五次推演](two-blocks.md) · [上次的回返周期](whole-cycle.md) · [本次的工具与哲学讨论](tools-of-analysis.md) · [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv)
 
 > 上一轮跟着一份着色走。这一轮把同一张图上、在五个指定位置读到同样五个色名的**所有着色**放在一起。即使旧路全要改道，所有选择仍然可能各有路挡住。一个八点例子就能把这件事说清楚。它也让我们发现，观察两个分量怎样相互干扰，所得到的信息比单独问两条路是否存在更多。
 
