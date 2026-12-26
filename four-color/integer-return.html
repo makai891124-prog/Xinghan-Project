@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两处计数，同一圈 · 星汉计划</title>
+<style>
+:root{--ink:#153c38;--sea:#006957;--gold:#a1431c;--line:#d5ded2;--paper:#fcfbf5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,"Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:auto;padding:clamp(16px,4vw,40px)}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);font-size:14px;letter-spacing:1.2px;padding-bottom:12px;gap:12px}
+h1,h2{font-family:Georgia,"Songti SC",SimSun,serif;line-height:1.3}
+h1{font-size:clamp(30px,5vw,48px);margin:30px 0 12px} h2{font-size:22px;margin:10px 0}
+p{margin:8px 0 15px}a{color:var(--sea);text-underline-offset:4px}
+nav,.switch{display:flex;flex-wrap:wrap;gap:8px}
+button{cursor:pointer;font:inherit;background:transparent;border:1px solid #90aaa0;color:var(--ink);padding:7px 16px;border-radius:7px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:hover{box-shadow:inset 0 0 0 1px var(--sea)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+section{display:grid;grid-template-columns:minmax(300px,1fr) minmax(340px,1.08fr);gap:26px;align-items:center;margin-top:16px;border-block:1px solid var(--line);padding:12px 0 20px}
+svg{width:100%;display:block;max-width:480px;margin:auto}svg text{text-anchor:middle;fill:var(--ink);font-family:inherit}
+.formula{padding:14px;background:#edf1e7;border-radius:9px;font-size:18px;font-weight:600;text-align:center}
+.fine,footer{font-size:14px;color:#465c54}.fine{margin-top:10px}
+label{display:flex;align-items:center;justify-content:space-between;padding-top:12px}
+input{accent-color:var(--sea);width:100%;margin:8px 0 10px;cursor:pointer}
+table{width:100%;border-collapse:collapse;text-align:right;margin-top:8px}
+td,th{border-bottom:1px solid var(--line);padding:7px}td:first-child,th:first-child{text-align:left}
+tr:nth-child(1) td{color:var(--sea)}tr:nth-child(2) td{color:var(--gold)}
+.note{background:#f5eadc;border-left:3px solid var(--gold);padding:12px 16px;margin-block:16px}
+footer{border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:745px){section{grid-template-columns:1fr;gap:4px}svg{max-width:360px}nav button{flex:1;padding-inline:8px;white-space:nowrap}.switch button{padding-inline:10px}}
+</style>
+<main>
+<header><span>星汉计划　/　观测与四色　10</span><a href="integer-return.md">读完整推导</a></header>
+<h1>两处计数，同一圈</h1>
+<p>沿十级圆环走。绿色在 9 和 0 之间计数，赭色在 4 和 5 之间计数。走到一半时，两个计数可以不同。回到原点时，它们差多少？</p>
+<nav id="modes" aria-label="选择走法"></nav>
+<section>
+<div><svg viewBox="0 0 400 400" role="img" aria-label="十种层级，绿色和赭色分别标出两个计数位置">
+<defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5Z" fill="#153c38"/></marker></defs>
+<g id="ring"></g></svg>
+<div class="fine" style="text-align:center">圆圈内为层级 h，外侧字母为初色。箭头指向当前所在层。</div></div>
+<div>
+<h2 id="step"></h2>
+<div class="formula" id="identity"></div>
+<label for="seek">已走步数 <output id="progress" for="seek"></output></label>
+<input id="seek" type="range" min="0" max="10" value="10">
+<div class="switch"><button id="prev">退一步</button><button id="next">进一步</button><button id="home">到起点</button><button id="end">到终点</button></div>
+<table><thead><tr><th>读数</th><th>这一步</th><th>累计</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="explain" class="note" aria-live="polite"></div>
+</div>
+</section>
+<h2>为什么十步才够？</h2>
+<p>每一步的修正值 δ = 10K₊ + 终点层级 − 起点层级，恰好是 +1 或 −1。闭路上层级差相消，所以 δ 的总和是十倍的 K₊ 总和。要留下一个正单位，至少需要十步。试试折返，数一数步数，看看有向和。</p>
+<h2>它怎样接到整张图？</h2>
+<p>这里的圆环只演示局部整数公式。完整受阻记录还要给出真实的三角面、共用顶点的时间记录和从边界根走来的路径。即使一条闭路积分为一，其他闭路仍可能抵消它。不能直接把这个数字当成整个分量的净量。</p>
+<footer><a href="Lean/TenLevel.lean">层级定义</a>　<a href="Lean/TenCoil.lean">十步下界</a>　<a href="Lean/TenDivide.lean">总绕数与出口</a>　<a href="README.md">研究首页</a><br>2026 年 12 月 · 可离线操作。示意数据不参与 Lean 证明。</footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),modes=["正向一圈","反向一圈","五步折返","正向两圈"],buttons=[];
+const sign=n=>n>0?"+"+n:String(n),pos=k=>[200+146*Math.sin(k*Math.PI/5),200-146*Math.cos(k*Math.PI/5)];
+const txt=(x,y,s,n,b=false)=>'<text x="'+x+'" y="'+y+'" font-size="'+n+'" font-weight="'+(b?700:400)+'">'+s+'</text>';
+function stepAt(mode,j){
+ const delta=mode===1||mode===2&&j>5?-1:1;
+ const y=(mode===1?11-j:mode===2&&j>5?11-j:j-1)%10,z=(y+delta+10)%10;
+ const plus=(delta-z+y)/10,minus=plus+Number(z>=5)-Number(y>=5);
+ return {y,z,delta,plus,minus};
+}
+let choice=0,count=10;
+function draw(){
+ const max=choice===3?20:10;
+ count=Math.max(0,Math.min(max,count));
+ const path=Array.from({length:count},(_,j)=>stepAt(choice,j+1)),last=path.at(-1)||{y:0,z:0,delta:0,plus:0,minus:0};
+ const sum=k=>path.reduce((s,j)=>s+j[k],0);
+ el("seek").max=max;el("seek").value=count;el("progress").textContent=count+" / "+max;
+ buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(choice===i)));
+ el("step").textContent=count?"第 "+count+" 步　"+last.y+" → "+last.z:"从第 0 层出发";
+ el("identity").textContent="10 × ("+last.plus+") + "+last.z+" − "+last.y+" = "+sign(last.delta);
+ el("rows").innerHTML=[["K₊　9 ↔ 0","plus"],["K₋　4 ↔ 5","minus"],["δ　修正步长","delta"]].map(([n,k])=>"<tr><td>"+n+"</td><td>"+sign(last[k])+"</td><td>"+sign(sum(k))+"</td></tr>").join("");
+ el("explain").textContent=!count?"两处从零计起。向前一步或拖动进度条。":last.z===0?"回到第 0 层。两个累计读数都是 "+sum("plus")+"，步长总和为 "+sum("delta")+"。":"尚未闭合。K₋ 与 K₊ 的累计差为 "+(sum("minus")-sum("plus"))+"，取决于终点落在哪个半圈。";
+ let edges="",nodes="";
+ for(let i=0;i<10;i++){
+  const [x,y]=pos(i),[a,b]=pos(i+1),seen=path.some(p=>p.y===i||p.z===i);
+  const stroke=i===9?"#006957":i===4?"#a1431c":"#bac8be";
+  edges+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+stroke+'" stroke-width="'+(i===4||i===9?8:3)+'"/>';
+  nodes+='<circle cx="'+x+'" cy="'+y+'" r="19" stroke="#34675c" stroke-width="'+(last.z===i?3:1)+'" fill="'+(last.z===i?"#efd18e":seen?"#d6eadc":"#fcfbf5")+'"/>'+txt(x,y+6,i,18,true)+txt(200+(x-200)*1.24,205+(y-200)*1.24,i%2?"C":"B",14);
+ }
+ if(count){
+  const [x,y]=pos(last.y),[a,b]=pos(last.z);
+  edges+='<line x1="'+(x*.75+a*.25)+'" y1="'+(y*.75+b*.25)+'" x2="'+(x*.28+a*.72)+'" y2="'+(y*.28+b*.72)+'" stroke="#153c38" stroke-width="3" marker-end="url(#tip)"/>';
+ }
+ el("ring").innerHTML=edges+nodes+txt(200,168,modes[choice],17)+txt(200,216,"Σδ = "+sign(sum("delta")),30,true)+txt(200,248,"已走 "+count+" 步",14);
+}
+modes.forEach((name,i)=>{const b=document.createElement("button");b.textContent=name;b.onclick=()=>{choice=i;count=i===3?20:10;draw()};el("modes").appendChild(b);buttons.push(b)});
+el("prev").onclick=()=>{count--;draw()};el("next").onclick=()=>{count++;draw()};el("seek").oninput=e=>{count=Number(e.target.value);draw()};
+el("home").onclick=()=>{count=0;draw()};el("end").onclick=()=>{count=20;draw()};draw();
+</script>
+</html>

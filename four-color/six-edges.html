@@ -37,7 +37,7 @@ footer{font-size:14px}a{color:#075b58}
 </div>
 <div class="flex"><button id="back" type="button">上一时刻</button><button id="next" type="button">下一时刻</button><button id="reverse" type="button" aria-pressed="false">反读闭走</button><button id="reset" type="button">复位</button></div>
 <p id="eq" aria-live="polite"></p>
-<p class="note">六个外点在末态回到原色，所以这里可以用第 0 列求第 9 步的命中。分量内的点可能翻向，不能照搬。反读只改变计量方向，时间仍向前。</p>
+<p class="note">第 0 至 8 步可用相邻两列判断命中。第 9 步还需末态，外点也只保证回到原分组。末列不标命中，留空表示待定。反读只改变计量方向，时间仍向前。</p>
 </section>
 <section>
 <div class="num">02　/　两份实现</div><h2>翻动内点，能留下同一份分组吗？</h2>
@@ -56,7 +56,7 @@ footer{font-size:14px}a{color:#075b58}
 "use strict";
 const el=id=>document.getElementById(id), labels="abdegh", sets=["04","37","06","147","036","17"];
 const role=(s,t)=>s.includes(String(t%10))?"D":s.includes(String((t+9)%10))?"B":s.includes(String((t+8)%10))?"C":"A";
-const hit=(s,t)=>["AA","CD"].includes(role(s,t)+role(s,t+1));
+const hit=(s,t)=>t<9&&["AA","CD"].includes(role(s,t)+role(s,t+1));
 const norm=v=>(v+52)%5-2, ht=s=>norm([...s].reduce((a,b)=>a+Number(b),0)*(s.length===2?3:2));
 const long=s=>s.length===2&&[4,6].includes(s[1]-s[0]);
 function weight(a,b){const q=norm(ht(b)-ht(a));return long(a)&&long(b)&&Math.abs(q)===2?q-5*Math.sign(q):q}
@@ -67,10 +67,10 @@ for(const k of steps){const b=document.createElement("button");b.type="button";b
 function draw(){
  buttons.forEach((b,k)=>b.setAttribute("aria-pressed",String(k===t)));
  const active=sets.map((s,i)=>hit(s,t)?labels[i]:"").filter(Boolean);
- el("route").textContent="时刻 "+t+"　命中"+(active.length?" "+active.join("、"):"零个角");
- el("why").textContent=t===0?"只有 b 读到 A → A。其余五个角在 0 或 1 读到 D。":"按本列与下一列核对。A → A 或 C → D 才计入命中。";
+ el("route").textContent=t===9?"时刻 9　末步命中待定":"时刻 "+t+"　命中"+(active.length?" "+active.join("、"):"零个角");
+ el("why").textContent=t===9?"第 10 时刻的实际颜色没有给出，不能拿第 0 列代替。":t===0?"只有 b 读到 A → A。其余五个角在 0 或 1 读到 D。":"按本列与下一列核对。A → A 或 C → D 才计入命中。";
  el("thead").innerHTML="<tr><th>点</th>"+steps.map(k=>'<th class="'+(k===t?'now':'')+'">'+k+'</th>').join("")+"</tr>";
- el("roles").innerHTML=sets.map((s,i)=>'<tr><th>'+labels[i]+'</th>'+steps.map(k=>'<td class="'+(k===t?'now ':'')+(hit(s,k)?'marked':'')+'" aria-label="'+labels[i]+' 时刻 '+k+' '+role(s,k)+(hit(s,k)?' 命中':'')+'">'+role(s,k)+'</td>').join("")+'</tr>').join("");
+ el("roles").innerHTML=sets.map((s,i)=>'<tr><th>'+labels[i]+'</th>'+steps.map(k=>'<td class="'+(k===t?'now ':'')+(hit(s,k)?'marked':'')+'" aria-label="'+labels[i]+' 时刻 '+k+' '+role(s,k)+(k===9?' 命中待定':hit(s,k)?' 命中':'')+'">'+role(s,k)+'</td>').join("")+'</tr>').join("");
  const ws=sets.map((s,i)=>(rev?-1:1)*weight(s,sets[(i+1)%6]));
  el("graph").innerHTML=sets.map((s,i)=>'<g class="'+(hit(s,t)?'hit':'')+'"><circle cx="'+circles[i][0]+'" cy="'+circles[i][1]+'" r="29" fill="#fffdf8" stroke="#52776f"/><text x="'+circles[i][0]+'" y="'+(circles[i][1]+6)+'">'+labels[i]+'·'+role(s,t)+'</text></g><text class="edge" x="'+mid[i][0]+'" y="'+mid[i][1]+'">'+(ws[i]>0?'+':'')+ws[i]+'</text>').join("");
  el("clock").textContent="t = "+t;el("dir").textContent=rev?"逆时针 ↺":"顺时针 ↻";

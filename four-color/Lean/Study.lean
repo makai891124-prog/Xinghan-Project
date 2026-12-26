@@ -25,6 +25,7 @@ import CoherentModel
 import SharedLimit
 import SixEntry
 import SixIndex
+import TenDivide
 
 /-!
 星汉计划 · 观测与四色
@@ -55,4 +56,8 @@ actual_iff_readings、gap_surgery、pivotal_move 与 Xinghan.Fixed.lane_weight�
 任意表的分量净量都被十整除，见 net_ten。三行受阻时交叉积被一百整除，见 cross_hundred。
 只需原起点和一份相邻起点受阻即可排除 −25，见 exclude_minus25。总绕数约束见 half_sum、long_or_exit。
 仍未消去一般异侧长表与混合表，也没有一般四色证明。
+第十次推演见 Xinghan.Joint.Setup.integer_balance、inner_ten_cycle、road_pair 和 oct_pair。
+任意长度的外项与内项有精确整数分解。非零内项强迫两类面交界上有至少十个不同顶点的圈。
+外项非零时两份起点的每一对 BD 阻挡路都被迫穿过本分量的两类点。总绕数给出 boundary_alternative。
+满足局部证书时的出口与双重复用见 roads_exit、roads_double。尚未一般排除奇数倍双绕数。
 -/

@@ -4,7 +4,7 @@
 
 马凯提出问题与观测视角，OpenAI Codex 协助推演、Lean 4 形式化与复核。
 
-[研究首页](README.md) · [上一轮的四个起点](shared-vertex.md) · [六角与十时刻交互页](six-edges.html) · [Lean 总入口](Lean/Study.lean) · [声明索引](checks/proofs.tsv) · [公理审计](checks/axioms.tsv)
+[研究首页](README.md) · [继续读第十次推演](integer-return.md) · [上一轮的四个起点](shared-vertex.md) · [六角与十时刻交互页](six-edges.html) · [Lean 总入口](Lean/Study.lean) · [声明索引](checks/proofs.tsv) · [公理审计](checks/axioms.tsv)
 
 > 三对端点可以循环置换。即使根路径能从分量的闭邻域进出多次，所有路径经过同一顶点时仍要共用它的十时刻记录。把这条约束和总绕数二放在一起，六条边还能贡献净量吗？
 
@@ -165,6 +165,8 @@ $$
 $$
 
 见 [`eight_sum`](Lean/SixLimit.lean#L110)。更局部地，[`long_or_exit`](Lean/SixIndex.lean#L95) 在一份受阻记录里给出一个确实翻向且净量为 $20r+10$ 的分量。它有至少八项，或者翻动这个分量就能退出。若没有双重复用，任何非零交叉积的两方都至少八项，见 [`long_pair8`](Lean/SixLimit.lean#L98)。
+
+**交互页校订**　第十次推演复核时修正了末列的标注。外点末态回到原分组，是否回到原色还取决于最后一次命中，见 [ad_stay](Lean/SharedHub.lean#L76)。仅凭前十列无法直接把第 0 列接在第 9 列后面。六项表的 Lean 证明未用这个假设。
 
 ## 五、还能从哪里进入
 
