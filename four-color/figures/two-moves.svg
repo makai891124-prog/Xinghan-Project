@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="672" viewBox="0 0 1500 672"
+     role="img" aria-labelledby="title description" xml:lang="zh-CN">
+  <title id="title">五边界上的两次双色交换</title>
+  <desc id="description">从 a 开始顺时针读五环 a、b、c、d、e，另有外弧 ac 和 ad。起初各点为红、蓝、绿、金、蓝。第一次将 e 从蓝改绿，第二次将 d 从金改蓝，此时可以给中心 hub 填金。前两图的虚线表示暂时删去的中心和辐条，双圈标记换色点。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif; fill: #173448; }
+    .heading { font-size: 35px; font-weight: 700; }
+    .legend { font-size: 19px; fill: #496072; }
+    .rule { stroke: #d4dfe4; stroke-width: 2; }
+    .panel { text-anchor: middle; }
+    .stage { font-size: 26px; font-weight: 700; }
+    .code { font-size: 18px; font-weight: 600; fill: #597282; }
+    .edge { fill: none; stroke: #344e60; stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; }
+    .pending { stroke: #8299a7; stroke-width: 3.2; stroke-dasharray: 8 8; fill: none; }
+    .focus { fill: #fff; stroke: #173448; stroke-width: 3.6; }
+    .red { fill: #b63640; }
+    .blue { fill: #215f9e; }
+    .green { fill: #08725b; }
+    .gold { fill: #f1be46; stroke: #bd8621; stroke-width: 1.6; }
+    .node text { font-size: 22px; font-weight: 700; fill: #fff; }
+    .node .name { font-size: 18px; font-weight: 500; }
+    .dark text { fill: #192e3b; }
+    .empty text { fill: #577081; }
+    .action { font-size: 23px; font-weight: 700; }
+    .explain { font-size: 20px; fill: #3c5669; }
+  </style>
+  <rect width="1500" height="672" fill="#fff"/>
+  <text class="heading" x="42" y="56">五边界上的两次双色交换</text>
+  <path class="edge" d="M826 44 H876"/>
+  <text class="legend" x="889" y="51">已有的边</text>
+  <path class="pending" d="M1012 44 H1062"/>
+  <text class="legend" x="1074" y="51">待补的中心与辐条</text>
+  <circle class="focus" cx="1290" cy="44" r="15"/>
+  <circle cx="1290" cy="44" r="9" fill="#597282"/>
+  <text class="legend" x="1319" y="51">本步换色的点</text>
+  <path class="rule" d="M40 84 H1460 M500 111 V640 M1000 111 V640"/>
+
+  <!-- All three panels use the same planar drawing. The two extra arcs lie outside the pentagon. -->
+  <g id="old" class="panel" transform="translate(250 375)">
+    <text class="stage" y="-243">原始着色</text>
+    <text class="code" y="-211">old</text>
+    <path class="pending" d="M0 0 V-152 M0 0 L145 -47 M0 0 L90 124 M0 0 L-90 124 M0 0 L-145 -47"/>
+    <path class="edge" d="M0 -152 L145 -47 L90 124 H-90 L-145 -47 Z"/>
+    <path class="edge" d="M0 -152 C250 -227 297 86 90 124 M0 -152 C-250 -227 -297 86 -90 124"/>
+    <g class="node" transform="translate(0 -152)">
+      <circle r="33" class="red"/><text y="-3">a</text><text class="name" y="20">红</text>
+    </g>
+    <g class="node" transform="translate(145 -47)">
+      <circle r="33" class="blue"/><text y="-3">b</text><text class="name" y="20">蓝</text>
+    </g>
+    <g class="node" transform="translate(90 124)">
+      <circle r="33" class="green"/><text y="-3">c</text><text class="name" y="20">绿</text>
+    </g>
+    <g class="node dark" transform="translate(-90 124)">
+      <circle r="33" class="gold"/><text y="-3">d</text><text class="name" y="20">金</text>
+    </g>
+    <g class="node" transform="translate(-145 -47)">
+      <circle r="33" class="blue"/><text y="-3">e</text><text class="name" y="20">蓝</text>
+    </g>
+    <g class="node empty">
+      <circle r="39" fill="#fff"/><circle r="39" class="pending"/>
+      <text y="-3">hub</text><text class="name" y="20">待补</text>
+    </g>
+    <text class="action" y="208">边界用满四色</text>
+    <text class="explain" y="252">每对颜色都有相邻点，一次交换无法腾色。</text>
+  </g>
+
+  <g id="mid" class="panel" transform="translate(750 375)">
+    <text class="stage" y="-243">第一次交换</text>
+    <text class="code" y="-211">mid</text>
+    <path class="pending" d="M0 0 V-152 M0 0 L145 -47 M0 0 L90 124 M0 0 L-90 124 M0 0 L-145 -47"/>
+    <path class="edge" d="M0 -152 L145 -47 L90 124 H-90 L-145 -47 Z"/>
+    <path class="edge" d="M0 -152 C250 -227 297 86 90 124 M0 -152 C-250 -227 -297 86 -90 124"/>
+    <g class="node" transform="translate(0 -152)">
+      <circle r="33" class="red"/><text y="-3">a</text><text class="name" y="20">红</text>
+    </g>
+    <g class="node" transform="translate(145 -47)">
+      <circle r="33" class="blue"/><text y="-3">b</text><text class="name" y="20">蓝</text>
+    </g>
+    <g class="node" transform="translate(90 124)">
+      <circle r="33" class="green"/><text y="-3">c</text><text class="name" y="20">绿</text>
+    </g>
+    <g class="node dark" transform="translate(-90 124)">
+      <circle r="33" class="gold"/><text y="-3">d</text><text class="name" y="20">金</text>
+    </g>
+    <g class="node" transform="translate(-145 -47)">
+      <circle r="41" class="focus"/><circle r="33" class="green"/>
+      <text y="-3">e</text><text class="name" y="20">绿</text>
+    </g>
+    <g class="node empty">
+      <circle r="39" fill="#fff"/><circle r="39" class="pending"/>
+      <text y="-3">hub</text><text class="name" y="20">待补</text>
+    </g>
+    <text class="action" y="208">e　<tspan fill="#215f9e">蓝</tspan> → <tspan fill="#08725b">绿</tspan></text>
+    <text class="explain" y="252">e 只邻接红色的 a 和金色的 d，可以单独换色。</text>
+  </g>
+
+  <g id="fresh" class="panel" transform="translate(1250 375)">
+    <text class="stage" y="-243">第二次交换，补回中心</text>
+    <text class="code" y="-211">fresh</text>
+    <path class="edge" d="M0 0 V-152 M0 0 L145 -47 M0 0 L90 124 M0 0 L-90 124 M0 0 L-145 -47"/>
+    <path class="edge" d="M0 -152 L145 -47 L90 124 H-90 L-145 -47 Z"/>
+    <path class="edge" d="M0 -152 C250 -227 297 86 90 124 M0 -152 C-250 -227 -297 86 -90 124"/>
+    <g class="node" transform="translate(0 -152)">
+      <circle r="33" class="red"/><text y="-3">a</text><text class="name" y="20">红</text>
+    </g>
+    <g class="node" transform="translate(145 -47)">
+      <circle r="33" class="blue"/><text y="-3">b</text><text class="name" y="20">蓝</text>
+    </g>
+    <g class="node" transform="translate(90 124)">
+      <circle r="33" class="green"/><text y="-3">c</text><text class="name" y="20">绿</text>
+    </g>
+    <g class="node" transform="translate(-90 124)">
+      <circle r="41" class="focus"/><circle r="33" class="blue"/>
+      <text y="-3">d</text><text class="name" y="20">蓝</text>
+    </g>
+    <g class="node" transform="translate(-145 -47)">
+      <circle r="33" class="green"/><text y="-3">e</text><text class="name" y="20">绿</text>
+    </g>
+    <g class="node dark">
+      <circle r="39" class="gold"/><text y="-3">hub</text><text class="name" y="20">金</text>
+    </g>
+    <text class="action" y="208">d　<tspan fill="#8b5b09">金</tspan> → <tspan fill="#215f9e">蓝</tspan>　　hub　<tspan fill="#8b5b09">金</tspan></text>
+    <text class="explain" y="252">d 的邻点只用红、绿，换蓝后为中心留出金色。</text>
+  </g>
+</svg>

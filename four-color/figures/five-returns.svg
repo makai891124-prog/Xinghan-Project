@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="700" viewBox="0 0 1180 700" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">五次交换之后，回到原处的是什么？</title>
+  <desc id="desc">固定五个物理位置。六行分别是 ABACD、CBACD、CBABD、CDABD、CDABA、CDCBA。首尾同色对都是 p、r，实色却不同。表中记录是抽象操作，不代表真实平面图。</desc>
+  <style>
+    text {font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif; fill:#143348; font-size:22px}
+    .lead {font-size:31px;font-weight:bold}
+    .note {font-size:20px;fill:#4e6574}
+    .h {font-weight:700;fill:#075f59}
+    .ink {font-family:Arial,sans-serif;font-weight:bold;fill:white}
+    .gold {fill:#143348}
+  </style>
+  <rect width="1180" height="700" fill="#fff"/>
+  <text x="38" y="54" class="lead">五次交换以后，同色位置复原，实际颜色改变</text>
+  <text x="39" y="94" class="note">列的位置固定。每轮从新的起点解释角色，双圈标出刚改变的色。只模拟边界记录。</text>
+  <g text-anchor="middle">
+    <path d="M36 117 H1144" stroke="#a1b9c3"/>
+    <text x="98" y="156" class="h">步数</text>
+    <text x="256" y="156" class="h">p</text><text x="379" y="156" class="h">q</text><text x="502" y="156" class="h">r</text><text x="625" y="156" class="h">s</text><text x="748" y="156" class="h">t</text>
+    <text x="914" y="156" class="h">同色位置</text>
+    <text x="1077" y="156" class="h">新起点</text>
+    <g transform="translate(0 205)">
+      <rect x="36" y="-36" width="1108" height="72" fill="#e6f5ee"/>
+      <text x="98" y="8">0</text>
+      <g transform="translate(256 0)"><circle r="25" fill="#bb3540"/><text y="8" class="ink">A</text></g>
+      <g transform="translate(379 0)"><circle r="25" fill="#225f9e"/><text y="8" class="ink">B</text></g>
+      <g transform="translate(502 0)"><circle r="25" fill="#bb3540"/><text y="8" class="ink">A</text></g>
+      <g transform="translate(625 0)"><circle r="25" fill="#05725d"/><text y="8" class="ink">C</text></g>
+      <g transform="translate(748 0)"><circle r="25" fill="#efba49"/><text y="8" class="ink gold">D</text></g>
+      <text x="914" y="8">p、r</text><text x="1077" y="8">p</text>
+    </g>
+    <g transform="translate(0 283)">
+      <rect x="36" y="-36" width="1108" height="72" fill="#f3f7fa"/>
+      <text x="98" y="8">1</text>
+      <g transform="translate(256 0)"><circle r="31" fill="none" stroke="#133a4b" stroke-width="3"/><circle r="25" fill="#05725d"/><text y="8" class="ink">C</text></g>
+      <g transform="translate(379 0)"><circle r="25" fill="#225f9e"/><text y="8" class="ink">B</text></g>
+      <g transform="translate(502 0)"><circle r="25" fill="#bb3540"/><text y="8" class="ink">A</text></g>
+      <g transform="translate(625 0)"><circle r="25" fill="#05725d"/><text y="8" class="ink">C</text></g>
+      <g transform="translate(748 0)"><circle r="25" fill="#efba49"/><text y="8" class="ink gold">D</text></g>
+      <text x="914" y="8">s、p</text><text x="1077" y="8">s</text>
+    </g>
+    <g transform="translate(0 361)">
+      <rect x="36" y="-36" width="1108" height="72" fill="#ffffff"/>
+      <text x="98" y="8">2</text>
+      <g transform="translate(256 0)"><circle r="25" fill="#05725d"/><text y="8" class="ink">C</text></g>
+      <g transform="translate(379 0)"><circle r="25" fill="#225f9e"/><text y="8" class="ink">B</text></g>
+      <g transform="translate(502 0)"><circle r="25" fill="#bb3540"/><text y="8" class="ink">A</text></g>
+      <g transform="translate(625 0)"><circle r="31" fill="none" stroke="#133a4b" stroke-width="3"/><circle r="25" fill="#225f9e"/><text y="8" class="ink">B</text></g>
+      <g transform="translate(748 0)"><circle r="25" fill="#efba49"/><text y="8" class="ink gold">D</text></g>
+      <text x="914" y="8">q、s</text><text x="1077" y="8">q</text>
+    </g>
+    <g transform="translate(0 439)">
+      <rect x="36" y="-36" width="1108" height="72" fill="#f3f7fa"/>
+      <text x="98" y="8">3</text>
+      <g transform="translate(256 0)"><circle r="25" fill="#05725d"/><text y="8" class="ink">C</text></g>
+      <g transform="translate(379 0)"><circle r="31" fill="none" stroke="#133a4b" stroke-width="3"/><circle r="25" fill="#efba49"/><text y="8" class="ink gold">D</text></g>
+      <g transform="translate(502 0)"><circle r="25" fill="#bb3540"/><text y="8" class="ink">A</text></g>
+      <g transform="translate(625 0)"><circle r="25" fill="#225f9e"/><text y="8" class="ink">B</text></g>
+      <g transform="translate(748 0)"><circle r="25" fill="#efba49"/><text y="8" class="ink gold">D</text></g>
+      <text x="914" y="8">t、q</text><text x="1077" y="8">t</text>
+    </g>
+    <g transform="translate(0 517)">
+      <rect x="36" y="-36" width="1108" height="72" fill="#ffffff"/>
+      <text x="98" y="8">4</text>
+      <g transform="translate(256 0)"><circle r="25" fill="#05725d"/><text y="8" class="ink">C</text></g>
+      <g transform="translate(379 0)"><circle r="25" fill="#efba49"/><text y="8" class="ink gold">D</text></g>
+      <g transform="translate(502 0)"><circle r="25" fill="#bb3540"/><text y="8" class="ink">A</text></g>
+      <g transform="translate(625 0)"><circle r="25" fill="#225f9e"/><text y="8" class="ink">B</text></g>
+      <g transform="translate(748 0)"><circle r="31" fill="none" stroke="#133a4b" stroke-width="3"/><circle r="25" fill="#bb3540"/><text y="8" class="ink">A</text></g>
+      <text x="914" y="8">r、t</text><text x="1077" y="8">r</text>
+    </g>
+    <g transform="translate(0 595)">
+      <rect x="36" y="-36" width="1108" height="72" fill="#e6f5ee"/>
+      <text x="98" y="8">5</text>
+      <g transform="translate(256 0)"><circle r="25" fill="#05725d"/><text y="8" class="ink">C</text></g>
+      <g transform="translate(379 0)"><circle r="25" fill="#efba49"/><text y="8" class="ink gold">D</text></g>
+      <g transform="translate(502 0)"><circle r="31" fill="none" stroke="#133a4b" stroke-width="3"/><circle r="25" fill="#05725d"/><text y="8" class="ink">C</text></g>
+      <g transform="translate(625 0)"><circle r="25" fill="#225f9e"/><text y="8" class="ink">B</text></g>
+      <g transform="translate(748 0)"><circle r="25" fill="#bb3540"/><text y="8" class="ink">A</text></g>
+      <text x="914" y="8">p、r</text><text x="1077" y="8">p</text>
+    </g>
+  </g>
+  <text x="40" y="678" class="note">首行与末行的色名对应为 A → C，B → D，C → B，D → A。固定位置的读数仍能把它们区分开。</text>
+</svg>

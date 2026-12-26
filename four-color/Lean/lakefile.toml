@@ -1,0 +1,7 @@
+name = "xinghan_four_color"
+version = "0.1.0"
+defaultTargets = ["Study"]
+
+[[lean_lib]]
+name = "Study"
+roots = ["Study", "Boundary", "Kempe", "Lock", "Reduction", "Euler", "Quadrangle", "Bridge", "Lower", "Double", "Shadow", "Cross", "Fan", "Density", "Light", "Paths", "Closure", "Hub", "Observer", "Chordless", "Five"]

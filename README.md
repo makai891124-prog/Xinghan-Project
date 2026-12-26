@@ -13,6 +13,12 @@ Xinghan Project · Observation and Construction
 
 [图文阅读版 PDF](reflections/2026/谁看见了整条直线.pdf) · [九次发言摘录](reflections/2026/voices.md) · [复算文中的例子](reflections/2026/check.py)
 
+## 观测与四色 · [能在同一张地图上省下两次颜色吗？](four-color/README.md)
+
+五个位置上，每一对允许同色的点都能分别找到一份合适的着色。能否找到一份着色，同时兑现两次复用？这次尝试从边界观察出发，用 Lean 4 推出边数界和一般五色定理，证明一般四色与五邻点复用条件等价。**绕开构型分类的四色证明仍未完成。**
+
+[数学推导](four-color/proof.md) · [从观测、同一性到闭环](four-color/observer.md) · [Lean 4 源码](four-color/Lean/Study.lean) · [定理索引](four-color/checks/proofs.tsv) · [公理依赖](four-color/checks/axioms.tsv)
+
 ## 新辑 · [算术与观测](arithmetic/README.md)
 
 [下载 v2.0.0](https://github.com/makai891124-prog/Xinghan-Project/releases/tag/v2.0.0) · [25 份中文报告](arithmetic/README.md#报告与分轮索引) · [分轮研究稿与代码](arithmetic/index.md) · [已核验的八项关联引理](arithmetic/verified.md) · [复核步骤](arithmetic/REPRODUCE.md)
