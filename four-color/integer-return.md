@@ -4,7 +4,7 @@
 
 马凯提出问题与观测视角，OpenAI Codex 协助推演、Lean 4 形式化与复核。
 
-[研究首页](README.md) · [上一轮的六条对边](six-edges.md) · [十级闭路交互页](integer-return.html) · [Lean 总入口](Lean/Study.lean) · [声明索引](checks/proofs.tsv) · [公理审计](checks/axioms.tsv)
+[研究首页](README.md) · [下一轮的八项表与五个必经点](five-cuts.md) · [上一轮的六条对边](six-edges.md) · [十级闭路交互页](integer-return.html) · [Lean 总入口](Lean/Study.lean) · [声明索引](checks/proofs.tsv) · [公理审计](checks/axioms.tsv)
 
 > 多个入口背后的路可以合并。同一个顶点不能为了配合不同的路，在同一时刻给出两种颜色。这个限制能把奇偶关系提升到哪一步？
 

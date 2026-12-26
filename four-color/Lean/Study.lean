@@ -26,6 +26,7 @@ import SharedLimit
 import SixEntry
 import SixIndex
 import TenDivide
+import ElevenResidual
 
 /-!
 星汉计划 · 观测与四色
@@ -60,4 +61,10 @@ actual_iff_readings、gap_surgery、pivotal_move 与 Xinghan.Fixed.lane_weight�
 任意长度的外项与内项有精确整数分解。非零内项强迫两类面交界上有至少十个不同顶点的圈。
 外项非零时两份起点的每一对 BD 阻挡路都被迫穿过本分量的两类点。总绕数给出 boundary_alternative。
 满足局部证书时的出口与双重复用见 roads_exit、roads_double。尚未一般排除奇数倍双绕数。
+第十一次推演见 Xinghan.Joint.Setup.eight_direction、silence_zero、eight_double、inner_five。
+固定非 BC 位后，至多八项的表只在一种初始方向上可能非零，要求所比较的起点及各自单翻邻居受阻。
+逐位避开这种方向可同时消去短表。若全部表至多八项，得到双重复用。
+任意非零内项在本位十步翻向时强迫第五时刻的 BD 路共用五个指定点。
+剩余长表的双方向必要条件、循环与条件性出口见 both_directions、long_cycle 和 sign_double。
+尚未证明每份受阻记录内外同奇偶，也没有一般四色证明。
 -/

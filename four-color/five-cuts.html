@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一条路，五个必经点 · 星汉计划</title>
+<style>
+:root{--ink:#163343;--muted:#4b6466;--paper:#faf8f0;--red:#ad4226;--teal:#006963;--line:#c9d6ce}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1120px;margin:auto;padding:36px 28px}
+header{border-top:5px solid var(--ink);padding-top:20px}
+.kicker{font-size:.82rem;font-weight:bold;letter-spacing:.16em;color:var(--teal)}
+h1,h2{font-family:Georgia,"Songti SC",SimSun,serif;line-height:1.27}
+h1{font-size:clamp(2rem,5.5vw,3.9rem);margin:16px 0}
+h2{margin:8px 0;font-size:1.5rem}
+p{margin:10px 0}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;margin:28px 0 18px;border:1px solid var(--line);background:#fffef9}
+figure{margin:0;padding:18px 12px;text-align:center;align-self:center}
+aside{padding:24px;background:#edf3ee;border-left:1px solid var(--line)}
+figure svg{width:100%;display:block}
+figcaption,.note,footer{font-size:.9rem;color:var(--muted)}
+.controls{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 20px}
+button{cursor:pointer;border:1px solid #839b95;padding:8px 14px;color:var(--ink);background:#fffef9;font:inherit;border-radius:5px;min-height:44px}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible{outline:3px solid #cf8336;outline-offset:3px}
+.ac{color:var(--red)}.bd{color:var(--teal)}
+strong{font-weight:700}
+#explain{border-top:1px solid var(--line);padding-top:12px;min-height:6.6em}
+#strip{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:18px 0}
+#strip b{display:block;text-align:center;background:#e7ebe6;font-size:1.1rem;border-radius:4px;padding:8px 0}
+#strip .must{background:#c5e5dc;color:#004340;border-bottom:4px solid var(--teal)}
+#strip .here{background:var(--ink);color:white;border-color:#dc7c40}
+.panel{padding:23px 0;border-top:1px solid var(--line);margin-top:28px}
+footer{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+a{color:var(--teal)}svg text{text-anchor:middle;dominant-baseline:central;font-size:20px;font-weight:600;fill:var(--ink)}
+@media(max-width:790px){main{padding:20px 14px}.grid{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line);padding:18px}figure{padding:8px 0}#strip{gap:3px}#explain{min-height:0}svg text{font-size:23px}}
+</style>
+<main>
+<header><div class="kicker">星汉计划　/　观测与四色　11</div>
+<h1>同一条路，五个必经点</h1>
+<p>假设当前起点受阻，分量十步后翻向且内项非零。先从非零积分的交界圈取一条指定内边。把第五时刻的两条 AC 根路分别接到它的两个端点，会发生什么？</p>
+</header>
+<section class="grid">
+<figure>
+<svg viewBox="0 0 620 418" role="img" aria-labelledby="title desc">
+<title id="title">两个三角面与交错的根路径</title>
+<desc id="desc">左右第三点分别连接根 p 和 s。两条拼接路各只有一个点可能与从 q 到 t 的 BD 路相交。</desc>
+<path d="M62 210 Q62 26 310 26 Q558 26 558 210 Q558 392 310 392 Q62 392 62 210Z" fill="none" stroke="#c8d4ce" stroke-width="2" stroke-dasharray="4 7"/>
+<path d="M174 210 L310 130 L446 210 L310 290Z" fill="#f8efdc" stroke="#b5bfb9" stroke-width="3"/>
+<g fill="none" stroke-width="6" stroke-linecap="round">
+<path d="M310 26 L310 130 M310 290 L310 392" stroke="#006963" stroke-dasharray="8 9"/>
+<path d="M310 130 L310 290" stroke="#006963"/>
+<path d="M62 210 H174 M446 210 H558" stroke="#ad4226" stroke-dasharray="8 8"/>
+<path id="top" d="M174 210 L310 130 L446 210" stroke="#ad4226"/>
+<path id="bottom" d="M174 210 L310 290 L446 210" stroke="#ad4226"/>
+</g>
+<g fill="#fffef9" stroke="#006963" stroke-width="3"><circle cx="310" cy="26" r="21"/><circle cx="310" cy="392" r="21"/></g>
+<g fill="#fffef9" stroke="#ad4226" stroke-width="3"><circle cx="62" cy="210" r="21"/><circle cx="558" cy="210" r="21"/><circle cx="174" cy="210" r="21"/><circle cx="446" cy="210" r="21"/></g>
+<text x="310" y="26">q</text><text x="310" y="392">t</text><text x="62" y="210">p</text><text x="558" y="210">s</text>
+<text x="174" y="210">b</text><text x="446" y="210">a</text>
+<text x="144" y="258">异侧</text><text x="476" y="258">同侧</text>
+<g fill="#006963" stroke="#fffef9" stroke-width="3"><circle cx="310" cy="130" r="23"/><circle cx="310" cy="290" r="23"/></g>
+<text style="fill:white" x="310" y="130">D</text><text style="fill:white" x="310" y="290">B</text>
+<text id="topLabel" x="386" y="110"></text><text id="bottomLabel" x="386" y="310"></text>
+<g stroke="#d77a2d" stroke-width="4" fill="none"><circle id="hitTop" cx="310" cy="130" r="30"/><circle id="hitBottom" cx="310" cy="290" r="30"/></g>
+</svg>
+<figcaption><strong class="ac">赤色　AC 根路与拼接边</strong>　 · 　<strong class="bd">青色　BD 路</strong><br>虚线可含多个点。图只示意相交关系，不规定路的走向或先后。</figcaption>
+</figure>
+<aside>
+<div class="kicker">01　选一道层级交界</div>
+<div class="controls" role="group" aria-label="交界"><button id="e0">2 ↔ 3</button><button id="e1">7 ↔ 8</button><button id="e2">8 ↔ 9</button></div>
+<div class="kicker">02　接通两条 AC 根路</div>
+<div class="controls" role="group" aria-label="拼接方式"><button id="m0">经 D 点</button><button id="m1">经 B 点</button><button id="m2">两次叠看</button></div>
+<h2 id="claim"></h2>
+<p id="explain" aria-live="polite"></p>
+<p class="note">环形标记表示这次拼接锁定的点。切换拼接只改变论证中选取的路，图和着色始终相同。</p>
+</aside>
+</section>
+<h2>把三处交界放回同一条圈</h2>
+<div id="strip" aria-label="十级中的必经层级"></div>
+<p>深色是选中的两个层级。带下划线的五层各至少有一个固定顶点，<strong>所有第五时刻的 BD 阻挡路</strong>都得经过它。第 8 层在两条边上可能对应两个点，不能由此断言恰有五个，数字顺序也不代表路径次序。</p>
+<section class="panel">
+<div class="kicker">03　另一个量词问题</div>
+<h2>怎样同时避开所有短表的非零方向？</h2>
+<p>这里用三个抽象短位演示选择规则。固定非 BC 位后，每个短位至多有一个初值可以在合格起点中贡献非零净量。假设三个位各有这样的初值，依次是 0、1、0。点击每一位试试。</p>
+<div class="controls"><button id="d0"></button><button id="d1"></button><button id="d2"></button><button id="avoid">同时避开</button><button id="reset">重置</button></div>
+<p id="verdict" aria-live="polite"></p>
+<p class="note">这里只演示逻辑，不声称存在实现这些数据的平面图。即使初值落在可能的一侧，也不能断言它一定非零。</p>
+</section>
+<footer>星汉计划 · 马凯与 OpenAI Codex · 2026 年 12 月　 <a href="five-cuts.md">研究记录</a>　<a href="Lean/ElevenJoin.lean">五个必经点</a>　<a href="Lean/ElevenDirection.lean">短位的共同选择</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), levels=[[2,3],[7,8],[9,8]];
+let edge=0,mode=2;
+const must=new Set(levels.flat());
+function draw(){
+ const [d,b]=levels[edge];
+ for(let i=0;i<3;i++){
+   el("e"+i).setAttribute("aria-pressed",String(i===edge));
+   el("m"+i).setAttribute("aria-pressed",String(i===mode));
+ }
+ el("topLabel").textContent="第 "+d+" 层";
+ el("bottomLabel").textContent="第 "+b+" 层";
+ for(const name of ["top","hitTop"])el(name).setAttribute("opacity",mode===1?"0":"1");
+ for(const name of ["bottom","hitBottom"])el(name).setAttribute("opacity",mode===0?"0":"1");
+ el("claim").textContent=mode===2?"两个端点都要经过":"必经第 "+(mode===0?d:b)+" 层的这个点";
+ el("explain").textContent=mode===2?"经上端和下端各接一次。两次都可以拿同一条 q 到 t 的 BD 路来检验。因此第 "+d+" 层和第 "+b+" 层的这两个点都不可绕开。":"从 p 经异侧第三点 b，穿过"+(mode===0?"上端的 D":"下端的 B")+" 点，再经同侧第三点 a 到 s。这条路只有圈出的点属于 BD。四个根交错，BD 路必须与它相遇。";
+ el("strip").innerHTML=Array.from({length:10},(_,k)=>'<b class="'+(must.has(k)?"must":"")+(d===k||b===k?" here":"")+'">'+k+'</b>').join("");
+}
+const possible=[0,1,0];
+let chosen=possible.slice();
+function report(){
+ let num=0;
+ chosen.forEach((bit,i)=>{
+   const safe=bit!==possible[i];
+   num+=Number(safe);
+   el("d"+i).textContent="位 "+(i+1)+"　"+bit+(safe?"  已避开":"  待排除");
+   el("d"+i).setAttribute("aria-pressed",String(safe));
+ });
+ el("verdict").textContent=num===3?"三个位都已避开。若起点及三个单翻邻居都受阻，净量之和就是零。但总量必须为十。若只有这三个分量，就必有出口。":"已避开 "+num+" 个方向。还有 "+(3-num)+" 个短位可能贡献非零净量。";
+}
+for(let i=0;i<3;i++){
+ el("e"+i).onclick=()=>{edge=i;draw()};
+ el("m"+i).onclick=()=>{mode=i;draw()};
+ el("d"+i).onclick=()=>{chosen[i]^=1;report()};
+}
+el("avoid").onclick=()=>{chosen=possible.map(k=>1-k);report()};
+el("reset").onclick=()=>{chosen=possible.slice();report()};
+draw();report();
+</script>
+</html>
