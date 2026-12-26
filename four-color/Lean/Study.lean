@@ -22,6 +22,7 @@ import TenExit
 import ReturnSpectrum
 import CoherentJoint
 import CoherentModel
+import SharedLimit
 
 /-!
 星汉计划 · 观测与四色
@@ -42,4 +43,8 @@ actual_iff_readings、gap_surgery、pivotal_move 与 Xinghan.Fixed.lane_weight�
 第七次推演见 Xinghan.Joint.Setup.paired_loops、square_orbit、anchor_exit 与 square_frozen_exit。
 四位取等时两条反号的影响可在同一二位面连续实现。抽象限制见 Xinghan.CoherentModel.freeze_one_fails。
 一般情形仍未证明存在相容标定或共同保向起点。
+第八次推演见 Xinghan.Joint.Setup.short_no_minus25、long_pair、short_zero 与 short_double。
+全表受阻时，只要一方对边表不足六条，就可排除交叉积 −25。
+若另有邻点沿三角面连通的证书，短表净量逐行归零，长表单独承担绕数二。
+尚未处理一般长表，也没有从任意平面图推出这里所用的全部假设。
 -/

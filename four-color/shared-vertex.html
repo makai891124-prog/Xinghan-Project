@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四个起点，同一个顶点 · 星汉计划</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f3ec;color:#153844;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1040px,94%);margin:24px auto 48px}
+nav,.row,.toggles{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav,a{font-weight:650;color:#006b62;font-size:14px;text-underline-offset:4px}
+h1,h2,p{margin:0} h1{font-size:clamp(25px,4.6vw,38px);margin:18px 0 6px} h2{font-size:19px}
+.columns{display:grid;grid-template-columns:minmax(275px,3fr) minmax(380px,5fr);gap:15px;margin:18px 0}
+section{background:#fffefa;border:1px solid #cbd7d2;border-radius:16px;padding:20px}
+small,.sub{color:#43636a;font-size:14px} .sub{margin:6px 0 12px}
+button{font:inherit;font-weight:650;cursor:pointer;background:white;color:#143947;border:1px solid #9bb6b3;border-radius:10px;padding:7px 13px}
+button:focus-visible{outline:3px solid #e18034;outline-offset:3px}
+button:hover{background:#e2f2eb}
+.toggles{justify-content:start;margin-top:12px;gap:9px}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative;margin-top:16px}
+#grid:before{content:'';position:absolute;inset:22% 21%;border:2px solid #6c9891;pointer-events:none}
+#grid button{position:relative;padding:8px 4px}
+#grid button span{display:block;font-size:13px}
+#grid button b{font:700 23px/1.5 ui-monospace,monospace;letter-spacing:3px}
+#grid .hit{background:#e1f4ec;border-color:#4c9887;color:#006455}
+#grid [aria-pressed=true]{outline:3px solid #ce6324;outline-offset:2px}
+#tape{display:grid;grid-template-columns:3.6em repeat(10,1fr);align-items:center;gap:4px;margin:9px 0 18px;min-width:0}
+#tape span{font:600 clamp(12px,1.8vw,16px)/2.5 ui-monospace,monospace;text-align:center;border-radius:5px}
+#tape .head{color:#54757a;font-size:12px} #tape .active{box-shadow:0 0 0 2px #ce6324;color:#aa420f}
+.D{background:#155967;color:white}.B{background:#c7e2f5}.C{background:#99dac7}.A{background:#f4ecdb}
+.note{padding:13px 16px;border-radius:9px;background:#e9f4ef;color:#194740}
+code{font-family:ui-monospace,monospace;font-weight:bold}
+footer{margin:18px 2px;font-size:14px;color:#48636c}
+@media(max-width:780px){.columns{grid-template-columns:1fr}section{padding:15px}#grid{max-width:430px}#tape{gap:3px;grid-template-columns:2.1em repeat(10,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<nav>星汉计划　·　观测与四色　/　八<a href="shared-vertex.md">返回研究文稿</a></nav>
+<h1>四个起点，同一个顶点</h1>
+<p>先看一个能在数值上反复得到 −25 的方格，再到第 04 节，把它放回同一张三角面表。四边情形下这组要求会产生矛盾。</p>
+<div class="columns">
+<section>
+<h2>01　只动两个初始位</h2>
+<p class="sub">横向翻 i，竖向翻 j。点一个角选起点。橙框标出当前位置。</p>
+<div id="grid" aria-label="二位方格"></div>
+<div class="toggles"><button id="i">翻 i</button><button id="j">翻 j</button><button id="ij">两位都翻</button></div>
+<div class="toggles"><button id="phase">交换起始相位</button><button id="reset">复位</button></div>
+<p class="sub">切换相位仅更换示意的初值。定理没有指定 00 必须命中。</p>
+</section>
+<section>
+<h2>02　沿每一行重新观察十个时刻</h2>
+<p class="sub">每行都读同一顶点 u。深色格标出角色 D，列号从 0 开始。</p>
+<div id="tape"></div>
+<div class="note" id="reading" aria-live="polite"></div>
+<p class="sub">顶点 u 在时刻 2 恒为 C。若此时属于指定 AC 根分量，下一刻就变成 D，到时刻 5 读到 C。若没有命中，下一刻变成 A，到时刻 5 读到 B。</p>
+</section>
+</div>
+<section>
+<div class="row"><h2>03　示意方格如何得到 −25？</h2><strong id="answer"></strong></div>
+<p>选取一个示意方向，把命中记为 i 承担 5，未命中记为 j 承担 5。两位的量可以整体对调，乘积相同。</p>
+<p class="note" id="product"></p>
+<p class="sub">每对合计 5。另一对也合计 5，得到总量 10，即两个净绕数单位。方格的四个角是四份初始实现，横向、竖向按钮只改变输入。哪个方向属于真实的活跃更新，还要看该行的净量。</p>
+</section>
+<section style="margin-top:15px">
+<h2>04　把一个非零分量放回空间</h2>
+<p class="sub">下图改看一张四边表的四个空间顶点。按非零假设选定 a 的记录为 037、d 为 047。绿线表示必须连通，红色虚线表示必须分开。线只表示可达关系，不额外添边。</p>
+<div class="columns" style="margin-bottom:0">
+<svg viewBox="0 0 330 240" role="img" aria-label="四边闭走与两对对角点的连通条件" style="width:100%;max-width:420px;display:block;margin:auto">
+<path d="M165 32L270 120 165 208 60 120Z" fill="#f2f5ec" stroke="#526e76" stroke-width="2.5"/>
+<path id="across" d="M165 32V208" stroke="#007061" fill="none" stroke-width="4"/>
+<path id="apart" d="M60 120H270" stroke="#c15431" stroke-dasharray="7 6" fill="none" stroke-width="3"/>
+<g stroke="#236158" stroke-width="1.5" fill="#fffefa"><ellipse cx="165" cy="32" rx="52" ry="22"/><ellipse cx="165" cy="208" rx="52" ry="22"/><ellipse cx="60" cy="120" rx="52" ry="22"/><ellipse cx="270" cy="120" rx="52" ry="22"/></g>
+<g font-size="15" font-weight="650" fill="#143947" text-anchor="middle">
+<text id="ca" x="165" y="37"></text><text id="cb" x="270" y="125"></text><text id="cd" x="165" y="213"></text><text id="ce" x="60" y="125"></text></g>
+</svg>
+<div><div class="toggles" style="margin:0 0 12px"><button id="t5">时刻 5</button><button id="t4">时刻 4</button><button id="t3">时刻 3</button><button id="t2">时刻 2</button></div>
+<p id="explain" class="note" aria-live="polite"></p>
+<p style="margin-top:12px">若邻点沿三角面连通，时刻 3 的根分量进不来。时刻 5 连起 a、d 的整条局部路径就能退回时刻 2，与那时的分离要求矛盾。因此四边表的净量必须是零。</p>
+</div></div>
+</section>
+<footer>前面三节演示四位、四边表、全表无负自环且假定无双重复用时推出的数值模式。<strong>这些条件不能同时实现。</strong> 第四节独立解释加上邻点连通后，单份受阻记录怎样导致矛盾。页面只显示逻辑约束，未模拟完整的 Kempe 换色。<a href="Lean/SharedLimit.lean">查看短表定理</a> · <a href="Lean/SharedDisk.lean">查看路径证明</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const states=[0,1,3,2], label=n=>String(n&1)+String(n>>1);
+let current=0,phase=0;
+const on=n=>!((n&1)^(n>>1)^phase);
+const load=n=>on(n)?5:0;
+function word(n){
+  const ticks=on(n)?[0,3,7]:[0,4,7], row=Array(10).fill("A");
+  for(const t of ticks){row[t]="D";row[t+1]="B";row[t+2]="C";}
+  return row.join("");
+}
+const buttons=[0,1,2,3].map(n=>{
+  const b=document.createElement("button");
+  el("grid").appendChild(b);b.onclick=()=>{current=n;draw()};return b;
+});
+function draw(){
+  buttons.forEach((b,n)=>{
+    b.setAttribute("aria-pressed",String(n===current));
+    b.className=on(n)?"hit":"";
+    b.innerHTML="<b>"+label(n)+"</b><span>"+(on(n)?"命中 · 037":"未命中 · 047")+"</span>";
+  });
+  let html='<span class="head">ij</span>';
+  for(let t=0;t<10;t++)html+='<span class="head">'+t+'</span>';
+  for(const n of states){
+    html+='<span class="'+(n===current?"active":"head")+'">'+label(n)+'</span>';
+    for(const c of word(n))html+='<span class="'+c+'">'+c+'</span>';
+  }
+  el("tape").innerHTML=html;
+  const s=current,a=load(s),b=5-a,x=5-load(s^1),y=load(s^2);
+  el("reading").textContent="起点 "+label(s)+"　时刻 2 "+(on(s)?"命中":"未命中")+"，时刻 3 读到 "+word(s)[3]+"，时刻 5 读到 "+word(s)[5]+"。两位都翻后，顶点 u 的十时刻记录恢复。";
+  el("answer").textContent="当前 (Nᵢ, Nⱼ) = ("+a+", "+b+")";
+  el("product").textContent="翻 i 时 j 的变化为 "+x+" − "+b+"，翻 j 时 i 的变化为 "+y+" − "+a+"。乘积为 ("+(x-b)+") × ("+(y-a)+") = "+((x-b)*(y-a))+"。";
+}
+el("i").onclick=()=>{current^=1;draw()};
+el("j").onclick=()=>{current^=2;draw()};
+el("ij").onclick=()=>{current^=3;draw()};
+el("phase").onclick=()=>{phase^=1;draw()};
+el("reset").onclick=()=>{phase=current=0;draw()};
+draw();
+const steps={
+  5:["a · C","b · AD","d · B","e · AD","时刻 5　b、e 的 AD 分量不同。沿三角面数有向边，迫使 a、d 在原分量和它的邻点内由一条 BC 路连接。此处 AD 表示属于 A、D 这一组。"],
+  4:["a · B","b · AC","d · D","e · AC","时刻 4　b、e 同属 AC，恰有一个在根分量内。因此 b、e 不连通。这个 AC 子图在下一步恰好变成 AD 子图。"],
+  3:["a · D","b · B/C","d · A","e · B/C","时刻 3　d 取 A 且没有被命中，a 取 D。b、e 都与 d 相邻。四角都在该步根分量外，邻点沿面相连时，整个闭邻域都不会被命中。"],
+  2:["a · C ✓","b","d · C ×","e","时刻 2　a、d 都取 C。a 被命中，下一刻读 D。d 未命中，下一刻读 A。它们不能在同一个 AC 分量里。然而时刻 5 的局部 BC 路此时整条都是 AC。"]
+};
+function viewTime(t){
+  for(const k of [2,3,4,5]){const b=el("t"+k);b.className=k===t?"C":"";b.setAttribute("aria-pressed",String(k===t))}
+  ["ca","cb","cd","ce","explain"].forEach((id,k)=>{el(id).textContent=steps[t][k]});
+  el("across").setAttribute("opacity",t===2||t===5?"1":"0");
+  el("across").setAttribute("stroke",t===2?"#c15431":"#007061");
+  el("across").setAttribute("stroke-dasharray",t===2?"7 6":"none");
+  el("apart").setAttribute("opacity",t>=4?"1":"0");
+}
+for(const t of [2,3,4,5])el("t"+t).onclick=()=>viewTime(t);
+viewTime(5);
+</script>
+</body>
+</html>

@@ -8,6 +8,12 @@
 
 > **研究进度**　这次尝试没有得到绕开构型分类的一般四色证明。Lean 已验证一般五色定理、四色有时必要、若干情形的四色延拓，以及一般四色与一个五邻点命题的双向等价。后者仍需独立证明。这里的缺口属于本路线，经典四色定理已有证明。
 
+### [第八次推演　四个起点，同一个顶点](shared-vertex.md)
+
+在原有两块设定与有向三角面条件下，若没有双重复用，交叉差分乘积 −25 的两个分量各自都要有至少六条对边，按重数计算。由此排除上轮的四边表障碍。证明允许出现负自环，也不限制自由 BC 分量个数。
+
+加上邻点沿三角面连通的条件，四边表若贡献非零，就要求第五时刻有一条路径，第二时刻这条路径的两端却必须断开。沿同一批顶点往回读产生矛盾。因此每份十步记录的两个净绕数单位只能由长表承担。若全是短表，每份起点都能退出。[交互页](shared-vertex.html)可下载后离线打开。一般长表还没有解决。
+
 ### [第七次推演　一条负闭路上的见证，能放进同一个方格吗？](coherent-loop.md)
 
 把每份起点的十步读数放回固定的 AD 对边表。若一个分量的对边恰好排成四步闭路，它至多承担一个正的净绕数单位。任意冻结它，余下分量仍须承担正净量。
@@ -72,6 +78,11 @@
 
 | 声明 | 结论 |
 | --- | --- |
+| [long_pair](Lean/SharedLimit.lean#L119) 与 [short_no_minus25](Lean/SharedLimit.lean#L63) | 没有双重复用时，−25 的两边都需要至少六条对边。只用有向三角面条件与两块设定。 |
+| [local_bridge](Lean/SharedDisk.lean#L51) 与 [must_enter](Lean/SharedDisk.lean#L79) | 非零四边表要求第五时刻的局部路径，并要求时刻 3 的根分量进入闭邻域。 |
+| [third_outside](Lean/SharedLink.lean#L124) 与 [disk_zero](Lean/SharedDisk.lean#L100) | 邻点沿面连通时，根分量不能进入，故四边净量为零。 |
+| [long_sum](Lean/SharedLimit.lean#L84) 与 [short_double](Lean/SharedLimit.lean#L113) | 在同一邻点连通条件下，长表承担全部绕数。全是短表则能双重复用。 |
+| [square_persistent](Lean/SharedExclusion.lean#L30) 与 [no_echo_exit](Lean/SharedExclusion.lean#L86) | 只要求有向面表，全表受阻时四边列的绝对值固定。全是四边表且无负自环则有出口。 |
 | [paired_loops](Lean/CoherentLoop.lean#L160) 与 [jump_of_ne](Lean/CoherentLoop.lean#L56) | 在同一互达闭集中联立真实激活和越过额度的激活。净量变化可定位到一条实际 AD 简单闭走及其时刻差异。 |
 | [square_frozen_exit](Lean/CoherentJoint.lean#L49) 与 [frozen_count](Lean/CoherentFreeze.lean#L302) | 冻结四边分量的充分条件和可用参数的精确计数。 |
 | [square_orbit](Lean/CoherentFace.lean#L94) 与 [anchor_exit](Lean/CoherentJoint.lean#L150) | 四位取等时的连续负二环与局部标定判据。 |
@@ -130,7 +141,7 @@ cd four-color/Lean
 python -B -X utf8 verify.py --replay
 ~~~
 
-[声明索引](checks/proofs.tsv)与[公理依赖表](checks/axioms.tsv)覆盖 1666 条定理和辅助引理。第一轮 271 条，第二次推演新增 245 条，第三次推演新增 226 条，第四次推演新增 311 条，第五次推演新增 285 条，第六次推演新增 155 条，第七次推演新增 173 条。复核脚本只读取源码、调用 Lean、核对输出。修改证明后可用 `--generate` 更新两张表和 [Audit.lean](Lean/Audit.lean)。重放使用 Lean 自带的 `leanchecker --fresh`，它会从空环境重放导入的声明，需要比增量编译更长的时间。
+[声明索引](checks/proofs.tsv)与[公理依赖表](checks/axioms.tsv)覆盖 1893 条定理和辅助引理。第一轮 271 条，第二次推演新增 245 条，第三次推演新增 226 条，第四次推演新增 311 条，第五次推演新增 285 条，第六次推演新增 155 条，第七次推演新增 173 条，第八次推演新增 227 条。复核脚本只读取源码、调用 Lean、核对输出。修改证明后可用 `--generate` 更新两张表和 [Audit.lean](Lean/Audit.lean)。重放使用 Lean 自带的 `leanchecker --fresh`，它会从空环境重放导入的声明，需要比增量编译更长的时间。
 
 本次把“不靠计算机辅助分类”理解为不生成或穷举平面图的构型库，不导入可约性证书，不把搜索器的回答作为证明。允许结构归纳、反证、等式改写、自然数线性算术，以及对布尔位和固定小例子的手工分情况。代码中有 `cases`、`simp`、`omega`，也用 `decide` 定义邻点筛选等布尔读数。第五轮在探索阶段用有限计算寻找候选图例和边权，正式证明不用搜索表。没有使用 `sorry`、`admit`、自定义公理或 `native_decide`。审计只接受 Lean 标准的 `propext`、`Classical.choice` 和 `Quot.sound`。这些检查不负责判断形式定义与人的意图是否相符。
 

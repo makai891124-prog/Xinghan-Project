@@ -4,7 +4,7 @@
 
 马凯提出问题与观测视角，OpenAI Codex 协助推演、Lean 4 形式化与复核。
 
-[研究首页](README.md) · [第六次推演](joint-return.md) · [上轮整数绕数](return-index.md) · [四开关实验](coherent-face.html) · [定理索引](checks/proofs.tsv) · [公理审计](checks/axioms.tsv)
+[研究首页](README.md) · [下一轮的共用顶点与四边表排除](shared-vertex.md) · [第六次推演](joint-return.md) · [上轮整数绕数](return-index.md) · [四开关实验](coherent-face.html) · [定理索引](checks/proofs.tsv) · [公理审计](checks/axioms.tsv)
 
 > 上一次，甲影响乙可以用一份起点见证，乙影响丙又可以用另一份。它们在同一张图上发生，这到底迫使它们共享什么？
 
