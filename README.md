@@ -1,5 +1,7 @@
 # 星汉计划
 
+[第四次推演 · 所有阻挡路能一起堵住每一种选择吗？](four-color/fixed-fiber.md)　固定五圈每个位置的颜色，八点小图的两份内部实现都有六对阻挡路。再观察两次换色之间的干扰，就能分出其中一份出口。附三种投影对实际可达性的精确刻画、容斥与消元的等价判据，以及[算术、张量、几何和分析工具的迁移](four-color/tools-of-analysis.md)。
+
 **观测与构造 · 马凯的研究档案**  
 Xinghan Project · Observation and Construction
 

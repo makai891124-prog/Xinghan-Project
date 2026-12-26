@@ -11,6 +11,11 @@ import Book
 import ExitCK
 import Coverage
 import SwitchSieve
+import LockedSigns
+import FiberSpectrum
+import ThreeCount
+import LaneWeight
+import SeamCount
 
 /-!
 星汉计划 · 观测与四色
@@ -21,4 +26,7 @@ import SwitchSieve
 五步产生同一边界的另一份内部实现，仍未推出同时复用两次。
 第三次推演见 Xinghan.Corona.loop_with_exits。固定操作会无限改道，换操作可在三步内离开此例。
 通用判据见 Xinghan.Fixed.diagonal_iff、switch_sieve_product 和 Xinghan.Surgery.two_site_step。
+第四次推演见 Xinghan.LockedFiber.coverage_counts。单步阻挡可以盖住每份同边界实现。
+精确分层、真实可达性、联合检验与半数界分别见 Xinghan.BitFiber.decompose、
+actual_iff_readings、gap_surgery、pivotal_move 与 Xinghan.Fixed.lane_weight。
 -/

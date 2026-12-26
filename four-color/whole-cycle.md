@@ -4,7 +4,7 @@
 
 马凯提出问题与观测视角，OpenAI Codex 协助推演、Lean 4 形式化与复核。
 
-[研究首页](README.md) · [上一轮的五步回返](same-graph.md) · [交互图源码](ck-orbit.html) · [主定理](Lean/ExitCK.lean#L100) · [复核索引](checks/proofs.tsv)
+[研究首页](README.md) · [上一轮的五步回返](same-graph.md) · [下一轮的全部同边界实现](fixed-fiber.md) · [交互图源码](ck-orbit.html) · [主定理](Lean/ExitCK.lean#L100) · [复核索引](checks/proofs.tsv)
 
 > 地图只有这么多点和边。若每过五步，旧的阻挡路都得让位给新的路，它究竟还能往哪里走？
 

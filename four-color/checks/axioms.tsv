@@ -8,6 +8,39 @@ Xinghan.Fixed.reverse_chart	Classical.choice, Quot.sound, propext
 Xinghan.Fixed.test_balance	Classical.choice, Quot.sound, propext
 Xinghan.Fixed.mask_preserved	Classical.choice, Quot.sound, propext
 Xinghan.Fixed.win_of_mask	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.here	none
+Xinghan.BitFiber.together	Quot.sound, propext
+Xinghan.BitFiber.tag_eq	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.tag_pin	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.represented	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.tag_of_mem	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.change_back	propext
+Xinghan.BitFiber.valid	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.encoding_inj	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.toggle_along	propext
+Xinghan.BitFiber.difference_edge	propext
+Xinghan.BitFiber.difference_path	propext
+Xinghan.BitFiber.bit_at	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.recover	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.code_iff	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.key_table	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.two_mask	propext
+Xinghan.BitFiber.mask_along	none
+Xinghan.BitFiber.link_mask_iff	propext
+Xinghan.BitFiber.mem_of_tag	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.flip_second	propext
+Xinghan.BitFiber.bit_switch	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.raise_switch	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.Cell.trans	none
+Xinghan.BitFiber.Cell.rebase	none
+Xinghan.BitFiber.codes_connected	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.differing_keys_connected	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.cell_connected	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.Step.one_key	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.Moves.key_cover	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.Moves.covers_difference	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.moves_iff_finite	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.minimum_steps	Classical.choice, Quot.sound, propext
 Xinghan.Book.rank_slot	propext
 Xinghan.Book.slot_rank	propext
 Xinghan.Book.separate	propext
@@ -62,6 +95,39 @@ Xinghan.Fixed.named	Classical.choice, Quot.sound, propext
 Xinghan.Fixed.touched_seat	Classical.choice, Quot.sound, propext
 Xinghan.Fixed.q_next	none
 Xinghan.Fixed.touch_miss	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.avoids_iff	none
+Xinghan.Clauses.avoids_cnf	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.mem_restrict	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.exit_filtered_iff	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.fires_set	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.mem_elim	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.free_elim	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.hit_elim	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.extend_other	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.extend_avoids	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.project_avoids	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.elim_iff	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.full_elim	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.count_short	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.full_lt_iff	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.recover_avoids	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.reduce_iff	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.still_free	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.free_reduce	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.exit_iff_empty	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.leaf_pure	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.pure_avoids	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.pure_iff	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.keep_short	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.Peelable.leaf	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.exit_of_peelable	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.peelable_of_subfamilies	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.exit_of_leaves	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.blocked	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.irredundant_of_no_exit	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.bit_pair	propext
+Xinghan.Clauses.private_flip	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.core_of_no_exit	Classical.choice, Quot.sound, propext
 Xinghan.Reduction.noFan	Classical.choice, Quot.sound, propext
 Xinghan.Reduction.density_proved	Classical.choice, Quot.sound, propext
 Xinghan.Reduction.planar_edges	Classical.choice, Quot.sound, propext
@@ -242,6 +308,43 @@ Xinghan.Fixed.aligned_cycle	Classical.choice, Quot.sound, propext
 Xinghan.Fixed.aligned_onto	Classical.choice, Quot.sound, propext
 Xinghan.Fixed.fixed_boundary_permutation	Classical.choice, Quot.sound, propext
 Xinghan.Fixed.win_of_pinned_path	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.gap_iff	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.gap_ie	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.gap_surgery	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.count_map	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.covered_count	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.total_count	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.gap_wins	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.exit_wins	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.sparse_wins	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.obstruction	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.meet_iff	Quot.sound, propext
+Xinghan.BitFiber.some_iff	Quot.sound, propext
+Xinghan.BitFiber.adj_mem	none
+Xinghan.BitFiber.roads_iff	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.ends_iff	propext
+Xinghan.BitFiber.touches_iff	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.jam_iff	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.ids_nd	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.ids_all	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.block_nd	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.mem_block	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.block_length	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.finite_full	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.pick_masks	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.representatives	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.split_all	none
+Xinghan.BitFiber.family_nd	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.decompose	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.avoids_jam	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.response_wins	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.reachable_iff	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.pivotal_move	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.fits_iff	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.hits_iff	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.exit_cell	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.strict_iff	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.ie_surgery	Classical.choice, Quot.sound, propext
 Xinghan.Reduction.fill_short	Classical.choice, Quot.sound, propext
 Xinghan.Reduction.nonedge	Classical.choice, Quot.sound, propext
 Xinghan.Reduction.palette_step	Classical.choice, Quot.sound, propext
@@ -328,6 +431,32 @@ Xinghan.Kempe.five_free_of_break	Classical.choice, Quot.sound, propext
 Xinghan.Kempe.five_of_two_breaks	Classical.choice, Quot.sound, propext
 Xinghan.Kempe.five_all_blocked	Classical.choice, Quot.sound, propext
 Xinghan.Kempe.five_free_iff	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.rim_table_exists	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.shares_lane_iff	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.aligned_misses	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.aligned_subset	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.aligned_nodup	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.lane_restrict	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.lane_neighbors	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.lane_hall	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.lane_half	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.lane_half_distinct	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.lane_hall_count	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.lane_hall_sieve	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.lane_half_sieve	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.win_of_lane_hall	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.laneSupport	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.mem_maskRows	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.maskRows_nd	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.maskRows_sub	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.maskRows_cell	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.maskRows_weight	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.two_in_one_bit	none
+Xinghan.Fixed.maskRows_active	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.lane_weight	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.win_of_heavy_lane	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.aligned_changes_mask	Classical.choice, Quot.sound, propext
+Xinghan.Fixed.two_lane_weights	Classical.choice, Quot.sound, propext
 Xinghan.Reduction.leastValue	Classical.choice, Quot.sound, propext
 Xinghan.Reduction.InFan.bound	Classical.choice, Quot.sound, propext
 Xinghan.Reduction.longest	Classical.choice, Quot.sound, propext
@@ -365,6 +494,56 @@ Xinghan.Lock.still_all	Classical.choice, Quot.sound, propext
 Xinghan.Lock.single_no_hole	Classical.choice, Quot.sound, propext
 Xinghan.Lock.IsolatedSwap.realize	Classical.choice, Quot.sound, propext
 Xinghan.Lock.two_realized	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.listed	propext
+Xinghan.LockedFiber.symm	none
+Xinghan.LockedFiber.irr	propext
+Xinghan.LockedFiber.chordless	propext
+Xinghan.LockedFiber.proper_by_edges	none
+Xinghan.LockedFiber.first_ok	none
+Xinghan.LockedFiber.second_ok	none
+Xinghan.LockedFiber.different	none
+Xinghan.LockedFiber.forced	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.Pinned.distinct	none
+Xinghan.LockedFiber.fixed_iff	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.through_triangle	none
+Xinghan.LockedFiber.two_routes	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.six_for_pattern	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.all_blocked	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.none_free	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.component	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.exchange_interior	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.step_p	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.step_r	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.filled	none
+Xinghan.LockedFiber.escape_two	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.step_px	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.step_ryx	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.same_two_for_all	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.clash_first	propext
+Xinghan.LockedFiber.stopped	none
+Xinghan.LockedFiber.no_clash_second	propext
+Xinghan.LockedFiber.no_shared_route	propext
+Xinghan.LockedFiber.reroute_both	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.rank_slot	propext
+Xinghan.LockedFiber.slot_rank	propext
+Xinghan.LockedFiber.book_witness	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.first_cell	none
+Xinghan.LockedFiber.second_cell	Quot.sound
+Xinghan.LockedFiber.cell_iff_fiber	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.mark_x	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.key_at_x	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.one_free_component	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.setting_cases	Quot.sound
+Xinghan.LockedFiber.realize_unit	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.cube_one	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.coordinate_injective	Quot.sound
+Xinghan.LockedFiber.coordinate_complete	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.pair_always	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.joint_iff	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.walsh_one_bit	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.pair_spectrum	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.joint_spectrum	Classical.choice, Quot.sound, propext
+Xinghan.LockedFiber.coverage_counts	Classical.choice, Quot.sound, propext
 Xinghan.Lower.supported	propext
 Xinghan.Lower.four_vertices	Classical.choice, Quot.sound, propext
 Xinghan.Lower.no_k5	Classical.choice, Quot.sound, propext
@@ -377,6 +556,37 @@ Xinghan.Lower.finite_lower	Classical.choice, Quot.sound, propext
 Xinghan.Lower.sharp_example	Classical.choice, Quot.sound, propext
 Xinghan.Fixed.lower_count_of_pair	Classical.choice, Quot.sound, propext
 Xinghan.Fixed.lower_count	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.Fits.avoid	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.exit_of_matched	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.Fits.length	propext
+Xinghan.Clauses.Fits.used	propext
+Xinghan.Clauses.Fits.restrict	none
+Xinghan.Clauses.hall_of_matched	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.split_of_sublist	none
+Xinghan.Clauses.Split.length	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.Split.mem	propext
+Xinghan.Clauses.Split.nodup	propext
+Xinghan.Clauses.Split.thin	none
+Xinghan.Clauses.Split.zip	none
+Xinghan.Clauses.count_union_right	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.count_drop	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.Split.used	propext
+Xinghan.Clauses.tight_complement	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.tight_merge	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.one_choice	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.fresh_cons	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.matched_of_hall	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.matched_iff_hall	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.exit_of_hall	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.shortage_of_no_exit	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.no_outer_match	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.grow	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.strict_deficiency	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.tarsi	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.select_unique	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.tarsi_core	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.exit_of_private_hall	Classical.choice, Quot.sound, propext
+Xinghan.Clauses.exit_of_nodup_hall	Classical.choice, Quot.sound, propext
 Xinghan.Names.change_at	Classical.choice, Quot.sound, propext
 Xinghan.Names.change_off	Classical.choice, Quot.sound, propext
 Xinghan.Names.change_twice	Classical.choice, Quot.sound, propext
@@ -560,6 +770,34 @@ Xinghan.Roles.touched	Classical.choice, Quot.sound, propext
 Xinghan.Roles.passive	Classical.choice, Quot.sound, propext
 Xinghan.Roles.before_c	Classical.choice, Quot.sound, propext
 Xinghan.Roles.never_c	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.read_eq	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.read_inside	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.split_valid	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.merge_split	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.split_merge	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.glue_unique	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.mem_pin	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.nd_pin	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.size_eq	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.partition	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.mem_pairs	Quot.sound, propext
+Xinghan.SeamCount.pairs_length	propext
+Xinghan.SeamCount.nd_pairs	Quot.sound, propext
+Xinghan.SeamCount.fiber_product	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.contract_pinned	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.pin_empty	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.contract	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.distinct_list	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.common_keys	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.join_table	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.contract_exists	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.marginal	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.narrow	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.replace_inside	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.assignments	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.table_exists	Classical.choice, Quot.sound, propext
+Xinghan.SeamCount.join_empty	propext
+Xinghan.SeamCount.profiles_iff_futures	Classical.choice, Quot.sound, propext
 Xinghan.Shadow.cycle	none
 Xinghan.Shadow.next_at	none
 Xinghan.Shadow.reindex	none
@@ -608,6 +846,43 @@ Xinghan.Sieve.term_step	Classical.choice, Quot.sound, propext
 Xinghan.Sieve.sum_neg	Classical.choice, Quot.sound, propext
 Xinghan.Sieve.full_step	Classical.choice, Quot.sound, propext
 Xinghan.Sieve.inclusion_exclusion	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.sum_scale	propext
+Xinghan.SignCube.sum_add	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.sum_zero	propext
+Xinghan.SignCube.sum_swap	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.total_congr	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.total_cons	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.prod_mul	Classical.choice, propext
+Xinghan.SignCube.prod_raise	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.product_sum	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.walsh_product	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.character_swap	Quot.sound, propext
+Xinghan.SignCube.sigma_pair	none
+Xinghan.SignCube.orthogonal	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.walsh_cons	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.adjoint	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.sum_single	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.inversion	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.parseval	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.exists_nonzero	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.observed	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.character_zero	propext
+Xinghan.SignCube.walsh_count	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.walsh_add	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.walsh_one	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.walsh_not	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.observed_both	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.fires_cap	none
+Xinghan.SignCube.single_prod	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.atom_eq	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.signed_eq	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.response_eq	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.response_count	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.response_exit	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.pivotal	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.character_sign	none
+Xinghan.SignCube.unique_response	Classical.choice, Quot.sound, propext
+Xinghan.SignCube.recover_unique	Classical.choice, Quot.sound, propext
 Xinghan.WheelPlanar.outside	Classical.choice, Quot.sound, propext
 Xinghan.WheelPlanar.clique_distinct	none
 Xinghan.WheelPlanar.clique_edge	propext
@@ -682,6 +957,42 @@ Xinghan.Fixed.cube_guard	Classical.choice, Quot.sound, propext
 Xinghan.Fixed.cube_product	Classical.choice, Quot.sound, propext
 Xinghan.Fixed.switch_product	Classical.choice, Quot.sound, propext
 Xinghan.Fixed.switch_sieve_product	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.row_iff	Quot.sound, propext
+Xinghan.BitFiber.row_count	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.count_push	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.three_split	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.one_copy	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.three_weights	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.volume_eq	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.near_common	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.union_short	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.local_escape	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.two_groups	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.escape_from_count	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.escape_from_any	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.count_wins	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.rename_twice	propext
+Xinghan.BitFiber.rename_inj	propext
+Xinghan.BitFiber.rename_comp	Quot.sound, propext
+Xinghan.BitFiber.rename_proper	propext
+Xinghan.BitFiber.rename_same	none
+Xinghan.BitFiber.rename_cell	Quot.sound, propext
+Xinghan.BitFiber.two_projections	propext
+Xinghan.BitFiber.projection_inj	Quot.sound, propext
+Xinghan.BitFiber.pairReading_same	propext
+Xinghan.BitFiber.pairReading_unique	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.switch_projection_iff	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.Actual.unique_projection	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.Actual.common	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.Step.actual_rename	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.Chain.append	none
+Xinghan.BitFiber.Moves.within	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.Chain.to_actual	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.Moves.actual_rename	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.within_iff	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.projection_connect	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.Common.connect	Classical.choice, Quot.sound, propext
+Xinghan.BitFiber.actual_iff_readings	Classical.choice, Quot.sound, propext
 Xinghan.Corona.at_zero	Classical.choice, Quot.sound, propext
 Xinghan.Corona.at_next	Classical.choice, Quot.sound, propext
 Xinghan.Corona.at_one	Classical.choice, Quot.sound, propext
