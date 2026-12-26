@@ -20,6 +20,8 @@ import NoSpectrum
 import TwinOrbit
 import TenExit
 import ReturnSpectrum
+import CoherentJoint
+import CoherentModel
 
 /-!
 星汉计划 · 观测与四色
@@ -37,4 +39,7 @@ actual_iff_readings、gap_surgery、pivotal_move 与 Xinghan.Fixed.lane_weight�
 旧检验的两块等重反例见 NoSpectrum。十步三角面障碍见 Xinghan.Ten.no_ten_bc 与 integer_lift。
 第六次推演见 Xinghan.Joint.Setup.full_obstruction、opposite_if_bad 与 core_wins。
 两个截面之间的联合保向条件有精确容斥公式，是否总能排除负闭路仍未解决。
+第七次推演见 Xinghan.Joint.Setup.paired_loops、square_orbit、anchor_exit 与 square_frozen_exit。
+四位取等时两条反号的影响可在同一二位面连续实现。抽象限制见 Xinghan.CoherentModel.freeze_one_fails。
+一般情形仍未证明存在相容标定或共同保向起点。
 -/

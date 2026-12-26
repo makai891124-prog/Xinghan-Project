@@ -8,6 +8,12 @@
 
 > **研究进度**　这次尝试没有得到绕开构型分类的一般四色证明。Lean 已验证一般五色定理、四色有时必要、若干情形的四色延拓，以及一般四色与一个五邻点命题的双向等价。后者仍需独立证明。这里的缺口属于本路线，经典四色定理已有证明。
 
+### [第七次推演　一条负闭路上的见证，能放进同一个方格吗？](coherent-loop.md)
+
+把每份起点的十步读数放回固定的 AD 对边表。若一个分量的对边恰好排成四步闭路，它至多承担一个正的净绕数单位。任意冻结它，余下分量仍须承担正净量。
+
+若四个自由 BC 分量都满足上述条件，一个非空的异步闭集全受阻且没有负自环，那么每个位都在某个二位方格上连续参与四次交替更新。前两步就见证负二环。一般情况下能否排除这种冲突仍待证明。[四开关实验](coherent-face.html)可下载后离线打开，检验只保留数字条件会丢失什么。
+
 ### [第六次推演　每个分量都能保向，能找到同一个起点吗？](joint-return.md)
 
 把十步前后的符号相乘，沿真实换色取逆像，得到同时保向数的容斥公式。给定三角面抵消证书，每份走满两轮的轨迹都让[翻转分量的整数绕数合计为二](return-index.md)。若存在这样的轨迹，就有一个非空方向在超过半数的这些轨迹中变号。
@@ -66,6 +72,10 @@
 
 | 声明 | 结论 |
 | --- | --- |
+| [paired_loops](Lean/CoherentLoop.lean#L160) 与 [jump_of_ne](Lean/CoherentLoop.lean#L56) | 在同一互达闭集中联立真实激活和越过额度的激活。净量变化可定位到一条实际 AD 简单闭走及其时刻差异。 |
+| [square_frozen_exit](Lean/CoherentJoint.lean#L49) 与 [frozen_count](Lean/CoherentFreeze.lean#L302) | 冻结四边分量的充分条件和可用参数的精确计数。 |
+| [square_orbit](Lean/CoherentFace.lean#L94) 与 [anchor_exit](Lean/CoherentJoint.lean#L150) | 四位取等时的连续负二环与局部标定判据。 |
+| [freeze_one_fails](Lean/CoherentModel.lean#L92) | 在抽象四开关模型中任意冻结一位仍有负二环。 |
 | [sharp_example](Lean/Lower.lean#L83) | 四点完全图符合本工程平面性定义，可用四色，三色不够。 |
 | [planar_edges](Lean/Closure.lean#L24) | 至少三点时，边数至多为顶点数的三倍减六。由禁子式条件推出，无须给入欧拉公式。 |
 | [five_color](Lean/Five.lean#L90) | 每张满足定义的有限平面图都存在合法的五色着色。 |
@@ -120,7 +130,7 @@ cd four-color/Lean
 python -B -X utf8 verify.py --replay
 ~~~
 
-[声明索引](checks/proofs.tsv)与[公理依赖表](checks/axioms.tsv)覆盖 1493 条定理和辅助引理。第一轮 271 条，第二次推演新增 245 条，第三次推演新增 226 条，第四次推演新增 311 条，第五次推演新增 285 条，第六次推演新增 155 条。复核脚本只读取源码、调用 Lean、核对输出。修改证明后可用 `--generate` 更新两张表和 [Audit.lean](Lean/Audit.lean)。重放使用 Lean 自带的 `leanchecker --fresh`，它会从空环境重放导入的声明，需要比增量编译更长的时间。
+[声明索引](checks/proofs.tsv)与[公理依赖表](checks/axioms.tsv)覆盖 1666 条定理和辅助引理。第一轮 271 条，第二次推演新增 245 条，第三次推演新增 226 条，第四次推演新增 311 条，第五次推演新增 285 条，第六次推演新增 155 条，第七次推演新增 173 条。复核脚本只读取源码、调用 Lean、核对输出。修改证明后可用 `--generate` 更新两张表和 [Audit.lean](Lean/Audit.lean)。重放使用 Lean 自带的 `leanchecker --fresh`，它会从空环境重放导入的声明，需要比增量编译更长的时间。
 
 本次把“不靠计算机辅助分类”理解为不生成或穷举平面图的构型库，不导入可约性证书，不把搜索器的回答作为证明。允许结构归纳、反证、等式改写、自然数线性算术，以及对布尔位和固定小例子的手工分情况。代码中有 `cases`、`simp`、`omega`，也用 `decide` 定义邻点筛选等布尔读数。第五轮在探索阶段用有限计算寻找候选图例和边权，正式证明不用搜索表。没有使用 `sorry`、`admit`、自定义公理或 `native_decide`。审计只接受 Lean 标准的 `propext`、`Classical.choice` 和 `Quot.sound`。这些检查不负责判断形式定义与人的意图是否相符。
 

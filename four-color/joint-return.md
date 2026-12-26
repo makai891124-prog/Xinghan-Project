@@ -4,7 +4,7 @@
 
 马凯提出问题与观测视角，OpenAI Codex 协助推演、Lean 4 形式化与复核。
 
-[研究首页](README.md) · [上轮的两块问题](two-blocks.md) · [本轮整数绕数附证](return-index.md) · [二位交互例子](return-directions.html) · [Lean 索引](checks/proofs.tsv) · [公理审计](checks/axioms.tsv)
+[研究首页](README.md) · [下一轮的同一方格](coherent-loop.md) · [上轮的两块问题](two-blocks.md) · [本轮整数绕数附证](return-index.md) · [二位交互例子](return-directions.html) · [Lean 索引](checks/proofs.tsv) · [公理审计](checks/axioms.tsv)
 
 > 马凯的问题是，把同一张真实图上全部内部实现放在一起，利用空间邻接和时间回返的共同限制，能不能选到一份起点，使所有自由 BC 分量在十步后同时保持原来的朝向？
 

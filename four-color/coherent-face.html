@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冻住一位之后 · 星汉计划</title>
+<style>
+:root{--ink:#0e3243;--sea:#086b65;--hot:#ab471e;--line:#d1dedc;--pale:#edf6f3}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4ef;color:var(--ink);font:16px/1.63 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1040px;padding:30px 24px;margin:auto}
+nav,header,.controls,.pair,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{color:var(--sea);font-size:14px;font-weight:650}
+a{color:inherit;text-underline-offset:4px}
+nav a{margin-left:auto}
+header{justify-content:space-between;margin:14px 0}
+h1,h2,p{margin:0}
+h1{font-size:clamp(25px,3.6vw,37px);letter-spacing:.015em}
+h2{font-size:19px}
+p,footer{color:#485e6a;font-size:15px}
+code{font-family:ui-monospace,Consolas,monospace;font-weight:600}
+section{padding:21px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.formula{font-size:20px;font-weight:650;background:var(--ink);border-radius:10px;color:white;padding:8px 18px}
+.controls{padding-bottom:13px;border-bottom:1px solid var(--line)}
+button,select{font:inherit;font-weight:600;border-radius:9px;padding:6px 11px;border:1px solid #acc7c3;background:#fff;color:var(--ink);cursor:pointer}
+button:disabled{cursor:default;color:#647982;background:#edf1f0;border-color:#dce4e4}
+button:not(:disabled):hover,select:hover{box-shadow:inset 0 0 0 2px #219387}
+button:focus-visible,select:focus-visible{outline:3px solid #eb9231;outline-offset:2px}
+.controls label{font-size:14px;font-weight:600}
+#reset{margin-left:auto}
+.sum{font-size:20px;font-weight:700}
+.pair{align-items:stretch;margin:14px 0;gap:9px}
+.bit{flex:1;min-width:118px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.bit:nth-child(3){margin-left:10px}
+.bit .row{justify-content:space-between;gap:5px}
+.bit button{min-width:48px;font-size:21px;line-height:1.2}
+.bit b{font-size:19px}
+.bit p{margin-top:8px;font-size:14px}
+.hot{color:var(--hot);background:#fff0e6;border-color:#eab997}
+.hot p{color:inherit}
+.fixed{background:#e9eef4;border-color:#aac1d2}
+.columns{margin:15px 0;display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.path{max-width:336px;aspect-ratio:336 / 218;position:relative;margin:10px auto 4px}
+.path svg{display:block;width:100%;height:100%}
+.path button{position:absolute;transform:translate(-50%,-50%);width:22%;height:26%;padding:0;font:700 22px ui-monospace,monospace}
+.path button[aria-pressed=true],.go{background:var(--sea);color:white;border-color:var(--sea)}
+.path button.next{border:2px solid #c35721;background:#fff2e7;color:#9b3c10}
+.center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;text-align:center;font-size:14px}
+.legend{font-size:14px;margin:7px 0 11px}
+#go{width:100%}
+.note{background:var(--pale);padding:13px 15px;border-radius:10px;margin:15px 0}
+#signs{font-size:23px;display:block;text-align:center;color:var(--sea);letter-spacing:.03em}
+#orbit,#steps{text-align:center}
+#steps{font-size:17px}
+footer{padding:0 3px 10px;font-size:14px}
+footer a{color:var(--sea)}
+[hidden]{display:none}
+@media(max-width:735px){main{padding:16px 12px}.columns{grid-template-columns:1fr}.bit{flex-basis:45%;min-width:105px}.bit:nth-child(3){margin-left:0}section{padding:15px}#reset{margin-left:0}.controls{gap:7px}.bit p{font-size:13px}#signs{font-size:20px}}
+</style>
+<main>
+<nav>星汉计划　·　观测与四色　/　七<a href="coherent-loop.md">返回研究文稿</a></nav>
+<header><div><h1>冻住一位，负环还在吗？</h1><p>两对独立开关 A、B，每一对分别按同一规则给出目标。</p></div>
+<div class="formula">F(x, y) = (y, ¬x)</div></header>
+<section>
+<div class="controls" id="controls" hidden>
+<label>冻结位 <select id="lock"><option>A₁</option><option>A₂</option><option>B₁</option><option>B₂</option></select></label>
+<label>固定值 <select id="value"><option>0</option><option>1</option></select></label>
+<button id="reset">恢复示例</button>
+<span class="sum" id="total">总净量 10</span>
+</div>
+<div class="pair">
+<div class="bit fixed"><div class="row"><b>A₁</b><button disabled>0</button></div><p>目标 0　净量 0<br>冻结</p></div>
+<div class="bit hot"><div class="row"><b>A₂</b><button>0</button></div><p>目标 1　净量 5<br>活跃</p></div>
+<div class="bit hot"><div class="row"><b>B₁</b><button>1</button></div><p>目标 0　净量 5<br>活跃</p></div>
+<div class="bit"><div class="row"><b>B₂</b><button>0</button></div><p>目标 0　净量 0<br>保向</p></div>
+</div>
+<p>点数字可重设未冻结的初始位。每位与目标不一致时记 5，一致时记 0。每对恰有一位不一致，总净量恒为 10。冻结只禁止改写该位，仍按原规则计量。</p>
+<div class="row" style="margin-top:12px"><button id="other" hidden>更新同组活跃位 A₂</button><span id="status" role="status">当前四位　00 · 10</span></div>
+</section>
+<div class="columns">
+<section>
+<h2 id="title">B 组　·　另一对的四步轨道</h2>
+<p id="held">保持 A 组为 00，单独观察 B 组。</p>
+<div class="path">
+<svg viewBox="0 0 336 218" aria-hidden="true">
+<defs><marker id="end" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#427875"/></marker></defs>
+<g stroke="#427875" fill="none" stroke-width="2.5" marker-end="url(#end)">
+<path d="M102 39H232"/><path d="M279 75V143"/><path d="M234 179H104"/><path d="M57 143V75"/>
+</g></svg>
+<button style="left:17%;top:18%">00</button><button style="left:83%;top:18%">01</button>
+<button style="left:83%;top:82%">11</button><button style="left:17%;top:82%" aria-pressed="true">10</button>
+<div class="center">一次只改一位<br><b id="arc">10 → 00</b></div>
+</div>
+<p id="orbit">10 → 00 → 01 → 11 → 10</p>
+<p class="legend">点方框切换初态。绿色是当前，橙框是下一次更新后的状态。</p>
+<button class="go" id="go">更新 B₁ 一次 →</button>
+</section>
+<section>
+<h2>跟踪两次激活</h2>
+<p>第一位的改变使第二位的目标反向变化。第二位的改变使第一位的目标同向变化。沿这个二环，符号乘积为 (−1) × (+1) = −1。</p>
+<div class="note"><div id="steps">10 → 00 → 01</div>
+<code id="signs">B₁(1) → B₂(0) → B₁(0)</code>
+<p id="detail">两次更新后，活跃位置又回到 B₁，读数从 1 变成 0。</p></div>
+<p>括号里是该位即将更新前的读数。这里追踪的是“谁激活谁”。整对开关需要四次更新才回到原值。</p>
+<p style="margin-top:12px">无论冻结哪一位、取哪个值，另一对都完整保留。这说明仅靠总量和两位之间的影响符号，无法保证冻结一位就能消除负环。</p>
+</section>
+</div>
+<footer><strong>适用范围</strong>　这是抽象开关模型，未给出真实平面五轮。方格四个角分别代表重新检验的四份初态，不能解释成同一条十步轨迹里的连续四步。模拟只辅助阅读，证明见 <a href="Lean/CoherentModel.lean">CoherentModel.lean</a> 中的 <code>model_total</code> 和 <code>freeze_one_fails</code>。</footer>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const names = ["A₁","A₂","B₁","B₂"];
+const tiles = Array.from(document.querySelectorAll(".bit"));
+const corners = Array.from(document.querySelectorAll(".path button"));
+let bits = [0,0,1,0];
+const lock = () => el("lock").selectedIndex;
+const free = () => lock()<2 ? 2 : 0;
+const goal = (s,k) => k%2 ? 1-s[k-1] : s[k+1];
+const active = (s,k) => s[k]!==goal(s,k);
+const pair = (s,g) => s.slice(g,g+2).join("");
+function update(k){
+  if(k===lock() || !active(bits,k))return;
+  bits[k]=goal(bits,k);
+  draw();
+}
+function draw(){
+  const g=free(), label=g?"B":"A", h=2-g, held=g?"A":"B";
+  const other=lock()^1;
+  let total=0;
+  tiles.forEach((tile,k)=>{
+    const fixed=lock()===k, hot=active(bits,k), cost=hot?5:0;
+    total+=cost;
+    const b=tile.querySelector("button");
+    b.disabled=fixed;
+    b.textContent=bits[k];
+    b.setAttribute("aria-label",names[k]+" 当前 "+bits[k]+(fixed?" 已冻结":" 点击反转"));
+    tile.className="bit"+(fixed?" fixed":hot?" hot":"");
+    const p=tile.querySelector("p");
+    p.style.whiteSpace="pre-line";
+    p.textContent="目标 "+goal(bits,k)+"　净量 "+cost+"\n"+(fixed?(hot?"冻结 · 未保向":"冻结 · 保向"):(hot?"活跃":"保向"));
+  });
+  el("total").textContent="总净量 "+total;
+  el("status").textContent="当前四位　"+pair(bits,0)+" · "+pair(bits,2);
+  el("other").textContent=active(bits,other)?"更新同组活跃位 "+names[other]:names[other]+" 已保向";
+  el("other").disabled=!active(bits,other);
+  el("title").textContent=label+" 组　·　另一对的四步轨道";
+  el("held").textContent="保持 "+held+" 组为 "+pair(bits,h)+"，单独观察 "+label+" 组。";
+  const s=bits.slice(), path=[], roles=[], reads=[];
+  for(let t=0;t<=4;t++){
+    const k=active(s,g)?g:g+1;
+    path.push(pair(s,g));roles.push(k);reads.push(s[k]);
+    s[k]=goal(s,k);
+  }
+  corners.forEach(b=>{
+    b.className=b.textContent===path[1]?"next":"";
+    b.setAttribute("aria-pressed",String(b.textContent===path[0]));
+  });
+  el("orbit").textContent=path.join(" → ");
+  el("arc").textContent=path.slice(0,2).join(" → ");
+  el("steps").textContent=path.slice(0,3).join(" → ");
+  el("go").textContent="更新 "+names[roles[0]]+" 一次 →";
+  el("signs").textContent=roles.slice(0,3).map((k,i)=>names[k]+"("+reads[i]+")").join(" → ");
+  el("detail").textContent="两次更新后，活跃位置又回到 "+names[roles[0]]+"，读数从 "+reads[0]+" 变成 "+reads[2]+"。";
+}
+function freeze(){bits[lock()]=el("value").selectedIndex;draw();}
+el("lock").onchange=freeze;
+el("value").onchange=freeze;
+tiles.forEach((tile,i)=>tile.querySelector("button").onclick=()=>{
+  if(i!==lock()){bits[i]=1-bits[i];draw();}
+});
+corners.forEach(b=>b.onclick=()=>{
+  const g=free();
+  bits[g]=Number(b.textContent[0]);bits[g+1]=Number(b.textContent[1]);draw();
+});
+el("go").onclick=()=>update(active(bits,free())?free():free()+1);
+el("other").onclick=()=>update(lock()^1);
+el("reset").onclick=()=>{
+  el("lock").selectedIndex=0;
+  el("value").selectedIndex=0;
+  bits=[0,0,1,0];
+  draw();
+};
+el("controls").hidden=false;
+el("other").hidden=false;
+freeze();
+</script>
+</html>
