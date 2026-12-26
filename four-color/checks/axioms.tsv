@@ -863,6 +863,161 @@ Xinghan.Return.boundary_iff	Classical.choice, Quot.sound, propext
 Xinghan.Return.full_dvd	Classical.choice, Quot.sound, propext
 Xinghan.Return.full_bounded	Classical.choice, Quot.sound, propext
 Xinghan.Return.full_return	Classical.choice, Quot.sound, propext
+Xinghan.ReturnWalsh.fires_point	Quot.sound
+Xinghan.ReturnWalsh.avoids_boxes	Classical.choice, Quot.sound, propext
+Xinghan.ReturnWalsh.table	Classical.choice, Quot.sound, propext
+Xinghan.ReturnWalsh.ie_boxes	Classical.choice, Quot.sound, propext
+Xinghan.ReturnWalsh.ie_diagonal	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.whole_balance	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.hole_empty	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.corner_sub	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.signed_sub	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.signed_ten	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.hole_iff	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.owners_along	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.coherent	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.outside	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.local_clock	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.weight_skew	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.weight_flat	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.balance	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.across	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.charged_flip	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.core_flip	Classical.choice, Quot.sound, propext
+Xinghan.Flux.surface_iff	none
+Xinghan.Flux.face_flux	Classical.choice, Quot.sound, propext
+Xinghan.Flux.sum_tri	Classical.choice, Quot.sound, propext
+Xinghan.Flux.flux_ten	Classical.choice, Quot.sound, propext
+Xinghan.Flux.cancels	Classical.choice, propext
+Xinghan.Flux.Peel.integrates	Classical.choice, Quot.sound, propext
+Xinghan.ReturnFront.branch_of_miss	Classical.choice, Quot.sound, propext
+Xinghan.ReturnFront.source	Classical.choice, Quot.sound, propext
+Xinghan.ReturnFront.run_source	Classical.choice, Quot.sound, propext
+Xinghan.ReturnFront.chain_stay	Classical.choice, Quot.sound, propext
+Xinghan.ReturnFront.back_source	Classical.choice, Quot.sound, propext
+Xinghan.ReturnFront.ten_source	Classical.choice, Quot.sound, propext
+Xinghan.ReturnFront.both_flipped	propext
+Xinghan.ReturnFront.unordered_step	Classical.choice, Quot.sound, propext
+Xinghan.ReturnFront.unordered_run	Classical.choice, Quot.sound, propext
+Xinghan.ReturnFront.pair_injective	propext
+Xinghan.ReturnFront.local_hit	Classical.choice, Quot.sound, propext
+Xinghan.Joint.quantized	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.local_values	Classical.choice, Quot.sound, propext
+Xinghan.Joint.net_units	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.two_units	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.source_flip	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.depends	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.invariant	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.source_zero	Classical.choice, Quot.sound, propext
+Xinghan.Joint.single_sum	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.partition_ten	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.positive_key	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.component_units	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.exit_of_dead	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.wins	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.key_nd	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.key_mem	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.bc_nd	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.bc_iff	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.return_cell	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.out_exact	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.bit_eq	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.owner_tag	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.turn_iff	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.return_changes	Classical.choice, Quot.sound, propext
+Xinghan.Joint.tag_mem_iff	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.single_source	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.wire_iff	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.route_iff	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.negative_route	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.exit_of_order	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.exit_of_ranked	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.route_or_exit	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.exit_of_wire_rank	Classical.choice, Quot.sound, propext
+Xinghan.ReturnOrder.Frozen.subset	none
+Xinghan.ReturnOrder.Walk.enlarge	none
+Xinghan.ReturnOrder.NoNegative.subset	none
+Xinghan.ReturnOrder.set_at	Classical.choice, Quot.sound, propext
+Xinghan.ReturnOrder.set_off	Classical.choice, Quot.sound, propext
+Xinghan.ReturnOrder.Frozen.set	Classical.choice, Quot.sound, propext
+Xinghan.ReturnOrder.fill_satisfies	Classical.choice, Quot.sound, propext
+Xinghan.ReturnOrder.Influence.restore	Classical.choice, Quot.sound, propext
+Xinghan.ReturnOrder.Walk.restore	Classical.choice, Quot.sound, propext
+Xinghan.ReturnOrder.NoNegative.reduce	Classical.choice, Quot.sound, propext
+Xinghan.ReturnOrder.fixed	Classical.choice, Quot.sound, propext
+Xinghan.ReturnOrder.negative	Classical.choice, Quot.sound, propext
+Xinghan.ReturnOrder.Walk.ranked	none
+Xinghan.ReturnOrder.Ranked.no_negative	propext
+Xinghan.ReturnOrder.Influence.flip	propext
+Xinghan.ReturnOrder.Walk.flip	propext
+Xinghan.ReturnOrder.Walk.start	none
+Xinghan.ReturnOrder.Trace.trans	none
+Xinghan.ReturnOrder.Trace.flip	propext
+Xinghan.ReturnOrder.Trace.loop	Classical.choice, Quot.sound, propext
+Xinghan.ReturnOrder.Leads.refl	none
+Xinghan.ReturnOrder.Leads.start	propext
+Xinghan.ReturnOrder.Leads.trans	propext
+Xinghan.ReturnOrder.Trace.unique	Classical.choice, Quot.sound, propext
+Xinghan.ReturnOrder.Cluster.nonempty	none
+Xinghan.ReturnOrder.Cluster.common	Classical.choice, Quot.sound, propext
+Xinghan.ReturnOrder.from_leader	Classical.choice
+Xinghan.ReturnOrder.Cluster.phase	Classical.choice, Quot.sound, propext
+Xinghan.ReturnOrder.Leads.levels	Classical.choice, Quot.sound, propext
+Xinghan.ReturnOrder.ranked_iff	Classical.choice, Quot.sound, propext
+Xinghan.ReturnOrder.Ranked.fixed	Classical.choice, Quot.sound, propext
+Xinghan.ReturnOrder.bad_edge	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.align_fits	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.lap_iff	Classical.choice, Quot.sound, propext
+Xinghan.Joint.mark_iff	Classical.choice, Quot.sound, propext
+Xinghan.Joint.or_hit	Quot.sound, propext
+Xinghan.Joint.signs_iff	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.hit_sign	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.pull_corr_sub	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.pull_corr	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.pull_diagonal	Classical.choice, Quot.sound, propext
+Xinghan.Joint.weave_two_seams	Classical.choice, Quot.sound, propext
+Xinghan.Joint.no_seam	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.no_seam	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.agree_of_bits	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.no_reverse	Classical.choice, Quot.sound, propext
+Xinghan.Joint.both_product	Quot.sound, propext
+Xinghan.Joint.both_exchange	Classical.choice, Quot.sound, propext
+Xinghan.Joint.opposed_zero	Classical.choice, Quot.sound, propext
+Xinghan.Joint.head_zero	Classical.choice, Quot.sound, propext
+Xinghan.Joint.no_bit	Classical.choice, Quot.sound, propext
+Xinghan.Joint.block_pos	Classical.choice, Quot.sound, propext
+Xinghan.Joint.opposed	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.opposite	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.blocked_across	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.opposite_if_bad	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.shrink	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.core_sub	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.core_covers	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.vanish	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.neg_majority	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.route_or_success	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.core_wins	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.joint_test	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.exit_of_nonneg	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.agree_or_exit	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Setup.full_obstruction	Classical.choice, Quot.sound, propext
+Xinghan.Joint.quarter_test	Quot.sound, propext
+Xinghan.ReturnWalsh.sum_gate	Classical.choice, Quot.sound, propext
+Xinghan.ReturnWalsh.zero_corr	Classical.choice, Quot.sound, propext
+Xinghan.ReturnWalsh.diagonal	Classical.choice, Quot.sound, propext
+Xinghan.ReturnWalsh.positive_iff	Classical.choice, Quot.sound, propext
+Xinghan.ReturnWalsh.sum_nonneg	propext
+Xinghan.ReturnWalsh.has_zero	Classical.choice, Quot.sound, propext
+Xinghan.ReturnWalsh.sum_positive	Quot.sound, propext
+Xinghan.ReturnWalsh.nonneg_wins	Classical.choice, Quot.sound, propext
+Xinghan.ReturnWalsh.negative	Classical.choice, Quot.sound, propext
+Xinghan.ReturnWalsh.disagreement	Classical.choice, Quot.sound, propext
+Xinghan.ReturnWalsh.negative_iff	Classical.choice, Quot.sound, propext
+Xinghan.ReturnWalsh.majority	Classical.choice, Quot.sound, propext
+Xinghan.ReturnWalsh.sub_character	propext
+Xinghan.ReturnWalsh.sum_guard	Classical.choice, Quot.sound, propext
+Xinghan.ReturnWalsh.sum_diff	Classical.choice, Quot.sound, propext
+Xinghan.ReturnWalsh.ie_corr	Classical.choice, Quot.sound, propext
 Xinghan.Roles.touched	Classical.choice, Quot.sound, propext
 Xinghan.Roles.passive	Classical.choice, Quot.sound, propext
 Xinghan.Roles.before_c	Classical.choice, Quot.sound, propext

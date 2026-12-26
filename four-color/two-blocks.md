@@ -4,7 +4,7 @@
 
 马凯提出问题与观测视角，OpenAI Codex 协助推演、Lean 4 形式化与复核。
 
-[研究首页](README.md) · [上一轮的固定边界与容斥](fixed-fiber.md) · [十步命题的手推证明](ten-lift.md) · [Lean 索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv)
+[研究首页](README.md) · [继续读第六次推演](joint-return.md) · [上一轮的固定边界与容斥](fixed-fiber.md) · [十步命题的手推证明](ten-lift.md) · [Lean 索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv)
 
 > 把同一张图上边界完全相同的实现，按 BC 在哪些点出现分成等大的两块。另两种投影能不能塞进新的自由度？再把五步后的同一批点认回来，能否迫使某个带符号的容斥系数不为零？
 

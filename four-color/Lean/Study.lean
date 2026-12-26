@@ -19,6 +19,7 @@ import SeamCount
 import NoSpectrum
 import TwinOrbit
 import TenExit
+import ReturnSpectrum
 
 /-!
 星汉计划 · 观测与四色
@@ -34,4 +35,6 @@ import TenExit
 actual_iff_readings、gap_surgery、pivotal_move 与 Xinghan.Fixed.lane_weight。
 第五次推演见 Xinghan.Twin.minimal_signal、q_core 与 joint_obstruction。
 旧检验的两块等重反例见 NoSpectrum。十步三角面障碍见 Xinghan.Ten.no_ten_bc 与 integer_lift。
+第六次推演见 Xinghan.Joint.Setup.full_obstruction、opposite_if_bad 与 core_wins。
+两个截面之间的联合保向条件有精确容斥公式，是否总能排除负闭路仍未解决。
 -/
