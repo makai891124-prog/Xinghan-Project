@@ -23,6 +23,8 @@ import ReturnSpectrum
 import CoherentJoint
 import CoherentModel
 import SharedLimit
+import SixEntry
+import SixIndex
 
 /-!
 星汉计划 · 观测与四色
@@ -47,4 +49,10 @@ actual_iff_readings、gap_surgery、pivotal_move 与 Xinghan.Fixed.lane_weight�
 全表受阻时，只要一方对边表不足六条，就可排除交叉积 −25。
 若另有邻点沿三角面连通的证书，短表净量逐行归零，长表单独承担绕数二。
 尚未处理一般长表，也没有从任意平面图推出这里所用的全部假设。
+第九次推演见 Xinghan.Joint.Setup.ring6_zero、six_zero、six_local_exit 与 eight_sum。
+邻点沿三角面连通且本位翻动前后均受阻时，至多六条对边的表净量为零。
+同侧表任意长度逐行消去见 synced_zero。异侧表的有向计数与共同入口见 flow_net、flow_bypass。
+任意表的分量净量都被十整除，见 net_ten。三行受阻时交叉积被一百整除，见 cross_hundred。
+只需原起点和一份相邻起点受阻即可排除 −25，见 exclude_minus25。总绕数约束见 half_sum、long_or_exit。
+仍未消去一般异侧长表与混合表，也没有一般四色证明。
 -/

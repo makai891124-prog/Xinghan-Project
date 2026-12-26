@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六条对边，共用一个入口 · 星汉计划</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4ec;color:#142e37;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1010px;margin:auto;padding:40px 4vw 60px}
+header,footer{border-top:2px solid currentColor;padding-top:16px}small,.num{font-size:13px;letter-spacing:.12em;color:#346363;font-weight:700}
+h1,h2{font-family:Georgia,"Songti SC","SimSun",serif;line-height:1.35;margin:12px 0}h1{font-size:clamp(29px,5.4vw,50px)}h2{font-size:clamp(21px,3vw,30px)}
+p{margin:10px 0 18px}section{margin:28px 0 34px;border-top:1px solid #91a49e;padding-top:17px}
+button{background:transparent;color:inherit;border:1px solid #7d958e;min-height:40px;border-radius:5px;font:inherit;padding:5px 13px;cursor:pointer}
+button:hover{background:#dfeae2}button:focus-visible{outline:3px solid #b74b1c;outline-offset:2px}
+button[aria-pressed=true]{color:white;background:#095853;border-color:#095853}
+.grid{display:grid;grid-template-columns:1fr 1.3fr;gap:4%;align-items:center}svg{width:100%;max-height:335px;display:block;margin:auto}svg text{text-anchor:middle;fill:#142e37;font-weight:700;font-size:17px}svg .hit circle{fill:#923711;stroke:#923711}svg .hit text{fill:white}svg .edge{font:600 16px monospace;fill:#095853}
+nav{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:15px 0 12px}nav button{padding:0;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;text-align:center;font:16px/1.9 ui-monospace,monospace;table-layout:fixed}td,th{padding:0;border-bottom:1px solid #d4dad4}td.marked{color:#90320b;font-weight:bold;text-decoration:underline;text-underline-offset:3px}td.now{background:#095853;color:white}th{color:#3e6261}th.now{background:#dde9dd}
+.flex{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.note{font-size:14px;color:#425c61}.reading{border-left:4px solid #ac4816;background:#fffcf3;padding:10px 14px;margin-top:12px}
+#eq{font-weight:650;letter-spacing:.03em}#clock{font-size:23px}#route{color:#913a16;font-weight:700}#readings{margin:15px 0 10px;line-height:2.25}#readings tr.active{background:#dceae0;font-weight:700}#readings th:last-child,#readings td:last-child{width:25%}
+footer{font-size:14px}a{color:#075b58}
+@media(max-width:745px){main{padding-top:24px}.grid{display:block}svg{max-height:290px;margin:6px auto}nav{gap:2px}table{font-size:14px}button{padding:5px 9px}}
+</style>
+<main>
+<header><small>星汉计划　/　观测与四色　09</small>
+<h1>六条对边，共用一个入口</h1>
+<p>假如一份受阻记录在六步闭走上贡献了非零净量，六个角就必须满足下表，允许旋转和反读。这里演示这一必要条件的推论。它能否在一张满足全部前提的图上单独出现，仍是问题。</p></header>
+<section>
+<div class="num">01　/　十时刻</div><h2>沿着一条路，谁先遇到根？</h2>
+<p>点选时刻，查看当前相对颜色。带下划线的是该步被 AC 根分量命中的角。圆圈中同时显示顶点名与颜色，边上的数字是整段记录给出的有向权。</p>
+<div class="grid">
+<svg viewBox="0 0 340 316" role="img" aria-label="六角及有向边权，角色与下方记录一致">
+<path fill="#ecefe4" stroke="#71958c" stroke-width="2" d="M170 38L282 98L282 218L170 278L58 218L58 98Z"/>
+<g id="graph"></g><text x="170" y="151" id="clock"></text><text x="170" y="180" id="dir"></text>
+</svg>
+<div><nav id="times" aria-label="选择时刻"></nav>
+<table aria-label="各时刻的相对颜色及根命中"><thead id="thead"></thead><tbody id="roles"></tbody></table>
+<div class="reading" aria-live="polite"><div id="route"></div><div id="why"></div></div></div>
+</div>
+<div class="flex"><button id="back" type="button">上一时刻</button><button id="next" type="button">下一时刻</button><button id="reverse" type="button" aria-pressed="false">反读闭走</button><button id="reset" type="button">复位</button></div>
+<p id="eq" aria-live="polite"></p>
+<p class="note">六个外点在末态回到原色，所以这里可以用第 0 列求第 9 步的命中。分量内的点可能翻向，不能照搬。反读只改变计量方向，时间仍向前。</p>
+</section>
+<section>
+<div class="num">02　/　两份实现</div><h2>翻动内点，能留下同一份分组吗？</h2>
+<p>回到时刻 0。六个角中只有 b 被命中。根路径第一次进入闭邻域时只能经过 b，之前不经过分量内部。翻动这个分量后，那段路依然可走。</p>
+<p>假设两份都受阻。取同时邻接 b 和 d 的同一个内点 y。两份记录中，b 在时刻 1、2 都是 A，d 在时刻 3 都被命中。试着改变 y 的初始颜色。</p>
+<div class="flex"><button id="flip" type="button" aria-pressed="false">翻动 y 所在分量</button><span class="note">高亮行是当前选择</span></div>
+<table id="readings" aria-label="同一第三点的两种受迫分组"><thead><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5 分组</th></tr></thead>
+<tbody><tr id="startB"><td>B</td><td>C</td><td>D</td><td>B</td><td>C</td><td>AD</td></tr>
+<tr id="startC"><td>C</td><td>D</td><td>B</td><td>C</td><td>D</td><td>BC</td></tr></tbody></table>
+<p id="reason" aria-live="polite"></p>
+<div class="reading"><strong>冲突出现在时刻 5。</strong> 两份都受阻就必须到达同一张第五时刻分组，表中 y 却分在两侧。因此原实现若受阻且净量非零，翻动该分量后必有出口。</div>
+</section>
+<footer>星汉计划 · 2026 年 12 月　<a href="six-edges.md">读推导</a>　<a href="Lean/SixLimit.lean">六项表证明</a>　<a href="Lean/SixParity.lean">任意表整除证明</a><br>可离线运行。图示用于读懂必要条件，形式化证明独立于本页。</footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), labels="abdegh", sets=["04","37","06","147","036","17"];
+const role=(s,t)=>s.includes(String(t%10))?"D":s.includes(String((t+9)%10))?"B":s.includes(String((t+8)%10))?"C":"A";
+const hit=(s,t)=>["AA","CD"].includes(role(s,t)+role(s,t+1));
+const norm=v=>(v+52)%5-2, ht=s=>norm([...s].reduce((a,b)=>a+Number(b),0)*(s.length===2?3:2));
+const long=s=>s.length===2&&[4,6].includes(s[1]-s[0]);
+function weight(a,b){const q=norm(ht(b)-ht(a));return long(a)&&long(b)&&Math.abs(q)===2?q-5*Math.sign(q):q}
+const circles=[[170,38],[282,98],[282,218],[170,278],[58,218],[58,98]], mid=[[240,56],[303,163],[240,268],[100,268],[37,163],[100,56]];
+const steps=Array.from({length:10},(_,k)=>k), buttons=[];
+let t=0,rev=false,flip=false;
+for(const k of steps){const b=document.createElement("button");b.type="button";b.textContent=k;b.onclick=()=>{t=k;draw()};buttons.push(b);el("times").appendChild(b)}
+function draw(){
+ buttons.forEach((b,k)=>b.setAttribute("aria-pressed",String(k===t)));
+ const active=sets.map((s,i)=>hit(s,t)?labels[i]:"").filter(Boolean);
+ el("route").textContent="时刻 "+t+"　命中"+(active.length?" "+active.join("、"):"零个角");
+ el("why").textContent=t===0?"只有 b 读到 A → A。其余五个角在 0 或 1 读到 D。":"按本列与下一列核对。A → A 或 C → D 才计入命中。";
+ el("thead").innerHTML="<tr><th>点</th>"+steps.map(k=>'<th class="'+(k===t?'now':'')+'">'+k+'</th>').join("")+"</tr>";
+ el("roles").innerHTML=sets.map((s,i)=>'<tr><th>'+labels[i]+'</th>'+steps.map(k=>'<td class="'+(k===t?'now ':'')+(hit(s,k)?'marked':'')+'" aria-label="'+labels[i]+' 时刻 '+k+' '+role(s,k)+(hit(s,k)?' 命中':'')+'">'+role(s,k)+'</td>').join("")+'</tr>').join("");
+ const ws=sets.map((s,i)=>(rev?-1:1)*weight(s,sets[(i+1)%6]));
+ el("graph").innerHTML=sets.map((s,i)=>'<g class="'+(hit(s,t)?'hit':'')+'"><circle cx="'+circles[i][0]+'" cy="'+circles[i][1]+'" r="29" fill="#fffdf8" stroke="#52776f"/><text x="'+circles[i][0]+'" y="'+(circles[i][1]+6)+'">'+labels[i]+'·'+role(s,t)+'</text></g><text class="edge" x="'+mid[i][0]+'" y="'+mid[i][1]+'">'+(ws[i]>0?'+':'')+ws[i]+'</text>').join("");
+ el("clock").textContent="t = "+t;el("dir").textContent=rev?"逆时针 ↺":"顺时针 ↻";
+ el("reverse").setAttribute("aria-pressed",String(rev));
+ const order=rev?[...ws].reverse():ws, sum=order.reduce((x,y)=>x+y);
+ el("eq").textContent=(rev?"a → h → g → e → d → b → a":"a → b → d → e → g → h → a")+"　净量 "+order.map((v,i)=>i?(v<0?" − ":" + ")+Math.abs(v):v).join("")+" = "+sum+"，净绕数 "+sum/5+"。";
+ el("startB").className=flip?"":"active";el("startC").className=flip?"active":"";
+ el("flip").setAttribute("aria-pressed",String(flip));
+ el("reason").textContent=flip?"初始 C。时刻 1 与 b 异色，迫使 y 为 D。时刻 3 的 C 经 d 被命中，下一刻为 D，时刻 5 落在 BC 组。":"初始 B。时刻 2 与 b 异色，迫使 y 为 D。随后两刻是 B、C，所以时刻 5 落在 AD 组。";
+}
+el("back").onclick=()=>{t=(t+9)%10;draw()};el("next").onclick=()=>{t=(t+1)%10;draw()};
+el("reverse").onclick=()=>{rev=!rev;draw()};el("flip").onclick=()=>{flip=!flip;draw()};
+el("reset").onclick=()=>{t=0;rev=false;flip=false;draw()};draw();
+</script>
+</html>
