@@ -39,6 +39,7 @@ import ThirteenReverseSwitch
 import ThirteenFanResult
 import ThirteenAdResult
 import ThirteenInnerResult
+import ThirteenPathResult
 
 /-!
 星汉计划 · 观测与四色
@@ -150,5 +151,6 @@ Trio.three_tracked。利用两类下界的充分条件见 Trio.small_double。
 两种极性迫使两端异点，重叠区无法连通，见 AdRun.paired_gaps、Trio.three_split。
 Trio.three_clock 给出一个固定的自由 BC 位，每份大块实现经过十步都翻向。
 按五步为一轮，任一完整回返轮数是四的倍数，四个相位等重，见 Panel.clock_parts。
+在 AD 分支，排除两次控制读数不同。每个小块在同一自由 BC 位上逐行翻向，连接两处内表点的有支撑路径在五道切口上有相同奇数净量。
 尚未排除上述三块分支，一般四色证明未完成。
 -/
