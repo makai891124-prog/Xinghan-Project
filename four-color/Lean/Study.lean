@@ -44,6 +44,7 @@ import ThirteenSignalHalf
 import ThirteenCrossSingle
 import ThirteenOrderResult
 import ThirteenStreamResult
+import ThirteenPulseResult
 
 /-!
 星汉计划 · 观测与四色
@@ -172,5 +173,9 @@ B、C，Panel.three_matchings 与 Panel.last_matching 给出四套配对。Panel
 按各自的行号传递，见 StarRun.Sole.first_once、last_once 与 line_law。
 单边控制分量的外邻边只要净次数非零，就能在两侧构造共首尾的简单点列。固定初色时，
 两端各自的时间标记取反，面表净次数逐边反号，见 StarRun.Sole.flux_transfer 和 count_iff。
+在相同条件下，将总环量二集中到一端的邻边表，必有双时刻同读且净次数非零的邻边。
+另一端传回的逐值符号关系排除了这条边，故单边控制不可能，见 StarRun.Sole.impossible。
+Trio.three_extended 证明三块反设下 BC 控制分量至少有三个点，两个方向的接触点都有十时刻记录。
+不要求邻点沿面连通，也不设接触面数上限。相应双重复用充分条件见 Trio.small_BC_double。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

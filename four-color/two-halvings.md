@@ -4,7 +4,7 @@
 
 马凯提出问题与观测视角，OpenAI Codex 协助推演、Lean 4 形式化与复核。
 
-[研究首页](README.md) · [上一轮](paired-winding.md) · [十二项推导](twelve-defect.md) · [四处余位与两份出口](local-pair.md) · [精确计数](exact-slots.md) · [原始零项与五次穿越](raw-winding.md) · [同一个自由位](same-bit.md) · [两处交点](contacts.md) · [十二次接触面](star-flux.md) · [六邻点与必经点](fan-order.md) · [两侧换根](reverse-roots.md) · [两列次序与六格矛盾](fan-contradiction.md) · [AD 位与十级圈](ad-wall.md) · [内表与四相回返](inner-turn.md) · [控制位回返与五道切口](ad-return.md) · [十五步出口](fifteen.md) · [跨组边与外邻点配对](cross-forest.md) · [任意长点列](strip-order.md) · [邻边净次数](integer-shore.md) · [定量出口](quarter.md) · [改进到三分之一](third.md) · [离线交互页](two-halvings.html) · [Lean 总入口](Lean/Study.lean) · [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv)
+[研究首页](README.md) · [上一轮](paired-winding.md) · [十二项推导](twelve-defect.md) · [四处余位与两份出口](local-pair.md) · [精确计数](exact-slots.md) · [原始零项与五次穿越](raw-winding.md) · [同一个自由位](same-bit.md) · [两处交点](contacts.md) · [十二次接触面](star-flux.md) · [六邻点与必经点](fan-order.md) · [两侧换根](reverse-roots.md) · [两列次序与六格矛盾](fan-contradiction.md) · [AD 位与十级圈](ad-wall.md) · [内表与四相回返](inner-turn.md) · [控制位回返与五道切口](ad-return.md) · [十五步出口](fifteen.md) · [跨组边与外邻点配对](cross-forest.md) · [任意长点列](strip-order.md) · [邻边净次数](integer-shore.md) · [单边排除](single-edge.md) · [定量出口](quarter.md) · [改进到三分之一](third.md) · [离线交互页](two-halvings.html) · [Lean 总入口](Lean/Study.lean) · [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv)
 
 > 两个 AC 根区各自碰到了 BD 阻挡路。若路段合并、折返，甚至同一顶点一次又一次被用到，究竟还剩几份可以独立选择的记录？
 
@@ -25,6 +25,7 @@
 - **在有向三角面及三角形生成闭走等条件下，占一半的块每行恰用完 $2n-5$ 条跨组边。** 这里仍反设无双重复用，$n$ 为支撑表长。单翻 BC 自由位会强迫部分双色路经过其原 C 侧。四行容斥在任意相邻的自由 AD 与 BC 分量之间给出端色对角和相等。只交换一条边两端的 B、C 时，还得到四套外邻点配对，AC 层在接合两根后配对。见[专篇](cross-forest.md)、[`three_forests`](Lean/ThirteenCrossPanel.lean#L80)、[`mixed_zero`](Lean/ThirteenCrossMixed.lean#L81)、[`fork_through`](Lean/ThirteenCrossGate.lean#L42) 和 [`split_exact`](Lean/ThirteenCrossSingle.lean#L80)。
 - **单边两端的简单外邻点列若分别共用首尾，四套配对逐位同步。** 只要求 A、D 交替，没有长度上限。将初色固定的两列放回实际十步过程，第一帧和第七帧的例外各自至多出现一次，两批之间的对应位置同读且颜色互补。见[专篇](strip-order.md)、[`align_strips`](Lean/ThirteenOrderSites.lean#L53)、[`Sole.line_law`](Lean/ThirteenOrderResult.lean#L48)。
 - **一条外邻边的非零净次数足以推出两列的存在。** 若该边初色固定，则对应的另一端邻边在选择读数见证以前就能确定。第一帧和第七帧的两次同读与带符号净次数同时反号，见[专篇](integer-shore.md)、[`Sole.count_iff`](Lean/ThirteenStreamResult.lean#L61)。
+- **单边控制不可能，接触面数没有上限假设。** 从总环量 2 找到一条双时刻同读、净次数非零的邻边。两端的读数与反号却要求其净次数为零。三块反设中，在三角形生成闭走等条件下，控制分量至少有三个点。若每块所有外侧、逐行翻向的自由 BC 分量都至多两个点，即有五邻点双重复用。见[证明](single-edge.md)、[`Sole.impossible`](Lean/ThirteenPulseExclude.lean#L73)、[`three_extended`](Lean/ThirteenPulseResult.lean#L71)、[`small_BC_double`](Lean/ThirteenPulseResult.lean#L90)。
 
 **一般四色证明仍未完成。** 三块中的 BC 控制及更多分组尚未排除。我们也没有从项目的一般平面性定义推出下文所有几何输入。这里的结论针对本项目的证明路线。
 
