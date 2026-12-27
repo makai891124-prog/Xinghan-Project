@@ -29,7 +29,7 @@ import TenDivide
 import ElevenResidual
 import TwelveResult
 import ThirteenResult
-import ThirteenTrio
+import ThirteenIsolation
 
 /-!
 星汉计划 · 观测与四色
@@ -89,5 +89,9 @@ specific_defect 给出修正不等式严格的位置，solve_short 同时消去�
 更一般地，Panel.pair_double 只需要两个指定块之间有双向的单点取色覆盖。
 无双重复用则任意两块合计至多占全体的四分之三，见 Panel.quarter_out。
 等号时大块的一个自由位决定去向或来向。若恰好三块，Trio.one_direction
-给出一大两小的比例与共用一位的两条分支。尚未排除这种分支，一般四色证明未完成。
+给出一大两小的比例与共用一位的两条分支。
+第十三次补充见 Panel.same_lock、Panel.quarter_both 和 Trio.both_directions。
+同一位同时决定去向和来向，十步动作由侧别和颜色组决定。Trio.ten_motion
+把这一结论同十时刻整数环绕合用，Panel.large_pinned 给出大块的横向约束。
+尚未排除这种三块分支，一般四色证明未完成。
 -/

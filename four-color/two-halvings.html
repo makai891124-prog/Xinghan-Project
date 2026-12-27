@@ -56,6 +56,8 @@ footer{padding:19px 0 33px;display:flex;justify-content:space-between;align-item
 footer a{display:inline-block;padding:6px 9px 6px 0;font-weight:600;font-size:14px}
 @media(max-width:850px){.spread{grid-template-columns:1fr}.plate{border-right:none;border-bottom:1px solid var(--line)}.hero{align-items:start;flex-direction:column;gap:8px}.hero p{max-width:100%}nav button{font-size:15px}#disk{max-height:380px}}
 @media(max-width:510px){.hero{padding:18px 0}.top{padding-top:14px}.serial{font-size:11px}.plate,.notes{padding:17px;gap:14px}.brand{font-size:14px}nav{flex-wrap:nowrap;gap:4px}nav button{font-size:14px;flex-direction:column;flex:1;gap:4px;padding:7px 1px;white-space:nowrap}.formula{font-size:17px}#edgePick button{font-size:15px}.entry{font-size:16px;padding:8px}.kv div{padding:10px}.cells{gap:5px}.cells span{font-size:14px}.bitrow{gap:5px}td,th{font-size:13px}.choice button{font-size:14px;padding:7px 9px}footer{padding-top:14px}.serial{letter-spacing:.04em}}
+@media(max-width:570px){.entry{font-size:15px;padding:6px;gap:1px}.entry b{padding:3px 4px}}
+@media(max-width:365px){.bitrow{grid-template-columns:1fr}}
 @media print{nav,button,select,input{display:none!important}.spread,.spread[hidden]{display:grid;break-inside:avoid;margin:10px 0;box-shadow:none}.plate,.notes{padding:10px}.hero{padding:10px 0}#disk{max-height:280px}body{font-size:12px}h1{font-size:24px}h2{font-size:18px}.box{background:white}.formula{background:white;color:#142d46}.formula b{color:#016d68}footer{display:block}}
 </style>
 </head>
@@ -128,24 +130,26 @@ footer a{display:inline-block;padding:6px 9px 6px 0;font-weight:600;font-size:14
 <div class="row"><label for="bit" class="caps">由哪一个自由位决定</label>
 <select id="bit"><option value="0">第一位</option><option selected value="1">第二位</option><option value="2">第三位</option></select>
 </div>
+<div class="row"><label for="type" class="caps">分量的位置和颜色组</label>
+<select id="type"><option value="inAD">r 侧的 AD</option><option value="outAD" selected>另一侧的 AD</option><option value="outBC">另一侧的 BC</option></select></div>
 <div id="bitRows" class="bitrow"></div>
-<div class="row"><div class="choice"><button id="future" aria-pressed="true">看去向</button><button id="past" aria-pressed="false">看来向</button></div><button id="opp" aria-pressed="false">对调 0 和 1</button></div>
-<p class="note">三位二进制数表示大块中的 8 份初始选择。箭头只指明小块，图中没有假造块内的逐行配对。</p>
+<div class="row"><span class="caps">来向 → 大块的一行 → 去向</span><button id="opp" aria-pressed="false">对调 0 和 1</button></div>
+<p class="note">每一箭头表示五步。中间三位给出大块的一份初值。两边只标小块名，不指定块内的配对。</p>
 </div>
 <div class="notes">
 <span class="tag">不限块数　/　只在等号处看分支</span>
-<h2>三块必须分成 2 ∶ 1 ∶ 1</h2>
+<h2>三块必须分成 <span style="white-space:nowrap">2 ∶ 1 ∶ 1</span></h2>
 <p>在无双重复用的反设下，任意两块若分别有 m、n 份实现，总数为 N，便有</p>
 <div class="formula">4(m + n) ≤ <b>3N</b></div>
 <p>当 m = 8、n = 4、N = 16，左边和右边都等于 48。大块占满一侧，另外两个小块等重，恰好由同一个自由位分开。</p>
 <div class="box" id="forkInfo" aria-live="polite"></div>
-<p class="note">定理保证去向和来向中至少一个具备这种形式。这里允许分别试读两种可能，没有断言两者同时成立。能否排除这样的三块结构，仍待证明。</p>
+<p class="note"><span id="forkExtra"></span> r 侧的 BC 不能充当这个控制位。能否排除整个三块情形，仍待证明。</p>
 </div>
 </section>
 </main>
 <footer>
 <div class="note">马凯提出问题与观测视角，OpenAI Codex 协助推演与复核。<br>本页解释已证条件结论。一般四色证明仍未完成。</div>
-<div><a href="two-halvings.md">主文 ↗</a><a href="twelve-defect.md">十二项专篇 ↗</a><a href="Lean/Study.lean">Lean 入口 ↗</a></div>
+<div><a href="two-halvings.md">主文 ↗</a><a href="twelve-defect.md">十二项专篇 ↗</a><a href="same-bit.md">同一位 ↗</a><a href="Lean/Study.lean">Lean 入口 ↗</a></div>
 </footer>
 <script>
 'use strict';
@@ -253,29 +257,31 @@ function renderBudget(){
 }
 for(const k of ['len','mag','fill','jj'])$(k).oninput=renderBudget;
 $('reset').onclick=()=>{$('len').value=12;$('mag').value=1;$('fill').checked=false;$('jj').max=12;$('jj').value=8;renderBudget()};
-let future=true,choice=0;
-function branch(bit,value){
+let choice=0;
+function branch(bit,value,place){
+  const keep=place==='inAD';
   return Array.from({length:8},(_,n)=>{
     const digits=n.toString(2).padStart(3,'0');
-    return {digits,to:Number(digits[bit])===value?'Q':'R'};
+    const hit=Number(digits[bit])===value;
+    return {digits,to:hit?'Q':'R',from:hit===keep?'Q':'R'};
   });
 }
 function renderBits(){
-  const bit=Number($('bit').value);
-  $('bitRows').innerHTML=branch(bit,choice).map(({digits,to})=>{
+  const bit=Number($('bit').value),place=$('type').value,keep=place==='inAD';
+  function leaf(n){return '<b class="'+(n==='Q'?'go':'back')+'">'+n+'</b>'}
+  $('bitRows').innerHTML=branch(bit,choice,place).map(({digits,to,from})=>{
     const flags=digits.split('').map((v,j)=>'<b class="'+(j===bit?'lit':'')+'">'+v+'</b>').join('');
-    return '<div class="entry"><span class="codebits">'+flags+'</span><span>'+(future?'→':'←')+'</span><b class="'+(to==='Q'?'go':'back')+'">'+to+'</b></div>';
+    return '<div class="entry">'+leaf(from)+'<span>→</span><span class="codebits">'+flags+'</span><span>→</span>'+leaf(to)+'</div>';
   }).join('');
-  $('future').setAttribute('aria-pressed',String(future));
-  $('past').setAttribute('aria-pressed',String(!future));
   $('opp').setAttribute('aria-pressed',String(choice===1));
-  const relation=future?'五步后进入':'五步前来自';
-  $('forkInfo').textContent='在这个示意中，大块的第 '+(bit+1)+' 位若取 '+choice+'，则'+relation+' Q。若取 '+(1-choice)+'，则'+relation+' R。另两位怎样变化都不影响这次分组。';
+  $('forkInfo').textContent='从大块出发，第 '+(bit+1)+' 位取 '+choice+' 就去 Q，取 '+(1-choice)+' 就去 R。'+
+    (keep?'同一行的来向与去向相同。十步后，这一位保持，两个小块各自回到原块。':'同一行的来向与去向相反。十步后，这一位翻动，两个小块互换。');
+  $('forkExtra').textContent=place==='outBC'?'这时控制分支的 BC 位本身已经翻动。其余位的动作没有在图中指定。':
+    '控制分支的是 AD 位。整数环绕还要求大块每一行至少有另一个 BC 位翻动。';
 }
-$('future').onclick=()=>{future=true;renderBits()};
-$('past').onclick=()=>{future=false;renderBits()};
 $('opp').onclick=()=>{choice=1-choice;renderBits()};
 $('bit').oninput=renderBits;
+$('type').oninput=renderBits;
 renderFace();renderBudget();renderBits();
 </script>
 </body>
