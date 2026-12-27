@@ -3003,6 +3003,76 @@ Xinghan.Joint.Setup.eight_b	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.peak_character	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.band_is_height	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.height_one_bit	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.aa_first	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.paired_read	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Ordered.Strip.last	none
+Xinghan.Joint.Ordered.Bands.same	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Ordered.Bands.not_short	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Ordered.Bands.align	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Ordered.Bands.align_shared	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Ordered.Bands.swap	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Ordered.Bands.inside	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Ordered.Bands.unique	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Ordered.Bands.next	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.reverse_tight	Classical.choice, Quot.sound, propext
+Xinghan.Joint.StarRun.Sole.seven_off	Classical.choice, Quot.sound, propext
+Xinghan.Joint.StarRun.Sole.seven_back	Classical.choice, Quot.sound, propext
+Xinghan.Joint.StarRun.Sole.seven_other	Classical.choice, Quot.sound, propext
+Xinghan.Joint.StarRun.Sole.seven_reverse	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.transfer_read	Classical.choice, Quot.sound, propext
+Xinghan.Joint.StarRun.Sole.transfer_back	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.split_of_unlike	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.split_reverse	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.unlike_unique	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Ordered.two_followers	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.layer_split	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.away_layer	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.paired_layer	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.outer_bands	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Ordered.next_pair	Classical.choice, Quot.sound, propext
+Xinghan.Joint.StarRun.Sole.first_once	Classical.choice, Quot.sound, propext
+Xinghan.Joint.StarRun.Sole.last_once	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Ordered.outside_walk	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Ordered.from_fold	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Ordered.Parallel.length	propext
+Xinghan.Joint.Ordered.Parallel.map	none
+Xinghan.Joint.Ordered.Parallel.zip	none
+Xinghan.Joint.Ordered.Parallel.pos	propext
+Xinghan.Joint.Ordered.Parallel.has	propext
+Xinghan.Joint.Ordered.Bands.synchronize	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.prior_reverse	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.prior_pair	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.seven_same	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.split_reads	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.split_row	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Ordered.Strip.relabel	none
+Xinghan.Joint.Panel.mark_strip	Classical.choice, Quot.sound, propext
+Xinghan.Joint.StarRun.Sole.reverse_strip	Classical.choice, Quot.sound, propext
+Xinghan.Joint.StarRun.Sole.line_law	Classical.choice, Quot.sound, propext
+Xinghan.Joint.StarRun.Sole.start_pair	Classical.choice, Quot.sound, propext
+Xinghan.Joint.StarRun.Sole.forward	Classical.choice, Quot.sound, propext
+Xinghan.Joint.StarRun.Sole.backward	Classical.choice, Quot.sound, propext
+Xinghan.Joint.seven_cyan	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.c_seven	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.align_strips	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.site_exterior	Classical.choice, Quot.sound, propext
+Xinghan.Joint.StarRun.Sole.swap	Classical.choice, Quot.sound, propext
+Xinghan.Joint.StarRun.sole_of_pair	Classical.choice, Quot.sound, propext
+Xinghan.Joint.StarRun.Sole.lock	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Ordered.Strip.first	none
+Xinghan.Joint.Ordered.Strip.last_mem	propext
+Xinghan.Joint.Ordered.Strip.along	propext
+Xinghan.Joint.Ordered.Bands.skip	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Ordered.Bands.meet	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Ordered.tie_minor	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Ordered.add_port	none
+Xinghan.Joint.Ordered.add_pairs	none
+Xinghan.Joint.Ordered.Strip.tie_in	none
+Xinghan.Joint.Ordered.Strip.sameMarks	Classical.choice, Quot.sound, propext
+Xinghan.Joint.StarRun.Sole.together	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.c_one	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.unlike_read	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.unlike_of_split	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.six_edge	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.outer_in_rest	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.four_both_zero	Classical.choice, Quot.sound, propext
