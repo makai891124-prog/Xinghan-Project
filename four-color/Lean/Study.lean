@@ -34,6 +34,7 @@ import ThirteenLocalEnd
 import ThirteenBothCost
 import ThirteenSpanSlice
 import ThirteenStarResult
+import ThirteenStarForced
 
 /-!
 星汉计划 · 观测与四色
@@ -129,5 +130,8 @@ Setup.height_one_bit、end_paths、central_edge 给出六层、五道整数截�
 面数十二时仅有两点在面表中出现，各有六次 AD 入边。再加邻点沿面连通，
 该分量恰为一条边，见 StarRun.single_edge。三块下的一个充分条件见
 Trio.thin_double。这里的面表与原来十二项的对边表不同。
+等号时两端各有六个不同的外邻点，见 StarRun.two_fans。StarRun.forced_pair
+证明每批可固定两个分属不同 AC 根区的 A 邻点，所有 BD 路经过本批的 B 端。
+只翻这个位，公共 A 邻点换根，两行的 AC 接根路都经过当行的 C 端。
 尚未排除上述三块分支，一般四色证明未完成。
 -/

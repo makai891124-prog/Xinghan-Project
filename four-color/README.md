@@ -18,7 +18,7 @@
 
 [零项与五次穿越](raw-winding.md)进一步数出原始零项的方向差。四个余位若单独承担非零内项，恰有两个原始零项。对于任意长度，若两份净量都非零，同一分量中必有两个顶点，连接它们的每条内路都跨越六层。在所有受阻行之间，高度只由本位决定保持还是整体翻转。
 
-对任意多块，若无双重复用，任意两块合计至多占全部实现的四分之三。若恰有三块，大小只能是 2∶1∶1，[大块的同一个自由位同时决定去向和来向](same-bit.md)。控制位是 AD 时，每行十步后还须另有 BC 位翻动。控制位是 BC 时，[同一分量上有两处不同的交点](contacts.md)，两小块的面环量合计要求四个净正单位。[按同一顶点继续计数](star-flux.md)，接触控制分量的面至少出现十二次。恰好十二次且邻点沿面连通时，整个控制分量只剩一条边，两端各有六次 AD 入口。三块情形尚未排除。[离线交互页](two-halvings.html)可逐面检查符号、分配对边位置、试读分支、回看交点三角形和跟踪折返后的净穿越。
+对任意多块，若无双重复用，任意两块合计至多占全部实现的四分之三。若恰有三块，大小只能是 2∶1∶1，[大块的同一个自由位同时决定去向和来向](same-bit.md)。控制位是 AD 时，每行十步后还须另有 BC 位翻动。控制位是 BC 时，[同一分量上有两处不同的交点](contacts.md)，两小块的面环量合计要求四个净正单位。[按同一顶点继续计数](star-flux.md)，接触控制分量的面至少出现十二次。恰好十二次且邻点沿面连通时，整个控制分量只剩一条边，[两端各有六个不同的 AD 邻点](fan-order.md)。只翻这一位时，公共 A 邻点换根，所有接根 AC 路都经过当行 C 端，BD 阻挡路都经过当行 B 端。三块情形尚未排除。[离线交互页](two-halvings.html)可逐面检查符号、分配对边位置、试读分支、回看交点三角形和跟踪折返后的净穿越。
 
 ### [第十二次推演　五个必经点排成两段以后，交点还能藏在哪里？](paired-winding.md)
 
@@ -139,6 +139,7 @@
 | [`loss`](Lean/ThirteenStarBudget.lean#L44)、[`six_plus_six`](Lean/ThirteenStarBudget.lean#L108)、[`either_beat`](Lean/ThirteenStarBeat.lean#L80) | 三块的 BC 控制位至少有十二次接触面。取等时两批各六次，所有出现过的控制点在以 B 出发的一批中按同一串十时刻换色。 |
 | [`ring_balance`](Lean/ThirteenStarSum.lean#L86)、[`no_two`](Lean/ThirteenStarNoTwo.lean#L73)、[`two_seen`](Lean/ThirteenStarTwo.lean#L101) | 模三与奇偶合读，借助未必列在面表里的实际三角形排除两次入口。面表只剩两个控制点。 |
 | [`three_stars`](Lean/ThirteenStarResult.lean#L78)、[`single_edge`](Lean/ThirteenStarTwo.lean#L118)、[`thin_double`](Lean/ThirteenStarResult.lean#L102) | 十二次取等且邻点沿面连通时，控制分量只剩一条边。另给出三块下的充分条件。 |
+| [`two_fans`](Lean/ThirteenStarFans.lean#L87)、[`band`](Lean/ThirteenStarBand.lean#L58)、[`forced_pair`](Lean/ThirteenStarForced.lean#L78) | 两端的六邻点次序、整批共用的第一与第七时刻读数，以及单翻时 AC 换根和两类路的必经点。 |
 | [`Panel.no_three`](Lean/ThirteenThin.lean#L70)、[`Panel.reverse_cap`](Lean/ThirteenSlice.lean#L87) | 不预设无出口。两个方向的出发、到达共四列，至多两列能逐点覆盖。若一方向超过两端的一半，反向非空时两端各缺一个取向。 |
 | [`Setup.first_quarter`](Lean/ThirteenQuarter.lean#L103)、[`Setup.five_signal`](Lean/ThirteenResponse.lean#L95) | 至多两块时，至少四分之一起点能在前五次检查内离开。选出的块的零频平方占总平方和至少一半。 |
 | [`Panel.quarter_sharp`](Lean/ThirteenSharp.lean#L96)、[`Panel.two_modes`](Lean/ThirteenTwoModes.lean#L75) | 四分之一取等的中间推论，现已排除。单自由位决定出口时只有两个非零频率。 |
@@ -223,7 +224,7 @@ cd four-color/Lean
 python -B -X utf8 verify.py --replay
 ~~~
 
-[声明索引](checks/proofs.tsv)与[公理依赖表](checks/axioms.tsv)覆盖 3361 条定理和辅助引理。第一轮 271 条，第二次推演新增 245 条，第三次推演新增 226 条，第四次推演新增 311 条，第五次推演新增 285 条，第六次推演新增 155 条，第七次推演新增 173 条，第八次推演新增 227 条，第九次推演新增 153 条，第十次推演新增 84 条，第十一次推演新增 151 条，第十二次推演新增 139 条，第十三次推演新增 941 条（初稿 280 条，同位分支补充 71 条，交点补充 64 条，定量补充 77 条，四列补充 42 条，局部补充 113 条，精确计数补充 65 条，原始计数与六层路径补充 99 条，三块接触面补充 130 条）。复核脚本只读取源码、调用 Lean、核对输出。修改证明后可用 `--generate` 更新两张表和 [Audit.lean](Lean/Audit.lean)。重放使用 Lean 自带的 `leanchecker --fresh`，它会从空环境重放导入的声明，需要比增量编译更长的时间。
+[声明索引](checks/proofs.tsv)与[公理依赖表](checks/axioms.tsv)覆盖 3432 条定理和辅助引理。第一轮 271 条，第二次推演新增 245 条，第三次推演新增 226 条，第四次推演新增 311 条，第五次推演新增 285 条，第六次推演新增 155 条，第七次推演新增 173 条，第八次推演新增 227 条，第九次推演新增 153 条，第十次推演新增 84 条，第十一次推演新增 151 条，第十二次推演新增 139 条，第十三次推演新增 1012 条（初稿 280 条，同位分支补充 71 条，交点补充 64 条，定量补充 77 条，四列补充 42 条，局部补充 113 条，精确计数补充 65 条，原始计数与六层路径补充 99 条，三块接触面补充 130 条，六邻点与必经点补充 71 条）。复核脚本只读取源码、调用 Lean、核对输出。修改证明后可用 `--generate` 更新两张表和 [Audit.lean](Lean/Audit.lean)。重放使用 Lean 自带的 `leanchecker --fresh`，它会从空环境重放导入的声明，需要比增量编译更长的时间。
 
 本次把“不靠计算机辅助分类”理解为不生成或穷举平面图的构型库，不导入可约性证书，不把搜索器的回答作为证明。允许结构归纳、反证、等式改写、自然数线性算术，以及对布尔位和固定小例子的手工分情况。代码中有 `cases`、`simp`、`omega`，也用 `decide` 定义邻点筛选等布尔读数。第五轮在探索阶段用有限计算寻找候选图例和边权，正式证明不用搜索表。第九次推演在探索中对局部十时刻记录做过线性试算、模二消元和稀疏拟合。第十次推演在探索中试算局部时间记录和线性关系以寻找整数势。第十一次和第十二次推演也试算了局部时间记录，正式证明独立于这些试算。第十三次推演用过局部试算、线性规划与稀疏化来寻找候选边权。正式证明把四条关系规则写进 Lean，按端点谓词的析取分支作命题推理，见 [ThirteenFrame](Lean/ThirteenFrame.lean)。[同位分支补充](same-bit.md)的边权用过整数优化寻找候选，正式证明把 14 个关系直积写在 [ThirteenWindow](Lean/ThirteenWindow.lean)，再对端点析取作 88 组局部代换，见 [ThirteenAdvance](Lean/ThirteenAdvance.lean)。[交点补充](contacts.md)在原边权上只改一类有向边，局部引理用到 [14 组端点代换](Lean/ThirteenContinue.lean#L44)。Lean 直接验证局部恒等式和同余式，其中用到 `grind` 等自动化策略。没有使用 `sorry`、`admit`、自定义公理或 `native_decide`。审计只接受 Lean 标准的 `propext`、`Classical.choice` 和 `Quot.sound`。这些检查不负责判断形式定义与人的意图是否相符。
 
