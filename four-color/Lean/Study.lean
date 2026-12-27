@@ -27,6 +27,7 @@ import SixEntry
 import SixIndex
 import TenDivide
 import ElevenResidual
+import TwelveResult
 
 /-!
 星汉计划 · 观测与四色
@@ -67,4 +68,10 @@ actual_iff_readings、gap_surgery、pivotal_move 与 Xinghan.Fixed.lane_weight�
 任意非零内项在本位十步翻向时强迫第五时刻的 BD 路共用五个指定点。
 剩余长表的双方向必要条件、循环与条件性出口见 both_directions、long_cycle 和 sign_double。
 尚未证明每份受阻记录内外同奇偶，也没有一般四色证明。
+第十二次推演见 Xinghan.Joint.Setup.ordered_stable、inner_rigid、extra_crossings、six_common。
+同一条交界圈上选出的两组上穿，在半程 BD 路上各自连续。相反初值下，至少一次跨记录的
+AC 与 BD 路相交落在五点之外。若十步输出也固定非 BC 位，可提取两组三点共六个公共必经点。
+全部起点受阻时，两种初值都能给出非零净量需要至少十二项，见 pair_twelve。
+所有表不足十二项时有 ten_double。更长表的必要条件与条件性出口见 paired_long、
+short_joint、protected_direction 和 paths_double。尚未排除一般长表的双向障碍。
 -/

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两种次序，一张图 · 星汉计划</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f3eb;color:#1b3236;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif;margin:0}main{max-width:970px;margin:auto;padding:3.6rem 1.2rem}h1,h2{font-family:"Songti SC",SimSun,serif;line-height:1.35}h1{font-size:clamp(2rem,5.8vw,3.7rem);margin:.65rem 0}h2{font-size:1.45rem;margin:.2rem 0 1rem}p{margin:.7rem 0}header{max-width:760px}small,footer{color:#436666;letter-spacing:.07em}section{margin:2rem 0;background:#fffef9;border:1px solid #d9dccc;border-radius:18px;padding:clamp(14px,4vw,31px)}button{font:inherit;cursor:pointer;border:1px solid #819994;border-radius:8px;background:#fffef9;padding:.34rem .78rem;color:#264c51}button[aria-pressed=true]{color:white;background:#194f53}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #cf6d39;outline-offset:3px}button:hover{border-color:#1d5952}nav,.controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.two{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:4%}svg{width:100%;display:block}svg text{text-anchor:middle;dominant-baseline:central;font-family:system-ui,sans-serif}a{color:#09635e}#strip{display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap;margin:1rem 0}.piece{display:flex;align-items:center;gap:4px;background:#e6ede7;padding:7px;border-radius:28px}.dot{display:inline-grid;place-items:center;color:#fff;background:#14665f;border-radius:50%;width:2.12rem;height:2.12rem;font-weight:650}.rust{background:#a24d27}.note{border-left:3px solid #bc572d;padding:.6rem 1rem;background:#fbf3e5}#measure{display:grid;grid-template-columns:1fr 1fr;gap:20px}#measure>div{min-width:0}input{display:block;width:100%;accent-color:#16625b;margin:1rem 0}output{font-weight:700}#scale{display:flex;gap:3px;margin:1.3rem 0}#scale i{height:32px;background:#c9d3cc;flex:1;border-radius:3px}#scale .green{background:#16625b}#scale .amber{background:#ad5427}#scale .absent{background:transparent;border:1px dashed #ba6746}b{color:#174d4a}footer{font-size:.87rem}.leg{font-size:.91rem;color:#435c58}hr{border:0;border-top:1px solid #dce0d7;margin:1.2rem 0}
+@media(max-width:620px){main{padding:1.8rem .7rem}.two,#measure{display:block}svg{max-width:310px;margin:auto}button{font-size:.9rem}.dot{width:1.76rem;height:1.76rem}.piece{gap:3px;padding:5px}#strip{gap:3px}}
+</style>
+<main>
+<header>
+<small>星汉计划　／　观测与四色　·　12</small>
+<h1>两种次序，一张图</h1>
+<p>固定非 BC 初值，比较同一分量的两个相反初值 σ、τ。两份记录都受阻且本位十步翻向。前两节还假设共同内项非零。</p>
+</header>
+<section>
+<h2>01　沿圈读，沿路读</h2>
+<div class="two">
+<svg viewBox="0 0 320 320" role="img" aria-label="十级交界圈示意，突出两组上穿和两个特殊跨越">
+<g id="ring"></g>
+<text x="160" y="136" fill="#415d59" font-size="14">沿圈顺时针读</text>
+<text id="seam" x="160" y="166" font-size="24" font-weight="700" fill="#244445"></text>
+<text x="160" y="196" fill="#415d59" font-size="14">J = +1</text>
+</svg>
+<div><b>观察同一条边</b>
+<nav aria-label="特殊跨越"><button id="low">σ 读 0 → 1</button><button id="high">σ 读 5 → 6</button></nav>
+<p id="switch" aria-live="polite"></p>
+<p class="leg">圈上标出 σ 的十个层级。图取无折返的一圈作示意。证明允许反复经过同一层。金色粗线表示选中的跨越。</p></div>
+</div>
+<hr>
+<b>半程从 q 到 t，按首次到达读出五个必经点</b>
+<div id="strip" aria-live="polite"></div>
+<nav aria-label="比较必要次序"><button id="flipA">反转 2、3</button><button id="flipB">反转 7、8、9</button><button id="swap">交换两段</button></nav>
+<p class="leg">每段内部在必经点次序中连续，8 总在 7 和 9 中间。省略号允许其他路段。按钮只展示次序定理容许的排列，未验证每种排列都能实现。</p>
+</section>
+<section>
+<h2>02　交点还能藏在五点里吗？</h2>
+<p>σ 的每条半程 BD 路都必须与 τ 的两个 AC 根区分别相遇。两个交点互不相邻，且都在半程改色。第 2、7、8、9 层所选的四个点保持半程颜色。</p>
+<nav aria-label="末态条件"><button id="free">只固定初值的非 BC 位</button><button id="last">末态的非 BC 位也相同</button></nav>
+<div class="note" id="roots" aria-live="polite"></div>
+<p class="leg">必经点对所有 BD 路相同。与两个根区的相遇位置可以随路而变。</p>
+</section>
+<section>
+<h2>03　两份记录共用多少条对边？</h2>
+<p>现在假设全部起点受阻、邻点沿面连通。试着让两个相反初值都给出非零净量。先看两种最小的整数取值。</p>
+<div id="measure">
+<div><label for="length">对边表长度 L　<output id="len" for="length"></output></label>
+<input type="range" min="8" max="24" step="2" value="12" id="length"></div>
+<div class="controls"><button id="inner">纯内项，|I| = 1</button><button id="outer">纯外项，绝对值各为 1</button></div>
+</div>
+<div id="scale" aria-hidden="true"></div>
+<p class="leg" id="legend"></p>
+<div class="note" id="bound" aria-live="polite"></div>
+<p>虚线标出缺少的计数单位。这里只检查必要不等式，余量充足也不能推出实际图存在。路上顶点数和对边出现次数是两种不同的计数。</p>
+</section>
+<footer><a href="paired-winding.md">阅读完整推导</a>　·　<a href="Lean/TwelveResult.lean">查看 Lean 路径判据</a>　·　<a href="README.md">研究首页</a><br>马凯 · 星汉计划　2026 年 12 月　CC BY 4.0</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const flag=(id,state)=>el(id).setAttribute("aria-pressed",String(state));
+let high=false,revA=false,revB=false,swap=false,last=false,outer=false;
+function draw(){
+ const pts=Array.from({length:10},(_,k)=>[160+117*Math.sin(k*Math.PI/5),160-117*Math.cos(k*Math.PI/5)]);
+ const col=k=>[2,3].includes(k)?"#14665f":[7,8,9].includes(k)?"#a24d27":"#e4ece5";
+ let lines="",dots="";
+ for(let k=0;k<10;k++){
+   const [x,y]=pts[k],[u,v]=pts[(k+1)%10],hit=k===(high?5:0);
+   const t=hit?"#da9a28":k===1||k===2?"#14665f":k===7||k===8?"#a24d27":"#92a5a0";
+   lines+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+t+'" stroke-width="'+(hit?10:5)+'"/>';
+   dots+='<circle cx="'+x+'" cy="'+y+'" r="20" fill="'+col(k)+'"/><text x="'+x+'" y="'+y+'" font-size="18" fill="'+(col(k)==="#e4ece5"?"#193e42":"white")+'">'+k+'</text>';
+ }
+ el("ring").innerHTML=lines+dots;
+ el("seam").textContent=high?"5 → 6":"0 → 1";
+ el("switch").textContent=high?"τ 在这条边上读到 0 → 1。两个端点在半程从根 p 换到根 s。":"τ 在这条边上读到 5 → 6。两个端点在半程从根 s 换到根 p。";
+ const group=(l,r)=>'<span class="piece">'+(r?l.reverse():l).map(d=>'<span class="dot'+(d>6?" rust":"")+'">'+d+'</span>').join("")+'</span>';
+ const g=[group([2,3],revA),group([7,8,9],revB)];
+ el("strip").innerHTML="q ⋯ "+(swap?g.reverse():g).join(" ⋯ ")+" ⋯ t";
+ el("roots").textContent=last?"两组 2、3、4 与 7、8、9 共六个不同顶点，在两份记录中都是必经点。组的层号在另一份记录中互换。两个根区交点都在这六点之外。":"p 根区的交点必在五点之外。s 根区的交点若在五点内，只能是第 3 层点，且至少一个非 BC 位的十步输出不同。";
+ const L=Number(el("length").value),need=outer?14:12;
+ el("len").textContent=L+" 项";
+ el("scale").innerHTML=Array.from({length:Math.max(L,need)},(_,k)=>'<i class="'+(k>=L?"absent":k>=need?"spare":k<(outer?12:8)?"green":"amber")+'"></i>').join("");
+ el("legend").textContent=outer?"绿色代表两份外项合计至少 6 + 6 个单位，橙色代表共同入口另需至少 2 个单位。":"绿色代表共同同侧对边至少 8 项，橙色代表其余对边至少 4 项。";
+ el("bound").textContent="需要至少 "+need+" 项。"+(L<need?"还差 "+(need-L)+" 项，已排除。":L===need?"恰好达到下界，所有计数必须取等。":"超过下界 "+(L-need)+" 项，单靠此界不能排除。");
+ for(const [k,v] of Object.entries({low:!high,high,flipA:revA,flipB:revB,swap,free:!last,last,outer,inner:!outer}))flag(k,v);
+}
+for(const [id,fn] of Object.entries({low:()=>high=false,high:()=>high=true,flipA:()=>revA=!revA,flipB:()=>revB=!revB,swap:()=>swap=!swap,free:()=>last=false,last:()=>last=true,inner:()=>outer=false,outer:()=>outer=true})){
+ el(id).onclick=()=>{fn();draw()};
+}
+el("length").oninput=draw;
+draw();
+</script>
+</html>
