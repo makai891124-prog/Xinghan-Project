@@ -4,7 +4,7 @@
 
 马凯提出问题与观测视角，OpenAI Codex 协助推演、Lean 4 形式化与复核。
 
-[研究首页](README.md) · [上一轮](paired-winding.md) · [十二项推导](twelve-defect.md) · [四处余位与两份出口](local-pair.md) · [精确计数](exact-slots.md) · [原始零项与五次穿越](raw-winding.md) · [同一个自由位](same-bit.md) · [两处交点](contacts.md) · [十二次接触面](star-flux.md) · [六邻点与必经点](fan-order.md) · [两侧换根](reverse-roots.md) · [两列次序与六格矛盾](fan-contradiction.md) · [AD 位与十级圈](ad-wall.md) · [内表与四相回返](inner-turn.md) · [控制位回返与五道切口](ad-return.md) · [十五步出口](fifteen.md) · [跨组边与外邻点配对](cross-forest.md) · [任意长点列](strip-order.md) · [邻边净次数](integer-shore.md) · [单边排除](single-edge.md) · [多入口守恒](many-entrances.md) · [最短面表](minimal-surface.md) · [逐面单位](unit-faces.md) · [交接点同步](gate-sync.md) · [全行同步](all-rows.md) · [表内通路](visible-paths.md) · [邻边相连](active-links.md) · [六圈](six-cycle.md) · [二选一](two-options.md) · [三点控制](small-control.md) · [隐藏路径](hidden-paths.md) · [表内外回返](table-core.md) · [整数剥面](integer-disc.md) · [可见分组](visible-masks.md) · [跨表比较](compare-tables.md) · [非分离圈](peripheral.md) · [五轮构造](wheel-table.md) · [定量出口](quarter.md) · [改进到三分之一](third.md) · [离线交互页](two-halvings.html) · [Lean 总入口](Lean/Study.lean) · [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv)
+[研究首页](README.md) · [上一轮](paired-winding.md) · [十二项推导](twelve-defect.md) · [四处余位与两份出口](local-pair.md) · [精确计数](exact-slots.md) · [原始零项与五次穿越](raw-winding.md) · [同一个自由位](same-bit.md) · [两处交点](contacts.md) · [十二次接触面](star-flux.md) · [六邻点与必经点](fan-order.md) · [两侧换根](reverse-roots.md) · [两列次序与六格矛盾](fan-contradiction.md) · [AD 位与十级圈](ad-wall.md) · [内表与四相回返](inner-turn.md) · [控制位回返与五道切口](ad-return.md) · [十五步出口](fifteen.md) · [跨组边与外邻点配对](cross-forest.md) · [任意长点列](strip-order.md) · [邻边净次数](integer-shore.md) · [单边排除](single-edge.md) · [多入口守恒](many-entrances.md) · [最短面表](minimal-surface.md) · [逐面单位](unit-faces.md) · [交接点同步](gate-sync.md) · [全行同步](all-rows.md) · [表内通路](visible-paths.md) · [邻边相连](active-links.md) · [六圈](six-cycle.md) · [二选一](two-options.md) · [三点控制](small-control.md) · [隐藏路径](hidden-paths.md) · [表内外回返](table-core.md) · [整数剥面](integer-disc.md) · [可见分组](visible-masks.md) · [跨表比较](compare-tables.md) · [非分离圈](peripheral.md) · [五轮构造](wheel-table.md) · [公共边](ring-intersections.md) · [两行检验](integer-tests.md) · [补弦与子式](chord-minors.md) · [同表归约](real-reduction.md) · [定量出口](quarter.md) · [改进到三分之一](third.md) · [离线交互页](two-halvings.html) · [Lean 总入口](Lean/Study.lean) · [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv)
 
 > 两个 AC 根区各自碰到了 BD 阻挡路。若路段合并、折返，甚至同一顶点一次又一次被用到，究竟还剩几份可以独立选择的记录？
 
@@ -34,8 +34,9 @@
 - **[三点控制](small-control.md)与[表内外回返](table-core.md)。** 六边或六端点界下，表内至多三名控制点就排除改配。对任意平面五圈最短表，[可见邻点连通](hidden-paths.md)，表内根可达性和任意轮十时刻记录逐点保留，见 [`matchOn.ten`](Lean/ThirteenTableCoreRounds.lean#L50)。
 - **[整数剥面](integer-disc.md)与[可见分组](visible-masks.md)。** 最短表内至多两种分组就能推出双重复用，见 [`visible_double`](Lean/ThirteenObservedTwo.lean#L59)。三块反设中的原控制分量在每张最短表上都能认出，见 [`focus_control`](Lean/ThirteenFibreControl.lean#L74)、[`large_on`](Lean/ThirteenFibreLarge.lean#L64)。
 - **[跨表比较](compare-tables.md)和[五轮构造](wheel-table.md)。** [`trace_min`](Lean/ThirteenCompareTrace.lean#L52) 对任意标记比较对边次数。[`test_at`](Lean/ThirteenPeripheryTest.lean#L35) 允许三路复用后按实边抵消。[`automatic_geometry`](Lean/ThirteenFillRimResult.lean#L30) 在临界平面图的非分离无弦圈全为三角形时直接构造五轮和面表。
+- **[实图与最短表归约](real-reduction.md)。** [`planar_chord`](Lean/ThirteenObstructionResult.lean#L45) 在禁子式定义下证明非分离无弦圈的补弦性质，[`complete`](Lean/ThirteenCompletionTake.lean#L41) 将一般反例归约到满足三角形条件的临界图。[`four_iff_exit`](Lean/ThirteenCompletionResult.lean#L55) 将一般四色等价归到同一张面表上五个起读位置各有至少三种实际分组的五轮出口。仍须证明出口。
 
-**一般四色证明仍未完成。** 三块中的 BC 控制及更多分组尚未排除。我们也没有从项目的一般平面性定义推出下文所有几何输入。这里的结论针对本项目的证明路线。
+**一般四色证明仍未完成。** 三块中的 BC 控制及更多分组尚未排除。[后续归约](real-reduction.md)已从一般反设推出最短三角面表、三角形生成与邻点连通。它允许先取子式或补弦，后续换色证明则固定最终选定的同一张图。
 
 ## 一　先定下“同一张图”是什么意思
 
