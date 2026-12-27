@@ -43,6 +43,7 @@ import ThirteenPathResult
 import ThirteenSignalHalf
 import ThirteenCrossSingle
 import ThirteenOrderResult
+import ThirteenStreamResult
 
 /-!
 星汉计划 · 观测与四色
@@ -169,5 +170,7 @@ B、C，Panel.three_matchings 与 Panel.last_matching 给出四套配对。Panel
 在 B 端同时触及两个 AC 根区时证明有且只有一对不能在删去两端的原图中相通。
 单边的外邻点沿共首尾的任意长简单点列逐位配对。第一帧和第七帧的同读例外各至多一个，
 按各自的行号传递，见 StarRun.Sole.first_once、last_once 与 line_law。
+单边控制分量的外邻边只要净次数非零，就能在两侧构造共首尾的简单点列。固定初色时，
+两端各自的时间标记取反，面表净次数逐边反号，见 StarRun.Sole.flux_transfer 和 count_iff。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
