@@ -45,6 +45,7 @@ import ThirteenCrossSingle
 import ThirteenOrderResult
 import ThirteenStreamResult
 import ThirteenPulseResult
+import ThirteenBoundaryResult
 
 /-!
 星汉计划 · 观测与四色
@@ -177,5 +178,9 @@ B、C，Panel.three_matchings 与 Panel.last_matching 给出四套配对。Panel
 另一端传回的逐值符号关系排除了这条边，故单边控制不可能，见 StarRun.Sole.impossible。
 Trio.three_extended 证明三块反设下 BC 控制分量至少有三个点，两个方向的接触点都有十时刻记录。
 不要求邻点沿面连通，也不设接触面数上限。相应双重复用充分条件见 Trio.small_BC_double。
+任意大小的外侧 BC 分量，给定外部二分的每一对连通块，所有中心的对边净量之和为零。
+Panel.other_flux 将单中心的实际净次数等同于其余中心合计的相反数。Panel.get_counter 找到反号实边。
+若分量删任一点后仍连通，则在每份实现的每种二分下，回应位置唯一且整数逐值反号，见 Panel.exact_counter。
+若有两个不同回应中心，其中一点会截断另两点之间的分量内路径，见 Panel.distinct_counters。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
