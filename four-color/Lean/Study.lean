@@ -49,6 +49,7 @@ import ThirteenBoundaryResult
 import ThirteenSurgeryResult
 import ThirteenBridgeResult
 import ThirteenSupportResult
+import ThirteenSplitResult
 
 /-!
 星汉计划 · 观测与四色
@@ -190,5 +191,8 @@ Core.positive_face 证明最短表每张实际面恰有一个正向净单位。�
 遇到内外 BC 邻点的同色交接点各至多两个时，两种分组与单翻前后同步，见 Panel.mates.four_layers。
 一行中两色交接点各至多两个就足以让所有行、所有分组的搭档相同，见 Panel.mates.all_rows。
 Panel.cross_on_table 给出可见端点间跨组实边的出现性。Panel.jump.visible 将交接点限制在同一张最短表内。
+对最短面表内实际出现的边，Panel.support_links 证明顶点周围的面相连。改配要求每行至少三处 A 和三处 D 端点。
+若正反抵消后余边或端点至多六个，发生改配便迫使一个六圈和全部行共享的二选一关系，见 Panel.moves.switched。
+Panel.innerWay.barrier 证明一份实现中的纯内段能排除所有行的外部连接。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
