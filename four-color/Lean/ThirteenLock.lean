@@ -91,10 +91,8 @@ def Panel.fixedEnds (P : Panel G v x l f c) (φ ψ : α → Bits G v x l c) (u :
   (b = d ↔ (P.frame u).ad ∧ P.rSide u) ∧
   (∀ i, φ i j = b) ∧ (∀ i, ψ i j = d)
 
-theorem Panel.same_lock (P : Panel G v x l f c) [Nonempty α] (bad : ¬ DoubleUse G v)
-    (rim : RimLaw (cut G v).edge x) (h : P.bothSteps Q φ ψ χ) :
-    ∃ u j b d, P.fixedEnds φ ψ u j b d := by
-  have fail := P.incompatible (Q := Q) bad rim h
+theorem Panel.lock_of_fail (P : Panel G v x l f c) [Nonempty α]
+    (fail : ¬ P.compatible φ ψ) : ∃ u j b d, P.fixedEnds φ ψ u j b d := by
   let o : α := Classical.choice inferInstance
   obtain ⟨a,ma,miss⟩ : ∃ a ∈ l, ¬ ((P.frame a).columns (P.part φ a) (P.part ψ a)).overlap := by
     apply byContradiction
@@ -125,5 +123,10 @@ theorem Panel.same_lock (P : Panel G v x l f c) [Nonempty α] (bad : ¬ DoubleUs
   · exact h.symm.trans (eq.mp h)
   exact (Bool.eq_not_of_ne (Ne.symm h)).trans
     (Bool.eq_not_of_ne (Ne.symm (mt eq.mpr h))).symm
+
+theorem Panel.same_lock (P : Panel G v x l f c) [Nonempty α] (bad : ¬ DoubleUse G v)
+    (rim : RimLaw (cut G v).edge x) (h : P.bothSteps Q φ ψ χ) :
+    ∃ u j b d, P.fixedEnds φ ψ u j b d :=
+  P.lock_of_fail (P.incompatible (Q := Q) bad rim h)
 
 end Xinghan.Joint

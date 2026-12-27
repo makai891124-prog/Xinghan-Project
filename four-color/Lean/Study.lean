@@ -29,7 +29,7 @@ import TenDivide
 import ElevenResidual
 import TwelveResult
 import ThirteenResult
-import ThirteenSharp
+import ThirteenThird
 
 /-!
 星汉计划 · 观测与四色
@@ -100,5 +100,8 @@ Panel.ended_trace 恢复交点及其对边的十时刻记录。两个小块的�
 Setup.first_quarter 和 Setup.five_signal 在至多两块时，保证至少四分之一的
 起点能在前五次检查中找到出口。若恰取等，Panel.quarter_sharp 给出两块
 等重和一位决定的分支，出口块的带符号容斥系数恰有两个非零频率。
+进一步由 Panel.no_domination 和 Setup.surface_third 将全表的下界改进至三分之一。
+故总数取四分之一的分支已排除，见 Panel.quarter_never。等大两块的总比例至少一半，
+若总比例为三分之一，Panel.two_rates 要求二比一与同一位控制来向和去向。
 尚未排除上述三块分支，一般四色证明未完成。
 -/

@@ -4,7 +4,9 @@
 
 马凯提出问题与观测视角，OpenAI Codex 协助推演、Lean 4 形式化与复核。
 
-[研究首页](README.md) · [主文](two-halvings.md) · [十二项临界情形](twelve-defect.md) · [同一个自由位](same-bit.md) · [交点与同面复用](contacts.md) · [Lean 入口](Lean/Study.lean)
+[研究首页](README.md) · [主文](two-halvings.md) · [十二项临界情形](twelve-defect.md) · [同一个自由位](same-bit.md) · [交点与同面复用](contacts.md) · [Lean 入口](Lean/Study.lean) · [改进到三分之一](third.md)
+
+> **后续进展**　[四列同时比较](third.md)已把全部提前出口的保证提高到三分之一，排除了本文第四节的四分之一等号。本文还给出单独一块中的计数和谱估计。
 
 > 在同一张图上，有些起点走不到第十时刻。若在第五步以前就找到了出口，我们还需要替它们补齐十个读数吗？
 
@@ -12,7 +14,7 @@
 
 **若至多两块，至少四分之一的起点有出口。** 更具体地，能选到一个至少占全体一半的块，这个块中至少一半起点有出口。若只有一块，则每个起点都有出口。这里无需假设所有起点受阻，也无需限制对边表长度。见 [`Setup.first_quarter`](Lean/ThirteenQuarter.lean#L103)、[`Panel.one_block_clear`](Lean/ThirteenQuarter.lean#L62) 和 [`Setup.five_signal`](Lean/ThirteenResponse.lean#L95)。
 
-这与主文的 $3/4$ 界使用了不同的量词。主文假设双重复用失败，讨论任意两块能占全部起点的多少。这里直接数成功起点，允许每个起点有不同的见证。**未证明有实例恰好达到四分之一。**
+这与主文的 $3/4$ 界使用了不同的量词。主文假设双重复用失败，讨论任意两块能占全部起点的多少。这里直接数成功起点，允许每个起点有不同的见证。**四分之一只是这一阶段的中间估计。**
 
 ## 一　先把成功与受阻分开
 
@@ -67,7 +69,7 @@ $$
 
 选出的块占全体至少一半，块中又有至少一半提前退出。两次相乘给出全体的 $1/4$。见 [`Panel.half_larger`](Lean/ThirteenQuarter.lean#L54)。更多块时，若这两块以外一共还有 $h$ 份实现，单射保证流向外部的行至多有 $h$ 份，因此仍能在某个不小于另一个块的块中保证 $e\ge |P_{\rm chosen}|/2-h$。见 [`Panel.half_less_outside`](Lean/ThirteenQuarter.lean#L28)。
 
-## 四　恰好四分之一会留下什么信号
+## 四　恰好四分之一会留下什么信号（后续已排除）
 
 对一个块 $P$，把每个自由分量的朝向写成二值坐标。令 $E$ 为提前退出的指示函数。下面改用 $t$ 表示频率。对项目的五步阻挡事件表 `traceTests` 做带符号容斥，得到未归一化整数系数
 
@@ -83,7 +85,7 @@ $$
 
 对上节选出的块，有 $2W(0)\ge m>0$，零频的平方至少占全部平方和的一半。见 [`Panel.exact_zero`](Lean/ThirteenResponse.lean#L42)、[`Panel.exact_square`](Lean/ThirteenResponse.lean#L55)。
 
-现在加上取等条件 $4(e_P+e_Q)=m+n$。这里数两块的**全部**提前出口。两次减半都必须取等。交换命名后，唯一可能的数量关系为
+为说明中间界会在哪儿损失，暂加上取等条件 $4(e_P+e_Q)=m+n$。这里数两块的**全部**提前出口。两次减半都必须取等。交换命名后，唯一可能的数量关系为
 
 $$
 m=n,\quad e_P=m/2,\quad e_Q=0,\qquad s=m/2,\quad t=m.
@@ -102,7 +104,7 @@ W(0)=m/2,\qquad W(\delta_j)=(-1)^b m/2,\qquad
 W(t)=0\quad(t\notin\{0,\delta_j\}).
 $$
 
-见 [`Panel.two_modes`](Lean/ThirteenTwoModes.lean#L75)、[`Panel.quarter_sharp`](Lean/ThirteenSharp.lean#L96)。这给出了一个可反向使用的判据。若能在两个等大的块中分别找到一个提前出口，或在有出口的那一块证明还有第三个非零频率，总比例就严格大于四分之一。
+见 [`Panel.two_modes`](Lean/ThirteenTwoModes.lean#L75)、[`Panel.quarter_sharp`](Lean/ThirteenSharp.lean#L96)。后续的 [`Panel.quarter_never`](Lean/ThirteenThird.lean#L47) 证明上述等号不能发生。单坐标的谱公式则仍可用于[总比例恰为三分之一的必要条件](third.md)。
 
 ## 五　这一步保留了什么
 

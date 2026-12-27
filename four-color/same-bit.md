@@ -60,7 +60,7 @@ $$
 
 这两次五步用同一个中间实现。只要求对每个顶点，中间这批实现包含该点在 $Q$ 中所有能出现的颜色。不同顶点可以由不同索引见证。无需大块两端的取色覆盖，也无需假设 $P$ 比 $Q$ 大。见 [`Panel.bothSteps`](Lean/ThirteenIncidence.lean#L25)。
 
-**同位锁定。** 必有一个顶点 $u$ 属于 $P$ 的某个自由分量 $j$，使全体 $\phi(i)$ 在 $j$ 上取同一个值 $b$，全体 $\psi(i)$ 在 $j$ 上取同一个值 $d$。$u$ 的位置与 $b=d$ 的关系就是上一节的表。见 [`Panel.same_lock`](Lean/ThirteenLock.lean#L94)。这个版本甚至不要求索引没有重复。
+**同位锁定。** 必有一个顶点 $u$ 属于 $P$ 的某个自由分量 $j$，使全体 $\phi(i)$ 在 $j$ 上取同一个值 $b$，全体 $\psi(i)$ 在 $j$ 上取同一个值 $d$。$u$ 的位置与 $b=d$ 的关系就是上一节的表。见 [`Panel.same_lock`](Lean/ThirteenLock.lean#L127)。这个版本甚至不要求索引没有重复。
 
 这比“在两列各自找到一处缺失”多了一层要求。后一种表述允许两个不同位置。要让同一个位置出现，必须先把两列的方向对齐，再问它们有无公共读数。
 
@@ -135,7 +135,7 @@ $$
 
 五圈上的字串仍是 `AA BB aa CC DD`。这次边权依次为 $1,0,0,0,1$，总和 $2$。注意正项的位置与主文第一种边权不同。由 [`Gate.flat_index`](Lean/ThirteenDisjoint.lean#L36)、[`Panel.balance_rim`](Lean/ThirteenDisjoint.lean#L102) 和 `RimLaw` 得矛盾。于是存在实际位置使两列没有公共值，见 [`Panel.incompatible`](Lean/ThirteenDisjoint.lean#L107)。
 
-两列非空且只用两个符号。所以在这个位置，两列各自只能取一个符号，彼此相反。钉住的点不会失去公共值。把返回列的对调还原，得到的恰好是第三节所说的方向关系。[`Panel.vertex_split`](Lean/ThirteenLock.lean#L63) 允许分别取任意两个索引来比较，[`Panel.same_lock`](Lean/ThirteenLock.lean#L94) 再把实际位置还原成一个自由位。
+两列非空且只用两个符号。所以在这个位置，两列各自只能取一个符号，彼此相反。钉住的点不会失去公共值。把返回列的对调还原，得到的恰好是第三节所说的方向关系。[`Panel.vertex_split`](Lean/ThirteenLock.lean#L63) 允许分别取任意两个索引来比较，[`Panel.same_lock`](Lean/ThirteenLock.lean#L127) 再把实际位置还原成一个自由位。
 
 ### 分情况的精确范围
 
