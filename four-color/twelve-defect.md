@@ -6,9 +6,11 @@
 
 [本轮主文](two-halvings.md) · [上一轮的交点问题](paired-winding.md) · [离线交互页](two-halvings.html) · [研究首页](README.md)
 
+> [后续局部证明](local-pair.md)已经能逐项回答标题中的带符号问题。只看两份受阻且都翻向的记录，当 $L=12,R=4$ 时，两行净量均为零。任选一个符号，至少两处的原始合读数与修正读数同时不向该方向贡献。见 [`two_of_four`](Lean/ThirteenTwoOfFour.lean#L90) 和 [`loss_reading`](Lean/ThirteenTwoOfFour.lean#L73)。下文保留最初的推导及绝对值问题的条件。
+
 **能排除十二项双向承担奇数倍双绕数，实际排除的是双向非零。** 这里有两种不同层次的回答，必须分开。
 
-1. 在上一轮的两块设定、有向三角面和邻点沿面连通之下，如果每个起点都受阻，双向非零至少要有 **16** 个对边出现位置。十二项时，旧论证分给内项的八个位置已经太少，另外四处没有机会一起补上缺口。见 [`pair_sixteen`](Lean/ThirteenSixteen.lean#L406)、[`twelve_excluded`](Lean/ThirteenResult.lean#L153)。
+1. 在上一轮的两块设定、有向三角面和邻点沿面连通之下，如果每个起点都受阻，双向非零至少要有 **16** 个对边出现位置。十二项时，旧论证分给内项的八个位置已经太少，另外四处没有机会一起补上缺口。见 [`pair_sixteen`](Lean/ThirteenSixteen.lean#L414)、[`twelve_excluded`](Lean/ThirteenResult.lean#L153)。
 2. 如果要指出一个**实际出现位置**，还有一条局部严格界。另加闭走法由三角形生成的条件，对有非零内项的候选分量，可选出一条表内有向边，对它的每个适用第三点，修正后的局部绝对值都严格小于 2。见 [`specific_defect`](Lean/ThirteenResult.lean#L110)。这里没有证明未修正的原始单项一定等于零。
 
 第二条给出位置，第一条对十二项已经够用。下面从上一轮留下的两个 AC 根区开始，把这一区别说清楚。
@@ -153,13 +155,13 @@ $$
 
 关键是 $C\ge2$。每份非零外项都迫使某条绕行路径有一个单翻前后仍接到 $p$ 的入口。若两份记录只带来一个备用出现，两个入口就要落在同一个外点。沿两条路径分别找到从该点送往内点的第一条跨边。从两侧三角面的真实第三点和十时刻记录可推出 $H=1$，而两条跨边需要相反的 $B_\sigma$ 位。见 [`first_relay`](Lean/ThirteenReserve.lean#L266)、[`feed_signal`](Lean/ThirteenSixteen.lean#L166)。
 
-由第二节的扇内传递，它们不能位于同一个连续扇区。[`two_sectors`](Lean/ThirteenSixteen.lean#L286) 对两个扇区分别按面计数，即使它们使用同一个外点，也至少有两次有向出现。这样得出 [`spare_twice`](Lean/ThirteenSixteen.lean#L358)。两个外项都是非零整数时，
+由第二节的扇内传递，它们不能位于同一个连续扇区。[`two_sectors`](Lean/ThirteenSixteen.lean#L286) 对两个扇区分别按面计数，即使它们使用同一个外点，也至少有两次有向出现。这样得出 [`spare_twice`](Lean/ThirteenSixteen.lean#L395)。两个外项都是非零整数时，
 
 $$
 L\ge 6+6+2\cdot2=16.
 $$
 
-结合第二节，[`pair_sixteen`](Lean/ThirteenSixteen.lean#L406) 成立。更强的量词见 [`short_direction`](Lean/ThirteenFinish.lean#L58)。固定所有非 BC 位后，若 $L<16$，有一个本位初值，使其他 BC 位任意选择时净量都为零。这个初值可以对每个短分量分别选，再同时写入同一份实现。
+结合第二节，[`pair_sixteen`](Lean/ThirteenSixteen.lean#L414) 成立。更强的量词见 [`short_direction`](Lean/ThirteenFinish.lean#L58)。固定所有非 BC 位后，若 $L<16$，有一个本位初值，使其他 BC 位任意选择时净量都为零。这个初值可以对每个短分量分别选，再同时写入同一份实现。
 
 ## 五　两条进一步的独立检验
 
@@ -191,7 +193,7 @@ $$
 
 加入 `TriangleSpan` 后，还可在“所有起点受阻”的条件下同时处理所有不足十八项的表。困难在于同一位的两份非零见证可能还在许多其他位上不同。只分析相邻的两行不能自动解决这个问题。
 
-[`true_overlap`](Lean/ThirteenDoors.lean#L96) 找到一次真实的共同接触。[`tight_ports`](Lean/ThirteenEighteen.lean#L67) 把十六项双外项非零的极限情形限制到两个外部 A 入口。删去目标分量后，从 $s$ 仍可到达的区域只由底图决定。[`paste_ext`](Lean/ThirteenDoors.lean#L260) 沿这个区域拼接两份起点，保留每个自由分量的一整位。[`no_transfer`](Lean/ThirteenEighteen.lean#L116) 说明一次内部绕行若能把两个不同入口接通，就可用保存下来的两条外部前缀把两根相接，违反受阻。于是再多次绕行也不能改变相应外部接点的可达性。[`ext_constant`](Lean/ThirteenEighteen.lean#L157) 将这个不变量传给一批同时待选的位。
+[`true_overlap`](Lean/ThirteenDoors.lean#L105) 找到一次真实的共同接触。[`tight_ports`](Lean/ThirteenEighteen.lean#L67) 把十六项双外项非零的极限情形限制到两个外部 A 入口。删去目标分量后，从 $s$ 仍可到达的区域只由底图决定。[`paste_ext`](Lean/ThirteenDoors.lean#L291) 沿这个区域拼接两份起点，保留每个自由分量的一整位。[`no_transfer`](Lean/ThirteenEighteen.lean#L116) 说明一次内部绕行若能把两个不同入口接通，就可用保存下来的两条外部前缀把两根相接，违反受阻。于是再多次绕行也不能改变相应外部接点的可达性。[`ext_constant`](Lean/ThirteenEighteen.lean#L157) 将这个不变量传给一批同时待选的位。
 
 最后 [`solve_short`](Lean/ThirteenEighteen.lean#L223) 允许先指定表外所有位，再给指定集合里的短表共同选一份使各净量为零的实现。它没有声称每个十六项分量都有一个独立于所有其他位的固定方向。
 

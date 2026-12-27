@@ -94,15 +94,13 @@ theorem Setup.toggle_diff (_P : Setup G v x l f c) (i : K G v x l c)
     (σ : Bits G v x l c) : σ i ≠ toggleAt i σ i := by
   simp [toggleAt,ReturnOrder.set_at]
 
-theorem Setup.relay_on (P : Setup G v x l f c)
-    (all : ∀ ξ, P.live ξ) (surface : Surface (cut G v).edge x fs)
+theorem Setup.relay_aligned (P : Setup G v x l f c)
+    (hs : P.live σ) (ht : P.live τ) (surface : Surface (cut G v).edge x fs)
     (links : ConnectedLinks (cut G v).edge fs)
     (go : P.out σ i ≠ σ i) (go' : P.out τ i ≠ τ i)
     (same : Frozen P.bc ρ σ) (same' : Frozen P.bc ρ τ) (diff : σ i ≠ τ i)
     (gate : P.gateAt fs i z u) (feed : P.feeds σ i z y)
-    (other : runHit G v x f (P.start τ) 0 z) : Reach (cut G v).edge c z (x r) := by
-  have hs := all σ
-  have ht := all τ
+    (other : runHit G v x f (P.start τ) 0 z) : P.alignedAt τ z ∧ P.syncH τ z = 1 := by
   have h := P.feed_signal hs ht surface links go go' diff gate feed other
   have y4 := P.feed_four hs ht surface links go go' diff gate feed other
   obtain ⟨_,yb,y8⟩ := P.change_feed hs ht go go' diff feed
@@ -147,7 +145,17 @@ theorem Setup.relay_on (P : Setup G v x l f c)
   change (stamp (P.history τ z) 4 ∨ stamp (P.history τ z) 5 ∨ stamp (P.history τ z) 6) ∨
     stamp (P.history τ y) 4 ∨ stamp (P.history τ y) 5 ∨ stamp (P.history τ y) 6 at c
   have z6 : stamp (P.history τ z) 6 := by grind only
-  exact P.anchor_H all zu (iff_of_false z0 (oz.gap 6 (by decide) z6).1) (by omega)
+  exact ⟨iff_of_false z0 (oz.gap 6 (by decide) z6).1,t⟩
+
+theorem Setup.relay_on (P : Setup G v x l f c)
+    (all : ∀ ξ, P.live ξ) (surface : Surface (cut G v).edge x fs)
+    (links : ConnectedLinks (cut G v).edge fs)
+    (go : P.out σ i ≠ σ i) (go' : P.out τ i ≠ τ i)
+    (same : Frozen P.bc ρ σ) (same' : Frozen P.bc ρ τ) (diff : σ i ≠ τ i)
+    (gate : P.gateAt fs i z u) (feed : P.feeds σ i z y)
+    (other : runHit G v x f (P.start τ) 0 z) : Reach (cut G v).edge c z (x r) := by
+  obtain ⟨sync,H⟩ := P.relay_aligned (all σ) (all τ) surface links go go' same same' diff gate feed other
+  exact P.anchor_H all (P.actual_gate surface gate) sync (by omega)
 
 theorem Setup.feed_anchor (P : Setup G v x l f c)
     (all : ∀ ξ, P.live ξ) (surface : Surface (cut G v).edge x fs)

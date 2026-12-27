@@ -30,6 +30,7 @@ import ElevenResidual
 import TwelveResult
 import ThirteenResult
 import ThirteenThird
+import ThirteenLocalEnd
 
 /-!
 星汉计划 · 观测与四色
@@ -103,5 +104,12 @@ Setup.first_quarter 和 Setup.five_signal 在至多两块时，保证至少四�
 进一步由 Panel.no_domination 和 Setup.surface_third 将全表的下界改进至三分之一。
 故总数取四分之一的分支已排除，见 Panel.quarter_never。等大两块的总比例至少一半，
 若总比例为三分之一，Panel.two_rates 要求二比一与同一位控制来向和去向。
+回到十二项疑问，Setup.two_of_four 只用两行与有向三角面。若两行在目标位
+都翻向，四个余位下双方净量皆零。每个指定方向至少有两处在原始和修正表上
+同时非正，见 loss_reading。绝对值问题另见 four_alternative 和 port_unit。
+Setup.local_same 与 local_sixteen 分别给出三行、四行的长度障碍。
+再加三角形生成闭路，Setup.sixteen_dichotomy 从十六项双非零推出两份
+五步出口。内项用相邻 AD 单翻，外项用整分量拼接。Setup.choose_local 通过
+严格增加的可达点数同时选向。剩余问题见 odd_remainder、odd_below_twentyfour。
 尚未排除上述三块分支，一般四色证明未完成。
 -/

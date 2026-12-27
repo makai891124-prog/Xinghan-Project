@@ -14,7 +14,7 @@
 
 [单块估计](quarter.md)与[四列同时比较](third.md)进一步证明，在上述至多两块的条件下，至少三分之一的起点会在前五次检查中找到出口。若两块等大，至少一半。若大小比至少四比一，至少五分之三。若三分之一取等，只可能是二比一，大块的同一自由分量决定两向和提前退出。尚未证明有这样的取等实例。
 
-[十二项专篇](twelve-defect.md)独立处理上次的临界情形。沿用两块和邻点沿面连通，所有起点受阻、冻结非 BC 位后，同一分量在相反初值下都非零至少需要十六项。附加闭走法的三角形填充时，还能指出一处严格损失的修正项。
+[十二项专篇](twelve-defect.md)独立处理上次的临界情形。[局部补充](local-pair.md)只用两份受阻记录，就在十二项、四个余位、两行都翻向时推出两行净量均为零。指定任一符号，至少两处的原始合读数与修正读数同时不向该方向贡献。另给出十六项极限下的两份五步出口。
 
 对任意多块，若无双重复用，任意两块合计至多占全部实现的四分之三。若恰有三块，大小只能是 2∶1∶1，[大块的同一个自由位同时决定去向和来向](same-bit.md)。控制位是 AD 时，每行十步后还须另有 BC 位翻动。控制位是 BC 时，[同一分量上有两处不同的交点](contacts.md)，两小块的面环量合计要求四个净正单位。三块情形尚未排除。[离线交互页](two-halvings.html)可逐面检查符号、分配对边位置、试读分支和同步回看交点三角形。
 
@@ -112,7 +112,11 @@
 
 | 声明 | 结论 |
 | --- | --- |
-| [twelve_excluded](Lean/ThirteenResult.lean#L153)、[pair_sixteen](Lean/ThirteenSixteen.lean#L406) | 冻结非 BC 位，相反初值双向非零须至少十六项。 |
+| [`two_of_four`](Lean/ThirteenTwoOfFour.lean#L90)、[`loss_reading`](Lean/ThirteenTwoOfFour.lean#L73) | 两份翻向记录，少于十六项且恰有四个余位，每个符号至少两处同时失效。 |
+| [`local_same`](Lean/ThirteenLocalPair.lean#L56)、[`local_sixteen`](Lean/ThirteenLocalResult.lean#L39) | 十二项时最多用三份受阻记录，十四项时最多用四份，就能排除双向非零。 |
+| [`site_or_exit`](Lean/ThirteenLocalSite.lean#L37)、[`sixteen_dichotomy`](Lean/ThirteenSixteenExits.lean#L85) | 一处严格绝对值损失或相邻五步出口。十六项极限有两份不同的五步出口。 |
+| [`nearby_exit`](Lean/ThirteenRankChoice.lean#L109)、[`odd_remainder`](Lean/ThirteenLocalEnd.lean#L52) | 冻结值附近找不到出口时，提取至少十八项的双向奇绕见证。 |
+| [twelve_excluded](Lean/ThirteenResult.lean#L153)、[pair_sixteen](Lean/ThirteenSixteen.lean#L414) | 冻结非 BC 位，相反初值双向非零须至少十六项。 |
 | [fan_total](Lean/ThirteenFan.lean#L374)、[four_remaining](Lean/ThirteenResult.lean#L134) | 同一扇区的读数给出共同同侧的十二倍内项界，排除十二项中的四处余量。 |
 | [rest_or_period](Lean/ThirteenStrict.lean#L395)、[specific_defect](Lean/ThirteenResult.lean#L110) | 入口损失或非零周期。加入三角形填充后，指定一条修正项严格不取等的有向边。 |
 | [solve_short](Lean/ThirteenEighteen.lean#L223)、[inner_forced_zero](Lean/ThirteenVanish.lean#L326) | 附加填充时共同处理不足十八项的表。另由两次等分排除反设中的翻向内项。 |
@@ -208,7 +212,7 @@ cd four-color/Lean
 python -B -X utf8 verify.py --replay
 ~~~
 
-[声明索引](checks/proofs.tsv)与[公理依赖表](checks/axioms.tsv)覆盖 2954 条定理和辅助引理。第一轮 271 条，第二次推演新增 245 条，第三次推演新增 226 条，第四次推演新增 311 条，第五次推演新增 285 条，第六次推演新增 155 条，第七次推演新增 173 条，第八次推演新增 227 条，第九次推演新增 153 条，第十次推演新增 84 条，第十一次推演新增 151 条，第十二次推演新增 139 条，第十三次推演新增 534 条（初稿 280 条，同位分支补充 71 条，交点补充 64 条，定量补充 77 条，四列补充 42 条）。复核脚本只读取源码、调用 Lean、核对输出。修改证明后可用 `--generate` 更新两张表和 [Audit.lean](Lean/Audit.lean)。重放使用 Lean 自带的 `leanchecker --fresh`，它会从空环境重放导入的声明，需要比增量编译更长的时间。
+[声明索引](checks/proofs.tsv)与[公理依赖表](checks/axioms.tsv)覆盖 3067 条定理和辅助引理。第一轮 271 条，第二次推演新增 245 条，第三次推演新增 226 条，第四次推演新增 311 条，第五次推演新增 285 条，第六次推演新增 155 条，第七次推演新增 173 条，第八次推演新增 227 条，第九次推演新增 153 条，第十次推演新增 84 条，第十一次推演新增 151 条，第十二次推演新增 139 条，第十三次推演新增 647 条（初稿 280 条，同位分支补充 71 条，交点补充 64 条，定量补充 77 条，四列补充 42 条，局部补充 113 条）。复核脚本只读取源码、调用 Lean、核对输出。修改证明后可用 `--generate` 更新两张表和 [Audit.lean](Lean/Audit.lean)。重放使用 Lean 自带的 `leanchecker --fresh`，它会从空环境重放导入的声明，需要比增量编译更长的时间。
 
 本次把“不靠计算机辅助分类”理解为不生成或穷举平面图的构型库，不导入可约性证书，不把搜索器的回答作为证明。允许结构归纳、反证、等式改写、自然数线性算术，以及对布尔位和固定小例子的手工分情况。代码中有 `cases`、`simp`、`omega`，也用 `decide` 定义邻点筛选等布尔读数。第五轮在探索阶段用有限计算寻找候选图例和边权，正式证明不用搜索表。第九次推演在探索中对局部十时刻记录做过线性试算、模二消元和稀疏拟合。第十次推演在探索中试算局部时间记录和线性关系以寻找整数势。第十一次和第十二次推演也试算了局部时间记录，正式证明独立于这些试算。第十三次推演用过局部试算、线性规划与稀疏化来寻找候选边权。正式证明把四条关系规则写进 Lean，按端点谓词的析取分支作命题推理，见 [ThirteenFrame](Lean/ThirteenFrame.lean)。[同位分支补充](same-bit.md)的边权用过整数优化寻找候选，正式证明把 14 个关系直积写在 [ThirteenWindow](Lean/ThirteenWindow.lean)，再对端点析取作 88 组局部代换，见 [ThirteenAdvance](Lean/ThirteenAdvance.lean)。[交点补充](contacts.md)在原边权上只改一类有向边，局部引理用到 [14 组端点代换](Lean/ThirteenContinue.lean#L44)。Lean 直接验证局部恒等式和同余式，其中用到 `grind` 等自动化策略。没有使用 `sorry`、`admit`、自定义公理或 `native_decide`。审计只接受 Lean 标准的 `propext`、`Classical.choice` 和 `Quot.sound`。这些检查不负责判断形式定义与人的意图是否相符。
 

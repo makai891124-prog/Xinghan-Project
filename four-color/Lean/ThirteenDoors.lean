@@ -21,19 +21,17 @@ variable {V : Type} {G : Graph V} {v : V} {x : Seat → V} {l : List V} {f : Ink
 variable {c : V → Color} {a b d e : V} {P : Setup G v x l f c} {σ τ : Bits G v x l c}
 variable {i j : K G v x l c} {fs : List (Ten.Face V)} {u z w y g h : V} {ρ : Bits G v x l c}
 
-theorem Setup.dual_anchor (P : Setup G v x l f c)
-    (all : ∀ ξ, P.live ξ) (surface : Surface (cut G v).edge x fs)
+theorem Setup.dual_aligned (P : Setup G v x l f c)
+    (hs : P.live σ) (hd : P.live (toggleAt i σ)) (ht : P.live τ)
+    (surface : Surface (cut G v).edge x fs)
     (links : ConnectedLinks (cut G v).edge fs)
     (go : P.out σ i ≠ σ i) (go' : P.out τ i ≠ τ i)
     (same : Frozen P.bc ρ σ) (same' : Frozen P.bc ρ τ) (diff : σ i ≠ τ i)
     (gate : P.gateAt fs i z u) (feed : P.feeds σ i z y)
-    (dual : P.dualHit σ i z) : P.rootGate fs i := by
+    (dual : P.dualHit σ i z) : P.alignedAt τ z ∧ P.syncH τ z = 1 := by
   by_cases hit : runHit G v x f (P.start τ) 0 z
-  · exact ⟨z,u,gate,P.relay_on all surface links go go' same same' diff gate feed hit⟩
+  · exact P.relay_aligned hs ht surface links go go' same same' diff gate feed hit
   let δ := toggleAt i σ
-  have hs := all σ
-  have ht := all τ
-  have hd := all δ
   obtain ⟨⟨yc,y9⟩,_⟩ := P.change_feed hs ht go go' diff feed
   obtain ⟨y1,y5⟩ := P.feed_start hs surface links go feed yc y9
   have zy := feed.2.2.1
@@ -80,7 +78,18 @@ theorem Setup.dual_anchor (P : Setup G v x l f c)
   have t5 : stamp (P.history τ z) 5 := byContradiction fun h =>
     ((P.hinge_iff ht mz).mp on').2.2 (iff_of_false t2 h)
   have sync := iff_of_false t0 ((P.open_time ht mz).gap 5 (by decide) t5).2
-  exact ⟨z,u,gate,P.anchor_H all zu sync (by omega)⟩
+  exact ⟨sync,on'⟩
+
+theorem Setup.dual_anchor (P : Setup G v x l f c)
+    (all : ∀ ξ, P.live ξ) (surface : Surface (cut G v).edge x fs)
+    (links : ConnectedLinks (cut G v).edge fs)
+    (go : P.out σ i ≠ σ i) (go' : P.out τ i ≠ τ i)
+    (same : Frozen P.bc ρ σ) (same' : Frozen P.bc ρ τ) (diff : σ i ≠ τ i)
+    (gate : P.gateAt fs i z u) (feed : P.feeds σ i z y)
+    (dual : P.dualHit σ i z) : P.rootGate fs i := by
+  obtain ⟨sync,H⟩ := P.dual_aligned (all σ) (all _) (all τ) surface links go go'
+    same same' diff gate feed dual
+  exact ⟨z,u,gate,P.anchor_H all (P.actual_gate surface gate) sync (by omega)⟩
 
 /-! 从事件走回边界，记录单翻后分别连接 s 和 p 的两处入口，中间共用一个内点。 -/
 
@@ -257,12 +266,15 @@ theorem Setup.ext_anchor (P : Setup G v x l f c) (hs : P.live σ)
     trace_inside reach (fun _ h m => g.1 ((mask_along h).trans (P.owner_tag m).1))
   exact Reduction.reverse_walk (Walk.step trail (.inl (P.wheel.edge r)) (P.rim_outside j _))
 
-theorem Setup.paste_ext (P : Setup G v x l f c) (i : K G v x l c) (σ τ : Bits G v x l c) :
-    ∃ ξ, (∀ a, P.ext i a → P.start ξ a = P.start σ a) ∧
-      (∀ a, ¬ P.ext i a → P.start ξ a = P.start τ a) := by
+noncomputable def Setup.mix (P : Setup G v x l f c) (i : K G v x l c)
+    (σ τ : Bits G v x l c) (j : K G v x l c) :=
+  if ∃ a, P.ext i a ∧ tag (cut G v).edge (lanePin x l) c a = some j then σ j else τ j
+
+theorem Setup.mix_spec (P : Setup G v x l f c) (i : K G v x l c) (σ τ : Bits G v x l c) :
+    (∀ a, P.ext i a → P.start (P.mix i σ τ) a = P.start σ a) ∧
+      (∀ a, ¬ P.ext i a → P.start (P.mix i σ τ) a = P.start τ a) := by
   let E (j : K G v x l c) := ∃ a, P.ext i a ∧ tag (cut G v).edge (lanePin x l) c a = some j
-  let ξ := fun j => if E j then σ j else τ j
-  refine ⟨ξ,?_,?_⟩
+  constructor
   · intro a h
     cases e : tag (cut G v).edge (lanePin x l) c a with
     | none => simp [Setup.start,realize,e,BitFiber.read]
@@ -275,6 +287,11 @@ theorem Setup.paste_ext (P : Setup G v x l f c) (i : K G v x l c) (σ τ : Bits 
       rintro ⟨b,k,t⟩
       exact n (P.ext_tag k t e)
     exact (P.bit_eq e).mpr (ite_eq_right m)
+
+theorem Setup.paste_ext (P : Setup G v x l f c) (i : K G v x l c) (σ τ : Bits G v x l c) :
+    ∃ ξ, (∀ a, P.ext i a → P.start ξ a = P.start σ a) ∧
+      (∀ a, ¬ P.ext i a → P.start ξ a = P.start τ a) :=
+  ⟨P.mix i σ τ,P.mix_spec i σ τ⟩
 
 /-! 从外侧靠近分量的 A 色入口。在临界长度上恰有两个，分别通向两根。 -/
 
@@ -310,13 +327,14 @@ theorem Setup.along_door (P : Setup G v x l f c) {k : Seat}
     ac.elim (fun h => by exact nomatch P.chart.separate (d.symm.trans h))
       (fun h => by exact nomatch P.chart.separate (d.symm.trans h))
 
-theorem Setup.from_both (P : Setup G v x l f c)
-    (all : ∀ ξ, P.live ξ) (surface : Surface (cut G v).edge x fs)
+theorem Setup.from_both_local (P : Setup G v x l f c)
+    (hs : P.live σ) (ht : P.live (toggleAt i σ))
+    (surface : Surface (cut G v).edge x fs)
     (links : ConnectedLinks (cut G v).edge fs) (nz : P.outerSum fs σ i ≠ 0) :
     ∃ a b, P.door fs σ i a ∧ P.door fs σ i b ∧ P.along σ i p a ∧ P.along σ i s b ∧
       a ≠ b := by
   obtain ⟨h,d,_,edge,ev⟩ := P.outer_event surface nz
-  obtain ⟨front,back⟩ := P.event_roots (all σ) (all _) edge ev
+  obtain ⟨front,back⟩ := P.event_roots hs ht edge ev
   obtain ⟨a,e,ga,pa⟩ := P.prefix_gate surface links edge front
   obtain ⟨b,u,gb,pb⟩ := P.s_gate surface links edge back
   have fwd : P.along σ i p a := P.along_out (P.p_ext i)
@@ -330,8 +348,15 @@ theorem Setup.from_both (P : Setup G v x l f c)
   refine ⟨a,b,P.along_door surface ga fwd,P.along_door surface gb rev,fwd,rev,?_⟩
   intro eq
   subst b
-  exact P.ac_disjoint (all σ) (P.along_link fwd (fun _ _ => rfl))
+  exact P.ac_disjoint hs (P.along_link fwd (fun _ _ => rfl))
     (P.along_link rev (fun _ _ => rfl))
+
+theorem Setup.from_both (P : Setup G v x l f c)
+    (all : ∀ ξ, P.live ξ) (surface : Surface (cut G v).edge x fs)
+    (links : ConnectedLinks (cut G v).edge fs) (nz : P.outerSum fs σ i ≠ 0) :
+    ∃ a b, P.door fs σ i a ∧ P.door fs σ i b ∧ P.along σ i p a ∧ P.along σ i s b ∧
+      a ≠ b :=
+  P.from_both_local (all σ) (all _) surface links nz
 
 def Setup.twoDoors (P : Setup G v x l f c) (fs : List (Ten.Face V))
     (σ : Bits G v x l c) (i : K G v x l c) :=

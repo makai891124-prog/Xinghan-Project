@@ -355,27 +355,27 @@ theorem Setup.two_sectors (P : Setup G v x l f c)
 
 /-! 两个外项都非零至少需要两次备用入口。合并内项与外项两条证据。 -/
 
-theorem Setup.spare_twice (P : Setup G v x l f c)
-    (all : ∀ ξ, P.live ξ) (surface : Surface (cut G v).edge x fs)
+theorem Setup.spare_twice_local (P : Setup G v x l f c)
+    (hs : P.live σ) (hs' : P.live (toggleAt i σ))
+    (ht : P.live τ) (ht' : P.live (toggleAt i τ))
+    (surface : Surface (cut G v).edge x fs)
     (links : ConnectedLinks (cut G v).edge fs)
     (go : P.out σ i ≠ σ i) (go' : P.out τ i ≠ τ i) (diff : σ i ≠ τ i)
     (nz : P.outerSum fs σ i ≠ 0) (nz' : P.outerSum fs τ i ≠ 0) :
     2 ≤ P.reserves fs σ τ i := by
-  have hs := all σ
-  have ht := all τ
-  obtain ⟨_,_,z,u,_,_,_,gate,_,path,_⟩ := P.outer_bypass hs (all _) surface links go nz
-  obtain ⟨_,_,a,b,_,_,_,g,_,other,_⟩ := P.outer_bypass ht (all _) surface links go' nz'
+  obtain ⟨_,_,z,u,_,_,_,gate,_,path,_⟩ := P.outer_bypass hs hs' surface links go nz
+  obtain ⟨_,_,a,b,_,_,_,g,_,other,_⟩ := P.outer_bypass ht ht' surface links go' nz'
   have d : P.dualHit σ i z := P.prefix_hits path
   have k : P.dualHit τ i a := P.prefix_hits other
-  have r : P.reserve σ τ i z := Or.inl (P.dual_spare hs (all _) d)
+  have r : P.reserve σ τ i z := Or.inl (P.dual_spare hs hs' d)
   have h := P.flagCount_one (P.reserve σ τ i) hs surface gate r
   by_cases lo : P.reserves fs σ τ i = 1
   · have only := h.2 lo
-    have az := only a b g (Or.inr (P.dual_spare ht (all _) k))
+    have az := only a b g (Or.inr (P.dual_spare ht ht' k))
     subst a
-    obtain ⟨c,v,y,gv,sp,fd⟩ := P.first_relay hs (all _) surface links nz
+    obtain ⟨c,v,y,gv,sp,fd⟩ := P.first_relay hs hs' surface links nz
       (fun a b m x => (only a b m (.inl x)).symm ▸ d)
-    obtain ⟨e,v',w,gv',sp',fd'⟩ := P.first_relay ht (all _) surface links nz'
+    obtain ⟨e,v',w,gv',sp',fd'⟩ := P.first_relay ht ht' surface links nz'
       (fun a b m x => (only a b m (.inr x)).symm ▸ k)
     have cz := only c v gv (.inl sp)
     have ez := only e v' gv' (.inr sp')
@@ -391,6 +391,14 @@ theorem Setup.spare_twice (P : Setup G v x l f c)
       (fun _ _ za ab bz ma mb => P.hinge_fan hs go za ab bz ma mb H)
   · unfold Setup.reserves at lo ⊢
     omega
+
+theorem Setup.spare_twice (P : Setup G v x l f c)
+    (all : ∀ ξ, P.live ξ) (surface : Surface (cut G v).edge x fs)
+    (links : ConnectedLinks (cut G v).edge fs)
+    (go : P.out σ i ≠ σ i) (go' : P.out τ i ≠ τ i) (diff : σ i ≠ τ i)
+    (nz : P.outerSum fs σ i ≠ 0) (nz' : P.outerSum fs τ i ≠ 0) :
+    2 ≤ P.reserves fs σ τ i :=
+  P.spare_twice_local (all σ) (all _) (all τ) (all _) surface links go go' diff nz nz'
 
 theorem Setup.outer_pair_sixteen (P : Setup G v x l f c) (all : ∀ ξ, P.live ξ)
     (surface : Surface (cut G v).edge x fs) (links : ConnectedLinks (cut G v).edge fs)
