@@ -40,6 +40,7 @@ import ThirteenFanResult
 import ThirteenAdResult
 import ThirteenInnerResult
 import ThirteenPathResult
+import ThirteenSignalHalf
 
 /-!
 星汉计划 · 观测与四色
@@ -152,5 +153,10 @@ Trio.three_tracked。利用两类下界的充分条件见 Trio.small_double。
 Trio.three_clock 给出一个固定的自由 BC 位，每份大块实现经过十步都翻向。
 按五步为一轮，任一完整回返轮数是四的倍数，四个相位等重，见 Panel.clock_parts。
 在 AD 分支，排除两次控制读数不同。每个小块在同一自由 BC 位上逐行翻向，连接两处内表点的有支撑路径在五道切口上有相同奇数净量。
-尚未排除上述三块分支，一般四色证明未完成。
+任意分组数下，连续三段若按 P、Q、P、Q 读出，十五步内必有一次出口，见 Panel.fifteen_exit。
+只展开三对局部命题的 35、49、45 个合取组合，由 Lean 验证一张任意三角形上的零和。
+十步受阻且返回原分组的起点数 H 与首段有出口的起点数 E 满足 2H + E ≤ N，见 Panel.ten_bound。
+AdRun.impossible 排除 AD 控制位。三块反设下由 BC 位控制，两个小块隔轮交替，见 Trio.three_BC。
+Trio.half_ten 证明 H 恰为总数的一半。只对外侧 BC 位施加接触面上界的充分条件见 Trio.bc_double。
+尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

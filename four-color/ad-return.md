@@ -101,6 +101,6 @@ $$
 
 ## 五　走到哪一步了
 
-[`three_paths`](Lean/ThirteenPathResult.lean#L87) 在加上邻点沿面连通后把上述分支与 BC 控制位的[十四次接触面下界](fan-contradiction.md)合并。AD 的逐批结论本身无需这个附加条件。本篇只排除了控制位十步后改变的 AD 情形。尚需检验保持同向时连续交替的四列是否相容，也还要处理 BC 控制位及更多分组。
+[`three_paths`](Lean/ThirteenPathResult.lean#L87) 在加上邻点沿面连通后把上述分支与 BC 控制位的[十四次接触面下界](fan-contradiction.md)合并。AD 的逐批结论本身无需这个附加条件。本篇只排除了控制位十步后改变的 AD 情形。后续的[十五步出口](fifteen.md)证明保持同向时连续交替的四列不相容，见 [`impossible`](Lean/ThirteenSignalApply.lean#L66)。在上述有向三角面及三角形生成条件下，AD 控制分支由此排除。BC 控制位及更多分组仍待处理。
 
 证明对单个三角形作有限颜色的逻辑推理，再用路径归纳、势差和整数恒等式。没有用地图分类表或外部计算结果作证明前提。可由 [Study.lean](Lean/Study.lean) 复核。
