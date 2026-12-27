@@ -66,15 +66,19 @@ theorem pair_high {B₁ B₃ T₁ T₃ X Y hit D₄ Z₄ : Prop}
   unfold smallPair foot1 foot2 unitOf
   grind only
 
-noncomputable def Setup.scale1 (P : Setup G v x l f c) (σ τ : Bits G v x l c)
-    (i : K G v x l c) (u y : V) : Int :=
+/-- 入口标记可以抽出。只比较两行时取恒假，研究单翻留存时取 dualHit。 -/
+noncomputable def Setup.firstLevel (P : Setup G v x l f c) (σ τ : Bits G v x l c)
+    (flag : V → Prop) (u y : V) : Int :=
   if P.alignedAt σ u ∨ P.alignedAt τ u then 0
   else if stamp (P.history σ u) 0 then
     if P.pole σ u then (if P.faith σ y then 0 else 2)
     else if stamp (P.history σ u) 4 then 4 else 2
   else foot1 (stamp (P.history σ u) 1) (stamp (P.history σ u) 3)
     (stamp (P.history τ u) 1) (stamp (P.history τ u) 3)
-    (P.faith σ y) (P.faith τ y) (mask (P.half σ) u = (f B).1) (P.dualHit σ i u)
+    (P.faith σ y) (P.faith τ y) (mask (P.half σ) u = (f B).1) (flag u)
+
+noncomputable def Setup.scale1 (P : Setup G v x l f c) (σ τ : Bits G v x l c)
+    (i : K G v x l c) (u y : V) : Int := P.firstLevel σ τ (P.dualHit σ i) u y
 
 noncomputable def Setup.scale2 (P : Setup G v x l f c) (σ τ : Bits G v x l c)
     (u y : V) : Int :=
@@ -86,18 +90,26 @@ noncomputable def Setup.scale2 (P : Setup G v x l f c) (σ τ : Bits G v x l c)
     (stamp (P.history τ u) 1) (stamp (P.history τ u) 3)
     (P.faith σ y) (P.faith τ y) (mask (P.half σ) u = (f B).1)
 
-theorem Setup.scales_transfer (P : Setup G v x l f c) (hs : P.live σ) (ht : P.live τ)
-    (go : P.out σ i ≠ σ i)
+theorem Setup.levels_transfer (P : Setup G v x l f c) (hs : P.live σ) (ht : P.live τ)
+    (go : P.out σ i ≠ σ i) (flag : V → Prop)
     (ou : P.owner u ≠ some i) (my : P.owner y = some i) (mz : P.owner z = some i)
     (uy : (cut G v).edge u y) (uz : (cut G v).edge u z) (zy : (cut G v).edge z y) :
-    P.scale1 σ τ i u y = P.scale1 σ τ i u z ∧
+    P.firstLevel σ τ flag u y = P.firstLevel σ τ flag u z ∧
     P.scale2 σ τ u y = P.scale2 σ τ u z := by
   have ad : mask c u ≠ (f B).1 := fun h => ou (P.owners_along my ((cut G v).symm uy) h)
   have a := fun h => P.pole_transfer hs go ad h my mz uy uz zy
   have s := fun h => P.one_transfer hs h my mz uy uz zy
   have t := fun h => P.one_transfer ht h my mz uy uz zy
-  unfold Setup.scale1 Setup.scale2 foot1 foot2
+  unfold Setup.firstLevel Setup.scale2 foot1 foot2
   grind only
+
+theorem Setup.scales_transfer (P : Setup G v x l f c) (hs : P.live σ) (ht : P.live τ)
+    (go : P.out σ i ≠ σ i)
+    (ou : P.owner u ≠ some i) (my : P.owner y = some i) (mz : P.owner z = some i)
+    (uy : (cut G v).edge u y) (uz : (cut G v).edge u z) (zy : (cut G v).edge z y) :
+    P.scale1 σ τ i u y = P.scale1 σ τ i u z ∧
+    P.scale2 σ τ u y = P.scale2 σ τ u z :=
+  P.levels_transfer hs ht go (P.dualHit σ i) ou my mz uy uz zy
 
 theorem Setup.low_bit (P : Setup G v x l f c) (hs : P.live σ)
     (go : P.out σ i ≠ σ i) (db : P.collar i d b) (pole : P.pole σ d) :

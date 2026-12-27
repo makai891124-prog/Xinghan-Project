@@ -127,7 +127,7 @@ $$
 8|I|+6|O_\sigma|+6|O_\tau|\le L .
 $$
 
-第一式用到 [`scales_jump`](Lean/TwelveOuterJoint.lean#L23) 和 [`outer_both_budget`](Lean/TwelveOuterDouble.lean#L79)。第二式利用共同同侧的边无法再提供外项，见 [`outer_joint_cost`](Lean/TwelveOuterFull.lean#L81)、[`combined_budget`](Lean/TwelveOuterFull.lean#L105)。若 $O_\sigma\ne0$，在邻点沿面连通条件下，[原入口与单翻后仍共用的根路径](Lean/TenBarrier.lean)给出 $C_\sigma\ge1$。两份外项都非零需要 $L\ge14$，见 [`outer_pair_fourteen`](Lean/TwelveOuterDouble.lean#L103)。
+第一式用到 [`scales_jump`](Lean/TwelveOuterJoint.lean#L91) 和 [`outer_both_budget`](Lean/TwelveOuterDouble.lean#L79)。第二式利用共同同侧的边无法再提供外项，见 [`outer_joint_cost`](Lean/TwelveOuterFull.lean#L81)、[`combined_budget`](Lean/TwelveOuterFull.lean#L105)。若 $O_\sigma\ne0$，在邻点沿面连通条件下，[原入口与单翻后仍共用的根路径](Lean/TenBarrier.lean)给出 $C_\sigma\ge1$。两份外项都非零需要 $L\ge14$，见 [`outer_pair_fourteen`](Lean/TwelveOuterDouble.lean#L103)。
 
 | 两份净量均非零时 | 必要条件 |
 | --- | --- |

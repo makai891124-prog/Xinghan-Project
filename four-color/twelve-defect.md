@@ -6,7 +6,7 @@
 
 [本轮主文](two-halvings.md) · [上一轮的交点问题](paired-winding.md) · [离线交互页](two-halvings.html) · [研究首页](README.md)
 
-> [后续局部证明](local-pair.md)已经能逐项回答标题中的带符号问题。只看两份受阻且都翻向的记录，当 $L=12,R=4$ 时，两行净量均为零。任选一个符号，至少两处的原始合读数与修正读数同时不向该方向贡献。见 [`two_of_four`](Lean/ThirteenTwoOfFour.lean#L90) 和 [`loss_reading`](Lean/ThirteenTwoOfFour.lean#L73)。下文保留最初的推导及绝对值问题的条件。
+> [后续局部证明](local-pair.md)已经能逐项回答标题中的带符号问题。只看两份受阻且都翻向的记录，当 $L=12,R=4$ 时，两行净量均为零。任选一个符号，至少两处的原始合读数与修正读数同时不向该方向贡献。见 [`two_of_four`](Lean/ThirteenTwoOfFour.lean#L90) 和 [`loss_reading`](Lean/ThirteenTwoOfFour.lean#L73)。[再作精确计数](exact-slots.md)得到旧校正项绝对值逐项等于 1，符号恰为两正两负。见 [`exact_four`](Lean/ThirteenOldCount.lean#L89)。下文保留最初的推导及绝对值问题的条件。
 
 **能排除十二项双向承担奇数倍双绕数，实际排除的是双向非零。** 这里有两种不同层次的回答，必须分开。
 
@@ -147,13 +147,13 @@ $$
 
 上面的整数估计还不能单独排除 $I=0,\ O_\sigma O_\tau\ne0$。外项需要另一种计数。
 
-在对边 $d,b$ 上，若 $d$ 满足 $D_0,D_6,\neg D_3$ 而 $b$ 满足 $D_3$，就有一个[外项事件](Lean/SixCurrent.lean#L47)。被 $p$ 的起点根分量命中、但没有任何这种相邻事件的端点，称为备用入口。两份记录至少有一份把它当备用入口就计入 $C$。再以 $T$ 计初色为 A、没有计入备用入口、且至少一份记录同侧的出现数。全部按有向起点计。[`outer_account`](Lean/ThirteenReserve.lean#L183) 给出
+在对边 $d,b$ 上，若 $d$ 满足 $D_0,D_6,\neg D_3$ 而 $b$ 满足 $D_3$，就有一个[外项事件](Lean/SixCurrent.lean#L47)。被 $p$ 的起点根分量命中、但没有任何这种相邻事件的端点，称为备用入口。两份记录至少有一份把它当备用入口就计入 $C$。再以 $T$ 计初色为 A、没有计入备用入口、且至少一份记录同侧的出现数。全部按有向起点计。[`outer_account`](Lean/ThirteenReserve.lean#L259) 给出
 
 $$
 6|O_\sigma|+6|O_\tau|+2C+2T\le L.
 $$
 
-关键是 $C\ge2$。每份非零外项都迫使某条绕行路径有一个单翻前后仍接到 $p$ 的入口。若两份记录只带来一个备用出现，两个入口就要落在同一个外点。沿两条路径分别找到从该点送往内点的第一条跨边。从两侧三角面的真实第三点和十时刻记录可推出 $H=1$，而两条跨边需要相反的 $B_\sigma$ 位。见 [`first_relay`](Lean/ThirteenReserve.lean#L266)、[`feed_signal`](Lean/ThirteenSixteen.lean#L166)。
+关键是 $C\ge2$。每份非零外项都迫使某条绕行路径有一个单翻前后仍接到 $p$ 的入口。若两份记录只带来一个备用出现，两个入口就要落在同一个外点。沿两条路径分别找到从该点送往内点的第一条跨边。从两侧三角面的真实第三点和十时刻记录可推出 $H=1$，而两条跨边需要相反的 $B_\sigma$ 位。见 [`first_relay`](Lean/ThirteenReserve.lean#L310)、[`feed_signal`](Lean/ThirteenSixteen.lean#L166)。
 
 由第二节的扇内传递，它们不能位于同一个连续扇区。[`two_sectors`](Lean/ThirteenSixteen.lean#L286) 对两个扇区分别按面计数，即使它们使用同一个外点，也至少有两次有向出现。这样得出 [`spare_twice`](Lean/ThirteenSixteen.lean#L395)。两个外项都是非零整数时，
 

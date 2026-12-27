@@ -62,9 +62,11 @@ theorem Setup.five_low_clash (P : Setup G v x l f c)
   exact Fixed.run5_good ok.1 x f 4 d y dy ((val 4 (by decide) d).symm.trans
     ((congrArg (paletteAt f 4) same).trans (val 4 (by decide) y)))
 
-theorem Setup.action_five (P : Setup G v x l f c)
+/-- 任一新行只要前五次受阻且同一入口接到 p，就已确定 i 的初值。
+    入口初色 A 迫使相邻 AD 点初色 D，故连其他 AD 位也无须冻结。 -/
+theorem Setup.action_forces (P : Setup G v x l f c)
     (hs : P.live σ) (ht : Stuck5 G v x f (P.start τ))
-    (same : Frozen P.bc ρ σ) (same' : Frozen P.bc ρ τ) (diff : σ i ≠ τ i)
+    (diff : σ i ≠ τ i)
     (act : P.acts σ i b) : ¬ runHit G v x f (P.start τ) 0 b := by
   rintro reach
   obtain ⟨d,bd,ev⟩ := act
@@ -72,7 +74,8 @@ theorem Setup.action_five (P : Setup G v x l f c)
   obtain ⟨y,my,yb,dy⟩ := bd.2.2.2
   have a := (P.ad_two bd.1 τ).resolve_right (fun h => by
     rcases reach.ends with t|t <;> exact nomatch P.chart.separate (h.symm.trans t))
-  have t0 := (P.frozen_ad same same' db.1).symm.trans ((P.initial_d hs).mp ev.1)
+  have t0 := (P.ad_two db.1 τ).resolve_left (fun h =>
+    (valid (pin := lanePin x l) P.proper τ).1 b d bd.2.2.1 (a.trans h.symm))
   have ad := ((P.center_iff hs db).mp (P.event_center hs bd ev)).2
   have bc := (P.mid_bit hs bd).mp (.inl ev.2.2.2)
   have old := P.event_marks_inside hs bd ev my yb dy
@@ -83,5 +86,10 @@ theorem Setup.action_five (P : Setup G v x l f c)
     exact P.five_clash ht ((cut G v).symm yb) a bz reach bc high
   · have low := mt old.mpr (fun e => ne (e.trans cz.symm))
     exact P.five_low_clash ht dy t0 cz (reach.step (.inr yb) (.inr cz)) ad low
+
+theorem Setup.action_five (P : Setup G v x l f c)
+    (hs : P.live σ) (ht : Stuck5 G v x f (P.start τ))
+    (_same : Frozen P.bc ρ σ) (_same' : Frozen P.bc ρ τ) (diff : σ i ≠ τ i)
+    (act : P.acts σ i b) : ¬ runHit G v x f (P.start τ) 0 b := P.action_forces hs ht diff act
 
 end Xinghan.Joint

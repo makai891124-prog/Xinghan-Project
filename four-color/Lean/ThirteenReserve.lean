@@ -58,7 +58,7 @@ noncomputable def Setup.keep1 (P : Setup G v x l f c) (σ τ : Bits G v x l c)
   if P.reserve σ τ i u then
     if P.alignedAt σ u ∨ P.alignedAt τ u then 0
     else if stamp (P.history σ u) 3 then 4 else 2
-  else P.scale1 σ τ i u y
+  else P.firstLevel σ τ (fun _ => False) u y
 
 noncomputable def Setup.keep2 (P : Setup G v x l f c) (σ τ : Bits G v x l c)
     (i : K G v x l c) (u y : V) : Int :=
@@ -79,7 +79,7 @@ theorem Setup.reserve_exact (P : Setup G v x l f c)
   have no := P.reserve_at hs ht db d0 t0
   have ls := P.align_iff hs db
   have lt := P.align_iff ht db
-  simp only [Setup.keep1,Setup.keep2,sp,no,ite_true,ite_false,Setup.scale1,Setup.scale2,
+  simp only [Setup.keep1,Setup.keep2,sp,no,ite_true,ite_false,Setup.firstLevel,Setup.scale2,
     ← ls,← lt,d0]
   by_cases on : P.alignedAt σ d ∨ P.alignedAt τ d
   · simp only [on,ite_true,and_true]
@@ -141,7 +141,7 @@ noncomputable def Setup.room (P : Setup G v x l f c)
   1 - unitOf (P.reserve σ τ i a) - unitOf (P.reserve σ τ i b)
     - unitOf (P.idle σ τ i a) - unitOf (P.idle σ τ i b)
 
-theorem Setup.reserve_front (P : Setup G v x l f c) (hs : P.live σ) (hs' : P.live (toggleAt i σ)) (ht : P.live τ)
+theorem Setup.unmarked_front (P : Setup G v x l f c) (hs : P.live σ) (ht : P.live τ)
     (go : P.out σ i ≠ σ i) (go' : P.out τ i ≠ τ i) (diff : σ i ≠ τ i)
     (db : P.collar i d b) (my : P.owner y = some i)
     (dy : (cut G v).edge d y) (yb : (cut G v).edge y b)
@@ -165,13 +165,11 @@ theorem Setup.reserve_front (P : Setup G v x l f c) (hs : P.live σ) (hs' : P.li
       by_cases e : P.alignedAt τ d
       · exact ite_eq_left e
       exact P.turned_pole ht hs go (Ne.symm diff) db my dy yb t0 d0 e (ond.resolve_right e)
-    simp [Setup.room,Setup.stretch,Setup.supportRead,Setup.keep1,Setup.keep2,Setup.scale1,
+    simp [Setup.room,Setup.stretch,Setup.supportRead,Setup.keep1,Setup.keep2,Setup.firstLevel,
       Setup.scale2,ds,dt,sp,no,onb,ond,cd,cb,unitOf,orient]
-  have e := P.jointExpense_edge hs hs' ht go go' diff db my dy yb d0 t0 p q
-  have h := unit_nonneg (P.dualHit σ i d)
-  have k := unit_nonneg (P.dualHit σ i b)
-  unfold Setup.jointExpense Setup.gateLoad Setup.jointScale at e
-  rw [P.drift_swap hs db,P.drift_swap ht db] at e
+  have e := P.levels_jump hs ht go go' diff db my dy yb d0 t0 (fun _ => False) (fun _ => id) (fun _ => id)
+  unfold smallPair at e
+  simp only [show unitOf False = 0 by simp [unitOf]] at e
   simp only [Setup.room,Setup.stretch,Setup.supportRead,Setup.keep1,Setup.keep2,no,sp,cd,cb,
     ite_false,show unitOf False = 0 by simp [unitOf]]
   cases p <;> cases q <;> simp only [orient,ite_true,ite_false,Bool.false_eq_true] at e ⊢ <;> omega
@@ -180,20 +178,19 @@ noncomputable def Setup.reserves (P : Setup G v x l f c) (fs : List (Ten.Face V)
     (σ τ : Bits G v x l c) (i : K G v x l c) :=
   lineSum (fun a _ => unitOf (P.reserve σ τ i a)) (fs.flatMap (P.collarAt i))
 
-theorem Setup.outer_account (P : Setup G v x l f c)
-    (hs : P.live σ) (hs' : P.live (toggleAt i σ)) (ht : P.live τ)
+theorem Setup.room_cover (P : Setup G v x l f c)
+    (hs : P.live σ) (ht : P.live τ)
     (surface : Surface (cut G v).edge x fs)
     (go : P.out σ i ≠ σ i) (go' : P.out τ i ≠ τ i)
     (same : Frozen P.bc ρ σ) (same' : Frozen P.bc ρ τ) (diff : σ i ≠ τ i) :
-    6 * (P.outerSum fs σ i).natAbs + 6 * (P.outerSum fs τ i).natAbs +
-    2 * P.reserves fs σ τ i +
-    2 * lineSum (fun a _ => unitOf (P.idle σ τ i a)) (fs.flatMap (P.collarAt i)) ≤ ((fs.flatMap (P.collarAt i)).length : Int) := by
+    6 * (P.outerSum fs σ i).natAbs + 6 * (P.outerSum fs τ i).natAbs ≤
+      lineSum (P.room σ τ i) (fs.flatMap (P.collarAt i)) := by
   have le (p q : Bool) :
       (lineSum (P.stretch σ τ p q) (fs.flatMap (P.collarAt i))).natAbs ≤
         lineSum (P.room σ τ i) (fs.flatMap (P.collarAt i)) := by
     apply P.incidence_bound surface i (P.supportRead σ τ i p q)
     · intro u y z uy yz zu off my mz
-      obtain ⟨e,h⟩ := P.scales_transfer hs ht go off my mz uy ((cut G v).symm zu) ((cut G v).symm yz)
+      obtain ⟨e,h⟩ := P.levels_transfer hs ht go (fun _ => False) off my mz uy ((cut G v).symm zu) ((cut G v).symm yz)
       simp only [Setup.supportRead,Setup.keep1,Setup.keep2,e,h]
     · intro a b y ab my ya by'
       have t {z} (ad : mask c z ≠ (f B).1) : stamp (P.history σ z) 0 → stamp (P.history τ z) 0 := by
@@ -201,9 +198,9 @@ theorem Setup.outer_account (P : Setup G v x l f c)
         exact id
       rcases Ten.zero_edge (P.collar_pair hs ab) (P.collar_avoid hs ab)
           (P.collar_avoid hs (P.collar_symm ab)) with a0|b0
-      · exact P.reserve_front hs hs' ht go go' diff ab my ((cut G v).symm ya) ((cut G v).symm by')
+      · exact P.unmarked_front hs ht go go' diff ab my ((cut G v).symm ya) ((cut G v).symm by')
           a0 (t ab.1 a0) p q
-      have r := P.reserve_front hs hs' ht go go' diff (P.collar_symm ab) my by' ya
+      have r := P.unmarked_front hs ht go go' diff (P.collar_symm ab) my by' ya
         b0 (t ab.2.1 b0) p q
       unfold Setup.room Setup.stretch at r ⊢
       rw [P.drift_swap hs ab,P.drift_swap ht ab] at r
@@ -218,6 +215,22 @@ theorem Setup.outer_account (P : Setup G v x l f c)
       simp only [line_cons,ih,Setup.stretch]
       unfold orient
       split <;> split <;> omega
+  specialize le (decide (0 ≤ P.outerSum fs σ i)) (decide (0 ≤ P.outerSum fs τ i))
+  rw [total] at le
+  unfold orient Setup.outerSum at le
+  unfold Setup.outerSum
+  simp only [decide_eq_true_eq] at le
+  split at le <;> split at le <;> omega
+
+theorem Setup.two_account (P : Setup G v x l f c)
+    (hs : P.live σ) (ht : P.live τ)
+    (surface : Surface (cut G v).edge x fs)
+    (go : P.out σ i ≠ σ i) (go' : P.out τ i ≠ τ i)
+    (same : Frozen P.bc ρ σ) (same' : Frozen P.bc ρ τ) (diff : σ i ≠ τ i) :
+    6 * (P.outerSum fs σ i).natAbs + 6 * (P.outerSum fs τ i).natAbs +
+    2 * P.reserves fs σ τ i +
+    2 * lineSum (fun a _ => unitOf (P.idle σ τ i a)) (fs.flatMap (P.collarAt i)) ≤ ((fs.flatMap (P.collarAt i)).length : Int) := by
+  have h := P.room_cover hs ht surface go go' same same' diff
   let C (u : V) := unitOf (P.reserve σ τ i u)
   let D (u : V) := unitOf (P.idle σ τ i u)
   have cost (L : List (Edge V)) : lineSum (P.room σ τ i) L = (L.length : Int)
@@ -229,12 +242,29 @@ theorem Setup.outer_account (P : Setup G v x l f c)
       obtain ⟨a,b⟩ := e
       simp only [line_cons,ih,List.length_cons,Setup.room,C,D]
       omega
-  specialize le (decide (0 ≤ P.outerSum fs σ i)) (decide (0 ≤ P.outerSum fs τ i))
-  rw [total,cost,P.collar_gradient hs surface i C,P.collar_gradient hs surface i D] at le
-  unfold orient Setup.outerSum at le
-  unfold Setup.reserves Setup.outerSum
-  simp only [decide_eq_true_eq,C,D] at le
-  split at le <;> split at le <;> omega
+  rw [cost,P.collar_gradient hs surface i C,P.collar_gradient hs surface i D] at h
+  unfold Setup.reserves
+  unfold C D at h
+  omega
+
+theorem Setup.reserve_front (P : Setup G v x l f c) (hs : P.live σ) (_hs' : P.live (toggleAt i σ)) (ht : P.live τ)
+    (go : P.out σ i ≠ σ i) (go' : P.out τ i ≠ τ i) (diff : σ i ≠ τ i)
+    (db : P.collar i d b) (my : P.owner y = some i)
+    (dy : (cut G v).edge d y) (yb : (cut G v).edge y b)
+    (d0 : stamp (P.history σ d) 0) (t0 : stamp (P.history τ d) 0) (p q : Bool) :
+    (P.stretch σ τ p q d b + P.supportRead σ τ i p q b y -
+      P.supportRead σ τ i p q d y).natAbs ≤ P.room σ τ i d b :=
+  P.unmarked_front hs ht go go' diff db my dy yb d0 t0 p q
+
+theorem Setup.outer_account (P : Setup G v x l f c)
+    (hs : P.live σ) (_hs' : P.live (toggleAt i σ)) (ht : P.live τ)
+    (surface : Surface (cut G v).edge x fs)
+    (go : P.out σ i ≠ σ i) (go' : P.out τ i ≠ τ i)
+    (same : Frozen P.bc ρ σ) (same' : Frozen P.bc ρ τ) (diff : σ i ≠ τ i) :
+    6 * (P.outerSum fs σ i).natAbs + 6 * (P.outerSum fs τ i).natAbs +
+    2 * P.reserves fs σ τ i +
+    2 * lineSum (fun a _ => unitOf (P.idle σ τ i a)) (fs.flatMap (P.collarAt i)) ≤ ((fs.flatMap (P.collarAt i)).length : Int) :=
+  P.two_account hs ht surface go go' same same' diff
 
 theorem Setup.outer_reserve (P : Setup G v x l f c)
     (hs : P.live σ) (hs' : P.live (toggleAt i σ)) (ht : P.live τ)
@@ -262,6 +292,20 @@ theorem Setup.dual_spare (P : Setup G v x l f c)
   refine ⟨hit.1,?_⟩
   rintro ⟨d,bd,e⟩
   exact P.ac_disjoint ht hit.2 (P.event_roots hs ht bd e).2
+
+/-- 单翻受阻时，取消冗余的双命中标记不改变任何旧读数。 -/
+theorem Setup.keep1_legacy (P : Setup G v x l f c) (hs : P.live σ)
+    (ht : P.live (toggleAt i σ)) (τ : Bits G v x l c) (u y : V) :
+    P.keep1 σ τ i u y = if P.reserve σ τ i u then
+      if P.alignedAt σ u ∨ P.alignedAt τ u then 0
+      else if stamp (P.history σ u) 3 then 4 else 2
+    else P.scale1 σ τ i u y := by
+  unfold Setup.keep1
+  split
+  · rfl
+  next no =>
+    have n : ¬ P.dualHit σ i u := fun k => no (Or.inl (P.dual_spare hs ht k))
+    simp [Setup.scale1,Setup.firstLevel,n]
 
 theorem Setup.first_relay (P : Setup G v x l f c)
     (hs : P.live σ) (ht : P.live (toggleAt i σ))

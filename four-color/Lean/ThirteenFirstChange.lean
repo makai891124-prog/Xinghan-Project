@@ -55,13 +55,24 @@ theorem Setup.along_dual (P : Setup G v x l f c)
   ⟨P.along_link path (fun _ _ => rfl),P.along_link path
     (fun _ m => (P.outer_common_color mi σ (P.ext_out m)).symm)⟩
 
-theorem Setup.first_change (P : Setup G v x l f c)
-    (hs : P.live σ) (ht : P.live (toggleAt i σ))
+theorem Setup.event_hit (P : Setup G v x l f c) (hs : P.live σ)
+    (edge : P.collar i b d) (ev : P.moveEvent σ d b) :
+    runHit G v x f (P.start σ) 0 b :=
+  (P.opening hs edge).1.mpr ⟨(P.collar_pair hs (P.collar_symm edge)).1 0 ev.1,
+    fun h => ((P.collar_clock hs edge).sparse 1 h).2 ev.2.2.2⟩
+
+/-- 从外侧的 p 根沿 AC 直接触到一个相邻事件的入口，路径不经过 i。 -/
+def Setup.direct (P : Setup G v x l f c) (fs : List (Ten.Face V))
+    (σ : Bits G v x l c) (i : K G v x l c) :=
+  ∃ z w, P.gateAt fs i z w ∧ P.along σ i p z ∧ P.acts σ i z
+
+theorem Setup.first_or_direct (P : Setup G v x l f c)
+    (hs : P.live σ)
     (surface : Surface (cut G v).edge x fs) (links : ConnectedLinks (cut G v).edge fs)
     (nz : P.outerSum fs σ i ≠ 0) :
-    ∃ z a, P.portPair fs σ i z a := by
-  obtain ⟨b,d,_,edge,ev⟩ := P.outer_event surface nz
-  obtain ⟨old,new⟩ := P.event_roots hs ht edge ev
+    P.direct fs σ i ∨ ∃ z a, P.portPair fs σ i z a := by
+  obtain ⟨b,d,gate,edge,ev⟩ := P.outer_event surface nz
+  have old := P.event_hit hs edge ev
   obtain ⟨a,m,_⟩ := edge.2.2.2
   have mi := P.bc_iff.mpr ⟨a,m⟩
   have ob : P.owner b ≠ some i := fun m => edge.1 (P.owner_tag m).1
@@ -70,7 +81,7 @@ theorem Setup.first_change (P : Setup G v x l f c)
     (i := i) ⟨d,edge.2.2.1,od⟩
   have jp := P.p_end hs (Walk.append old (Fixed.stay_inside pruned (fun _ t => t.ends.1)))
   subst j
-  apply byContradiction
+  apply or_iff_not_imp_right.mpr
   intro none
   let R := fun u => Two (P.start σ) (f A) (f C) u ∧
     (P.owner u ≠ some i → P.outNeighbor i u)
@@ -104,6 +115,17 @@ theorem Setup.first_change (P : Setup G v x l f c)
             u,inside,cu,zu,(cut G v).symm e⟩
         exact .inl (eq ▸ path)
   have last := (keep (Reduction.reverse_walk pruned)).resolve_right (fun w => ob w.1)
-  exact P.ac_disjoint ht (P.along_dual mi last).2 new
+  exact ⟨b,d,gate,last,d,edge,ev⟩
+
+theorem Setup.first_change (P : Setup G v x l f c)
+    (hs : P.live σ) (ht : P.live (toggleAt i σ))
+    (surface : Surface (cut G v).edge x fs) (links : ConnectedLinks (cut G v).edge fs)
+    (nz : P.outerSum fs σ i ≠ 0) :
+    ∃ z a, P.portPair fs σ i z a := by
+  refine (P.first_or_direct hs surface links nz).resolve_left ?_
+  rintro ⟨_,_,_,way,d,edge,ev⟩
+  obtain ⟨_,my,_⟩ := edge.2.2.2
+  exact P.ac_disjoint ht (P.along_dual (P.bc_iff.mpr ⟨_,my⟩) way).2
+    (P.event_roots hs ht edge ev).2
 
 end Xinghan.Joint

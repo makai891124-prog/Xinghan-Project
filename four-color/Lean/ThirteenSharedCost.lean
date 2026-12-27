@@ -111,8 +111,8 @@ theorem Setup.both_front (P : Setup G v x l f c) (hs : P.live σ) (ht : P.live �
   simp only [Setup.room,Setup.sameDet,Setup.soloPot,u,v,mt s.mpr u,mt t.mpr v,ite_false]
   omega
 
-theorem Setup.shared_cost (P : Setup G v x l f c)
-    (hs : P.live σ) (hs' : P.live (toggleAt i σ)) (ht : P.live τ)
+theorem Setup.unmarked_cost (P : Setup G v x l f c)
+    (hs : P.live σ) (ht : P.live τ)
     (surface : Surface (cut G v).edge x fs)
     (go : P.out σ i ≠ σ i) (go' : P.out τ i ≠ τ i)
     (same : Frozen P.bc ρ σ) (same' : Frozen P.bc ρ τ) (diff : σ i ≠ τ i) :
@@ -163,10 +163,20 @@ theorem Setup.shared_cost (P : Setup G v x l f c)
       omega
   rw [total,count,P.collar_gradient hs surface i C,P.collar_gradient hs surface i D',
     P.inner_on_collar hs surface go,P.inner_on_collar ht surface go'] at bound
-  have h := P.outer_account hs hs' ht surface go go' same same' diff
+  have h := P.two_account hs ht surface go go' same same' diff
   have := P.inner_rigid hs ht surface go go' same same'
   unfold C D' at bound
   unfold Setup.reserves at h
   omega
+
+theorem Setup.shared_cost (P : Setup G v x l f c)
+    (hs : P.live σ) (_hs' : P.live (toggleAt i σ)) (ht : P.live τ)
+    (surface : Surface (cut G v).edge x fs)
+    (go : P.out σ i ≠ σ i) (go' : P.out τ i ≠ τ i)
+    (same : Frozen P.bc ρ σ) (same' : Frozen P.bc ρ τ) (diff : σ i ≠ τ i) :
+    12 * (P.innerSum fs σ i true).natAbs +
+      6 * (P.outerSum fs σ i).natAbs + 6 * (P.outerSum fs τ i).natAbs ≤
+      (fs.flatMap (P.collarAt i)).length :=
+  P.unmarked_cost hs ht surface go go' same same' diff
 
 end Xinghan.Joint

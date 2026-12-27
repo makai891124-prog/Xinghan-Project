@@ -31,6 +31,7 @@ import TwelveResult
 import ThirteenResult
 import ThirteenThird
 import ThirteenLocalEnd
+import ThirteenBothCost
 
 /-!
 星汉计划 · 观测与四色
@@ -111,5 +112,10 @@ Setup.local_same 与 local_sixteen 分别给出三行、四行的长度障碍。
 再加三角形生成闭路，Setup.sixteen_dichotomy 从十六项双非零推出两份
 五步出口。内项用相邻 AD 单翻，外项用整分量拼接。Setup.choose_local 通过
 严格增加的可达点数同时选向。剩余问题见 odd_remainder、odd_below_twentyfour。
+精确计数见 Setup.exact_four，四个原校正项的绝对值为一，符号两正两负。
+Setup.erased_each_sign 证明每个可消去的端点集合严格损失等量正负项。
+Setup.union_budget 同时处理两行入口。Setup.twelve_everywhere 只用两行，
+在双非零的十二项表中每处都要两行同时不同侧。再加邻点沿面连通，
+Setup.two_families 给出两族前五次检查内的出口。
 尚未排除上述三块分支，一般四色证明未完成。
 -/

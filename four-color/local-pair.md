@@ -6,6 +6,8 @@
 
 [研究首页](README.md) · [主文](two-halvings.md) · [十二项专篇](twelve-defect.md) · [交点](contacts.md) · [三分之一](third.md) · [Lean 总入口](Lean/Study.lean)
 
+> [后续的精确计数](exact-slots.md)把下文的至少两处改进为恰有两处修正读数严格反向，另两处严格正向。原始合读数在反向的两处可以为零。[`no_flat_times`](Lean/ThirteenNeverFlat.lean#L39) 已排除第三节曾专门补偿的特殊配对。下文保留第一种计数证明。
+
 > 两条路相遇以后走同一段，能否把这段路在两个交点处分别使用，恰好把剩下的四个空位全填满？
 
 **指定正向或反向以后，至少两处连正贡献都给不出来。** 这对原始合读数和修正读数同时成立。可以只取两份实现，允许它们在别的 BC 分量上也有差异。证明不必假定所有实现都受阻。用到的空间条件也可以分层。
@@ -94,7 +96,7 @@ $$
 \boxed{3m_\varepsilon\ \ge\ R+8\varepsilon I}.
 $$
 
-代入 $R=4,I=0$，**每个方向都有 $m_\varepsilon\ge2$**。两个方向可以挑到不同位置。进一步，[`four_alternative`](Lean/ThirteenFourSigns.lean#L101) 给出二择一。要么存在一处 $U=V=0$，要么 $V$ 恰有两正两负。后一分支没有被这条定理排除。因而不能据此宣称某个原始项必为零，也不能无条件宣称某处 $|V|<2$。
+代入 $R=4,I=0$，**每个方向都有 $m_\varepsilon\ge2$**。两个方向可以挑到不同位置。进一步，[`four_alternative`](Lean/ThirteenFourSigns.lean#L101) 给出二择一。要么存在一处 $U=V=0$，要么 $V$ 恰有两正两负。后来 [`exact_four`](Lean/ThirteenOldCount.lean#L89) 排除了前一分支，证明了后一种符号分配。因而不能据此宣称某个原始项必为零，也不能无条件宣称某处 $|V|<2$。
 
 ## 四　严格绝对值损失与两份实际出口
 
@@ -111,13 +113,13 @@ $$
 
 ## 五　不预设余位数时，下一道门槛在哪里
 
-把第一行只翻 $i$ 的起点也纳入受阻条件，已有 [`shared_cost`](Lean/ThirteenSharedCost.lean#L114)
+只取两行已经有 [`unmarked_cost`](Lean/ThirteenSharedCost.lean#L114)。早先要求第一行单翻也受阻的版本是 [`shared_cost`](Lean/ThirteenSharedCost.lean#L172)
 
 $$
 12|I|+6|O_\sigma|+6|O_\tau|\le L.
 $$
 
-沿 AC 路取第一次真正换入口的地方。同一入口的反复到访可以略去。若两行复用相同两道入口，沿面传递限制了两处到达所能共用的扇区。见 [`first_change`](Lean/ThirteenFirstChange.lean#L58)、[`reuse_ports`](Lean/ThirteenReusePorts.lean#L56)、[`outer_signal`](Lean/ThirteenOuterSignal.lean#L61)。对两份单翻起点都受阻的情形，双向非零至少需要十六项。若原先两行本来就只差 $i$，这两个单翻起点就是它们自己，见 [`local_fourteen`](Lean/ThirteenLocalResult.lean#L56)。
+沿 AC 路取第一次真正换入口的地方。同一入口的反复到访可以略去。若两行复用相同两道入口，沿面传递限制了两处到达所能共用的扇区。见 [`first_change`](Lean/ThirteenFirstChange.lean#L120)、[`reuse_ports`](Lean/ThirteenReusePorts.lean#L56)、[`outer_signal`](Lean/ThirteenOuterSignal.lean#L61)。对两份单翻起点都受阻的情形，双向非零至少需要十六项。若原先两行本来就只差 $i$，这两个单翻起点就是它们自己，见 [`local_fourteen`](Lean/ThirteenLocalResult.lean#L56)。
 
 有三角形填充且 $L<18$ 时，[`sixteen_dichotomy`](Lean/ThirteenSixteenExits.lean#L85) 把双向非零压到 $L=16$，两份净量绝对值均为 10。
 

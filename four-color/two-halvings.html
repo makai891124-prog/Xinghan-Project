@@ -68,6 +68,13 @@ footer a{display:inline-block;padding:6px 9px 6px 0;font-weight:600;font-size:14
 #clockLine{font:700 16px var(--mono);color:var(--teal)}
 @media(max-width:550px){.timeline{gap:3px}.timeline b{font-size:14px}.timeline span{font-size:12px}.timeline b.hot{outline-width:1px}}
 @media(max-width:385px){nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav button{flex-direction:row;min-height:42px}}
+.slotgrid{border-collapse:separate;width:100%;table-layout:fixed;border-spacing:4px;font-size:14px;text-align:center}
+.slotgrid td,.slotgrid th{text-align:center;padding:2px 1px;border:0}.slotgrid th{font-weight:600}.slotgrid td{border-radius:7px;background:var(--paper);font:700 clamp(17px,2vw,22px)/2.25 var(--mono)}
+.slotgrid .plus{color:var(--teal);background:var(--sea)}.slotgrid .minus{color:#8b371d;background:var(--rust)}
+.slotgrid .removed{color:#526978;background:#dae2e4}.slotgrid .against{box-shadow:inset 0 0 0 2px var(--navy)}
+.slotgrid th:first-child{width:19%}.slotgrid th small{display:block;font-family:var(--mono)}
+.slotgrid-wrap{padding:8px;background:#fffef9;border-radius:11px;border:1px solid var(--line)}
+@media(max-width:510px){nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav button{flex-direction:row;min-height:42px}nav button:last-child{grid-column:1/-1}.slotgrid-wrap{padding:2px}.slotgrid{border-spacing:3px;font-size:13px}.slotgrid th small{font-size:12px}}
 @media print{nav,button,select,input{display:none!important}.spread,.spread[hidden]{display:grid;break-inside:avoid;margin:10px 0;box-shadow:none}.plate,.notes{padding:10px}.hero{padding:10px 0}#disk{max-height:280px}body{font-size:12px}h1{font-size:24px}h2{font-size:18px}.box{background:white}.formula{background:white;color:#142d46}.formula b{color:#016d68}footer{display:block}}
 </style>
 </head>
@@ -78,7 +85,7 @@ footer a{display:inline-block;padding:6px 9px 6px 0;font-weight:600;font-size:14
 <div class="serial">NO. 13　/　2026.12</div>
 </div>
 <div class="hero"><h1>两个单位从哪里来？</h1><p>让路径合并，让顶点重复出现。每一份实现里，同一顶点仍然只能有一条十时刻记录。</p></div>
-<nav aria-label="选择一个推导"><button data-page="0" aria-pressed="true" aria-controls="paper0"><span>01</span>面与边界</button><button data-page="1" aria-pressed="false" aria-controls="paper1"><span>02</span>十二处余量</button><button data-page="2" aria-pressed="false" aria-controls="paper2"><span>03</span>共用一位</button><button data-page="3" aria-pressed="false" aria-controls="paper3"><span>04</span>交点读数</button></nav>
+<nav aria-label="选择一个推导"><button data-page="0" aria-pressed="true" aria-controls="paper0"><span>01</span>面与边界</button><button data-page="1" aria-pressed="false" aria-controls="paper1"><span>02</span>十二处余量</button><button data-page="2" aria-pressed="false" aria-controls="paper2"><span>03</span>共用一位</button><button data-page="3" aria-pressed="false" aria-controls="paper3"><span>04</span>交点读数</button><button data-page="4" aria-pressed="false" aria-controls="paper4"><span>05</span>四处符号</button></nav>
 </header>
 <main>
 <noscript>本页演示需要 JavaScript。完整的静态文字推导可从页尾打开。</noscript>
@@ -175,6 +182,32 @@ footer a{display:inline-block;padding:6px 9px 6px 0;font-weight:600;font-size:14
 <div class="formula">N( +1 ) − N( −1 ) = <b>2 + 2 = 4</b></div>
 <p>每个分支沿五圈各留下两个单位。在同一张面上，两边若都贡献，就一正一负相消。合计后至少有四次面出现只给一边贡献 +1。</p>
 <p class="note">这四行是必要读数。没有假定它们能拼成一张完整的反例图。计数保留面表中的重数，不能据此推断有四个不同的交点。<a href="contacts.md">读交点推导 ↗</a></p>
+</div>
+</section>
+<section class="spread" id="paper4" hidden aria-labelledby="slotTitle">
+<div class="plate">
+<div class="row"><h3>对边表的四个余位</h3><span class="tag">05　/　SIGNS</span></div>
+<div class="row">
+<label class="caps">σ 行入口　<select id="slotOne"><option value="0">不选</option><option value="1" selected>甲</option><option value="2">乙</option><option value="3">甲和乙</option></select></label>
+<label class="caps">τ 行入口　<select id="slotTwo"><option value="0">不选</option><option value="1" selected>甲</option><option value="2">乙</option><option value="3">甲和乙</option></select></label>
+</div>
+<div class="slotgrid-wrap">
+<table class="slotgrid" aria-label="旧校正、两行入口修正和消去后的四项">
+<thead><tr><th scope="col">出现</th><th scope="col">原校正<small>w</small></th><th scope="col">σ 行<small>Vσ</small></th><th scope="col">τ 行<small>Vτ</small></th><th scope="col">消去后<small>w′</small></th></tr></thead>
+<tbody id="signedRows"></tbody>
+</table>
+</div>
+<div class="row"><label class="caps">目标方向　<select id="slotDir"><option value="1" selected>正向</option><option value="-1">反向</option></select></label><button id="sameSlot">重合到甲</button></div>
+<p class="note">深色描边指出与目标方向相反的项。每一行按同一处面出现读数。两份初始实现可以用不同入口，仍须共用这张表。</p>
+</div>
+<div class="notes">
+<span class="tag">十二项 · 余位 R = 4 · 内项 I = 0</span>
+<h2 id="slotTitle">两个入口重合，会多扣一次吗？</h2>
+<p>试着把 τ 行从甲换到乙。入口碰到的项把 2 倍改为 1 倍，方向始终不变。最后一列把任一入口碰到的旧校正项都置零。</p>
+<div class="formula" id="unionNumbers"></div>
+<div class="box" id="signedInfo" aria-live="polite"></div>
+<p>每个方向原有两项。每消去甲或乙中的一对，正负各少一项，剩下的和还是零。</p>
+<p class="note">此处用甲乙两对演示代数计数。它们没有指定真实顶点、平面次序或几何配对，也没有假定所有选法都能由图实现。原校正 w 已扣势差，原始合读数 U 另见<a href="exact-slots.md">精确计数 ↗</a></p>
 </div>
 </section>
 </main>
@@ -348,6 +381,28 @@ function renderContact(){
 $('preset').oninput=()=>{ $('tick').value=[6,1,3,8][Number($('preset').value)];renderContact() };
 $('tick').oninput=renderContact;
 renderContact();
+function signedCase(s,t,d){
+  const count = m => (m & 1) + ((m >> 1) & 1);
+  const rows = [1,-1,-1,1].map((w,j)=>{
+    const k = j<2?1:2;
+    return [w, w*(s&k?1:2), w*(t&k?1:2), (s|t)&k?0:w];
+  });
+  return {rows,first:count(s),second:count(t),common:count(s&t),union:count(s|t),
+    left:rows.filter(r=>r[3]*d<0).length};
+}
+function renderSigned(){
+  const d = Number($('slotDir').value);
+  const {rows,first,second,common,union,left}=signedCase(Number($('slotOne').value),Number($('slotTwo').value),d);
+  const cell = v => '<td class="'+(v===0?'removed':v>0?'plus':'minus')+(v*d<0?' against':'')+'">'+(v<0?'−'+(-v):v>0?'+'+v:'0')+'</td>';
+  $('signedRows').innerHTML=rows.map((r,j)=>'<tr><th scope="row">'+['甲 1','甲 2','乙 1','乙 2'][j]+'</th>'+r.map(cell).join('')+'</tr>').join('');
+  $('unionNumbers').innerHTML='入口并集 C = '+first+' + '+second+' − '+common+' = <b>'+union+'</b>';
+  $('signedInfo').textContent=(common?'两行共同选中 '+common+' 对，每对只扣一次。':'两行没有重合。')+
+    '合计删去 '+(2*union)+' 项，剩下 '+left+' 个正单位、'+left+' 个负单位。'+
+    '初始的两处'+(d>0?'负':'正')+'贡献中，仍保留 '+left+' 处。';
+}
+for(const id of ['slotOne','slotTwo','slotDir']) $(id).oninput=renderSigned;
+$('sameSlot').onclick=()=>{ $('slotOne').value='1';$('slotTwo').value='1';renderSigned() };
+renderSigned();
 renderFace();renderBudget();renderBits();
 </script>
 </body>

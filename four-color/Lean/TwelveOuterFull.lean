@@ -37,7 +37,7 @@ theorem Setup.phaseExpense_edge (P : Setup G v x l f c) (hs : P.live σ)
   have on' := P.shared_iff hs ht db
   by_cases on : P.sharedAD σ τ d
   · have after := on'.mp on
-    simp [Setup.phaseExpense,Setup.jointScale,Setup.scale1,Setup.scale2,Setup.drift,
+    simp [Setup.phaseExpense,Setup.jointScale,Setup.scale1,Setup.firstLevel,Setup.scale2,Setup.drift,
       on,after,on.1,on.2,after.1,after.2,unitOf,orient]
   have h := P.jointExpense_edge hs hs' ht go go' diff db my dy yb d0 t0 p q
   have hd := unit_nonneg (P.dualHit σ i d)
