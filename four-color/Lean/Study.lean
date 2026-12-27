@@ -33,6 +33,7 @@ import ThirteenThird
 import ThirteenLocalEnd
 import ThirteenBothCost
 import ThirteenSpanSlice
+import ThirteenStarResult
 
 /-!
 星汉计划 · 观测与四色
@@ -124,5 +125,9 @@ Setup.two_families 给出两族前五次检查内的出口。
 Setup.height_one_bit、end_paths、central_edge 给出六层、五道整数截流和
 每条路上一条共用的中央边。Setup.span_slice、long_span_slice 保留一个
 所有位都须跨过六层的子切片，Setup.slice_from_paths 给出混合长度条件。
+三块情形的 BC 控制位另有接触面数下界，见 Trio.three_stars、StarRun.loss。
+面数十二时仅有两点在面表中出现，各有六次 AD 入边。再加邻点沿面连通，
+该分量恰为一条边，见 StarRun.single_edge。三块下的一个充分条件见
+Trio.thin_double。这里的面表与原来十二项的对边表不同。
 尚未排除上述三块分支，一般四色证明未完成。
 -/
