@@ -48,3 +48,5 @@
 由前三节，改配将迫使至少三个同色交接点。故当 A、D 两批各至多两个时，旧搭档在每一份外邻点颜色不变的实现里都保持不变。特别地，只翻 $J$ 时外邻点不变，换分组也不改变初色。这就是开头的四次同步。见 [`mates.stays`](Lean/ThirteenBridgeUniform.lean#L61)、[`agree_flip`](Lean/ThirteenBridgeUniform.lean#L71)、[`three_sync`](Lean/ThirteenBridgeResult.lean#L69)。
 
 这给出一个能与时间记录结合的充分条件。还需核对两次实际观察选出的颜色、根以及方向。单独的空间配对并不包含这三项。一般三块与更多分组情形仍待证明。本篇用任意走法上的归纳、双色树和整数配对，不读入构形分类表。复核见[研究首页](README.md)。
+
+后续已在三角形生成闭走的条件下，把四次同步推广到[所有行](all-rows.md)，并将第三点与两处接触放回[同一张面表](visible-paths.md)。
