@@ -2383,15 +2383,137 @@ Xinghan.Joint.Panel.read_bit	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Panel.critical_door	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Panel.quarter_door	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Panel.quarter_either	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.layer_degree	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.layer_double	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.fits.amount	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.edges_congr	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.layers	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.bit_two	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.bit_balance	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.three_neighbors	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.too_many	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.cross_step	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.cross_bound	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.tie_segment	none
+Xinghan.Joint.Crossing.tie_necessary	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.pairs.single_break	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.center_or	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.tr_center	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.supp_center	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.ones_cons	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.edges_cons	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.edges_last	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.ones_ext	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.edges_symm	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.ones_add	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.edges_add	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.trio_clique	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.trio_list	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.trio_score	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.cut_score	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.degree_drop	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.mass_drop	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.layer_equalities	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.flip_fits	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.share_add	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.share_skew	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.out_of_port	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.cross_front	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.cross_face	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.five_upper	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.outside_pair	none
+Xinghan.Joint.Crossing.border_upper	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.skew.diag	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.push_closed	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.drop_rename	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.triangular.shrink	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.acyclic.shrink	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.triangular.restrict	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.input	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.rooted.join	none
+Xinghan.Joint.Crossing.avoid_map	none
+Xinghan.Joint.Crossing.noBypass.fork	none
+Xinghan.Joint.Crossing.four_lower	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.tie_roots	propext
+Xinghan.Joint.Crossing.four_no_detour	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.last_matching	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.fork_through	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.fork_contact	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.path_first	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.grow_score	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.rooted_lower	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.keep_tree	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.common_hub	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Panel.join_word	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Panel.ended_trace	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Panel.crossing	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.joined_forest	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.no_extra_spoke	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.has_palette	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.sum_two	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.length_two	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.palette.double_count	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.palette.partition	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.three_budget	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.mass_shrink	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.match_rows	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.force_meet	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.reverse_two	Quot.sound, propext
+Xinghan.Joint.Crossing.anchors.ad_neighbors	Quot.sound, propext
+Xinghan.Joint.Panel.keep_tint	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.gone_A	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.became_A	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.mixed_zero	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.even_contacts	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.three_matchings	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.common_fixed	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.tight_of_links	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.half_forest	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Trio.epoch_forest	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Trio.three_forests	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.mem_piece	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.support_piece	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.shorter	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.count_parts	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.piece_degree	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.piece_mass	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.four_graphs	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.mass_parts	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.last_leg	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.unique_leg	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.unique_port	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.pairs.fixed	none
+Xinghan.Joint.Crossing.pairs.disjoint	none
+Xinghan.Joint.Crossing.room_path	none
+Xinghan.Joint.Crossing.room_prefix	none
+Xinghan.Joint.Crossing.narrow	none
+Xinghan.Joint.Crossing.room_lift	none
+Xinghan.Joint.Crossing.five_lower	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.link_roots	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.split_one	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.split_real	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.split_has	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.split_exact	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.three_paths_forbidden	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.tie_support	none
+Xinghan.Joint.Crossing.tie_proper	none
+Xinghan.Joint.Crossing.tie_upper	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.tie_walk	none
+Xinghan.Joint.Crossing.tie_back	none
 Xinghan.Joint.Setup.cross_total	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.balance_of_difference	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.balance_of_rows	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.edges_right	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.balance.mixed	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.pulse_skew	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.acyclic.no_corner	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.acyclic.edge_bound	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.triangular.forest	none
+Xinghan.Joint.Crossing.two_lift	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.replace_edge	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.anchors.keep	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.exact_budget	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Crossing.off_center	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Frame.turn_link	Classical.choice, Quot.sound, propext
 Xinghan.Joint.ViewPair.route_rotate	Classical.choice, Quot.sound, propext
 Xinghan.Joint.ViewPair.route_turn	Classical.choice, Quot.sound, propext

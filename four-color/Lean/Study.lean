@@ -41,6 +41,7 @@ import ThirteenAdResult
 import ThirteenInnerResult
 import ThirteenPathResult
 import ThirteenSignalHalf
+import ThirteenCrossSingle
 
 /-!
 星汉计划 · 观测与四色
@@ -158,5 +159,12 @@ Trio.three_clock 给出一个固定的自由 BC 位，每份大块实现经过�
 十步受阻且返回原分组的起点数 H 与首段有出口的起点数 E 满足 2H + E ≤ N，见 Panel.ten_bound。
 AdRun.impossible 排除 AD 控制位。三块反设下由 BC 位控制，两个小块隔轮交替，见 Trio.three_BC。
 Trio.half_ten 证明 H 恰为总数的一半。只对外侧 BC 位施加接触面上界的充分条件见 Trio.bc_double。
+Crossing.cross_bound 在禁子式平面性和三角形积分条件下证明任意二分的跨组边至多 2n−4 条。
+删去中心的五圈图取 AD 与 BC 两组时上界为 2n−5。Panel.half_forest 与 Trio.three_forests
+证明占全表一半的块在无双重复用时逐行取等，删去任意一条跨组边都会破坏接根。
+Panel.bit_balance 与 Panel.mixed_zero 分别给出单翻的边数差与双翻的整数容斥等式。
+Panel.fork_through 证明外邻点间的替代路必经另一侧。若一份实现只交换一条边两端的
+B、C，Panel.three_matchings 与 Panel.last_matching 给出四套配对。Panel.split_exact
+在 B 端同时触及两个 AC 根区时证明有且只有一对不能在删去两端的原图中相通。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

@@ -4,7 +4,7 @@
 
 马凯提出问题与观测视角，OpenAI Codex 协助推演、Lean 4 形式化与复核。
 
-[研究首页](README.md) · [上一轮](paired-winding.md) · [十二项推导](twelve-defect.md) · [四处余位与两份出口](local-pair.md) · [精确计数](exact-slots.md) · [原始零项与五次穿越](raw-winding.md) · [同一个自由位](same-bit.md) · [两处交点](contacts.md) · [十二次接触面](star-flux.md) · [六邻点与必经点](fan-order.md) · [两侧换根](reverse-roots.md) · [两列次序与六格矛盾](fan-contradiction.md) · [AD 位与十级圈](ad-wall.md) · [内表与四相回返](inner-turn.md) · [控制位回返与五道切口](ad-return.md) · [十五步出口](fifteen.md) · [定量出口](quarter.md) · [改进到三分之一](third.md) · [离线交互页](two-halvings.html) · [Lean 总入口](Lean/Study.lean) · [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv)
+[研究首页](README.md) · [上一轮](paired-winding.md) · [十二项推导](twelve-defect.md) · [四处余位与两份出口](local-pair.md) · [精确计数](exact-slots.md) · [原始零项与五次穿越](raw-winding.md) · [同一个自由位](same-bit.md) · [两处交点](contacts.md) · [十二次接触面](star-flux.md) · [六邻点与必经点](fan-order.md) · [两侧换根](reverse-roots.md) · [两列次序与六格矛盾](fan-contradiction.md) · [AD 位与十级圈](ad-wall.md) · [内表与四相回返](inner-turn.md) · [控制位回返与五道切口](ad-return.md) · [十五步出口](fifteen.md) · [跨组边与外邻点配对](cross-forest.md) · [定量出口](quarter.md) · [改进到三分之一](third.md) · [离线交互页](two-halvings.html) · [Lean 总入口](Lean/Study.lean) · [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv)
 
 > 两个 AC 根区各自碰到了 BD 阻挡路。若路段合并、折返，甚至同一顶点一次又一次被用到，究竟还剩几份可以独立选择的记录？
 
@@ -21,6 +21,8 @@
 - **AD 控制位十步后必须保持原向。** 每个小块各有一个自由 BC 位十步后逐行翻向。两接点间存在有支撑的路，每条这样的路在五道切口上都有相同的奇数净量。见[控制位回返与五道切口](ad-return.md)、[`fixed_return`](Lean/ThirteenPathReturn.lean#L58)、[`route`](Lean/ThirteenPathResult.lean#L56)、[`three_paths`](Lean/ThirteenPathResult.lean#L87)。
 
 - **相隔五步的两个十步窗口，不能都全程受阻又都回到原分组。** 见[十五步出口](fifteen.md)、[`fifteen_exit`](Lean/ThirteenSignalFlight.lean#L83)。在任意多块中，十步全受阻且分组回返的起点数 $H$、前五步已有出口的起点数 $E$ 与总数 $N$ 满足 $2H+E\le N$。见 [`ten_bound`](Lean/ThirteenSignalCount.lean#L85)。与上一条的 AD 同向回返合并，在有向三角面及闭走由三角形生成的条件下，三块反设只剩 BC 控制，且 $2H=N$。见 [`three_BC`](Lean/ThirteenSignalResult.lean#L87)、[`half_ten`](Lean/ThirteenSignalHalf.lean#L60)。
+
+- **在有向三角面及三角形生成闭走等条件下，占一半的块每行恰用完 $2n-5$ 条跨组边。** 这里仍反设无双重复用，$n$ 为支撑表长。单翻 BC 自由位会强迫部分双色路经过其原 C 侧。四行容斥在任意相邻的自由 AD 与 BC 分量之间给出端色对角和相等。只交换一条边两端的 B、C 时，还得到四套外邻点配对，AC 层在接合两根后配对。见[专篇](cross-forest.md)、[`three_forests`](Lean/ThirteenCrossPanel.lean#L80)、[`mixed_zero`](Lean/ThirteenCrossMixed.lean#L81)、[`fork_through`](Lean/ThirteenCrossGate.lean#L42) 和 [`split_exact`](Lean/ThirteenCrossSingle.lean#L80)。
 
 **一般四色证明仍未完成。** 三块中的 BC 控制及更多分组尚未排除。我们也没有从项目的一般平面性定义推出下文所有几何输入。这里的结论针对本项目的证明路线。
 

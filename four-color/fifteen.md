@@ -4,7 +4,7 @@
 
 马凯提出问题与观测视角，OpenAI Codex 协助推演、Lean 4 形式化与复核。
 
-[研究首页](README.md) · [可改动三份读数的交互图](fifteen.html) · [推演总览](two-halvings.md) · [控制位回返与五道切口](ad-return.md) · [Lean 总入口](Lean/Study.lean)
+[研究首页](README.md) · [续篇 · 四组双色路](cross-forest.md) · [可改动三份读数的交互图](fifteen.html) · [推演总览](two-halvings.md) · [控制位回返与五道切口](ad-return.md) · [Lean 总入口](Lean/Study.lean)
 
 把首次碰到出口之前的五次检查及边界复位记为一轮 $F$。用 $M(d)$ 记实现 $d$ 在每个顶点的 AD／BC 分组。时间 $0,5,10,15$ 给出同一轨道的四次读数。我们允许同组的顶点改色，允许整条自由分量翻向。
 
