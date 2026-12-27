@@ -52,6 +52,7 @@ import ThirteenSupportResult
 import ThirteenSplitResult
 import ThirteenTableCoreResult
 import ThirteenFibreResult
+import ThirteenFillRimResult
 
 /-!
 星汉计划 · 观测与四色
@@ -200,5 +201,7 @@ Panel.innerWay.barrier 证明一份实现中的纯内段能排除所有行的外
 最小反例不会遗漏支撑点。表内至多三名控制点时，六条余边上的搭档固定。
 剥面推出可见部分的整数三角形生成。最小反例只需五圈面表。
 可见部分至多两张分组图时已有双重复用，三块反设每张最短表都有原控制位的三点与十四面。
+环流在指定面表上逐面分解。任意标记的对边出现次数在最短表达到最小。
+在临界图上若每个非分离无弦圈为三角形，可以直接构造五轮和面表。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
