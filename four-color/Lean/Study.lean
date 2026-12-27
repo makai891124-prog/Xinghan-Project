@@ -38,6 +38,7 @@ import ThirteenStarForced
 import ThirteenReverseSwitch
 import ThirteenFanResult
 import ThirteenAdResult
+import ThirteenInnerResult
 
 /-!
 星汉计划 · 观测与四色
@@ -144,5 +145,10 @@ Trio.short_double 不再要求预先排除两个六邻点的单边分量。
 对 AD 控制位，另有同一个自由 BC 分量隔开它和五圈。把同一张有向表
 任意拆成简单圈，两个分支各有圈长至少十，见 AdRun.joint_wall 与
 Trio.three_tracked。利用两类下界的充分条件见 Trio.small_double。
+给内外两面同时按起点极性计数，任一极性的净量都是一，见 AdRun.inside_total。
+内侧 A、D 过渡的第三点都在同一个小块自由 BC 分量上，见 AdRun.one_middle。
+两种极性迫使两端异点，重叠区无法连通，见 AdRun.paired_gaps、Trio.three_split。
+Trio.three_clock 给出一个固定的自由 BC 位，每份大块实现经过十步都翻向。
+按五步为一轮，任一完整回返轮数是四的倍数，四个相位等重，见 Panel.clock_parts。
 尚未排除上述三块分支，一般四色证明未完成。
 -/
