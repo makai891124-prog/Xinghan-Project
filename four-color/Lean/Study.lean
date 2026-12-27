@@ -37,6 +37,7 @@ import ThirteenStarResult
 import ThirteenStarForced
 import ThirteenReverseSwitch
 import ThirteenFanResult
+import ThirteenAdResult
 
 /-!
 星汉计划 · 观测与四色
@@ -140,5 +141,8 @@ Trio.thin_double。这里的面表与原来十二项的对边表不同。
 两个三格次序都受平面性限制。StarRun.not_twelve 结合模六余数排除等号。
 再由 Panel.star_even 推出三块 BC 分支的接触面至少十四次，见 Trio.three_fourteen。
 Trio.short_double 不再要求预先排除两个六邻点的单边分量。
+对 AD 控制位，另有同一个自由 BC 分量隔开它和五圈。把同一张有向表
+任意拆成简单圈，两个分支各有圈长至少十，见 AdRun.joint_wall 与
+Trio.three_tracked。利用两类下界的充分条件见 Trio.small_double。
 尚未排除上述三块分支，一般四色证明未完成。
 -/
