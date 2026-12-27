@@ -36,6 +36,7 @@ import ThirteenSpanSlice
 import ThirteenStarResult
 import ThirteenStarForced
 import ThirteenReverseSwitch
+import ThirteenFanResult
 
 /-!
 星汉计划 · 观测与四色
@@ -136,5 +137,8 @@ Trio.thin_double。这里的面表与原来十二项的对边表不同。
 只翻这个位，公共 A 邻点换根，两行的 AC 接根路都经过当行的 C 端。
 反向五圈的跨组分量也必须接根，见 Panel.prior_pinned。StarRun.paired_roots
 同时约束公共 A、D 两点。第七时刻回到实际前驱读取，见 StarRun.sevenAcross。
+两个三格次序都受平面性限制。StarRun.not_twelve 结合模六余数排除等号。
+再由 Panel.star_even 推出三块 BC 分支的接触面至少十四次，见 Trio.three_fourteen。
+Trio.short_double 不再要求预先排除两个六邻点的单边分量。
 尚未排除上述三块分支，一般四色证明未完成。
 -/

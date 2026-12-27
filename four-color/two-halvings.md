@@ -4,7 +4,7 @@
 
 马凯提出问题与观测视角，OpenAI Codex 协助推演、Lean 4 形式化与复核。
 
-[研究首页](README.md) · [上一轮](paired-winding.md) · [十二项推导](twelve-defect.md) · [四处余位与两份出口](local-pair.md) · [精确计数](exact-slots.md) · [原始零项与五次穿越](raw-winding.md) · [同一个自由位](same-bit.md) · [两处交点](contacts.md) · [十二次接触面](star-flux.md) · [六邻点与必经点](fan-order.md) · [两侧换根](reverse-roots.md) · [定量出口](quarter.md) · [改进到三分之一](third.md) · [离线交互页](two-halvings.html) · [Lean 总入口](Lean/Study.lean) · [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv)
+[研究首页](README.md) · [上一轮](paired-winding.md) · [十二项推导](twelve-defect.md) · [四处余位与两份出口](local-pair.md) · [精确计数](exact-slots.md) · [原始零项与五次穿越](raw-winding.md) · [同一个自由位](same-bit.md) · [两处交点](contacts.md) · [十二次接触面](star-flux.md) · [六邻点与必经点](fan-order.md) · [两侧换根](reverse-roots.md) · [两列次序与六格矛盾](fan-contradiction.md) · [定量出口](quarter.md) · [改进到三分之一](third.md) · [离线交互页](two-halvings.html) · [Lean 总入口](Lean/Study.lean) · [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv)
 
 > 两个 AC 根区各自碰到了 BD 阻挡路。若路段合并、折返，甚至同一顶点一次又一次被用到，究竟还剩几份可以独立选择的记录？
 
@@ -15,7 +15,7 @@
 - **至多两块时，至少三分之一的起点能在前五次检查内退出。** 等大两块时至少一半，大小比至少四比一时至少五分之三。总比例若为三分之一，必是二比一。大块的同一个自由分量决定两向和提前退出，带符号容斥响应只剩两个非零频率。见[单块估计](quarter.md)、[四列同时比较](third.md)。
 - **不限制块数时，任意两块之间必须丢失一种可行的单点读数，否则也能双重复用。** 在无双重复用的反设下，任何两块合计至多占全部实现的 $3/4$。恰好三块时，大小只能是 $2:1:1$，还有同一个自由分量同时决定来向与去向。见 [`pair_double`](Lean/ThirteenSealAll.lean#L149)、[`quarter_out`](Lean/ThirteenGap.lean#L126) 与[补充推导](same-bit.md)。
 
-- **恰有三块，且控制位属于 BC 时，至少需要十二次接触面。** 这里连含两个控制点的面也计入。取等时，面表恰好出现两个控制点，两点各有六次 AD 入口。再加邻点沿面连通，分量恰为一条边。两端各有六个不同的外邻点。只翻这一位时，公共 A 邻点换根。AC 接根路和 BD 阻挡路分别经过当行 C 端和 B 端。[倒退一步后，公共 D 邻点也换根](reverse-roots.md)。见[六邻点与必经点](fan-order.md)、[三块接触面专篇](star-flux.md)、[`three_stars`](Lean/ThirteenStarResult.lean#L78) 和 [`single_edge`](Lean/ThirteenStarTwo.lean#L118)。
+- **恰有三块，且控制位属于 BC 时，至少需要十二次接触面。若邻点沿面连通，则至少十四次。** 这里连含两个控制点的面也计入。取等时，面表恰好出现两个控制点，两点各有六次 AD 入口。反设取等且邻点沿面连通，分量恰为一条边。两端各有六个不同的外邻点。只翻这一位时，公共 A 邻点换根。AC 接根路和 BD 阻挡路分别经过当行 C 端和 B 端。[倒退一步后，公共 D 邻点也换根](reverse-roots.md)。[两列次序与六格矛盾](fan-contradiction.md)证明这些要求冲突，且面数为偶数，见 [`three_fourteen`](Lean/ThirteenFanResult.lean#L85)。前述步骤见[六邻点与必经点](fan-order.md)、[三块接触面专篇](star-flux.md)、[`three_stars`](Lean/ThirteenStarResult.lean#L78) 和 [`single_edge`](Lean/ThirteenStarTwo.lean#L118)。
 
 **一般四色证明仍未完成。** 三块分支尚未排除。我们也没有从项目的一般平面性定义推出下文所有几何输入。这里的结论针对本项目的证明路线。
 
@@ -215,4 +215,4 @@ $$
 
 边权规则是本次找到的一种证书，尚无唯一性结论。寻找候选时用过局部时间记录试算、线性规划和稀疏化。正式证明直接给出四条关系规则，Lean 用定义代换、析取拆分与命题推理核对延续引理。具体说，第 2 行由交换两个时间槽得到，其余三行按端点展开为 $5\times6+4\times3+4\times2$ 个局部分支，其中包括相邻条件已经排除的组合。第三个顶点保持为命题变量。这里确有有限的局部逻辑分情况。验证不需要试算程序、求解器结论、地图枚举或不可避免构型表。[补充推导第四节](same-bit.md)另有一条使用 14 行关系的局部引理。若把“完全不分情况”也列为目标，两份证书仍有进一步简化的余地。
 
-[局部引理源码](Lean/ThirteenFrame.lean)只导入 `Std`。图上的前提在 [Panel](Lean/ThirteenPanel.lean)、[Partner](Lean/ThirteenPartner.lean)、[Duet](Lean/ThirteenDuet.lean) 中逐条证明。[外圈与两块结论](Lean/ThirteenSealAll.lean)将这两层接起来。[研究首页](README.md)给出从干净目录复核的命令。可下载[交互页](two-halvings.html)单独打开，逐项检查外圈的 2、十二项界、等号的比例与同一三角面的三条十时刻记录。交互页只解释公式。证明以 Lean 文件为准。
+[局部引理源码](Lean/ThirteenFrame.lean)只导入 `Std`。图上的前提在 [Panel](Lean/ThirteenPanel.lean)、[Partner](Lean/ThirteenPartner.lean)、[Duet](Lean/ThirteenDuet.lean) 中逐条证明。[外圈与两块结论](Lean/ThirteenSealAll.lean)将这两层接起来。[研究首页](README.md)给出从干净目录复核的命令。可下载[交互页](two-halvings.html)单独打开，逐项检查外圈的 2、十二项界、等号的比例、同一三角面的三条十时刻记录和两端的六格相补条件。交互页只解释公式。证明以 Lean 文件为准。

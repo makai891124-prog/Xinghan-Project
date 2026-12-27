@@ -83,6 +83,22 @@ footer a{display:inline-block;padding:6px 9px 6px 0;font-weight:600;font-size:14
 .crossTotals .focus{background:var(--navy);color:#fff}.crossTotals .focus small{color:#d4eee4}
 @media(max-width:850px) and (min-width:511px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}nav button{padding-inline:3px;gap:5px}}
 @media(max-width:510px){nav button:last-child{grid-column:auto}}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#fanFig{width:100%;display:block;max-height:374px}
+#fanFig text{font:700 23px var(--mono)}
+.sixgrid{display:grid;grid-template-columns:.75fr repeat(6,minmax(0,1fr));align-items:stretch;gap:6px;text-align:center;font:700 20px var(--mono);color:var(--navy)}
+.sixgrid>span,.sixgrid>b,.fanNum{display:flex;justify-content:center;align-items:center;padding:11px 0;border-radius:7px}
+.sixgrid>span{font:700 15px var(--sans);color:#365864}
+.sixgrid>b{background:#dae6e8}
+.fanNum{background:var(--paper);flex-direction:column;gap:9px;border:1px solid #d9e2e0}
+.fanNum small{font:500 16px var(--mono)}
+.fanNum b{font-size:28px}
+.sixgrid .agree{background:var(--sea);color:#064c46}
+.sixgrid .clash{background:var(--rust);color:#8e2b10;box-shadow:inset 0 0 0 2px var(--orange)}
+.sixgrid .neutral{color:var(--muted);background:#e2e8e7}
+@media(max-width:700px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:450px){.sixgrid{font-size:17px;gap:3px}.sixgrid>span{font-size:13px}.fanNum b{font-size:23px}.fanNum small{font-size:13px}}
+
 @media print{nav,button,select,input{display:none!important}.spread,.spread[hidden]{display:grid;break-inside:avoid;margin:10px 0;box-shadow:none}.plate,.notes{padding:10px}.hero{padding:10px 0}#disk{max-height:280px}body{font-size:12px}h1{font-size:24px}h2{font-size:18px}.box{background:white}.formula{background:white;color:#142d46}.formula b{color:#016d68}footer{display:block}}
 </style>
 </head>
@@ -93,7 +109,7 @@ footer a{display:inline-block;padding:6px 9px 6px 0;font-weight:600;font-size:14
 <div class="serial">NO. 13　/　2026.12</div>
 </div>
 <div class="hero"><h1>两个单位从哪里来？</h1><p>让路径合并，让顶点重复出现。每一份实现里，同一顶点仍然只能有一条十时刻记录。</p></div>
-<nav aria-label="选择一个推导"><button data-page="0" aria-pressed="true" aria-controls="paper0"><span>01</span>面与边界</button><button data-page="1" aria-pressed="false" aria-controls="paper1"><span>02</span>十二处余量</button><button data-page="2" aria-pressed="false" aria-controls="paper2"><span>03</span>共用一位</button><button data-page="3" aria-pressed="false" aria-controls="paper3"><span>04</span>交点读数</button><button data-page="4" aria-pressed="false" aria-controls="paper4"><span>05</span>四处符号</button><button data-page="5" aria-pressed="false" aria-controls="paper5"><span>06</span>五次穿越</button></nav>
+<nav aria-label="选择一个推导"><button data-page="0" aria-pressed="true" aria-controls="paper0"><span>01</span>面与边界</button><button data-page="1" aria-pressed="false" aria-controls="paper1"><span>02</span>十二处余量</button><button data-page="2" aria-pressed="false" aria-controls="paper2"><span>03</span>共用一位</button><button data-page="3" aria-pressed="false" aria-controls="paper3"><span>04</span>交点读数</button><button data-page="4" aria-pressed="false" aria-controls="paper4"><span>05</span>四处符号</button><button data-page="5" aria-pressed="false" aria-controls="paper5"><span>06</span>五次穿越</button><button data-page="6" aria-pressed="false" aria-controls="paper6"><span>07</span>两列次序</button><button data-page="7" aria-pressed="false" aria-controls="paper7"><span>08</span>六格矛盾</button></nav>
 </header>
 <main>
 <noscript>本页演示需要 JavaScript。完整的静态文字推导可从页尾打开。</noscript>
@@ -241,6 +257,44 @@ footer a{display:inline-block;padding:6px 9px 6px 0;font-weight:600;font-size:14
 <div class="crossTotals" id="allCuts"></div>
 <div class="box" id="routeFact"></div>
 <p class="note">图中只示范高度序列，未宣称存在满足双非零条件的平面图。每条路都能选一条中央边，它在所有受阻行里保持中央位置。换路可换边。<a href="raw-winding.md">阅读推导 ↗</a></p>
+</div>
+</section>
+<section class="spread" id="paper6" hidden aria-labelledby="fanTitle">
+<div class="plate">
+<div class="row"><h3>同一条控制边，两列六邻点</h3><span class="tag">07　/　ORDER</span></div>
+<div class="row"><button id="fanFlip" aria-pressed="false">只翻控制位</button><button id="fanBack" aria-pressed="false">倒退一步</button></div>
+<svg id="fanFig" viewBox="0 0 520 374" role="img" aria-label="两列外邻点和一条控制边"></svg>
+<div class="row"><label class="caps">按位置对齐　<select id="fanPick"><option value="0">公共 A 点 y</option><option value="1">第一对 D 点 d</option><option value="2" selected>第一对 A 点 a</option><option value="3">第二对 D 点 w</option><option value="4">第二对 A 点 b</option><option value="5">公共 D 点 e</option></select></label></div>
+<p id="fanPickText" class="note" aria-live="polite"></p>
+</div>
+<div class="notes">
+<span class="tag">三块反设 · 假定恰有十二张接触面</span>
+<h2 id="fanTitle">哪些点绕不开？</h2>
+<p>这幅图把两列外邻点分开画，只标出必有的公共点。最上方是 y，最下方是 e。给每列从上往下编号，两列沿三角面的方向恰好相反。</p>
+<div id="fanBar" class="formula" aria-live="polite"></div>
+<div id="fanInfo" class="box"></div>
+<p class="note">图上用原色名标初色，切换时仅改变控制边。外侧两列不在倒退一步所交换的区域内。外部路径及其余顶点没有画出。这里演示反设必须满足的局部关系，整套条件已推出矛盾。</p>
+<div class="row"><a href="reverse-roots.md">两侧怎样换根 ↗</a><button id="fanNext">核对六格余数 →</button></div>
+</div>
+</section>
+<section class="spread" id="paper7" hidden aria-labelledby="sixTitle">
+<div class="plate">
+<div class="row"><h3>从公共 A 点排到公共 D 点</h3><span class="tag">08　/　MOD 6</span></div>
+<div class="row">
+<label class="caps">正向首值　<select id="fanPos"><option>0</option><option selected>2</option><option>4</option></select></label>
+<label class="caps">反向首值　<select id="fanNeg"><option>0</option><option>2</option><option selected>4</option></select></label>
+</div>
+<div id="fanGrid" class="sixgrid"></div>
+<p class="note">首行是外点名称。格内小字是边值模六的余数，大字是“读到 A”的指标。y、a、b 读第一时刻，d、w、e 读第七时刻。问号表示单凭本列还无法定值。</p>
+<div class="row"><span class="tag">青色相补　 /　 橙色冲突</span><button id="fanPrev">← 回看两列位置</button></div>
+</div>
+<div class="notes">
+<span class="tag">空间次序 × 时间读数</span>
+<h2 id="sixTitle">哪一格先发生冲突？</h2>
+<p>同列的 a、b 必须相补，d、w 也必须相补。两列同一位置的指标相加也要等于 1。试着改变两列首值，看能否兼顾这两个条件。</p>
+<div id="fanSum" class="formula" aria-live="polite"></div>
+<div id="fanClash" class="box warn" aria-live="polite"></div>
+<p class="note">反向列的 a 与 d 之和恒为 1，正向列的和等于首值的一半。两列都要相补，正向首值只能是 2。这时再看 y 与 e。<a href="fan-contradiction.md">核对代数推导 ↗</a></p>
 </div>
 </section>
 </main>
@@ -481,6 +535,84 @@ function renderRoute(){
 $('pathKind').oninput=$('cutIndex').oninput=renderRoute;
 $('mirrorPath').onclick=()=>{reflected=!reflected;renderRoute()};
 renderRoute();
+
+// 07. The two ordered lists can share other vertices. Only the forced joins are drawn.
+const fanLetters=['y','d','a','w','b','e'];
+let fanOpposite=false, fanRewind=false;
+function fanDrawing(){
+  const L=[[260,32],[118,62],[53,142],[53,232],[118,312],[260,342]], R=L.map(([x,y])=>[520-x,y]);
+  const U=[181,187], Z=[339,187], sel=+$('fanPick').value;
+  const line=(a,b,ink='#91abae',width=2)=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+ink+'" stroke-width="'+width+'"/>';
+  function dot(p,label,k,highlight){
+    const col=contactInk[k];
+    return (highlight?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="29" fill="none" stroke="#006962" stroke-width="3"/>':'')+
+      '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="23" stroke="'+col[1]+'" stroke-width="1.7" fill="'+col[0]+'"/>'+
+      '<text x="'+p[0]+'" y="'+(p[1]+7)+'" text-anchor="middle" fill="'+col[1]+'">'+label+'</text>'
+  }
+  let image='';
+  for(const [curve,center] of [[L,U],[R,Z]]){
+    curve.forEach((p,i)=>{
+      if(i)image+=line(curve[i-1],p,'#355b70',3);
+      image+=line(center,p);
+    });
+  }
+  image+=line(U,Z,'#102d47',5);
+  if(sel===0||sel===5){image+=line(U,L[sel],'#006962',4)+line(Z,L[sel],'#006962',4)}
+  else{image+=line(U,L[sel],'#006962',4)+line(Z,R[sel],'#006962',4)}
+  L.forEach((p,i)=>{
+    const tone=i%2?'D':'A', node=fanLetters[i];
+    image+=dot(p,node,tone,i===sel);
+    if(i>0&&i<5)image+=dot(R[i],node+'′',tone,i===sel);
+  });
+  const bu=fanOpposite?'C':'B',bz=fanOpposite?'B':'C',b=fanOpposite?'z':'u',c=fanOpposite?'u':'z';
+  image+=dot(U,'u',bu,false)+dot(Z,'z',bz,false);
+  image+='<text x="181" y="237" text-anchor="middle" fill="'+contactInk[bu][1]+'">'+bu+'</text><text x="339" y="237" text-anchor="middle" fill="'+contactInk[bz][1]+'">'+bz+'</text>';
+  $('fanFig').innerHTML=image;
+  const title=(fanRewind?'倒退一步的 ':'初始行 ')+(fanOpposite?'τ':'σ');
+  $('fanFig').setAttribute('aria-label',title+'。u 读 '+bu+'，z 读 '+bz+'。选中位置 '+fanLetters[sel]+'。');
+  $('fanBar').innerHTML=title+'<br>'+(fanRewind?'s → p　AC 必经 <b>'+c:'q → t　BD 必经 <b>'+b)+'</b>';
+  $('fanInfo').textContent=fanRewind?
+    '公共 D 点 e 从 t 或 q 接来。每条接到 e 的 BD 路都经过 '+b+'。换到另一行，根和必经点一起换。':
+    '公共 A 点 y 从 p 或 s 接来。每条接到 y 的 AC 路都经过 '+c+'。换到另一行，根和必经点一起换。';
+  $('fanPickText').textContent=(sel===0||sel===5?'两列这里共用一个点。':'左右两列按 '+fanLetters[sel]+' 和 '+fanLetters[sel]+'′ 对齐。')+
+    (sel%2?'比的是返回到两份相反初值的真实前驱，第七时刻必须一 A 一 B。':'比的是两份相反初值，第一时刻必须一 A 一 D。');
+  $('fanFlip').setAttribute('aria-pressed',String(fanOpposite));
+  $('fanBack').setAttribute('aria-pressed',String(fanRewind));
+  $('fanFlip').textContent=fanOpposite?'恢复初值':'只翻控制位';
+  $('fanBack').textContent=fanRewind?'回到原时刻':'倒退一步';
+}
+$('fanFlip').onclick=()=>{fanOpposite=!fanOpposite;fanDrawing()};
+$('fanBack').onclick=()=>{fanRewind=!fanRewind;fanDrawing()};
+$('fanPick').oninput=fanDrawing;
+$('fanNext').onclick=()=>choosePage(7);
+$('fanPrev').onclick=()=>choosePage(6);
+fanDrawing();
+
+// 08. Propagate only the indicated implications. A blank has no local assignment yet.
+function fanValues(n,s){
+  const r=fanLetters.map((_,i)=>(n+i*s+12)%6);
+  const v=r.map((k,i)=>k===4?0:k===(i%2?0:2)?1:null);
+  for(const [i,j] of [[1,3],[2,4]]){
+    if(v[i]===null&&v[j]!==null)v[i]=1-v[j];
+    if(v[j]===null&&v[i]!==null)v[j]=1-v[i];
+  }
+  return {r,v,inner:v[1]+v[2]};
+}
+function renderFanGrid(){
+  const pos=+$('fanPos').value,neg=+$('fanNeg').value;
+  const x=fanValues(pos,2),y=fanValues(neg,-2);
+  const sums=x.v.map((a,k)=>a===null||y.v[k]===null?null:a+y.v[k]);
+  const row=(label,data)=>'<span>'+label+'</span>'+data.v.map((v,i)=>'<div class="fanNum"><small>'+data.r[i]+'</small><b>'+(v===null?'?':v)+'</b></div>').join('');
+  $('fanGrid').innerHTML='<span>位</span>'+fanLetters.map(l=>'<b>'+l+'</b>').join('')+
+    row('+2',x)+row('−2',y)+'<span>和</span>'+sums.map(k=>'<b class="'+(k===null?'neutral':k===1?'agree':'clash')+'">'+(k===null?'?':k)+'</b>').join('');
+  $('fanSum').innerHTML='a + d　正向 <b>'+x.inner+'</b>　反向 <b>'+y.inner+'</b>';
+  const bad=fanLetters.filter((_,i)=>sums[i]!==null&&sums[i]!==1);
+  $('fanClash').textContent='冲突位置　'+bad.join('、')+'。'+(pos!==2?'两列的内部和加起来是 '+(x.inner+y.inner)+'，但逐格相补要求总和为 2。':
+    (neg===0?'正向的 a 为 1。反向首值为 0 时，反向的 a 也为 1。':
+    (neg===2?'正向两端都为 1，反向的公共 A 点 y 也被迫为 1。':'正向两端都为 1，反向的公共 D 点 e 也被迫为 1。')));
+}
+$('fanPos').oninput=$('fanNeg').oninput=renderFanGrid;
+renderFanGrid();
 </script>
 </body>
 </html>
