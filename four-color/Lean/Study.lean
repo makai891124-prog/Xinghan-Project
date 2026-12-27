@@ -50,6 +50,7 @@ import ThirteenSurgeryResult
 import ThirteenBridgeResult
 import ThirteenSupportResult
 import ThirteenSplitResult
+import ThirteenTableCoreResult
 
 /-!
 星汉计划 · 观测与四色
@@ -194,5 +195,7 @@ Panel.cross_on_table 给出可见端点间跨组实边的出现性。Panel.jump.
 对最短面表内实际出现的边，Panel.support_links 证明顶点周围的面相连。改配要求每行至少三处 A 和三处 D 端点。
 若正反抵消后余边或端点至多六个，发生改配便迫使一个六圈和全部行共享的二选一关系，见 Panel.moves.switched。
 Panel.innerWay.barrier 证明一份实现中的纯内段能排除所有行的外部连接。
+最短面表的邻点连接、表内外路径替换、着色延拓、任意轮的十时刻记录相同。
+最小反例不会遗漏支撑点。表内至多三名控制点时，六条余边上的搭档固定。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

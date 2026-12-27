@@ -4,7 +4,7 @@
 
 马凯提出问题与观测视角，OpenAI Codex 协助推演、Lean 4 形式化与复核。
 
-[研究首页](README.md) · [上一轮](paired-winding.md) · [十二项推导](twelve-defect.md) · [四处余位与两份出口](local-pair.md) · [精确计数](exact-slots.md) · [原始零项与五次穿越](raw-winding.md) · [同一个自由位](same-bit.md) · [两处交点](contacts.md) · [十二次接触面](star-flux.md) · [六邻点与必经点](fan-order.md) · [两侧换根](reverse-roots.md) · [两列次序与六格矛盾](fan-contradiction.md) · [AD 位与十级圈](ad-wall.md) · [内表与四相回返](inner-turn.md) · [控制位回返与五道切口](ad-return.md) · [十五步出口](fifteen.md) · [跨组边与外邻点配对](cross-forest.md) · [任意长点列](strip-order.md) · [邻边净次数](integer-shore.md) · [单边排除](single-edge.md) · [多入口守恒](many-entrances.md) · [最短面表](minimal-surface.md) · [逐面单位](unit-faces.md) · [交接点同步](gate-sync.md) · [全行同步](all-rows.md) · [表内通路](visible-paths.md) · [邻边相连](active-links.md) · [六圈](six-cycle.md) · [二选一](two-options.md) · [定量出口](quarter.md) · [改进到三分之一](third.md) · [离线交互页](two-halvings.html) · [Lean 总入口](Lean/Study.lean) · [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv)
+[研究首页](README.md) · [上一轮](paired-winding.md) · [十二项推导](twelve-defect.md) · [四处余位与两份出口](local-pair.md) · [精确计数](exact-slots.md) · [原始零项与五次穿越](raw-winding.md) · [同一个自由位](same-bit.md) · [两处交点](contacts.md) · [十二次接触面](star-flux.md) · [六邻点与必经点](fan-order.md) · [两侧换根](reverse-roots.md) · [两列次序与六格矛盾](fan-contradiction.md) · [AD 位与十级圈](ad-wall.md) · [内表与四相回返](inner-turn.md) · [控制位回返与五道切口](ad-return.md) · [十五步出口](fifteen.md) · [跨组边与外邻点配对](cross-forest.md) · [任意长点列](strip-order.md) · [邻边净次数](integer-shore.md) · [单边排除](single-edge.md) · [多入口守恒](many-entrances.md) · [最短面表](minimal-surface.md) · [逐面单位](unit-faces.md) · [交接点同步](gate-sync.md) · [全行同步](all-rows.md) · [表内通路](visible-paths.md) · [邻边相连](active-links.md) · [六圈](six-cycle.md) · [二选一](two-options.md) · [三点控制](small-control.md) · [隐藏路径](hidden-paths.md) · [表内外回返](table-core.md) · [定量出口](quarter.md) · [改进到三分之一](third.md) · [离线交互页](two-halvings.html) · [Lean 总入口](Lean/Study.lean) · [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv)
 
 > 两个 AC 根区各自碰到了 BD 阻挡路。若路段合并、折返，甚至同一顶点一次又一次被用到，究竟还剩几份可以独立选择的记录？
 
@@ -31,6 +31,7 @@
 - **[逐面单位](unit-faces.md)与[交接点同步](gate-sync.md)。** 最短表每张实际面正向恰好一个净单位。改配至少涉及四条物理对边。若同色交接点各至多两个，则两种分组与整翻前后同步。见 [`positive_face`](Lean/ThirteenCorePositive.lean#L50)、[`moves.four_edges`](Lean/ThirteenCoreFour.lean#L75)、[`mates.four_layers`](Lean/ThirteenBridgeUniform.lean#L75)。
 - **[全行同步](all-rows.md)与[表内通路](visible-paths.md)。** 一行中同色交接点各至多两个，便能确定所有行的回应面。实边若跨组且两端可见，就必在原表中出现。见 [`mates.all_rows`](Lean/ThirteenInterfaceGlobal.lean#L51)、[`cross_on_table`](Lean/ThirteenSupportCross.lean#L52)、[`jump.visible`](Lean/ThirteenSupportCross.lean#L73)。
 - **[顶点周围的相连性](active-links.md)、[六圈](six-cycle.md)与[二选一](two-options.md)。** 改配要求至少六个端点和六条余边。取等时，同一六圈上只有两种同步选择，永久分开的两对在每份实现中都有两种分组的内路。见 [`support_links`](Lean/ThirteenLinkageSurface.lean#L78)、[`activeSix.edges`](Lean/ThirteenVisibleEdges.lean#L64)、[`moves.switched`](Lean/ThirteenSplitResult.lean#L59)。
+- **[三点控制](small-control.md)与[表内外回返](table-core.md)。** 六边或六端点界下，表内至多三名控制点就排除改配。对任意平面五圈最短表，[可见邻点连通](hidden-paths.md)，表内根可达性和任意轮十时刻记录逐点保留，见 [`matchOn.ten`](Lean/ThirteenTableCoreRounds.lean#L50)。
 
 **一般四色证明仍未完成。** 三块中的 BC 控制及更多分组尚未排除。我们也没有从项目的一般平面性定义推出下文所有几何输入。这里的结论针对本项目的证明路线。
 

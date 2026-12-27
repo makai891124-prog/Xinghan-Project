@@ -2363,6 +2363,39 @@ Xinghan.Joint.Shore.mask_skew	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Shore.arc_value	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Shore.belt_value	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Shore.belt_border	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.directed_of_side	Quot.sound, propext
+Xinghan.Joint.BoundaryCore.Patch.angle	Quot.sound, propext
+Xinghan.Joint.BoundaryCore.another_arm	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.arms_three	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.around_neighbor	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.no_back_door	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.third_point	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.enter	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.four_arms	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.leaf_start	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.star_forest	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.forest_if_missing	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.hub_after_three	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.closed_fills	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.intrinsic_links	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.linked.extend	propext
+Xinghan.Joint.BoundaryCore.linked.cross	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.linked.patch	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.gate_sum	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.Patch.zero	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.trim_to_table	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.project_walk	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.keep_visible	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.adjacent_table	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.cyclic_edge	propext
+Xinghan.Joint.BoundaryCore.swap_read	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.entry	propext
+Xinghan.Joint.BoundaryCore.travel	none
+Xinghan.Joint.BoundaryCore.off_border	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.outer_two	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.separated_flow	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.shortcut	Classical.choice, Quot.sound, propext
+Xinghan.Joint.BoundaryCore.direct	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Panel.counter.reaches	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Panel.one_counter	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Panel.same_counter	Classical.choice, Quot.sound, propext
@@ -3237,6 +3270,18 @@ Xinghan.Joint.Panel.read_block	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Panel.leaf_travel	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Panel.paired_motion	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Trio.ten_motion	Classical.choice, Quot.sound, propext
+Xinghan.Joint.LiftWalk.turn_hidden	none
+Xinghan.Joint.LiftWalk.rim_step	Classical.choice, Quot.sound, propext
+Xinghan.Joint.LiftWalk.across_two	Classical.choice, Quot.sound, propext
+Xinghan.Joint.LiftWalk.hidden_shortcut	Classical.choice, Quot.sound, propext
+Xinghan.Joint.LiftWalk.all_edges	Classical.choice, Quot.sound, propext
+Xinghan.Joint.LiftWalk.link_path	Classical.choice, Quot.sound, propext
+Xinghan.Joint.LiftWalk.rim_separate	Classical.choice, Quot.sound, propext
+Xinghan.Joint.LiftWalk.turn_by	Classical.choice, Quot.sound, propext
+Xinghan.Joint.LiftWalk.rim_pair	Classical.choice, Quot.sound, propext
+Xinghan.Joint.LiftWalk.walk_iff	Classical.choice, Quot.sound, propext
+Xinghan.Joint.LiftWalk.visible_iff	Classical.choice, Quot.sound, propext
+Xinghan.Joint.LiftWalk.depends_on_seen	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Linkage.coherent.complement	none
 Xinghan.Joint.Linkage.coherent.full	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Linkage.coherent.hit	Classical.choice, Quot.sound, propext
@@ -3976,6 +4021,37 @@ Xinghan.Joint.Setup.slot_total	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.slot_swap	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.read_sign	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.same_sign	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.via_control	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.innerWay.neighbor	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.inside_both	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.divide	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.star_sum	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.star_four_extra	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.bothInside.survive	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.inner_four	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.bothInside.fork	Classical.choice, Quot.sound, propext
+Xinghan.Joint.SmallControl.covered3.like	Classical.choice, Quot.sound, propext
+Xinghan.Joint.SmallControl.splitAt.four	Classical.choice, Quot.sound, propext
+Xinghan.Joint.SmallControl.splitAt.no_triangle	none
+Xinghan.Joint.SmallControl.turn_fourth	Classical.choice, Quot.sound, propext
+Xinghan.Joint.SmallControl.fourth_closed	Classical.choice, Quot.sound, propext
+Xinghan.Joint.SmallControl.no_fourth	Classical.choice, Quot.sound, propext
+Xinghan.Joint.StarRun.small_fixed	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.locked_of_binary	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Trio.three_locked	Classical.choice, Quot.sound, propext
+Xinghan.Joint.SmallControl.from_side	propext
+Xinghan.Joint.SmallControl.from_turn	Classical.choice, Quot.sound, propext
+Xinghan.Joint.SmallControl.no_repeat	Classical.choice, Quot.sound, propext
+Xinghan.Joint.SmallControl.sides_once	Classical.choice, Quot.sound, propext
+Xinghan.Joint.SmallControl.covered3.full	Classical.choice, Quot.sound, propext
+Xinghan.Joint.SmallControl.covered3.middle	Classical.choice, Quot.sound, propext
+Xinghan.Joint.SmallControl.covered3.pair	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.binaryRing.clean	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.moves.at_most_ten	Classical.choice, Quot.sound, propext
+Xinghan.Joint.SmallControl.arc_subset	Classical.choice, Quot.sound, propext
+Xinghan.Joint.SmallControl.arc_len	Classical.choice, Quot.sound, propext
+Xinghan.Joint.SmallControl.trace_once	Classical.choice, Quot.sound, propext
+Xinghan.Joint.SmallControl.arc_both	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.span_slice	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.long_span_slice	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.slice_from_paths	Classical.choice, Quot.sound, propext
@@ -4433,6 +4509,40 @@ Xinghan.Joint.Setup.act_inside	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.inner_route	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.swap_transfer	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.swapped_inside	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.adjust_spec	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.keep_color	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.align_part	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.attached.finite	none
+Xinghan.Joint.TableCore.attached.walk	none
+Xinghan.Joint.TableCore.attached.clique	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.attached.move	none
+Xinghan.Joint.TableCore.attached.equal	Quot.sound, propext
+Xinghan.Joint.TableCore.critical_visible	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.critical_edges	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.critical_links	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.double_exact	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.restore_center	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.extend_proper	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.restrict_proper	none
+Xinghan.Joint.TableCore.reduced_minor	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.spokes	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.wheel	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.reduced_edge	none
+Xinghan.Joint.StarRun.critical_fourteen	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Trio.critical_fans	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.history_reduced	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.matchOn.root	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.matchOn.switch	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.roster_exists	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.roster.support	none
+Xinghan.Joint.TableCore.reduced_links	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.reduced_min	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.matchOn.rounds	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.matchOn.ten	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.matchOn.steps	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.matchOn.role	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.covered	Classical.choice, Quot.sound, propext
+Xinghan.Joint.TableCore.matchOn.half	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Panel.reindex_part	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Panel.unmatched	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Frame.one_full	Classical.choice, Quot.sound, propext

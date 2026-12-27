@@ -67,3 +67,5 @@ $$
 最后固定任一行与分组，取 $a$ 所在外部块为第二节的第一批。$e$ 在另一侧。跨批的纯内段只能以 $a,e$ 为端点，因为这一组三点中只有它们永久分开。另一组三点同理。见 [`binaryTriple.inside`](Lean/ThirteenSplitInside.lean#L52)、[`binaryRing.paths`](Lean/ThirteenSplitInside.lean#L72)。三块反设接入见 [`three_binary`](Lean/ThirteenSplitResult.lean#L88)。
 
 这一步将不同实现中的外部读数压到两种选择，同时保留了必须在各实现中存在的内路。仍需把这些内路的空间接触与十个时刻的整数环绕联系起来。一般四色证明尚未完成。
+
+[三点控制的后续证明](small-control.md)用两批十步环量排除表内至多三个控制点时的六圈改配。[表内外路径](hidden-paths.md)与[回返记录](table-core.md)证明所用表内路径确实能保留同一顶点的时间读数。
