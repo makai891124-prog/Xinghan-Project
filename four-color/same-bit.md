@@ -133,7 +133,7 @@ $$
 
 于是 $W(u,v)+W(v,z)+W(z,u)=0$。看一个可以直接代入的例子。若面上依次是 `CA`、`BC`、`WD`，则第一行同时允许 `CA` 指向 `BC` 和 `WD`。三条边权依次为 $1,0,-1$，面和为零。这个例子只演示查表。
 
-五圈上的字串仍是 `AA BB aa CC DD`。这次边权依次为 $1,0,0,0,1$，总和 $2$。注意正项的位置与主文第一种边权不同。由 [`Gate.flat_index`](Lean/ThirteenDisjoint.lean#L36)、[`Panel.balance_rim`](Lean/ThirteenDisjoint.lean#L81) 和 `RimLaw` 得矛盾。于是存在实际位置使两列没有公共值，见 [`Panel.incompatible`](Lean/ThirteenDisjoint.lean#L101)。
+五圈上的字串仍是 `AA BB aa CC DD`。这次边权依次为 $1,0,0,0,1$，总和 $2$。注意正项的位置与主文第一种边权不同。由 [`Gate.flat_index`](Lean/ThirteenDisjoint.lean#L36)、[`Panel.balance_rim`](Lean/ThirteenDisjoint.lean#L102) 和 `RimLaw` 得矛盾。于是存在实际位置使两列没有公共值，见 [`Panel.incompatible`](Lean/ThirteenDisjoint.lean#L107)。
 
 两列非空且只用两个符号。所以在这个位置，两列各自只能取一个符号，彼此相反。钉住的点不会失去公共值。把返回列的对调还原，得到的恰好是第三节所说的方向关系。[`Panel.vertex_split`](Lean/ThirteenLock.lean#L63) 允许分别取任意两个索引来比较，[`Panel.same_lock`](Lean/ThirteenLock.lean#L94) 再把实际位置还原成一个自由位。
 

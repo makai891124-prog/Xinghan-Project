@@ -30,7 +30,7 @@ theorem Panel.pin_letter (P : Panel G v x l f c) (j : Seat) (k : Ink) (e : c (x 
       fun w => ⟨fun _ => false, (obs _).trans (e.trans (congrArg f w))⟩⟩
   exact Frame.expand ⟨get A,get B,get C,get D,Iff.rfl⟩
 
-theorem Panel.pin_banks (P : Panel G v x l f c) (hs : P.live σ) :
+theorem Panel.pin_banks_of_five (P : Panel G v x l f c) (hs : Fixed.Stuck5 G v x f (P.start σ)) :
     ¬P.rSide (x p) ∧ P.rSide (x r) ∧ ¬P.rSide (x t) := by
   have ar : P.can (x r) A := ⟨σ,(Twin.chart_of_same P.chart
     (valid (pin := lanePin x l) P.proper σ).2.1).read r⟩
@@ -38,8 +38,12 @@ theorem Panel.pin_banks (P : Panel G v x l f c) (hs : P.live σ) :
     (valid (pin := lanePin x l) P.proper σ).2.1).read t⟩
   have left : P.passable (x t) := .inl (P.frame_ad.mp (.inr dt))
   have right : P.passable (x r) := .inl (P.frame_ad.mp (.inl ar))
-  exact ⟨fun h => P.rim_barrier hs (h.step (.inr (P.wheel.edge t)) left),
-    Walk.start right,P.rim_barrier hs⟩
+  exact ⟨fun h => P.rim_barrier_of_five hs (h.step (.inr (P.wheel.edge t)) left),
+    Walk.start right,P.rim_barrier_of_five hs⟩
+
+theorem Panel.pin_banks (P : Panel G v x l f c) (hs : P.live σ) :
+    ¬P.rSide (x p) ∧ P.rSide (x r) ∧ ¬P.rSide (x t) :=
+  P.pin_banks_of_five hs.1
 
 noncomputable def ViewPair.index (i j : ViewPair) : Int :=
   unitOf (i.cross j) - unitOf (j.cross i)

@@ -108,10 +108,10 @@ theorem Panel.ad_swap (P : Panel G v x l f c) (ad : mask c u ≠ (f B).1)
 def Panel.passable (_P : Panel G v x l f c) (u : V) :=
   mask c u ≠ (f B).1 ∨ tag (cut G v).edge (lanePin x l) c u ≠ none
 
-theorem Panel.locked_bc_path (P : Panel G v x l f c) (hs : P.live σ) :
+theorem Panel.locked_bc_path_of_five (P : Panel G v x l f c) (hs : Fixed.Stuck5 G v x f (P.start σ)) :
     Walk (cut G v).edge (fun u => ¬ P.passable u) (x q) (x s) := by
   have way : Link (cut G v).edge (P.start σ) (P.start σ (x q)) (P.start σ (x s))
-      (x q) (x s) := (hs.1 0 (by decide)).1
+      (x q) (x s) := (hs 0 (by decide)).1
   have ch := Twin.chart_of_same P.chart (valid (pin := lanePin x l) P.proper σ).2.1
   rw [show P.start σ (x q) = f B from ch.read q,
     show P.start σ (x s) = f C from ch.read s] at way
@@ -130,7 +130,11 @@ theorem Panel.locked_bc_path (P : Panel G v x l f c) (hs : P.live σ) :
     tag_pin _ _ (.inr ⟨q,rfl⟩)
   exact not_or.mpr ⟨not_not.mpr (bit t.ends),not_not.mpr ((tag_eq _ (path t)).symm.trans fix)⟩
 
-theorem Panel.rim_barrier (P : Panel G v x l f c) (hs : P.live σ) :
+theorem Panel.locked_bc_path (P : Panel G v x l f c) (hs : P.live σ) :
+    Walk (cut G v).edge (fun u => ¬ P.passable u) (x q) (x s) :=
+  P.locked_bc_path_of_five hs.1
+
+theorem Panel.rim_barrier_of_five (P : Panel G v x l f c) (hs : Fixed.Stuck5 G v x f (P.start σ)) :
     ¬ Walk (cut G v).edge P.passable (x r) (x t) := by
   intro bad
   have a := P.wheel
@@ -139,7 +143,11 @@ theorem Panel.rim_barrier (P : Panel G v x l f c) (hs : P.live σ) :
   obtain ⟨⟨_,pr,ps,_⟩,⟨_,qs,qt⟩,⟨_,rt⟩,_⟩ := nd
   exact (Reduction.five_noncrossing_both a.planar (a.spoke p) (a.spoke q) (a.spoke r)
     (a.spoke s) (a.spoke t) (a.ring p) (a.ring q) (a.ring r) (a.ring s) (a.ring t)
-    pr ps qs qt rt).2 ⟨_,_,P.locked_bc_path hs,bad,fun _ m => m⟩
+    pr ps qs qt rt).2 ⟨_,_,P.locked_bc_path_of_five hs,bad,fun _ m => m⟩
+
+theorem Panel.rim_barrier (P : Panel G v x l f c) (hs : P.live σ) :
+    ¬ Walk (cut G v).edge P.passable (x r) (x t) :=
+  P.rim_barrier_of_five hs.1
 
 theorem Panel.pass_reach (P : Panel G v x l f c) (m : P.passable a)
     (way : Reach (cut G v).edge c a b) : Walk (cut G v).edge P.passable a b := by
@@ -160,7 +168,7 @@ theorem Panel.region_same (P : Panel G v x l f c)
     (h : Walk (cut G v).edge P.passable u w) : P.rSide u ↔ P.rSide w :=
   ⟨fun k => Walk.append k h,fun k => Walk.append k (Reduction.reverse_walk h)⟩
 
-theorem Panel.pinned_to_r (P : Panel G v x l f c) (hs : P.live σ)
+theorem Panel.pinned_to_r_of_five (P : Panel G v x l f c) (hs : Fixed.Stuck5 G v x f (P.start σ))
     (ad : mask c u ≠ (f B).1) (m : u ∈ l)
     (pin : tag (cut G v).edge (lanePin x l) c u = none) (hu : P.rSide u) :
     Reach (cut G v).edge c (x r) u := by
@@ -186,11 +194,17 @@ theorem Panel.pinned_to_r (P : Panel G v x l f c) (hs : P.live σ)
       have m := (congrArg Prod.fst (P.chart.read t)).symm.trans e
       rcases Fixed.two_in_one_bit (f B) (f C) (f D) (fun e => nomatch P.chart.separate e)
         P.pair m with e|e <;> exact nomatch P.chart.separate e
-    exact (P.rim_barrier hs (reach.step (.inr tt) (.inl adt))).elim
+    exact (P.rim_barrier_of_five hs (reach.step (.inr tt) (.inl adt))).elim
   | q => exact (outside (congrArg Prod.fst (P.chart.read q))).elim
   | s => exact (outside ((congrArg Prod.fst (P.chart.read s)).trans P.pair.symm)).elim
-  | t => exact (P.rim_barrier hs reach).elim
+  | t => exact (P.rim_barrier_of_five hs reach).elim
   | r => exact Reduction.reverse_walk path
+
+theorem Panel.pinned_to_r (P : Panel G v x l f c) (hs : P.live σ)
+    (ad : mask c u ≠ (f B).1) (m : u ∈ l)
+    (pin : tag (cut G v).edge (lanePin x l) c u = none) (hu : P.rSide u) :
+    Reach (cut G v).edge c (x r) u :=
+  P.pinned_to_r_of_five hs.1 ad m pin hu
 
 /-! 每个谓词都量化同一整块的实际起点。按同组边传递时保留见证起点。 -/
 
@@ -256,7 +270,7 @@ theorem Panel.frame_pass (P : Panel G v x l f c) : (P.frame u).roam ↔ P.passab
   unfold Frame.ad
   grind only
 
-theorem Panel.frame_root (P : Panel G v x l f c) (hs : P.live σ)
+theorem Panel.frame_root_of_five (P : Panel G v x l f c) (hs : Fixed.Stuck5 G v x f (P.start σ))
     (m : u ∈ l) : (P.frame u).root ↔ Reach (cut G v).edge c (x r) u := by
   have rpin : tag (cut G v).edge (lanePin x l) c (x r) = none := tag_pin _ _ (.inr ⟨r,rfl⟩)
   constructor
@@ -268,7 +282,7 @@ theorem Panel.frame_root (P : Panel G v x l f c) (hs : P.live σ)
       · exact single q
       · exact (P.frame_good u).mp ad (.inl q.1)
     have neq := P.frame_ad.mp ad
-    exact P.pinned_to_r hs neq m pin side
+    exact P.pinned_to_r_of_five hs neq m pin side
   intro walk
   have rA : (P.frame (x r)).a :=
     ⟨σ,(Twin.chart_of_same P.chart (valid (pin := lanePin x l) P.proper σ).2.1).read r⟩
@@ -276,6 +290,10 @@ theorem Panel.frame_root (P : Panel G v x l f c) (hs : P.live σ)
   have pin := (tag_eq (lanePin x l) walk).symm.trans rpin
   exact ⟨P.pass_reach (.inl ad) walk,P.frame_ad.mpr
     (fun h => ad ((mask_along walk).trans h)),fun q => P.frame_free.mpr (.inl q) pin⟩
+
+theorem Panel.frame_root (P : Panel G v x l f c) (hs : P.live σ)
+    (m : u ∈ l) : (P.frame u).root ↔ Reach (cut G v).edge c (x r) u :=
+  P.frame_root_of_five hs.1 m
 
 theorem Panel.frame_link (P : Panel G v x l f c) (e : (cut G v).edge u z) :
     (P.frame u).link (P.frame z) := by

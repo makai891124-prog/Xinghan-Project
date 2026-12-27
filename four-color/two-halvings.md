@@ -4,15 +4,16 @@
 
 马凯提出问题与观测视角，OpenAI Codex 协助推演、Lean 4 形式化与复核。
 
-[研究首页](README.md) · [上一轮](paired-winding.md) · [十二项推导](twelve-defect.md) · [同一个自由位](same-bit.md) · [两处交点](contacts.md) · [离线交互页](two-halvings.html) · [Lean 总入口](Lean/Study.lean) · [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv)
+[研究首页](README.md) · [上一轮](paired-winding.md) · [十二项推导](twelve-defect.md) · [同一个自由位](same-bit.md) · [两处交点](contacts.md) · [定量出口](quarter.md) · [离线交互页](two-halvings.html) · [Lean 总入口](Lean/Study.lean) · [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv)
 
 > 两个 AC 根区各自碰到了 BD 阻挡路。若路段合并、折返，甚至同一顶点一次又一次被用到，究竟还剩几份可以独立选择的记录？
 
-先说这次得到的三个答案。
+先说这次得到的几个答案。
 
 - **十二项已排除双向非零。** 沿用上一轮两块设定、有向三角面和邻点沿面连通。所有起点都受阻，冻结非 BC 自由位，在本位取相反初值的两份实现中，若两份分量净量都非零，对边表必须至少有 **16 项**。这包含了所问的奇数倍双绕数。四个剩余位置的严格不等式另有确切的适用条件，见[专篇](twelve-defect.md)与 [`twelve_excluded`](Lean/ThirteenResult.lean#L153)。
-- **至多两块时，长度限制可以全部去掉。** 对同一个五边界，若所有合法实现至多有两张 AD／BC 分组图，且有向三角面的内部边可成对抵消，只留下这个五边界，就能得到五邻点双重复用。这里不需要邻点沿面连通，也不需要给所有闭路提供填充。见 [`two_masks_double`](Lean/ThirteenSealAll.lean#L201)。
-- **不限制块数时，任意两块之间必须丢失一种可行的单点读数，否则也能双重复用。** 在无双重复用的反设下，任何两块合计至多占全部实现的 $3/4$。恰好三块时，大小只能是 $2:1:1$，还有同一个自由分量同时决定来向与去向。见 [`pair_double`](Lean/ThirteenSealAll.lean#L145)、[`quarter_out`](Lean/ThirteenGap.lean#L126) 与[补充推导](same-bit.md)。
+- **至多两块时，长度限制可以全部去掉。** 对同一个五边界，若所有合法实现至多有两张 AD／BC 分组图，且有向三角面的内部边可成对抵消，只留下这个五边界，就能得到五邻点双重复用。这里不需要邻点沿面连通，也不需要给所有闭路提供填充。见 [`two_masks_double`](Lean/ThirteenSealAll.lean#L205)。
+- **至多两块时，至少四分之一的起点能在前五次检查内退出。** 在至少占全体一半的某块中，至少一半起点有出口。若两块所有提前出口合计恰为全体的四分之一，能否提前退出由一个自由分量决定，带符号容斥响应只剩两个非零频率。见[定量推导](quarter.md)。
+- **不限制块数时，任意两块之间必须丢失一种可行的单点读数，否则也能双重复用。** 在无双重复用的反设下，任何两块合计至多占全部实现的 $3/4$。恰好三块时，大小只能是 $2:1:1$，还有同一个自由分量同时决定来向与去向。见 [`pair_double`](Lean/ThirteenSealAll.lean#L149)、[`quarter_out`](Lean/ThirteenGap.lean#L126) 与[补充推导](same-bit.md)。
 
 **一般四色证明仍未完成。** 三块分支尚未排除。我们也没有从项目的一般平面性定义推出下文所有几何输入。这里的结论针对本项目的证明路线。
 
@@ -34,7 +35,7 @@ $$
 
 > 对实际边赋反对称整数权。若每个实际三角形的有向和为零，那么沿 $p,q,r,s,t,p$ 的和也为零。
 
-代码称它为 `RimLaw`。一份[有向三角面表](Lean/ReturnFlux.lean#L17)足以证明它。将每个面的三条边相加，内边按正反重数抵消，重复出现的顶点和边一概保留。另一种充分条件是所有闭走法的整数边链都能由三角形生成。见 [`surface_rim`](Lean/ThirteenSealAll.lean#L116) 与 [`span_rim`](Lean/ThirteenSealAll.lean#L128)。下文只在最后把局部和推到外圈时使用这条边界规律。对几何上不同根路的分离，另用 `Wheel` 的平面条件。
+代码称它为 `RimLaw`。一份[有向三角面表](Lean/ReturnFlux.lean#L17)足以证明它。将每个面的三条边相加，内边按正反重数抵消，重复出现的顶点和边一概保留。另一种充分条件是所有闭走法的整数边链都能由三角形生成。见 [`surface_rim`](Lean/ThirteenSealAll.lean#L120) 与 [`span_rim`](Lean/ThirteenSealAll.lean#L132)。下文只在最后把局部和推到外圈时使用这条边界规律。对几何上不同根路的分离，另用 `Wheel` 的平面条件。
 
 ## 二　五步之间，允许谁为谁作证
 
@@ -57,7 +58,7 @@ $$
 2. 一旦挑定，同一条边的另一端、同一张面的第三点、各个时刻都只能读这份见证。
 3. 只有某件事对这一方向的每一份见证都成立时，才能把它带进另一次选择。
 
-若全部实现至多分两块，旧的[端点丢失引理](Lean/TwinEndpoint.lean#L59)说明五步必离开起点块。满射性迫使两个块整块互换，逐点覆盖随之成立。若起初只有一块，离开这块本身就已经矛盾。见 [`all_mid`](Lean/ThirteenSealAll.lean#L172)、[`projects`](Lean/ThirteenSealAll.lean#L180)、[`rim_double`](Lean/ThirteenSealAll.lean#L190)。
+若全部实现至多分两块，旧的[端点丢失引理](Lean/TwinEndpoint.lean#L59)说明五步必离开起点块。满射性迫使两个块整块互换，逐点覆盖随之成立。若起初只有一块，离开这块本身就已经矛盾。见 [`all_mid`](Lean/ThirteenSealAll.lean#L176)、[`projects`](Lean/ThirteenSealAll.lean#L184)、[`rim_double`](Lean/ThirteenSealAll.lean#L194)。
 
 ## 三　把路径留下的约束读到一个顶点上
 
@@ -65,9 +66,9 @@ $$
 
 这个定义给出三条空间规则。
 
-- 相邻且同组时，两个取色集合逐色互换。比如 AD 边的一端能取 A，另一端在同一份实现中就取 D，反向也成立。相邻且均可通行时，两端的 $S$ 相同。每张三角面必须同时有 AD 与 BC，见 [`frame_link`](Lean/ThirteenPanel.lean#L280)、[`frame_mixed`](Lean/ThirteenPanel.lean#L295)。
-- 在受阻起点中，$q$ 到 $s$ 的 BC 阻挡路上所有点都钉住。$r$ 到 $t$ 的可通行路径若存在，就与这条路平面相交又逐点不相交。故 $S(r)$ 真，$S(t)$ 假，$t,p$ 相邻还给出 $S(p)$ 假。见 [`locked_bc_path`](Lean/ThirteenPanel.lean#L111)、[`rim_barrier`](Lean/ThirteenPanel.lean#L133)、[`pin_banks`](Lean/ThirteenSealAll.lean#L33)。
-- 在支撑内，一个 AD 点确实与 $r$ 同属 AD 分量，当且仅当它满足 $S$ 且自身颜色钉住。理由是钉住的 AD 分量必须接到某个 AD 边界点。可通行性排除了 $p,t$，只剩 $r$。见 [`pinned_to_r`](Lean/ThirteenPanel.lean#L163)、[`frame_root`](Lean/ThirteenPanel.lean#L259)。
+- 相邻且同组时，两个取色集合逐色互换。比如 AD 边的一端能取 A，另一端在同一份实现中就取 D，反向也成立。相邻且均可通行时，两端的 $S$ 相同。每张三角面必须同时有 AD 与 BC，见 [`frame_link`](Lean/ThirteenPanel.lean#L298)、[`frame_mixed`](Lean/ThirteenPanel.lean#L313)。
+- 在受阻起点中，$q$ 到 $s$ 的 BC 阻挡路上所有点都钉住。$r$ 到 $t$ 的可通行路径若存在，就与这条路平面相交又逐点不相交。故 $S(r)$ 真，$S(t)$ 假，$t,p$ 相邻还给出 $S(p)$ 假。见 [`locked_bc_path`](Lean/ThirteenPanel.lean#L133)、[`rim_barrier`](Lean/ThirteenPanel.lean#L148)、[`pin_banks`](Lean/ThirteenSealAll.lean#L44)。
+- 在支撑内，一个 AD 点确实与 $r$ 同属 AD 分量，当且仅当它满足 $S$ 且自身颜色钉住。理由是钉住的 AD 分量必须接到某个 AD 边界点。可通行性排除了 $p,t$，只剩 $r$。见 [`pinned_to_r`](Lean/ThirteenPanel.lean#L203)、[`frame_root`](Lean/ThirteenPanel.lean#L294)。
 
 把最后这个判据记为 $R$。在一次从 $P$ 到 $Q$ 的五步过程中，时刻 4 的根分量命中与否，恰好由 **$Q$ 这一块**的 $R$ 决定。于是可以从 $Q$ 的单点取色反读时刻 4，见 [`mid_root`](Lean/ThirteenPartner.lean#L137)、[`four_read`](Lean/ThirteenPartner.lean#L174)。
 
@@ -140,13 +141,13 @@ $$
 \end{aligned}
 $$
 
-所以每一张面上，若有一条边被计入，就恰有一个反向贡献把它抵消。没有有向关系时三条边权都为零。循环变换和反向读面给出 [`flat_index`](Lean/ThirteenSealAll.lean#L81)
+所以每一张面上，若有一条边被计入，就恰有一个反向贡献把它抵消。没有有向关系时三条边权都为零。循环变换和反向读面给出 [`flat_index`](Lean/ThirteenSealAll.lean#L85)
 
 $$
 W(u,v)+W(v,z)+W(z,u)=0.
 $$
 
-外圈的五个串为 `AA BB aa CC DD`。按 $p,q,r,s,t,p$ 读，五项依次是 $0,0,1,0,1$。这就是 [`sector_rim`](Lean/ThirteenSealAll.lean#L54) 中的整数 **2**。同一条边在两张面上使用相同的端点串，反向只改变符号。于是逐面相加给出外圈和 **0**，矛盾。两块逐点双向覆盖足以推出双重复用。
+外圈的五个串为 `AA BB aa CC DD`。按 $p,q,r,s,t,p$ 读，五项依次是 $0,0,1,0,1$。这就是 [`sector_rim`](Lean/ThirteenSealAll.lean#L58) 中的整数 **2**。同一条边在两张面上使用相同的端点串，反向只改变符号。于是逐面相加给出外圈和 **0**，矛盾。两块逐点双向覆盖足以推出双重复用。
 
 **这个 2 有自己的定义。** 它来自两块取色集合的有向边权。十时刻绕数的总量也为 2，二者在本轮是两条独立推导，没有假设它们逐边相等。能迁移的是保留符号、抵消内部贡献、最后只读边界的求和办法。
 

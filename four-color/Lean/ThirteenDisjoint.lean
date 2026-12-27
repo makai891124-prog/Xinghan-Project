@@ -78,11 +78,12 @@ noncomputable def Panel.balance (P : Panel G v x l f c) (Q : Panel G v x l f c')
   (P.gate Q φ ψ a).index (P.gate Q φ ψ b)
 
 set_option maxHeartbeats 1500000 in
-theorem Panel.balance_rim (P : Panel G v x l f c) (Q : Panel G v x l f c')
-    (φ ψ : α → Bits G v x l c) (hs : P.live σ) {η : Bits G v x l c'} (ht : Q.live η) :
+theorem Panel.balance_rim_of_five (P : Panel G v x l f c) (Q : Panel G v x l f c')
+    (φ ψ : α → Bits G v x l c) (hs : Fixed.Stuck5 G v x f (P.start σ))
+    {η : Bits G v x l c'} (ht : Fixed.Stuck5 G v x f (Q.start η)) :
     lineSum (P.balance Q φ ψ) (border x) = 2 := by
-  obtain ⟨lp,rp,tp⟩ := P.pin_banks hs
-  obtain ⟨lq,rq,tq⟩ := Q.pin_banks ht
+  obtain ⟨lp,rp,tp⟩ := P.pin_banks_of_five hs
+  obtain ⟨lq,rq,tq⟩ := Q.pin_banks_of_five ht
   have le := P.pin_letter p A (P.chart.read p)
   have re := Q.pin_letter p A (Q.chart.read p)
   have lb := P.pin_letter q B (P.chart.read q)
@@ -97,6 +98,11 @@ theorem Panel.balance_rim (P : Panel G v x l f c) (Q : Panel G v x l f c')
     Gate.index,unitOf,Gate.mark,Window.la,Window.lb,Window.lc,Window.ld,Window.ra,Window.rd,
     Window.outA,Window.outD,Window.inA,Window.inD,Window.opened,
     Frame.la,Frame.lb,Frame.lc,Frame.ld,Frame.ra,Frame.rd,Frame.columns,Frame.ad,Frame.twisted]
+
+theorem Panel.balance_rim (P : Panel G v x l f c) (Q : Panel G v x l f c')
+    (φ ψ : α → Bits G v x l c) (hs : P.live σ) {η : Bits G v x l c'} (ht : Q.live η) :
+    lineSum (P.balance Q φ ψ) (border x) = 2 :=
+  P.balance_rim_of_five Q φ ψ hs.1 ht.1
 
 theorem Panel.incompatible (P : Panel G v x l f c) (bad : ¬ DoubleUse G v)
     (rim : RimLaw (cut G v).edge x) (h : P.bothSteps Q φ ψ χ) : ¬ P.compatible φ ψ := by
