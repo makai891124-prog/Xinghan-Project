@@ -6,7 +6,7 @@
 
 [本轮主文](two-halvings.md) · [上一轮的交点问题](paired-winding.md) · [离线交互页](two-halvings.html) · [研究首页](README.md)
 
-> [后续局部证明](local-pair.md)已经能逐项回答标题中的带符号问题。只看两份受阻且都翻向的记录，当 $L=12,R=4$ 时，两行净量均为零。任选一个符号，至少两处的原始合读数与修正读数同时不向该方向贡献。见 [`two_of_four`](Lean/ThirteenTwoOfFour.lean#L90) 和 [`loss_reading`](Lean/ThirteenTwoOfFour.lean#L73)。[再作精确计数](exact-slots.md)得到旧校正项绝对值逐项等于 1，符号恰为两正两负。见 [`exact_four`](Lean/ThirteenOldCount.lean#L89)。下文保留最初的推导及绝对值问题的条件。
+> [后续局部证明](local-pair.md)已经能逐项回答标题中的带符号问题。只看两份受阻且都翻向的记录，当 $L=12,R=4$ 时，两行净量均为零。任选一个符号，至少两处的原始合读数与修正读数同时不向该方向贡献。见 [`two_of_four`](Lean/ThirteenTwoOfFour.lean#L90) 和 [`loss_reading`](Lean/ThirteenTwoOfFour.lean#L73)。[再作精确计数](exact-slots.md)得到旧校正项绝对值逐项等于 1，符号恰为两正两负。见 [`exact_four`](Lean/ThirteenOldCount.lean#L89)。[原始零项的计数](raw-winding.md)还说明，若只要求四个余位承担非零内项，不限总长，就恰有两处原始零项。放回十二项时非零内项已被排除。下文保留最初的推导及绝对值问题的条件。
 
 **能排除十二项双向承担奇数倍双绕数，实际排除的是双向非零。** 这里有两种不同层次的回答，必须分开。
 

@@ -75,6 +75,14 @@ footer a{display:inline-block;padding:6px 9px 6px 0;font-weight:600;font-size:14
 .slotgrid th:first-child{width:19%}.slotgrid th small{display:block;font-family:var(--mono)}
 .slotgrid-wrap{padding:8px;background:#fffef9;border-radius:11px;border:1px solid var(--line)}
 @media(max-width:510px){nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav button{flex-direction:row;min-height:42px}nav button:last-child{grid-column:1/-1}.slotgrid-wrap{padding:2px}.slotgrid{border-spacing:3px;font-size:13px}.slotgrid th small{font-size:12px}}
+.levelRoute{width:100%;max-width:540px;margin:0 auto;display:block;overflow:visible}
+.levelRoute text{font:700 22px var(--mono);fill:var(--navy)}
+.crossTotals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;text-align:center}
+.crossTotals span{font:700 18px/1.6 var(--mono);border-radius:7px;background:var(--paper);padding:6px 0;color:var(--teal)}
+.crossTotals small{display:block;font-weight:normal;font-size:13px}
+.crossTotals .focus{background:var(--navy);color:#fff}.crossTotals .focus small{color:#d4eee4}
+@media(max-width:850px) and (min-width:511px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}nav button{padding-inline:3px;gap:5px}}
+@media(max-width:510px){nav button:last-child{grid-column:auto}}
 @media print{nav,button,select,input{display:none!important}.spread,.spread[hidden]{display:grid;break-inside:avoid;margin:10px 0;box-shadow:none}.plate,.notes{padding:10px}.hero{padding:10px 0}#disk{max-height:280px}body{font-size:12px}h1{font-size:24px}h2{font-size:18px}.box{background:white}.formula{background:white;color:#142d46}.formula b{color:#016d68}footer{display:block}}
 </style>
 </head>
@@ -85,7 +93,7 @@ footer a{display:inline-block;padding:6px 9px 6px 0;font-weight:600;font-size:14
 <div class="serial">NO. 13　/　2026.12</div>
 </div>
 <div class="hero"><h1>两个单位从哪里来？</h1><p>让路径合并，让顶点重复出现。每一份实现里，同一顶点仍然只能有一条十时刻记录。</p></div>
-<nav aria-label="选择一个推导"><button data-page="0" aria-pressed="true" aria-controls="paper0"><span>01</span>面与边界</button><button data-page="1" aria-pressed="false" aria-controls="paper1"><span>02</span>十二处余量</button><button data-page="2" aria-pressed="false" aria-controls="paper2"><span>03</span>共用一位</button><button data-page="3" aria-pressed="false" aria-controls="paper3"><span>04</span>交点读数</button><button data-page="4" aria-pressed="false" aria-controls="paper4"><span>05</span>四处符号</button></nav>
+<nav aria-label="选择一个推导"><button data-page="0" aria-pressed="true" aria-controls="paper0"><span>01</span>面与边界</button><button data-page="1" aria-pressed="false" aria-controls="paper1"><span>02</span>十二处余量</button><button data-page="2" aria-pressed="false" aria-controls="paper2"><span>03</span>共用一位</button><button data-page="3" aria-pressed="false" aria-controls="paper3"><span>04</span>交点读数</button><button data-page="4" aria-pressed="false" aria-controls="paper4"><span>05</span>四处符号</button><button data-page="5" aria-pressed="false" aria-controls="paper5"><span>06</span>五次穿越</button></nav>
 </header>
 <main>
 <noscript>本页演示需要 JavaScript。完整的静态文字推导可从页尾打开。</noscript>
@@ -207,7 +215,32 @@ footer a{display:inline-block;padding:6px 9px 6px 0;font-weight:600;font-size:14
 <div class="formula" id="unionNumbers"></div>
 <div class="box" id="signedInfo" aria-live="polite"></div>
 <p>每个方向原有两项。每消去甲或乙中的一对，正负各少一项，剩下的和还是零。</p>
-<p class="note">此处用甲乙两对演示代数计数。它们没有指定真实顶点、平面次序或几何配对，也没有假定所有选法都能由图实现。原校正 w 已扣势差，原始合读数 U 另见<a href="exact-slots.md">精确计数 ↗</a></p>
+<p class="note">此处用甲乙两对演示代数计数。它们没有指定真实顶点、平面次序或几何配对，也没有假定所有选法都能由图实现。原校正 w 已扣势差，原始合读数 U 另见<a href="raw-winding.md">零项计数 ↗</a></p>
+</div>
+</section>
+<section class="spread" id="paper5" hidden aria-labelledby="routeTitle">
+<div class="plate">
+<div class="row"><h3>从同一个 y 走到同一个 z</h3><span class="tag">06　/　PATH</span></div>
+<div class="row">
+<label class="caps">走法　<select id="pathKind"><option value="0">直走</option><option value="1" selected>中途折返</option><option value="2">全程重走</option></select></label>
+<button id="mirrorPath" aria-pressed="false">翻动初值</button>
+</div>
+<svg class="levelRoute" id="routeGraph" viewBox="0 0 520 310" aria-label="按步次画出的顶点高度" role="img"></svg>
+<div class="row">
+<label class="caps">选一道分界　<select id="cutIndex"><option value="0">0 与 1</option><option value="1">1 与 2</option><option value="2" selected>2 与 3</option><option value="3">3 与 4</option><option value="4">4 与 5</option></select></label>
+<span class="small" id="routeSize"></span>
+</div>
+<p class="note">横向按走法次序展开，纵向记高度。虚线标出选中的分界，青色上穿，橙色下穿。折返时可多次通过同一条边。</p>
+</div>
+<div class="notes">
+<span class="tag">分量内部 · 六层与五道分界</span>
+<h2 id="routeTitle">重走能把净穿越抵掉吗？</h2>
+<p>若两个相反起点的净量都非零，就能从实际三角面选定两个内点 y、z。每条内部边至多跨一层。试着增加折返次数，或翻转整份高度记录。</p>
+<div class="formula" id="routeCount" aria-live="polite"></div>
+<h3>五道分界的净次数</h3>
+<div class="crossTotals" id="allCuts"></div>
+<div class="box" id="routeFact"></div>
+<p class="note">图中只示范高度序列，未宣称存在满足双非零条件的平面图。每条路都能选一条中央边，它在所有受阻行里保持中央位置。换路可换边。<a href="raw-winding.md">阅读推导 ↗</a></p>
 </div>
 </section>
 </main>
@@ -404,6 +437,50 @@ for(const id of ['slotOne','slotTwo','slotDir']) $(id).oninput=renderSigned;
 $('sameSlot').onclick=()=>{ $('slotOne').value='1';$('slotTwo').value='1';renderSigned() };
 renderSigned();
 renderFace();renderBudget();renderBits();
+const walks=[[0,1,2,3,4,5],[0,1,2,3,2,1,2,3,4,3,4,5],[0,1,2,3,4,5,4,3,2,1,0,1,2,3,4,5]];
+let reflected=false;
+function passage(walk,flip){
+  const levels=walk.map(h=>flip?5-h:h);
+  const totals=Array.from({length:5},()=>[0,0]);
+  for(let i=1;i<levels.length;i++){
+    const from=levels[i-1],to=levels[i];
+    if(from!==to)totals[Math.min(from,to)][Number(from>to)]++;
+  }
+  return {levels,totals};
+}
+function renderRoute(){
+  const {levels,totals}=passage(walks[Number($('pathKind').value)],reflected);
+  const k=Number($('cutIndex').value),n=levels.length-1;
+  const x=i=>57+433*i/n,y=h=>264-44*h;
+  const sign=m=>m<0?'−'+(-m):'+'+m;
+  let svg='';
+  for(let h=0;h<=5;h++)svg+='<path d="M39 '+y(h)+'H505" stroke="#bccfcd"/><text x="13" y="'+(y(h)+7)+'">'+h+'</text>';
+  svg+='<path d="M39 '+y(k+.5)+'H505" stroke="#526572" stroke-dasharray="5 5" stroke-width="2"/>';
+  for(let i=1;i<=n;i++){
+    const h=levels[i-1],j=levels[i];
+    const bright=Math.min(h,j)===k;
+    svg+='<path d="M'+x(i-1)+' '+y(h)+' L'+x(i)+' '+y(j)+'" fill="none" stroke="'+
+      (bright?(j>h?'#016d68':'#b54720'):'#8ca3ad')+'" stroke-width="'+(bright?8:4)+'" stroke-linecap="round"/>';
+  }
+  for(let i=0;i<=n;i++){
+    const h=levels[i],tip=i===0||i===n;
+    svg+='<circle cx="'+x(i)+'" cy="'+y(h)+'" r="'+(tip?9:6)+'" fill="'+(tip?'#102d47':'#fffef9')+'" stroke="#102d47" stroke-width="2"/>';
+    if(tip)svg+='<text x="'+x(i)+'" y="'+(h===0?298:22)+'" text-anchor="middle">'+(i===0?'y':'z')+'</text>';
+  }
+  $('routeGraph').innerHTML=svg;
+  $('routeGraph').setAttribute('aria-label','从 y 到 z，高度依次为 '+levels.join('、'));
+  $('routeSize').textContent=n+' 步 · '+levels[0]+' 层到 '+levels[n]+' 层';
+  const [up,down]=totals[k];
+  $('routeCount').innerHTML='上穿 '+up+' − 下穿 '+down+' = <b>'+sign(up-down)+'</b>';
+  $('allCuts').innerHTML=totals.map(([u,d],j)=>'<span'+(j===k?' class="focus"':'')+'><small>'+j+'↔'+(j+1)+'</small>'+sign(u-d)+'</span>').join('');
+  $('routeFact').textContent=(reflected?'本位翻向，每个高度 h 一起变为 5 − h。':'本位保持，同一顶点仍在原来的层次。')+
+    '途中每一次折返都贡献一正一负，净次数只看终点和起点各在分界的哪一侧。';
+  $('mirrorPath').setAttribute('aria-pressed',String(reflected));
+  $('mirrorPath').textContent=reflected?'恢复初值':'翻动初值';
+}
+$('pathKind').oninput=$('cutIndex').oninput=renderRoute;
+$('mirrorPath').onclick=()=>{reflected=!reflected;renderRoute()};
+renderRoute();
 </script>
 </body>
 </html>

@@ -16,7 +16,9 @@
 
 [十二项专篇](twelve-defect.md)独立处理上次的临界情形。[局部补充](local-pair.md)只用两份受阻记录，就在十二项、四个余位、两行都翻向时推出两行净量均为零。[精确计数](exact-slots.md)证明四个旧校正项都是单位，恰有两正两负。合并两行入口并删去接触入口的项后，正负单位减少得一样多。另给出十六项极限下的两份五步出口。
 
-对任意多块，若无双重复用，任意两块合计至多占全部实现的四分之三。若恰有三块，大小只能是 2∶1∶1，[大块的同一个自由位同时决定去向和来向](same-bit.md)。控制位是 AD 时，每行十步后还须另有 BC 位翻动。控制位是 BC 时，[同一分量上有两处不同的交点](contacts.md)，两小块的面环量合计要求四个净正单位。三块情形尚未排除。[离线交互页](two-halvings.html)可逐面检查符号、分配对边位置、试读分支和同步回看交点三角形。
+[零项与五次穿越](raw-winding.md)进一步数出原始零项的方向差。四个余位若单独承担非零内项，恰有两个原始零项。对于任意长度，若两份净量都非零，同一分量中必有两个顶点，连接它们的每条内路都跨越六层。在所有受阻行之间，高度只由本位决定保持还是整体翻转。
+
+对任意多块，若无双重复用，任意两块合计至多占全部实现的四分之三。若恰有三块，大小只能是 2∶1∶1，[大块的同一个自由位同时决定去向和来向](same-bit.md)。控制位是 AD 时，每行十步后还须另有 BC 位翻动。控制位是 BC 时，[同一分量上有两处不同的交点](contacts.md)，两小块的面环量合计要求四个净正单位。三块情形尚未排除。[离线交互页](two-halvings.html)可逐面检查符号、分配对边位置、试读分支、回看交点三角形和跟踪折返后的净穿越。
 
 ### [第十二次推演　五个必经点排成两段以后，交点还能藏在哪里？](paired-winding.md)
 
@@ -116,6 +118,10 @@
 | [`local_same`](Lean/ThirteenLocalPair.lean#L56)、[`local_sixteen`](Lean/ThirteenLocalResult.lean#L39) | 十二项时最多用三份受阻记录，十四项时最多用四份，就能排除双向非零。 |
 | [`exact_four`](Lean/ThirteenOldCount.lean#L89)、[`erased_each_sign`](Lean/ThirteenKeptCount.lean#L98) | 四个旧校正项恰为两正两负。删去可消去集合的相邻出现，正负各少同样多个。 |
 | [`twelve_everywhere`](Lean/ThirteenBothCost.lean#L113)、[`two_families`](Lean/ThirteenTwoFamilies.lean#L82) | 两行十二项双非零要求每处都在两行不同侧。加上邻点沿面连通就有两族早期出口。 |
+| [`raw_rest_four`](Lean/ThirteenRawTwelve.lean#L33)、[`raw_short_four`](Lean/ThirteenRawTwelve.lean#L50)、[`raw_twelve`](Lean/ThirteenRawTwelve.lean#L66) | 按出现方向细分原始读数，区分三个不同条件下的计数。 |
+| [`cross_total`](Lean/ThirteenCrossTotal.lean#L36)、[`fixed_ends`](Lean/ThirteenEndPaths.lean#L61) | 两行交叉相读，把非零净量落实到同一分量的两个第三点。 |
+| [`height_one_bit`](Lean/ThirteenOneHeight.lean#L88)、[`end_paths`](Lean/ThirteenEndPaths.lean#L79)、[`central_edge`](Lean/ThirteenMiddlePair.lean#L52) | 受阻行共用六层。每条路在每道分界有一次净穿越，且有共用的中央边。 |
+| [`all_quiet_sides`](Lean/ThirteenQuietSides.lean#L76)、[`span_slice`](Lean/ThirteenSpanSlice.lean#L38)、[`long_span_slice`](Lean/ThirteenSpanSlice.lean#L74) | 同时选向。若找不到出口，整个剩余子切片上的每一位都要具备六层分离结构。 |
 | [`site_or_exit`](Lean/ThirteenLocalSite.lean#L37)、[`sixteen_dichotomy`](Lean/ThirteenSixteenExits.lean#L85) | 一处严格绝对值损失或相邻五步出口。十六项极限有两份不同的五步出口。 |
 | [`nearby_exit`](Lean/ThirteenRankChoice.lean#L109)、[`odd_remainder`](Lean/ThirteenLocalEnd.lean#L52) | 冻结值附近找不到出口时，提取至少十八项的双向奇绕见证。 |
 | [twelve_excluded](Lean/ThirteenResult.lean#L153)、[pair_sixteen](Lean/ThirteenSixteen.lean#L414) | 冻结非 BC 位，相反初值双向非零须至少十六项。 |
@@ -214,7 +220,7 @@ cd four-color/Lean
 python -B -X utf8 verify.py --replay
 ~~~
 
-[声明索引](checks/proofs.tsv)与[公理依赖表](checks/axioms.tsv)覆盖 3132 条定理和辅助引理。第一轮 271 条，第二次推演新增 245 条，第三次推演新增 226 条，第四次推演新增 311 条，第五次推演新增 285 条，第六次推演新增 155 条，第七次推演新增 173 条，第八次推演新增 227 条，第九次推演新增 153 条，第十次推演新增 84 条，第十一次推演新增 151 条，第十二次推演新增 139 条，第十三次推演新增 712 条（初稿 280 条，同位分支补充 71 条，交点补充 64 条，定量补充 77 条，四列补充 42 条，局部补充 113 条，精确计数补充 65 条）。复核脚本只读取源码、调用 Lean、核对输出。修改证明后可用 `--generate` 更新两张表和 [Audit.lean](Lean/Audit.lean)。重放使用 Lean 自带的 `leanchecker --fresh`，它会从空环境重放导入的声明，需要比增量编译更长的时间。
+[声明索引](checks/proofs.tsv)与[公理依赖表](checks/axioms.tsv)覆盖 3231 条定理和辅助引理。第一轮 271 条，第二次推演新增 245 条，第三次推演新增 226 条，第四次推演新增 311 条，第五次推演新增 285 条，第六次推演新增 155 条，第七次推演新增 173 条，第八次推演新增 227 条，第九次推演新增 153 条，第十次推演新增 84 条，第十一次推演新增 151 条，第十二次推演新增 139 条，第十三次推演新增 811 条（初稿 280 条，同位分支补充 71 条，交点补充 64 条，定量补充 77 条，四列补充 42 条，局部补充 113 条，精确计数补充 65 条，原始计数与六层路径补充 99 条）。复核脚本只读取源码、调用 Lean、核对输出。修改证明后可用 `--generate` 更新两张表和 [Audit.lean](Lean/Audit.lean)。重放使用 Lean 自带的 `leanchecker --fresh`，它会从空环境重放导入的声明，需要比增量编译更长的时间。
 
 本次把“不靠计算机辅助分类”理解为不生成或穷举平面图的构型库，不导入可约性证书，不把搜索器的回答作为证明。允许结构归纳、反证、等式改写、自然数线性算术，以及对布尔位和固定小例子的手工分情况。代码中有 `cases`、`simp`、`omega`，也用 `decide` 定义邻点筛选等布尔读数。第五轮在探索阶段用有限计算寻找候选图例和边权，正式证明不用搜索表。第九次推演在探索中对局部十时刻记录做过线性试算、模二消元和稀疏拟合。第十次推演在探索中试算局部时间记录和线性关系以寻找整数势。第十一次和第十二次推演也试算了局部时间记录，正式证明独立于这些试算。第十三次推演用过局部试算、线性规划与稀疏化来寻找候选边权。正式证明把四条关系规则写进 Lean，按端点谓词的析取分支作命题推理，见 [ThirteenFrame](Lean/ThirteenFrame.lean)。[同位分支补充](same-bit.md)的边权用过整数优化寻找候选，正式证明把 14 个关系直积写在 [ThirteenWindow](Lean/ThirteenWindow.lean)，再对端点析取作 88 组局部代换，见 [ThirteenAdvance](Lean/ThirteenAdvance.lean)。[交点补充](contacts.md)在原边权上只改一类有向边，局部引理用到 [14 组端点代换](Lean/ThirteenContinue.lean#L44)。Lean 直接验证局部恒等式和同余式，其中用到 `grind` 等自动化策略。没有使用 `sorry`、`admit`、自定义公理或 `native_decide`。审计只接受 Lean 标准的 `propext`、`Classical.choice` 和 `Quot.sound`。这些检查不负责判断形式定义与人的意图是否相符。
 

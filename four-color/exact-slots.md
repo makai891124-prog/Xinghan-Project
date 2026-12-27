@@ -79,7 +79,7 @@ $$
 \boxed{2m_\varepsilon=R+4\varepsilon I}.
 $$
 
-代入 $L<16,R=4$，由 [局部内项界](Lean/ThirteenLocalFan.lean#L90) 得 $I=0$，两份外项也都为零。**每个方向恰有两处 $\varepsilon V<0$，那里 $\varepsilon U\le0$**。见 [`exact_four`](Lean/ThirteenOldCount.lean#L89)。这一结论保留了 $U=0$ 的可能，不能据此断言 $U$ 有几个零项。
+代入 $L<16,R=4$，由 [局部内项界](Lean/ThirteenLocalFan.lean#L90) 得 $I=0$，两份外项也都为零。**每个方向恰有两处 $\varepsilon V<0$，那里 $\varepsilon U\le0$**。见 [`exact_four`](Lean/ThirteenOldCount.lean#L89)。这一结论保留了 $U=0$ 的可能，不能据此断言 $U$ 有几个零项。[原始零项与五次穿越](raw-winding.md)给出独立的方向计数式。零项两个方向的出现数之差恰为 $2I$。
 
 ## 四　两条路共用一个入口，怎样只扣一次
 

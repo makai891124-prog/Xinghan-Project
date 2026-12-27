@@ -32,6 +32,7 @@ import ThirteenResult
 import ThirteenThird
 import ThirteenLocalEnd
 import ThirteenBothCost
+import ThirteenSpanSlice
 
 /-!
 星汉计划 · 观测与四色
@@ -117,5 +118,11 @@ Setup.erased_each_sign 证明每个可消去的端点集合严格损失等量正
 Setup.union_budget 同时处理两行入口。Setup.twelve_everywhere 只用两行，
 在双非零的十二项表中每处都要两行同时不同侧。再加邻点沿面连通，
 Setup.two_families 给出两族前五次检查内的出口。
+原始零项见 Setup.raw_law、raw_rest_four。未扣势差的零项与绝对值四项
+的两个有向数差各为两倍内项且彼此反号。Setup.cross_total 分辨对方入口
+与净量，Setup.fixed_ends 将两份非零净量定位到同一分量中的相反两端。
+Setup.height_one_bit、end_paths、central_edge 给出六层、五道整数截流和
+每条路上一条共用的中央边。Setup.span_slice、long_span_slice 保留一个
+所有位都须跨过六层的子切片，Setup.slice_from_paths 给出混合长度条件。
 尚未排除上述三块分支，一般四色证明未完成。
 -/
