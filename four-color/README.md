@@ -14,7 +14,7 @@
 
 [十二项专篇](twelve-defect.md)独立处理上次的临界情形。沿用两块和邻点沿面连通，所有起点受阻、冻结非 BC 位后，同一分量在相反初值下都非零至少需要十六项。附加闭走法的三角形填充时，还能指出一处严格损失的修正项。
 
-对任意多块，若无双重复用，任意两块合计至多占全部实现的四分之三。若恰有三块，大小只能是 2∶1∶1，[大块的同一个自由位同时决定去向和来向](same-bit.md)。控制位是 AD 时，每行十步后还须另有 BC 位翻动。尚未排除这种分支。[离线交互页](two-halvings.html)可逐面检查符号、分配对边位置和试读分支。
+对任意多块，若无双重复用，任意两块合计至多占全部实现的四分之三。若恰有三块，大小只能是 2∶1∶1，[大块的同一个自由位同时决定去向和来向](same-bit.md)。控制位是 AD 时，每行十步后还须另有 BC 位翻动。控制位是 BC 时，[同一分量上有两处不同的交点](contacts.md)，两小块的面环量合计要求四个净正单位。三块情形尚未排除。[离线交互页](two-halvings.html)可逐面检查符号、分配对边位置、试读分支和同步回看交点三角形。
 
 ### [第十二次推演　五个必经点排成两段以后，交点还能藏在哪里？](paired-winding.md)
 
@@ -120,6 +120,8 @@
 | [one_direction](Lean/ThirteenTrio.lean#L152) | 恰有三块时，大小之比为 2∶1∶1，两个小块共用大块的一个自由位决定去向或来向。 |
 | [`Panel.same_lock`](Lean/ThirteenLock.lean#L94)、[`Panel.quarter_both`](Lean/ThirteenJointBit.lean#L150) | 两次五步共用一批中间实现，两列缺失落在同一位。等号时得到双向等价。 |
 | [`Trio.both_directions`](Lean/ThirteenFork.lean#L78)、[`Trio.ten_motion`](Lean/ThirteenLeaves.lean#L82)、[`Panel.ad_needs_second`](Lean/ThirteenMotion.lean#L86) | 大块的分支位在十步后统一保持或翻向，原整数环绕同时要求某个 BC 位翻动。 |
+| [`Trio.two_roots`](Lean/ThirteenTwoRoots.lean#L93)、[`Panel.ended_trace`](Lean/ThirteenCrossing.lean#L43) | 若控制位属于 BC，两个小块各要求一处不同的交点。交点和对边两端的十时刻记录同时被锁定。 |
+| [`Panel.no_same_sign`](Lean/ThirteenSharedFace.lean#L84)、[`Panel.four_occurrences`](Lean/ThirteenTogether.lean#L79) | 复用同一张面时只能异号相消。合计正贡献的面出现次数恰比负贡献多四次。 |
 | [`Panel.large_pinned`](Lean/ThirteenIsolation.lean#L82) | 占满一侧时，每个跨组双色分量都接到五圈。 |
 | [inner_rigid](Lean/TwelveIntegral.lean#L117) 与 [ordered_stable](Lean/TwelveOrdered.lean#L29) | 跨起点的带符号内项守恒，以及允许折返时的两组有序上穿。 |
 | [extra_crossings](Lean/TwelveExtra.lean#L42) 与 [six_common](Lean/TwelveSix.lean#L78) | 五点之外的根区交点，另加输出冻结时的六个公共必经点。 |
@@ -198,9 +200,9 @@ cd four-color/Lean
 python -B -X utf8 verify.py --replay
 ~~~
 
-[声明索引](checks/proofs.tsv)与[公理依赖表](checks/axioms.tsv)覆盖 2771 条定理和辅助引理。第一轮 271 条，第二次推演新增 245 条，第三次推演新增 226 条，第四次推演新增 311 条，第五次推演新增 285 条，第六次推演新增 155 条，第七次推演新增 173 条，第八次推演新增 227 条，第九次推演新增 153 条，第十次推演新增 84 条，第十一次推演新增 151 条，第十二次推演新增 139 条，第十三次推演新增 351 条（初稿 280 条，同位分支补充 71 条）。复核脚本只读取源码、调用 Lean、核对输出。修改证明后可用 `--generate` 更新两张表和 [Audit.lean](Lean/Audit.lean)。重放使用 Lean 自带的 `leanchecker --fresh`，它会从空环境重放导入的声明，需要比增量编译更长的时间。
+[声明索引](checks/proofs.tsv)与[公理依赖表](checks/axioms.tsv)覆盖 2835 条定理和辅助引理。第一轮 271 条，第二次推演新增 245 条，第三次推演新增 226 条，第四次推演新增 311 条，第五次推演新增 285 条，第六次推演新增 155 条，第七次推演新增 173 条，第八次推演新增 227 条，第九次推演新增 153 条，第十次推演新增 84 条，第十一次推演新增 151 条，第十二次推演新增 139 条，第十三次推演新增 415 条（初稿 280 条，同位分支补充 71 条，交点补充 64 条）。复核脚本只读取源码、调用 Lean、核对输出。修改证明后可用 `--generate` 更新两张表和 [Audit.lean](Lean/Audit.lean)。重放使用 Lean 自带的 `leanchecker --fresh`，它会从空环境重放导入的声明，需要比增量编译更长的时间。
 
-本次把“不靠计算机辅助分类”理解为不生成或穷举平面图的构型库，不导入可约性证书，不把搜索器的回答作为证明。允许结构归纳、反证、等式改写、自然数线性算术，以及对布尔位和固定小例子的手工分情况。代码中有 `cases`、`simp`、`omega`，也用 `decide` 定义邻点筛选等布尔读数。第五轮在探索阶段用有限计算寻找候选图例和边权，正式证明不用搜索表。第九次推演在探索中对局部十时刻记录做过线性试算、模二消元和稀疏拟合。第十次推演在探索中试算局部时间记录和线性关系以寻找整数势。第十一次和第十二次推演也试算了局部时间记录，正式证明独立于这些试算。第十三次推演用过局部试算、线性规划与稀疏化来寻找候选边权。正式证明把四条关系规则写进 Lean，按端点谓词的析取分支作命题推理，见 [ThirteenFrame](Lean/ThirteenFrame.lean)。[同位分支补充](same-bit.md)的边权用过整数优化寻找候选，正式证明把 14 个关系直积写在 [ThirteenWindow](Lean/ThirteenWindow.lean)，再对端点析取作 88 组局部代换，见 [ThirteenAdvance](Lean/ThirteenAdvance.lean)。Lean 直接验证局部恒等式和同余式，其中用到 `grind` 等自动化策略。没有使用 `sorry`、`admit`、自定义公理或 `native_decide`。审计只接受 Lean 标准的 `propext`、`Classical.choice` 和 `Quot.sound`。这些检查不负责判断形式定义与人的意图是否相符。
+本次把“不靠计算机辅助分类”理解为不生成或穷举平面图的构型库，不导入可约性证书，不把搜索器的回答作为证明。允许结构归纳、反证、等式改写、自然数线性算术，以及对布尔位和固定小例子的手工分情况。代码中有 `cases`、`simp`、`omega`，也用 `decide` 定义邻点筛选等布尔读数。第五轮在探索阶段用有限计算寻找候选图例和边权，正式证明不用搜索表。第九次推演在探索中对局部十时刻记录做过线性试算、模二消元和稀疏拟合。第十次推演在探索中试算局部时间记录和线性关系以寻找整数势。第十一次和第十二次推演也试算了局部时间记录，正式证明独立于这些试算。第十三次推演用过局部试算、线性规划与稀疏化来寻找候选边权。正式证明把四条关系规则写进 Lean，按端点谓词的析取分支作命题推理，见 [ThirteenFrame](Lean/ThirteenFrame.lean)。[同位分支补充](same-bit.md)的边权用过整数优化寻找候选，正式证明把 14 个关系直积写在 [ThirteenWindow](Lean/ThirteenWindow.lean)，再对端点析取作 88 组局部代换，见 [ThirteenAdvance](Lean/ThirteenAdvance.lean)。[交点补充](contacts.md)在原边权上只改一类有向边，局部引理用到 [14 组端点代换](Lean/ThirteenContinue.lean#L44)。Lean 直接验证局部恒等式和同余式，其中用到 `grind` 等自动化策略。没有使用 `sorry`、`admit`、自定义公理或 `native_decide`。审计只接受 Lean 标准的 `propext`、`Classical.choice` 和 `Quot.sound`。这些检查不负责判断形式定义与人的意图是否相符。
 
 ### 与已有证明的关系
 

@@ -29,7 +29,7 @@ import TenDivide
 import ElevenResidual
 import TwelveResult
 import ThirteenResult
-import ThirteenIsolation
+import ThirteenTogether
 
 /-!
 星汉计划 · 观测与四色
@@ -93,5 +93,8 @@ specific_defect 给出修正不等式严格的位置，solve_short 同时消去�
 第十三次补充见 Panel.same_lock、Panel.quarter_both 和 Trio.both_directions。
 同一位同时决定去向和来向，十步动作由侧别和颜色组决定。Trio.ten_motion
 把这一结论同十时刻整数环绕合用，Panel.large_pinned 给出大块的横向约束。
+若控制位是 BC，Trio.two_roots 迫使同一自由分量上出现两个异色交点。
+Panel.ended_trace 恢复交点及其对边的十时刻记录。两个小块的有向计数
+若共用一张面，只能异号相消。Panel.four_occurrences 给出四次净正贡献。
 尚未排除这种三块分支，一般四色证明未完成。
 -/

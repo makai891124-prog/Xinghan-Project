@@ -4,7 +4,7 @@
 
 马凯提出问题与观测视角，OpenAI Codex 协助推演、Lean 4 形式化与复核。
 
-[研究首页](README.md) · [上一轮](paired-winding.md) · [十二项推导](twelve-defect.md) · [同一个自由位](same-bit.md) · [离线交互页](two-halvings.html) · [Lean 总入口](Lean/Study.lean) · [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv)
+[研究首页](README.md) · [上一轮](paired-winding.md) · [十二项推导](twelve-defect.md) · [同一个自由位](same-bit.md) · [两处交点](contacts.md) · [离线交互页](two-halvings.html) · [Lean 总入口](Lean/Study.lean) · [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv)
 
 > 两个 AC 根区各自碰到了 BD 阻挡路。若路段合并、折返，甚至同一顶点一次又一次被用到，究竟还剩几份可以独立选择的记录？
 
@@ -202,6 +202,8 @@ $$
 
 以上计数只保证至少一个时间方向。[补充推导](same-bit.md)把两次五步用一份中间实现接起来，对齐两列方向，再构造一种逐面相消的边权。[`Trio.both_directions`](Lean/ThirteenFork.lean#L78) 与 [`Trio.ten_motion`](Lean/ThirteenLeaves.lean#L82) 进一步证明，**去向与来向同时由同一个自由位决定**。若它属 $r$ 侧的 AD，十步后每次保向。若它属另一侧的 AD 或 BC，十步后每次翻向。控制位是 AD 时，十时刻整数环绕还要求每一行另有一个 BC 位翻动。
 
+控制位是 BC 时，[交点补充](contacts.md)证明大块同一个自由分量上有两个不同的顶点，分别在小块中接到 $r$。每个交点在它对应的所有行中都读作 `BCDBC DBCDB`，再一步落在 C。把两个小块的面计数放回同一张图，共用的非零项只会异号相消，合计正贡献的面出现次数恰比负贡献多四次。见 [`Trio.two_roots`](Lean/ThirteenTwoRoots.lean#L93) 和 [`Panel.four_occurrences`](Lean/ThirteenTogether.lean#L79)。这里的四次按面表计数，不能与十二项中的四个剩余位置直接等同。
+
 ## 七　这次抽离了什么，又保留了什么
 
 上一轮的问题容易诱使人把两次交点看成两个可独立收费的位置。合流时这样做没有根据。第一条推导保留跨边与第三点的关联，用整数势差把重复使用的部分消去。[十二项专篇](twelve-defect.md)解释了为什么这样反而能得到更强的界。
@@ -210,4 +212,4 @@ $$
 
 边权规则是本次找到的一种证书，尚无唯一性结论。寻找候选时用过局部时间记录试算、线性规划和稀疏化。正式证明直接给出四条关系规则，Lean 用定义代换、析取拆分与命题推理核对延续引理。具体说，第 2 行由交换两个时间槽得到，其余三行按端点展开为 $5\times6+4\times3+4\times2$ 个局部分支，其中包括相邻条件已经排除的组合。第三个顶点保持为命题变量。这里确有有限的局部逻辑分情况。验证不需要试算程序、求解器结论、地图枚举或不可避免构型表。[补充推导第四节](same-bit.md)另有一条使用 14 行关系的局部引理。若把“完全不分情况”也列为目标，两份证书仍有进一步简化的余地。
 
-[局部引理源码](Lean/ThirteenFrame.lean)只导入 `Std`。图上的前提在 [Panel](Lean/ThirteenPanel.lean)、[Partner](Lean/ThirteenPartner.lean)、[Duet](Lean/ThirteenDuet.lean) 中逐条证明。[外圈与两块结论](Lean/ThirteenSealAll.lean)将这两层接起来。[研究首页](README.md)给出从干净目录复核的命令。可下载[交互页](two-halvings.html)单独打开，逐项检查外圈的 2、十二项界和等号的比例。交互页只解释公式。证明以 Lean 文件为准。
+[局部引理源码](Lean/ThirteenFrame.lean)只导入 `Std`。图上的前提在 [Panel](Lean/ThirteenPanel.lean)、[Partner](Lean/ThirteenPartner.lean)、[Duet](Lean/ThirteenDuet.lean) 中逐条证明。[外圈与两块结论](Lean/ThirteenSealAll.lean)将这两层接起来。[研究首页](README.md)给出从干净目录复核的命令。可下载[交互页](two-halvings.html)单独打开，逐项检查外圈的 2、十二项界、等号的比例与同一三角面的三条十时刻记录。交互页只解释公式。证明以 Lean 文件为准。

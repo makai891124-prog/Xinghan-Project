@@ -58,6 +58,16 @@ footer a{display:inline-block;padding:6px 9px 6px 0;font-weight:600;font-size:14
 @media(max-width:510px){.hero{padding:18px 0}.top{padding-top:14px}.serial{font-size:11px}.plate,.notes{padding:17px;gap:14px}.brand{font-size:14px}nav{flex-wrap:nowrap;gap:4px}nav button{font-size:14px;flex-direction:column;flex:1;gap:4px;padding:7px 1px;white-space:nowrap}.formula{font-size:17px}#edgePick button{font-size:15px}.entry{font-size:16px;padding:8px}.kv div{padding:10px}.cells{gap:5px}.cells span{font-size:14px}.bitrow{gap:5px}td,th{font-size:13px}.choice button{font-size:14px;padding:7px 9px}footer{padding-top:14px}.serial{letter-spacing:.04em}}
 @media(max-width:570px){.entry{font-size:15px;padding:6px;gap:1px}.entry b{padding:3px 4px}}
 @media(max-width:365px){.bitrow{grid-template-columns:1fr}}
+.timeline{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:center}
+.timeline span,.timeline b{text-align:center;border-radius:5px;font:700 17px/2.1 var(--mono)}
+.timeline span{font-size:13px;color:var(--muted)}.timeline .hot{outline:2px solid var(--navy);outline-offset:-1px}
+.timeline b.last{border:1px dashed #556d80}.timeline b.hot{outline:2px solid var(--navy);outline-offset:0}
+.inkA{background:#c8e6dd;color:#064c46}.inkB{background:#d5e3f5;color:#17436b}.inkC{background:#f6d9c8;color:#812e1c}.inkD{background:#f5e7aa;color:#624900}
+#contactTriangle{display:block;width:100%;height:202px}#tick{width:100%;margin:4px 0 0}
+#preset{max-width:100%;font:700 15px var(--mono);background:var(--paper)}
+#clockLine{font:700 16px var(--mono);color:var(--teal)}
+@media(max-width:550px){.timeline{gap:3px}.timeline b{font-size:14px}.timeline span{font-size:12px}.timeline b.hot{outline-width:1px}}
+@media(max-width:385px){nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav button{flex-direction:row;min-height:42px}}
 @media print{nav,button,select,input{display:none!important}.spread,.spread[hidden]{display:grid;break-inside:avoid;margin:10px 0;box-shadow:none}.plate,.notes{padding:10px}.hero{padding:10px 0}#disk{max-height:280px}body{font-size:12px}h1{font-size:24px}h2{font-size:18px}.box{background:white}.formula{background:white;color:#142d46}.formula b{color:#016d68}footer{display:block}}
 </style>
 </head>
@@ -68,7 +78,7 @@ footer a{display:inline-block;padding:6px 9px 6px 0;font-weight:600;font-size:14
 <div class="serial">NO. 13　/　2026.12</div>
 </div>
 <div class="hero"><h1>两个单位从哪里来？</h1><p>让路径合并，让顶点重复出现。每一份实现里，同一顶点仍然只能有一条十时刻记录。</p></div>
-<nav aria-label="选择一个推导"><button data-page="0" aria-pressed="true" aria-controls="paper0"><span>01</span>面与边界</button><button data-page="1" aria-pressed="false" aria-controls="paper1"><span>02</span>十二处余量</button><button data-page="2" aria-pressed="false" aria-controls="paper2"><span>03</span>共用一位</button></nav>
+<nav aria-label="选择一个推导"><button data-page="0" aria-pressed="true" aria-controls="paper0"><span>01</span>面与边界</button><button data-page="1" aria-pressed="false" aria-controls="paper1"><span>02</span>十二处余量</button><button data-page="2" aria-pressed="false" aria-controls="paper2"><span>03</span>共用一位</button><button data-page="3" aria-pressed="false" aria-controls="paper3"><span>04</span>交点读数</button></nav>
 </header>
 <main>
 <noscript>本页演示需要 JavaScript。完整的静态文字推导可从页尾打开。</noscript>
@@ -144,6 +154,27 @@ footer a{display:inline-block;padding:6px 9px 6px 0;font-weight:600;font-size:14
 <p>当 m = 8、n = 4、N = 16，左边和右边都等于 48。大块占满一侧，另外两个小块等重，恰好由同一个自由位分开。</p>
 <div class="box" id="forkInfo" aria-live="polite"></div>
 <p class="note"><span id="forkExtra"></span> r 侧的 BC 不能充当这个控制位。能否排除整个三块情形，仍待证明。</p>
+</div>
+</section>
+<section class="spread" id="paper3" hidden aria-labelledby="contactTitle">
+<div class="plate">
+<div class="row"><label for="preset" class="caps">正向面上的两列读数</label>
+<select id="preset"><option value="0">AC · Da · Bd</option><option selected value="1">AC · CB · Bd</option><option value="2">Aa · DB · Bd</option><option value="3">CC · DB · Bd</option></select></div>
+<svg id="contactTriangle" viewBox="0 0 360 210" role="img" aria-label="三角面上的同步读数"></svg>
+<div class="timeline" id="traces" aria-label="三点读数按时刻排成三行"></div>
+<div><div class="row"><label for="tick" class="caps">同步读取 u、v、z</label><output id="clockLine" for="tick" aria-live="polite"></output></div>
+<input type="range" id="tick" min="0" max="10" step="1" value="1"></div>
+<p class="note">实心格为 0 至 9 时刻。虚线格单列走完十步的终值。色名逐步对齐。选择框里每对字母取自第 0 和第 5 时刻，小写 a、d 还表示中间块能沿 AD 接回 r。</p>
+</div>
+<div class="notes">
+<span class="tag">三块　/　控制位是 BC</span>
+<h2 id="contactTitle">一张面能贡献两个正单位吗？</h2>
+<p>沿 u → v → z → u 读一张给 Q 分支贡献 +1 的面。交点 z 必须在起点取 B，五步后取 D，十步后取 C。相邻三点每一时刻都要互异。</p>
+<div class="box" id="neighborFact"></div>
+<p id="oppositeFact"></p>
+<div class="formula">N( +1 ) − N( −1 ) = <b>2 + 2 = 4</b></div>
+<p>每个分支沿五圈各留下两个单位。在同一张面上，两边若都贡献，就一正一负相消。合计后至少有四次面出现只给一边贡献 +1。</p>
+<p class="note">这四行是必要读数。没有假定它们能拼成一张完整的反例图。计数保留面表中的重数，不能据此推断有四个不同的交点。<a href="contacts.md">读交点推导 ↗</a></p>
 </div>
 </section>
 </main>
@@ -282,6 +313,41 @@ function renderBits(){
 $('opp').onclick=()=>{choice=1-choice;renderBits()};
 $('bit').oninput=renderBits;
 $('type').oninput=renderBits;
+const meetings=[
+  ['AAADBCADBCA','DBCAAADBCAD','到了第 1 时刻，u 占用 A。第 6 时刻也是 u 占用 A，v 在后五格中无法一直停在 A。'],
+  ['AAADBCADBCA','CDBCDBCAADB','只看 v 的前五格，CAAAD 和 CDBCD 都合乎时间规则。但第 1 时刻 u 读作 A，所以 v 必须读作 D。'],
+  ['ADBCAAADBCA','DBCADBCAAAD','u 的前五格可以从 A 回到 A。第 3 时刻 v 占用 A，排除了 u 连续五格都读 A 的可能。'],
+  ['CAADBCDBCDB','DBCADBCAAAD','u 的后五格从 C 到 D。第 8 时刻 v 占用 A，于是 u 只能读 C，整段为 CDBCD。']
+];
+const contactInk={A:['#c8e6dd','#064c46'],B:['#d5e3f5','#17436b'],C:['#f6d9c8','#812e1c'],D:['#f5e7aa','#624900']};
+function readContact(which,n){
+  const data=meetings[which];
+  const rows=[data[0],data[1],'BCDBCDBCDBC'];
+  const start=rows.map(s=>s[0]).join('');
+  const flip=start.replace(/[BC]/g,c=>c==='B'?'C':'B');
+  return {rows,start,flip,letters:rows.map(s=>s[n]),why:data[2]};
+}
+function renderContact(){
+  const n=Number($('tick').value);
+  const {rows,start,flip,letters,why}=readContact(Number($('preset').value),n);
+  const names=['u','v','z'],where=[[82,156],[278,156],[180,46]];
+  $('contactTriangle').innerHTML='<path d="M82 156 H278 L180 46 Z" fill="#d4e7e744" stroke="#7796a0" stroke-width="2.5"/>'+
+    '<path d="M173 150 L184 156 173 162 M226 107 L227 96 238 97 M121 97 L122 108 133 107" fill="none" stroke="#385668" stroke-width="2.5"/>'+
+    where.map(([x,y],j)=>{
+      const c=letters[j],pal=contactInk[c],off=j===0?-48:48;
+      return '<g transform="translate('+x+','+y+')"><circle r="34" stroke="'+pal[1]+'" stroke-width="1.7" fill="'+pal[0]+'"/><text x="0" y="10" text-anchor="middle" font-size="31" font-weight="700" fill="'+pal[1]+'">'+c+'</text><text x="'+off+'" y="6" text-anchor="middle" font-size="18" font-weight="600" fill="#385668">'+names[j]+'</text></g>'
+    }).join('');
+  $('contactTriangle').setAttribute('aria-label', '时刻 '+n+'，u、v、z 依次读作 '+letters.join('、'));
+  $('traces').innerHTML='<span>t</span>'+Array.from({length:11},(_,i)=>'<span class="'+(i===n?'hot':'')+'">'+i+'</span>').join('')+
+    rows.map((w,j)=>'<span>'+names[j]+'</span>'+Array.from(w,(c,t)=>'<b class="ink'+c+(t===n?' hot':'')+(t===10?' last':'')+'">'+c+'</b>').join('')).join('');
+  $('clockLine').textContent='t = '+n+'　'+letters.join(' · ');
+  $('neighborFact').textContent=why;
+  $('oppositeFact').textContent='第 0 时刻读作 '+start+'。换到去 R 的那一半初值，同一张面变成 '+flip+'。'+
+    (flip.includes('B')?'B 和 C 对调，循环次序反向。若 R 也有贡献，只能是 −1。':'三点中已经没有 B，R 在这张面上的贡献只能为 0。');
+}
+$('preset').oninput=()=>{ $('tick').value=[6,1,3,8][Number($('preset').value)];renderContact() };
+$('tick').oninput=renderContact;
+renderContact();
 renderFace();renderBudget();renderBits();
 </script>
 </body>
