@@ -4035,6 +4035,66 @@ Xinghan.Joint.Setup.support_two	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.skip_off	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.both_off_iff	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.idle_stride	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.branch.near	none
+Xinghan.Joint.Surgery.branch.to_arm	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.legs.no_mix	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.legs.no_across	propext
+Xinghan.Joint.Surgery.fan.disjoint	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.widen	none
+Xinghan.Joint.Surgery.legs.out	none
+Xinghan.Joint.Surgery.fan.tri	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.rim_clean	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.no_loop_faces	Quot.sound, propext
+Xinghan.Joint.Surgery.by_flow	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.side_sum	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.tripod.wall	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.legs.triangle_blocks	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.first_hit	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.arm_walk	none
+Xinghan.Joint.Surgery.trim_arm	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.arm_at	none
+Xinghan.Joint.Surgery.arm_turn	none
+Xinghan.Joint.Surgery.real_image	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.skew_loop	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.image_sum	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.images_sum	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.minimum.kept	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.side_seam	none
+Xinghan.Joint.Surgery.minimum.same_piece	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.separateSets.symm	none
+Xinghan.Joint.Surgery.legs.flip	none
+Xinghan.Joint.Surgery.legs.cut	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.perm_total	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.matched	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.until_middle	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.middle_legs	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.keep_walk	none
+Xinghan.Joint.Surgery.legs.keep	none
+Xinghan.Joint.Panel.around_triangle	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.active_value	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.paired	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.one_way	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.peel	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.project	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.images_le	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.images_lt	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.minimize	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.live_point	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.live_sum	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.zero_rest	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.paired_back	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.pair_all	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Trio.three_paired	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.avoid_middle	Classical.choice, Quot.sound, propext
+Xinghan.Joint.rim_side	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.seam.respects	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Surgery.minimum.essential	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.counter.move	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.active_unique	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.active_triple	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.bit_walk	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.seen_net	Classical.choice, Quot.sound, propext
+Xinghan.Joint.Panel.no_middle	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.door_of_frozen	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.swapped_ports	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Setup.action_opposite	Classical.choice, Quot.sound, propext

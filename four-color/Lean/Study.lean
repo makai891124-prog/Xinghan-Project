@@ -46,6 +46,7 @@ import ThirteenOrderResult
 import ThirteenStreamResult
 import ThirteenPulseResult
 import ThirteenBoundaryResult
+import ThirteenSurgeryResult
 
 /-!
 星汉计划 · 观测与四色
@@ -182,5 +183,6 @@ Trio.three_extended 证明三块反设下 BC 控制分量至少有三个点，�
 Panel.other_flux 将单中心的实际净次数等同于其余中心合计的相反数。Panel.get_counter 找到反号实边。
 若分量删任一点后仍连通，则在每份实现的每种二分下，回应位置唯一且整数逐值反号，见 Panel.exact_counter。
 若有两个不同回应中心，其中一点会截断另两点之间的分量内路径，见 Panel.distinct_counters。
+取同一张最短面表，允许任意割点，每个非零外邻边在固定分组下都有唯一的非零反号回应。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
