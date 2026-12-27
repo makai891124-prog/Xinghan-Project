@@ -35,6 +35,7 @@ import ThirteenBothCost
 import ThirteenSpanSlice
 import ThirteenStarResult
 import ThirteenStarForced
+import ThirteenReverseSwitch
 
 /-!
 星汉计划 · 观测与四色
@@ -133,5 +134,7 @@ Trio.thin_double。这里的面表与原来十二项的对边表不同。
 等号时两端各有六个不同的外邻点，见 StarRun.two_fans。StarRun.forced_pair
 证明每批可固定两个分属不同 AC 根区的 A 邻点，所有 BD 路经过本批的 B 端。
 只翻这个位，公共 A 邻点换根，两行的 AC 接根路都经过当行的 C 端。
+反向五圈的跨组分量也必须接根，见 Panel.prior_pinned。StarRun.paired_roots
+同时约束公共 A、D 两点。第七时刻回到实际前驱读取，见 StarRun.sevenAcross。
 尚未排除上述三块分支，一般四色证明未完成。
 -/
