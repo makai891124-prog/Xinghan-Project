@@ -8,6 +8,14 @@
 
 > **研究进度**　这次尝试没有得到绕开构型分类的一般四色证明。Lean 已验证一般五色定理、四色有时必要、若干情形的四色延拓，以及一般四色与一个五邻点命题的双向等价。后者仍需独立证明。这里的缺口属于本路线，经典四色定理已有证明。
 
+### [第十三次推演　从十二项的四处余量，到五边界上的两个单位](two-halvings.md)
+
+**至多两块时，不再限制对边表长度。** 保留平面五圈、有限支撑、指定边界和有向三角面。若同一边界上的全部合法着色至多给出两张 AD／BC 分组图，就能推出五邻点双重复用。关键的整数边权在每张三角面上和为零，在外圈上却留下两个同向单位。
+
+[十二项专篇](twelve-defect.md)独立处理上次的临界情形。沿用两块和邻点沿面连通，所有起点受阻、冻结非 BC 位后，同一分量在相反初值下都非零至少需要十六项。附加闭走法的三角形填充时，还能指出一处严格损失的修正项。
+
+对任意多块，若无双重复用，任意两块合计至多占全部实现的四分之三。若恰有三块，大小只能是 2∶1∶1，大块的一个自由位决定去向或来向。尚未排除这种分支。[离线交互页](two-halvings.html)可逐面检查符号、分配对边位置和试读分支。
+
 ### [第十二次推演　五个必经点排成两段以后，交点还能藏在哪里？](paired-winding.md)
 
 在两块设定、有向三角面和邻点沿面连通的条件下，若所有起点受阻，固定非 BC 位，同一分量要在两个相反初值下各有非零净量，需要至少十二项。**每张对边表都不足十二项时，推出五邻点双重复用。** 十二项若能双向非零，外项必须都消失，内项同为正一或同为负一。
@@ -102,6 +110,14 @@
 
 | 声明 | 结论 |
 | --- | --- |
+| [twelve_excluded](Lean/ThirteenResult.lean#L153)、[pair_sixteen](Lean/ThirteenSixteen.lean#L406) | 冻结非 BC 位，相反初值双向非零须至少十六项。 |
+| [fan_total](Lean/ThirteenFan.lean#L374)、[four_remaining](Lean/ThirteenResult.lean#L134) | 同一扇区的读数给出共同同侧的十二倍内项界，排除十二项中的四处余量。 |
+| [rest_or_period](Lean/ThirteenStrict.lean#L395)、[specific_defect](Lean/ThirteenResult.lean#L110) | 入口损失或非零周期。加入三角形填充后，指定一条修正项严格不取等的有向边。 |
+| [solve_short](Lean/ThirteenEighteen.lean#L223)、[inner_forced_zero](Lean/ThirteenVanish.lean#L326) | 附加填充时共同处理不足十八项的表。另由两次等分排除反设中的翻向内项。 |
+| [view_triangle](Lean/ThirteenDuet.lean#L184)、[flat_index](Lean/ThirteenSealAll.lean#L81)、[sector_rim](Lean/ThirteenSealAll.lean#L54) | 同一实现上的空间与时间约束推出逐面抵消，外圈和为 2。 |
+| [pair_double](Lean/ThirteenSealAll.lean#L145)、[two_masks_double](Lean/ThirteenSealAll.lean#L201)、[three_masks](Lean/ThirteenSealAll.lean#L228) | 两个块逐点双向覆盖即有出口。无出口时同一边界至少需要三张分组图。 |
+| [pair_gap](Lean/ThirteenGap.lean#L46)、[quarter_out](Lean/ThirteenGap.lean#L126)、[quarter_either](Lean/ThirteenCritical.lean#L187) | 必有一种单点取色在一个方向缺席。任意两块的总量界及等号时的单一自由位。 |
+| [one_direction](Lean/ThirteenTrio.lean#L152) | 恰有三块时，大小之比为 2∶1∶1，两个小块共用大块的一个自由位决定去向或来向。 |
 | [inner_rigid](Lean/TwelveIntegral.lean#L117) 与 [ordered_stable](Lean/TwelveOrdered.lean#L29) | 跨起点的带符号内项守恒，以及允许折返时的两组有序上穿。 |
 | [extra_crossings](Lean/TwelveExtra.lean#L42) 与 [six_common](Lean/TwelveSix.lean#L78) | 五点之外的根区交点，另加输出冻结时的六个公共必经点。 |
 | [pair_twelve](Lean/TwelveBound.lean#L92) 与 [short_joint](Lean/TwelveOuterFull.lean#L114) | 两个相反初值均能非零时的长度下界，十二项余下的纯内项情形。 |
@@ -179,9 +195,9 @@ cd four-color/Lean
 python -B -X utf8 verify.py --replay
 ~~~
 
-[声明索引](checks/proofs.tsv)与[公理依赖表](checks/axioms.tsv)覆盖 2420 条定理和辅助引理。第一轮 271 条，第二次推演新增 245 条，第三次推演新增 226 条，第四次推演新增 311 条，第五次推演新增 285 条，第六次推演新增 155 条，第七次推演新增 173 条，第八次推演新增 227 条，第九次推演新增 153 条，第十次推演新增 84 条，第十一次推演新增 151 条，第十二次推演新增 139 条。复核脚本只读取源码、调用 Lean、核对输出。修改证明后可用 `--generate` 更新两张表和 [Audit.lean](Lean/Audit.lean)。重放使用 Lean 自带的 `leanchecker --fresh`，它会从空环境重放导入的声明，需要比增量编译更长的时间。
+[声明索引](checks/proofs.tsv)与[公理依赖表](checks/axioms.tsv)覆盖 2700 条定理和辅助引理。第一轮 271 条，第二次推演新增 245 条，第三次推演新增 226 条，第四次推演新增 311 条，第五次推演新增 285 条，第六次推演新增 155 条，第七次推演新增 173 条，第八次推演新增 227 条，第九次推演新增 153 条，第十次推演新增 84 条，第十一次推演新增 151 条，第十二次推演新增 139 条，第十三次推演新增 280 条。复核脚本只读取源码、调用 Lean、核对输出。修改证明后可用 `--generate` 更新两张表和 [Audit.lean](Lean/Audit.lean)。重放使用 Lean 自带的 `leanchecker --fresh`，它会从空环境重放导入的声明，需要比增量编译更长的时间。
 
-本次把“不靠计算机辅助分类”理解为不生成或穷举平面图的构型库，不导入可约性证书，不把搜索器的回答作为证明。允许结构归纳、反证、等式改写、自然数线性算术，以及对布尔位和固定小例子的手工分情况。代码中有 `cases`、`simp`、`omega`，也用 `decide` 定义邻点筛选等布尔读数。第五轮在探索阶段用有限计算寻找候选图例和边权，正式证明不用搜索表。第九次推演在探索中对局部十时刻记录做过线性试算、模二消元和稀疏拟合。第十次推演在探索中试算局部时间记录和线性关系以寻找整数势。第十一次和第十二次推演也试算了局部时间记录，正式证明独立于这些试算。Lean 直接验证局部恒等式和同余式，其中用到 `grind` 等自动化策略。没有使用 `sorry`、`admit`、自定义公理或 `native_decide`。审计只接受 Lean 标准的 `propext`、`Classical.choice` 和 `Quot.sound`。这些检查不负责判断形式定义与人的意图是否相符。
+本次把“不靠计算机辅助分类”理解为不生成或穷举平面图的构型库，不导入可约性证书，不把搜索器的回答作为证明。允许结构归纳、反证、等式改写、自然数线性算术，以及对布尔位和固定小例子的手工分情况。代码中有 `cases`、`simp`、`omega`，也用 `decide` 定义邻点筛选等布尔读数。第五轮在探索阶段用有限计算寻找候选图例和边权，正式证明不用搜索表。第九次推演在探索中对局部十时刻记录做过线性试算、模二消元和稀疏拟合。第十次推演在探索中试算局部时间记录和线性关系以寻找整数势。第十一次和第十二次推演也试算了局部时间记录，正式证明独立于这些试算。第十三次推演用过局部试算、线性规划与稀疏化来寻找候选边权。正式证明把四条关系规则写进 Lean，按端点谓词的析取分支作命题推理，见 [ThirteenFrame](Lean/ThirteenFrame.lean)。Lean 直接验证局部恒等式和同余式，其中用到 `grind` 等自动化策略。没有使用 `sorry`、`admit`、自定义公理或 `native_decide`。审计只接受 Lean 标准的 `propext`、`Classical.choice` 和 `Quot.sound`。这些检查不负责判断形式定义与人的意图是否相符。
 
 ### 与已有证明的关系
 

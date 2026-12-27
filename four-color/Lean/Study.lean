@@ -28,6 +28,8 @@ import SixIndex
 import TenDivide
 import ElevenResidual
 import TwelveResult
+import ThirteenResult
+import ThirteenTrio
 
 /-!
 星汉计划 · 观测与四色
@@ -74,4 +76,18 @@ AC 与 BD 路相交落在五点之外。若十步输出也固定非 BC 位，可
 全部起点受阻时，两种初值都能给出非零净量需要至少十二项，见 pair_twelve。
 所有表不足十二项时有 ten_double。更长表的必要条件与条件性出口见 paired_long、
 short_joint、protected_direction 和 paths_double。尚未排除一般长表的双向障碍。
+第十三次推演见 Xinghan.Joint.Setup.twelve_excluded、pair_sixteen、fourteen_double。
+同一面扇中传播两份起点的读数，十二项和十四项都不能双向非零。加三角形填充时，
+specific_defect 给出修正不等式严格的位置，solve_short 同时消去不足十八项的表。
+在反设下，inner_forced_zero 用两次等分排除所有长度的翻向内项，不需要填充。
+有填充时，paired_eighteen、both_blocks_long 分别给出共同切片及两个块的长表条件。
+检查局部出口见 mixed_double、ordered_double。
+本轮最后的 two_masks_double 不再限制表长，也不需要邻点连通。对同一五边界的
+两个第一位块，view_triangle 和 flat_index 在每张三角面上抵消，sector_rim 在
+外圈给出 2。有向三角面足以推出双重复用。反过来，three_masks 去掉了块数假设，
+指出无出口时固定边界的实现至少给出三张第一位图样。
+更一般地，Panel.pair_double 只需要两个指定块之间有双向的单点取色覆盖。
+无双重复用则任意两块合计至多占全体的四分之三，见 Panel.quarter_out。
+等号时大块的一个自由位决定去向或来向。若恰好三块，Trio.one_direction
+给出一大两小的比例与共用一位的两条分支。尚未排除这种分支，一般四色证明未完成。
 -/

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>两个单位从哪里来？ · 星汉计划 · 观测与四色 13</title>
+<style>
+:root{--navy:#102d47;--dark:#132f46;--ink:#1e3749;--muted:#536b78;--teal:#016d68;--sea:#c9e7dc;--bone:#f6f5ee;--paper:#fffef9;--line:#cdd9d7;--sky:#dfeaf0;--orange:#a84425;--rust:#f7ddd1;--sans:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;--mono:ui-monospace,Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bone);font:16px/1.7 var(--sans);text-rendering:optimizeLegibility}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px}button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer;border:1px solid #b7cacb;border-radius:7px;background:transparent;padding:7px 12px;line-height:1.5;min-height:40px}
+button:hover,select:hover{background:#eaf2f1;border-color:#699895}button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}
+:focus-visible{outline:3px solid #e19112;outline-offset:4px}input[type=range],input[type=checkbox]{accent-color:var(--teal)}input[type=checkbox]{width:19px;height:19px;vertical-align:-4px}
+h1,h2,h3,p{margin:0}h1,h2{color:var(--navy);font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;line-height:1.28}
+h1{font-size:clamp(32px,4vw,55px);letter-spacing:.02em}h2{font-size:clamp(24px,2.8vw,32px)}h3{font-size:1rem}small,.small{font-size:14px;color:var(--muted)}b{font-weight:700}code,.num{font-family:var(--mono);font-weight:700;letter-spacing:.02em}
+header,main,footer{width:min(1160px,92%);margin-inline:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #acbfbc;padding:23px 0 14px}
+.brand{display:flex;gap:12px;align-items:center;color:var(--navy);font-weight:bold;letter-spacing:.1em}
+.orbit{width:30px;height:30px}.serial,.tag{font:700 12px/1.6 var(--mono);letter-spacing:.12em}.serial{color:var(--muted)}
+.hero{padding:29px 0 24px;display:flex;gap:16px;align-items:end;justify-content:space-between}
+.hero p{max-width:42ch;color:var(--muted);font-size:15px;line-height:1.8}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}nav button{min-height:47px;font-weight:600;background:var(--paper);line-height:1.42;flex:auto;display:flex;justify-content:center;align-items:center;gap:10px}
+nav button span{font:700 13px/1 var(--mono);opacity:.75}.spread{box-shadow:0 7px 32px #0a273509;border:1px solid var(--line);border-radius:17px;background:var(--paper);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);overflow:hidden}
+.spread[hidden]{display:none}.plate,.notes{min-width:0;padding:clamp(20px,3vw,38px)}
+.plate{background:#edf3f2;display:flex;flex-direction:column;gap:16px;justify-content:center;border-right:1px solid var(--line)}
+.notes{display:flex;flex-direction:column;justify-content:center;gap:17px}
+.tag{color:var(--teal);line-height:1.3}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.box{background:#edf4f0;border-left:4px solid var(--teal);border-radius:0 8px 8px 0;padding:14px 16px;line-height:1.75}
+.box.warn{background:#fcf0e8;border-left-color:var(--orange)}
+.choice{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.caps{font-size:14px;font-weight:700}.note{font-size:14px;color:var(--muted);line-height:1.8}
+svg text{font-family:var(--mono);user-select:none}
+#disk{display:block;width:100%;max-height:433px;margin:auto;background-image:radial-gradient(#b7ced0 .75px,transparent .9px);background-size:15px 15px;border-radius:8px}
+#edgePick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#edgePick button{min-width:0;padding:9px 0;display:grid;gap:1px;line-height:1.5;font:700 17px/1.65 var(--mono)}
+#edgePick button span{color:var(--muted);font-size:.86em}#edgePick button .one{color:var(--orange)}#edgePick button[aria-pressed=true] span{color:#fff}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:1px;border-radius:9px;overflow:hidden;background:var(--line);border:1px solid var(--line)}
+.kv div{display:grid;gap:1px;background:var(--paper);padding:11px 15px}.kv strong{font:700 32px/1.2 var(--mono);color:var(--navy)}
+.formula{font:700 20px/1.5 var(--mono);background:var(--navy);color:#fffbef;border-radius:10px;padding:13px;text-align:center;overflow-wrap:anywhere}.formula b{color:#b1f2d6}
+details{border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;font-weight:bold;color:var(--teal)}
+details p{font-size:14px;margin:9px 0}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{padding:8px 6px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table code{white-space:normal;overflow-wrap:anywhere}.cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.cells span{font:700 17px/1.2 var(--mono);background:var(--sea);color:#115753;text-align:center;border-radius:6px;padding:13px 0;border:1px solid #99c4bb}
+.cells .rest{color:#8c381a;background:#f8dacc;border-color:#edb29b}.ok{color:var(--teal)}.loss{color:var(--orange)}
+#jj{width:100%;display:block;margin:12px 0 5px;cursor:pointer}
+.rule{border-top:1px solid var(--line);padding-top:12px}.rule b{font:700 18px var(--mono)}
+.bitrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.entry{padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:4px;background:#fbfdfa;border:1px solid #bad3cb;border-radius:8px;font:700 19px var(--mono)}
+.entry b{border-radius:4px;display:inline-block;padding:3px 6px}.lit,.go{background:var(--sea);color:#08504e}.back{background:#f5d8c7;color:#8c351b}
+.codebits{display:flex;gap:3px}.share{display:flex;border:1px solid var(--line);overflow:hidden;border-radius:9px}
+.share span{padding:15px 3px;display:grid;gap:1px;text-align:center;font-weight:bold;line-height:1.4}
+.share span:first-child{flex:2;background:var(--navy);color:white}.share span+span{flex:1}.share .num{font-size:20px}
+footer{padding:19px 0 33px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}footer .note{max-width:65ch}
+footer a{display:inline-block;padding:6px 9px 6px 0;font-weight:600;font-size:14px}
+@media(max-width:850px){.spread{grid-template-columns:1fr}.plate{border-right:none;border-bottom:1px solid var(--line)}.hero{align-items:start;flex-direction:column;gap:8px}.hero p{max-width:100%}nav button{font-size:15px}#disk{max-height:380px}}
+@media(max-width:510px){.hero{padding:18px 0}.top{padding-top:14px}.serial{font-size:11px}.plate,.notes{padding:17px;gap:14px}.brand{font-size:14px}nav{flex-wrap:nowrap;gap:4px}nav button{font-size:14px;flex-direction:column;flex:1;gap:4px;padding:7px 1px;white-space:nowrap}.formula{font-size:17px}#edgePick button{font-size:15px}.entry{font-size:16px;padding:8px}.kv div{padding:10px}.cells{gap:5px}.cells span{font-size:14px}.bitrow{gap:5px}td,th{font-size:13px}.choice button{font-size:14px;padding:7px 9px}footer{padding-top:14px}.serial{letter-spacing:.04em}}
+@media print{nav,button,select,input{display:none!important}.spread,.spread[hidden]{display:grid;break-inside:avoid;margin:10px 0;box-shadow:none}.plate,.notes{padding:10px}.hero{padding:10px 0}#disk{max-height:280px}body{font-size:12px}h1{font-size:24px}h2{font-size:18px}.box{background:white}.formula{background:white;color:#142d46}.formula b{color:#016d68}footer{display:block}}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<div class="brand"><svg class="orbit" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 30 12 25 29 7 29 2 12Z" stroke="#14324c" fill="none" stroke-width="2"/><path d="m2 12 23 17M16 2l-9 27" stroke="#0a7b71" stroke-width="1.7"/><circle cx="12" cy="19" r="4" fill="#b45733"/></svg>星汉计划 · 观测与四色</div>
+<div class="serial">NO. 13　/　2026.12</div>
+</div>
+<div class="hero"><h1>两个单位从哪里来？</h1><p>让路径合并，让顶点重复出现。每一份实现里，同一顶点仍然只能有一条十时刻记录。</p></div>
+<nav aria-label="选择一个推导"><button data-page="0" aria-pressed="true" aria-controls="paper0"><span>01</span>面与边界</button><button data-page="1" aria-pressed="false" aria-controls="paper1"><span>02</span>十二处余量</button><button data-page="2" aria-pressed="false" aria-controls="paper2"><span>03</span>共用一位</button></nav>
+</header>
+<main>
+<noscript>本页演示需要 JavaScript。完整的静态文字推导可从页尾打开。</noscript>
+<section id="paper0" class="spread" aria-label="三角面与外圈">
+<div class="plate">
+<div class="row"><h3>沿 p → q → r → s → t → p</h3><span class="tag">01　/　INTEGER</span></div>
+<svg id="disk" viewBox="0 0 484 430" role="img" aria-label="五边界与所选的一张三角面"></svg>
+<div class="row"><span class="note">选择一条边，查看它旁边的三角面</span><button id="swap" aria-pressed="false">交换 P、Q</button></div>
+<div id="edgePick" aria-label="选择五圈边"></div>
+</div>
+<div class="notes">
+<span class="tag">条件推演　/　逐点双向覆盖</span>
+<h2>每张面归零，边界却有 2</h2>
+<p>用两个字符记同一顶点在两块中的取色和侧别。沿边看，满足有向关系记 +1，反向满足记 −1。图上箭头指示被计入的方向。</p>
+<div class="kv" aria-live="polite"><div><small id="faceName">局部三角面</small><strong id="faceValue"></strong></div><div><small>五边界合计</small><strong id="rimValue"></strong></div></div>
+<div class="box" id="faceInfo" aria-live="polite"></div>
+<p class="note">这是反设中的局部读数。每次只画一张面，z 指当次选中边的第三点。若整张图能同时满足这些条件，内部有向边会全部对消，边界也必须为 0，矛盾。</p>
+<details><summary>核对字母和计数规则</summary>
+<p>A、D 表示固定为相应颜色且在 r 区外，B、C 是固定的 BC 颜色。a 表示 r 区的固定 A 或自由 BC，d 表示 r 区的固定 D 或区外的自由 BC。自由 AD 用空位。r 区的路径只走 AD 点和自由 BC 点。</p>
+<table><thead><tr><th>起点</th><th>终点</th></tr></thead><tbody>
+<tr><td><code>BC CA aC dB aa</code></td><td><code>BA DB CC CD aA aD</code></td></tr>
+<tr><td colspan="2">把两个串各自倒序后再试第一行</td></tr>
+<tr><td><code>BC CB DD dd</code></td><td><code>AA Dd dD</code></td></tr>
+<tr><td><code>Aa aA Cd dC</code></td><td><code>BD DB</code></td></tr>
+</tbody></table><p>满足任意一行记一次。匹配多行也只计一次。</p>
+</details>
+</div>
+</section>
+<section id="paper1" class="spread" aria-label="对边计数" hidden>
+<div class="plate">
+<div class="row"><h3>对边表按出现次数计</h3><span class="tag">02　/　OCCURRENCES</span></div>
+<div class="row">
+<label class="caps">总长 L　<select id="len"><option>8</option><option>10</option><option selected>12</option><option>14</option><option>16</option><option>18</option><option>24</option><option>32</option><option>34</option></select></label>
+<label class="caps">内项 |I|　<select id="mag"><option>1</option><option>2</option></select></label>
+</div>
+<div id="cells" class="cells" aria-label="共同同侧与余下的出现数"></div>
+<div>
+<div class="row"><label for="jj" class="caps ok" id="jlabel"></label><span class="caps loss" id="rlabel"></span></div>
+<input type="range" min="0" max="12" value="8" step="2" id="jj" aria-labelledby="jlabel rlabel">
+</div>
+<div class="row"><label class="small"><input type="checkbox" id="fill"> 加入三角形填充</label><button id="reset">回到 8 + 4</button></div>
+<p class="note">每格是一个有向出现位置，按组排放，不代表实际循环次序。两份起点在本位取相反方向且十步后各自翻向。</p>
+</div>
+<div class="notes">
+<span class="tag">两块设定　/　非零内项</span>
+<h2>四处全用上，仍然不够</h2>
+<p>沿同一扇区传递记录后，共同同侧至少需要 12 |I| 处。其余至少需要 4 |I| 处。有三角形填充和邻点沿面连通时，严格损失与偶性还会把后一个下界提高 2。</p>
+<div class="rule row"><span>共同同侧 J</span><b id="jcheck"></b></div>
+<div class="rule row"><span>余下 R</span><b id="rcheck"></b></div>
+<div class="formula" id="need"></div>
+<div class="box" id="budgetInfo" aria-live="polite"></div>
+<details><summary>内项为零时怎么办？</summary><p>还需检验两个外项。若都非零，各需至少六个单位，还需要至少两次备用入口，每次占两处。即使两个入口共用一个顶点，它们也要分属两个扇区。因此总长至少为 6 + 6 + 4 = 16。</p></details>
+</div>
+</section>
+<section id="paper2" class="spread" aria-label="三块临界比例" hidden>
+<div class="plate">
+<div class="row"><h3>16 份实现的比例示意</h3><span class="tag">03　/　FIBRES</span></div>
+<div class="share"><span>P 大块<b class="num">8</b></span><span class="go">Q<b class="num">4</b></span><span class="back">R<b class="num">4</b></span></div>
+<div class="row"><label for="bit" class="caps">由哪一个自由位决定</label>
+<select id="bit"><option value="0">第一位</option><option selected value="1">第二位</option><option value="2">第三位</option></select>
+</div>
+<div id="bitRows" class="bitrow"></div>
+<div class="row"><div class="choice"><button id="future" aria-pressed="true">看去向</button><button id="past" aria-pressed="false">看来向</button></div><button id="opp" aria-pressed="false">对调 0 和 1</button></div>
+<p class="note">三位二进制数表示大块中的 8 份初始选择。箭头只指明小块，图中没有假造块内的逐行配对。</p>
+</div>
+<div class="notes">
+<span class="tag">不限块数　/　只在等号处看分支</span>
+<h2>三块必须分成 2 ∶ 1 ∶ 1</h2>
+<p>在无双重复用的反设下，任意两块若分别有 m、n 份实现，总数为 N，便有</p>
+<div class="formula">4(m + n) ≤ <b>3N</b></div>
+<p>当 m = 8、n = 4、N = 16，左边和右边都等于 48。大块占满一侧，另外两个小块等重，恰好由同一个自由位分开。</p>
+<div class="box" id="forkInfo" aria-live="polite"></div>
+<p class="note">定理保证去向和来向中至少一个具备这种形式。这里允许分别试读两种可能，没有断言两者同时成立。能否排除这样的三块结构，仍待证明。</p>
+</div>
+</section>
+</main>
+<footer>
+<div class="note">马凯提出问题与观测视角，OpenAI Codex 协助推演与复核。<br>本页解释已证条件结论。一般四色证明仍未完成。</div>
+<div><a href="two-halvings.md">主文 ↗</a><a href="twelve-defect.md">十二项专篇 ↗</a><a href="Lean/Study.lean">Lean 入口 ↗</a></div>
+</footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const tabs = Array.from(document.querySelectorAll('nav button'));
+function choosePage(active){
+  tabs.forEach((button,k)=>{
+    button.setAttribute('aria-pressed',String(k===active));
+    $('paper'+k).hidden = k!==active;
+  });
+}
+tabs.forEach((item,k)=>{ item.onclick=()=>choosePage(k) });
+
+const names = ['p','q','r','s','t'];
+const points = [[242,50],[431,184],[360,373],[124,373],[53,184]];
+const codes = ['AA','BB','aa','CC','DD'];
+const thirds = ['CD','Cd','Bd','AB','BC'];
+const rev = s => s[1]+s[0];
+const contains = (list,x) => list.split(' ').includes(x);
+const bank = (a,b) => contains('BC CA aC dB aa',a)&&contains('BA DB CC CD aA aD',b);
+function M(a,b){
+  return bank(a,b)||bank(rev(a),rev(b))||
+    (contains('BC CB DD dd',a)&&contains('AA Dd dD',b))||
+    (contains('Aa aA Cd dC',a)&&contains('BD DB',b));
+}
+const index = (a,b) => Number(M(a,b))-Number(M(b,a));
+const sign = n => n>0?'+'+n:n<0?'−'+(-n):'0';
+const sum = ns => ns.reduce((a,b)=>a+b,0);
+const rim = codes.map((a,k)=>index(a,codes[(k+1)%5]));
+const center = [242,222];
+let current = 2, exchanged = false;
+const edgeButtons = names.map((n,i)=>{
+  const el=document.createElement('button');
+  el.innerHTML=n+'→'+names[(i+1)%5]+'<span class="'+(rim[i]?'one':'')+'">'+sign(rim[i])+'</span>';
+  el.onclick=()=>{current=i;renderFace()};
+  $('edgePick').appendChild(el);
+  return el;
+});
+function drawEdge(a,b,val,kind){
+  const len=Math.hypot(b[0]-a[0],b[1]-a[1]);
+  const angle=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
+  const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  const color=val!==0?'#a84425':kind?'#147a73':'#8da7b2';
+  const direction=val<0?-1:1;
+  let out='<g transform="translate('+mid.join(' ')+')"><g transform="rotate('+angle+')">';
+  if(kind===2)out+='<path d="M-'+(len/2)+' 0H'+(len/2)+'" stroke="#addbd2" stroke-width="16"/>';
+  out+='<path d="M-'+(len/2)+' 0H'+(len/2)+'" stroke="'+color+'" stroke-width="'+(kind||val?3.3:2)+'" />';
+  if(val)out+='<path transform="scale('+direction+',1)" d="M21 -7 36 0 21 7Z" fill="'+color+'"/>';
+  out+='</g><rect x="-17" y="-13" width="34" height="26" rx="8" fill="#fffef9" stroke="'+color+'"/><text y="5" font-size="16" font-weight="700" text-anchor="middle" fill="'+color+'">'+sign(val)+'</text></g>';
+  return out;
+}
+function node(a,label,key,active,z=false){
+  const color=z?'#126e69':active?'#142f48':'#4c6876';
+  return '<g transform="translate('+a.join(' ')+')" text-anchor="middle"><circle r="30" fill="'+color+'" stroke="#f4f9f7" stroke-width="3"/><text y="-5" fill="#cbebe6" font-size="16">'+label+'</text><text y="15" font-weight="700" font-size="20" fill="white">'+key+'</text></g>';
+}
+function modelFace(k,inv){
+  const j=(k+1)%5, key=inv?rev(thirds[k]):thirds[k];
+  const tri=[rim[k],index(codes[j],key),index(key,codes[k])];
+  return {j,key,tri};
+}
+function renderFace(){
+  const i=current,{j,key,tri}=modelFace(i,exchanged);
+  const path=[names[i],names[j],'z',names[i]];
+  let svg='<polygon points="'+[points[i],points[j],center].map(a=>a.join(',')).join(' ')+'" fill="#c9e7dc"/>';
+  points.forEach((a,k)=>{svg+=drawEdge(a,points[(k+1)%5],rim[k],k===i?2:0)});
+  svg+=drawEdge(points[j],center,tri[1],1)+drawEdge(center,points[i],tri[2],1);
+  points.forEach((a,k)=>{svg+=node(a,names[k],codes[k],k===i||k===j)});
+  $('disk').innerHTML = svg+node(center,'z',key,true,true);
+  edgeButtons.forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));
+  $('swap').setAttribute('aria-pressed',String(exchanged));
+  $('faceName').textContent=path.join(' → ');
+  $('faceValue').textContent=String(sum(tri));
+  $('rimValue').textContent=sign(sum(rim));
+  const readings=tri.map((w,k)=>path[k]+'→'+path[k+1]+' 取 '+sign(w)).join('，');
+  const help=i===2?'这里 r、s 在时刻 2 都不能取 C 或 D，所以 z 必须在 B、D 之间互换。':i===4?'本次选取 B、C 互换的局部读数，第三点还可以有别的可行符号。':'交换两个块后，读数字符的次序改变，面上有向和仍然为零。';
+  $('faceInfo').textContent='第三点 z 读作 '+key+'。'+readings+'。'+help;
+  $('disk').setAttribute('aria-label',readings+'。五条边合计 '+sum(rim));
+}
+$('swap').onclick=()=>{exchanged=!exchanged;renderFace()};
+function budget(L,J,I,fill){
+  const R=L-J,lowerJ=12*I,lowerR=4*I+(fill?2:0),cost=lowerJ+lowerR;
+  return {R,lowerJ,lowerR,cost,ok:J>=lowerJ&&R>=lowerR};
+}
+function checkLabel(id,n,k){
+  $(id).className=n<k?'loss':'ok';
+  $(id).textContent=n+(n<k?' < ':' ≥ ')+k;
+}
+function renderBudget(){
+  const L=Number($('len').value),I=Number($('mag').value);
+  $('jj').max=L;
+  const J=Math.min(Number($('jj').value),L),fill=$('fill').checked;
+  const {R,lowerJ,lowerR,cost,ok}=budget(L,J,I,fill);
+  $('cells').innerHTML=Array.from({length:L},(_,q)=>'<span class="'+(q>=J?'rest':'common')+'">'+(q>=J?'R':'J')+(q>=J?q+1-J:q+1)+'</span>').join('');
+  $('jlabel').textContent='共同同侧 J = '+J;
+  $('rlabel').textContent='余下 R = '+R;
+  checkLabel('jcheck',J,lowerJ);
+  checkLabel('rcheck',R,lowerR);
+  $('need').textContent='L ≥ '+lowerJ+' + '+lowerR+' = '+cost;
+  $('budgetInfo').className=ok?'box':'box warn';
+  let text=ok?'两条数量下界都满足。仅凭这两条不等式无法继续排除，也不能据此断言存在一张相应的地图。':
+    (J<lowerJ?'共同同侧少 '+(lowerJ-J)+' 处。':'')+(R<lowerR?'余下部分少 '+(lowerR-R)+' 处。':'')+
+    (L<cost?'总长只有 '+L+'，怎样移动分界都不够。':'调整分界，检查两个下界能否同时满足。');
+  if(L===12&&J===8&&I===1)text=fill?'按填充条件，八处至少要扩到十二处，四处至少要扩到六处。':'即使把余下四处全部用尽，另一侧的八处仍然少四个单位。';
+  $('budgetInfo').textContent=text;
+}
+for(const k of ['len','mag','fill','jj'])$(k).oninput=renderBudget;
+$('reset').onclick=()=>{$('len').value=12;$('mag').value=1;$('fill').checked=false;$('jj').max=12;$('jj').value=8;renderBudget()};
+let future=true,choice=0;
+function branch(bit,value){
+  return Array.from({length:8},(_,n)=>{
+    const digits=n.toString(2).padStart(3,'0');
+    return {digits,to:Number(digits[bit])===value?'Q':'R'};
+  });
+}
+function renderBits(){
+  const bit=Number($('bit').value);
+  $('bitRows').innerHTML=branch(bit,choice).map(({digits,to})=>{
+    const flags=digits.split('').map((v,j)=>'<b class="'+(j===bit?'lit':'')+'">'+v+'</b>').join('');
+    return '<div class="entry"><span class="codebits">'+flags+'</span><span>'+(future?'→':'←')+'</span><b class="'+(to==='Q'?'go':'back')+'">'+to+'</b></div>';
+  }).join('');
+  $('future').setAttribute('aria-pressed',String(future));
+  $('past').setAttribute('aria-pressed',String(!future));
+  $('opp').setAttribute('aria-pressed',String(choice===1));
+  const relation=future?'五步后进入':'五步前来自';
+  $('forkInfo').textContent='在这个示意中，大块的第 '+(bit+1)+' 位若取 '+choice+'，则'+relation+' Q。若取 '+(1-choice)+'，则'+relation+' R。另两位怎样变化都不影响这次分组。';
+}
+$('future').onclick=()=>{future=true;renderBits()};
+$('past').onclick=()=>{future=false;renderBits()};
+$('opp').onclick=()=>{choice=1-choice;renderBits()};
+$('bit').oninput=renderBits;
+renderFace();renderBudget();renderBits();
+</script>
+</body>
+</html>
