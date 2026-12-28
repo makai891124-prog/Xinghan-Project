@@ -1930,6 +1930,75 @@ Xinghan.Marked.ray_four	Classical.choice, propext
 Xinghan.Marked.ray_line	Quot.sound, propext
 Xinghan.Marked.split_ray	Classical.choice, Quot.sound, propext
 Xinghan.Marked.classify_length	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.baseL	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.baseR	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.no_left	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.no_right	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.singleL	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.singleR	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.reach_left	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.reach_right	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.permute	propext
+Xinghan.Marked.Contact.Span.Reach.vanish	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.left_cancel	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.right_cancel	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.invisibleL	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.invisibleR	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.cancel	none
+Xinghan.Marked.Contact.Span.Reach.swap	none
+Xinghan.Marked.Contact.Span.Reach.stepL_twice	propext
+Xinghan.Marked.Contact.Span.Reach.stepR_twice	propext
+Xinghan.Marked.Contact.Span.Reach.nontrivial	none
+Xinghan.Marked.Contact.Span.Reach.movesL	propext
+Xinghan.Marked.Contact.Span.Reach.movesR	none
+Xinghan.Marked.Contact.Span.Reach.permL	none
+Xinghan.Marked.Contact.Span.Reach.permR	none
+Xinghan.Marked.Contact.Span.Reach.localL	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.localR	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.screenL	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.screenR	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.indistinguishable	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.core_bit	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.position	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.recognize	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.disjoint	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.light	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.emptyL	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.emptyR	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.pointL	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.pointR	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.cross	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.rule	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.lights	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.same	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.lf_eq	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.nearLeft	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.nearRight	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.read_right	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.read_left	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.rf_eq	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.shortest	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.append	none
+Xinghan.Marked.Contact.Span.Reach.less3	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.index3	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.any3	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.shared_cost	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.unit_condition	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.attach	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.shift_last	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.shift_move	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.shift_route	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.period	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.exact_hops	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.too_far	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.nearest	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.choose_right	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.plus2	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.plus4	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.bit2	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.bit4	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.combineL	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.combineR	Classical.choice, Quot.sound, propext
 Xinghan.Marked.put_at	propext
 Xinghan.Marked.put_off	propext
 Xinghan.Marked.bump_at	propext
