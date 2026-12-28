@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两张面怎样给出四个方向 · 星汉计划</title>
+<style>
+:root{--paper:#f7f5ef;--ink:#152d38;--muted:#526872;--fine:#cdd5ce;--a:#016b65;--b:#a8471c;--c:#3c566b}*{box-sizing:border-box}body{margin:0;font:16px/1.62 system-ui,"Microsoft Yahei",sans-serif;background:var(--paper);color:var(--ink)}main{width:min(1100px,96%);margin:auto;padding:22px 14px}a{color:var(--a);text-underline-offset:.22em}h1,h2,p{margin:0}h1{font:700 clamp(1.55rem,3.1vw,2.45rem)/1.32 "Noto Serif SC","SimSun",serif;margin:13px 0 9px;letter-spacing:.035em}header,nav,.line{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}header{justify-content:space-between;border-bottom:1px solid var(--fine);padding-bottom:10px;font-size:.86rem}header b{letter-spacing:.15em}header b:before{content:"✦";font-size:1.15rem;padding-right:9px;color:var(--a)}.fine,footer,small{color:var(--muted);font-size:.87rem}button,select{font:inherit;color:inherit;cursor:pointer;appearance:auto;background:#fff;border:1px solid #b7c6c5;border-radius:6px;padding:6px 12px;min-height:39px}button:hover,select:hover{border-color:var(--ink);background:#ecf2ed}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #a56712;outline-offset:2px}button.on{background:var(--ink);color:#fff;border-color:var(--ink)}nav{margin:18px 0 16px;border:1px solid var(--fine);border-radius:12px;padding:12px;background:#fffffb}nav label{font-weight:600}#n{min-width:92px}#trace{margin-left:auto;letter-spacing:.02em}code,.mono,.stats b,td{font-family:Consolas,"SFMono-Regular",monospace;font-variant-numeric:tabular-nums}section{display:grid;grid-template-columns:1fr 1.08fr;gap:16px;align-items:start}.pane{min-width:0;background:#fffefa;border:1px solid var(--fine);border-radius:13px;padding:16px}h2{font-weight:650;font-size:1.13rem;letter-spacing:.03em}#map{display:block;width:100%;max-height:443px;margin:4px 0}polygon{cursor:pointer;stroke:#8ea4a5;stroke-width:1.15;stroke-linejoin:round}polygon:hover,polygon:focus{stroke:#0e3346;stroke-width:3.7;outline:none}svg text{pointer-events:none;user-select:none;font:600 13.6px Consolas,monospace;text-anchor:middle;dominant-baseline:central}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}.stats span{display:flex;flex-direction:column;background:#eaf1eb;color:#315c5c;padding:9px 12px;border-radius:7px;font-size:.82rem}.stats b{font-size:1.65rem;color:var(--ink);line-height:1.34}table{width:100%;text-align:center;border-collapse:collapse;font-size:.93rem;white-space:nowrap}th{font-size:.8rem;color:var(--muted)}th,td{padding:.31rem .1rem;border-bottom:1px solid #dee3e0}td{font-size:1.02rem}td.tint{font-weight:700;background:#eef4ef}.hot{font-weight:700;color:var(--a)}.warm{font-weight:700;color:var(--b)}.item{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0}.item select{max-width:100%;flex:1;font-size:.9rem}.item label{padding:5px 6px;border-radius:6px}.hot label{background:#dff0eb}.warm label{background:#fae5d5}.sum{display:block;background:#173847;color:#fff;margin:12px 0;padding:12px 15px;border-radius:8px;line-height:1.6}.sum b{color:#f6ca8a}#explain{min-height:2.9em}.tabs button{padding:4px 9px;font-size:.9rem}.line.tabs{gap:6px;margin:8px 0}.line .push{margin-left:auto}.footspace{padding-top:12px;border-top:1px solid var(--fine);margin-top:10px}.key{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}.value{font-size:1.02rem}details{background:#fffefa;border-block:1px solid var(--fine);margin:16px 0;padding:13px 15px}summary{cursor:pointer;font-weight:650}details p{margin:.65em 0}.readings{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}.scroll{overflow-x:auto}.readings code{font-size:1.04rem;letter-spacing:.11em}footer{padding-bottom:14px}#links{margin-top:4px}#explain span{font-weight:700}#local{min-width:0;letter-spacing:.02em}
+@media(max-width:870px){section{grid-template-columns:1fr;gap:12px}main{max-width:630px}#map{max-height:388px}#trace{margin-left:0}.readings{grid-template-columns:1fr}.pane{padding:12px}}@media(max-width:470px){main{padding:12px 4px}.pane,nav,details{padding:10px}th{font-size:.75rem}td{font-size:.93rem}nav{gap:6px}nav label{font-size:.9rem}button,select{padding:5px 9px}#map{max-height:340px}.stats span{padding:7px;font-size:.77rem}.stats b{font-size:1.4rem}.fine,small{font-size:.82rem}.readings code{font-size:.94rem;letter-spacing:.045em}.sum{font-size:.91rem;padding:10px}.line .push{margin-left:0}}
+</style>
+<main>
+<header><b>星汉计划　观测与四色</b><a href="four-directions.md">读四维推导 ↗</a></header>
+<h1>两张面怎样给出四个方向</h1>
+<p class="fine">在同一张十六点三角盘上，连续六份一位报告产生四个重叠窗口。点选两张面，看看它们能否一起撑开四个独立方向。</p>
+<nav><label for="n">起读帧</label><button id="prev" aria-label="前一帧">−</button><select id="n"></select><button id="next" aria-label="后一帧">＋</button><button id="reset">复位</button><small id="trace"></small></nav>
+<section>
+<div class="pane">
+ <h2>01　把读数放回原图</h2>
+ <div class="line tabs" id="tabs"></div>
+ <svg id="map" viewBox="0 0 470 428" role="group" aria-label="二十五个可选三角面，圆点标固定顶点号"></svg>
+ <p class="fine" id="hint"></p>
+ <div class="footspace line"><button id="odd">下一对奇数</button><button id="adjacent">试一对共边面</button><button id="even">非零偶数</button></div>
+</div>
+<div class="pane">
+ <h2>02　从六项面积读出组合限制</h2>
+ <div class="item hot"><label for="f">面甲</label><select id="f"></select></div>
+ <div class="item warm"><label for="g">面乙</label><select id="g"></select></div>
+ <div class="scroll"><table id="area"></table></div>
+ <div class="sum" id="local" role="status"></div>
+ <p id="explain" class="fine"></p>
+ <div class="footspace">
+ <h2>03　全部 300 对合在一起</h2>
+ <div class="stats" id="stats"></div><p id="bill" class="fine"></p>
+ </div>
+</div>
+</section>
+<details><summary>核对六份原始报告、四个窗口和行列式</summary>
+<div class="readings"><div><small>按顶点 0 至 15 读。前五格是外圈。</small><div id="bits"></div></div><div><small>依次把连续三行逐点异或，得到四个坐标。</small><div id="hinges"></div></div></div>
+<p id="why" class="fine"></p>
+<p>面按同一方向绕行。每个投影数是二倍有向面积。把面甲与面乙的六个数逆序配对，按加、减、加、加、减、加的顺序相加，得到四个边向量的行列式。奇数说明四个方向在只看奇偶时仍然线性无关。非零偶数只能保证在实数上独立。</p>
+<p>本例取自<a href="whole-cycle.md">二十步回返</a>。按原轨道倒读，若一帧中外圈重复颜色位于 j 和 j＋2，则在全盘把与 j−1 或 j＋1 处颜色相同的顶点写一，其余写零。参见<a href="time-volume.md">六帧的推导</a>。盘上另外存在能补色的路线。这里每次只复核这一个具体实例，一般证明用独立的 Lean 源码。</p>
+</details>
+<footer>马凯提出问题与观测视角，OpenAI Codex 协助推演、形式化与制图。页面可离线使用。
+<div id="links"><a href="square-loop.md">五份标价</a>　<a href="time-volume.md">回返与四维体积</a>　<a href="README.md">研究首页</a></div></footer>
+</main>
+<script>
+"use strict";
+const edges=[], adj=Array.from({length:16},()=>[]);
+function edge(i,j){edges.push([i,j]);adj[i].push(j);adj[j].push(i)}
+for(let j=0;j<15;j++){
+  const layer=5*Math.floor(j/5);
+  edge(j,layer+(j+1)%5);
+  if(j<10){edge(j,j+5);edge(j,layer+5+(j+4)%5)}
+  else edge(j,15)
+}
+function swap(c,i,b){
+  const a=c[i], seen=new Set([i]);
+  for(const v of seen)for(const u of adj[v])if(c[u]===a||c[u]===b)seen.add(u);
+  return c.map((x,j)=>seen.has(j)?a^b^x:x)
+}
+const cycle=[Array.from('0102323101023231',Number)];
+for(let i=0;i<20;i++){
+  const c=cycle[i], p=(3*i)%5;
+  cycle.push(swap(c,p,c[(p+3)%5]))
+}
+
+const seq=n=>Array.from({length:n},(_,i)=>i);
+const scans=cycle.slice(0,20).map((c,i)=>{let j=i*3%5;return c.map(x=>+(x===c[(j+1)%5]||x===c[(j+4)%5]))})
+const faces=[];
+for(let i=0;i<5;i++){
+  for(let o of [0,5])faces.push([o+i,o+(i+1)%5,o+i+5],[o+i,o+i+5,o+5+(i+4)%5]);
+  faces.push([10+i,10+(i+1)%5,15])
+}
+const axes=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+const fit=(p)=>{let v=[0,1,2,3,4], q=new Set(v);
+  for(let x of q)for(let y of adj[x])if(p[x]===p[y])q.add(y);
+  let f=[p[0]], seen=new Set([0]);
+  for(let x of seen)for(let y of adj[x]){
+    let u=f[x]+(q.has(x)&&q.has(y)?p[y]-p[x]:0);
+    if(seen.has(y)&&u!==f[y])throw Error('环流');
+    seen.add(y);f[y]=u;
+  }return f
+}
+const wedge=(p,q,F)=>F.reduce((s,x,i)=>{let y=F[(i+1)%F.length];return s+p[x]*q[y]-p[y]*q[x]},0)
+const product=(a,b)=>a.reduce((s,x,i)=>s+[1,-1,1,1,-1,1][i]*x*b[5-i],0)
+function book(n){
+ let p=seq(6).map(i=>scans[(n-i+20)%20]), H=seq(4).map(i=>p[i].map((v,j)=>v^p[i+1][j]^p[i+2][j])), X=H.map(fit);
+ let project=f=>axes.map(([i,j])=>wedge(X[i],X[j],f));
+ let rows=faces.map(project), table=rows.map(a=>rows.map(b=>product(a,b)));
+ let pairs=table.flatMap((row,i)=>row.flatMap((v,j)=>i<j?[[i,j,v]]:[])),nn=pairs.filter(t=>t[2]),odd=nn.filter(t=>t[2]%2);
+ return {p,H,X,rows,table,pairs,nn,odd,rim:project([0,1,2,3,4])}
+}
+
+const get=id=>document.getElementById(id), n=get("n"), f=get("f"), g=get("g"), chooseNames=['合看','窗 1','窗 2','窗 3','窗 4'];
+const num=v=>v<0?'−'+(-v):v>0?'+'+v:'0', two=v=>String(v).padStart(2,'0');
+const colors=['#e8eeeb','#badecf','#7cbaa8','#3e948a','#156b62'];
+const locationOf=i=>{let ring=i/5|0,theta=Math.PI*2*(i+ring/2)/5-Math.PI/2,r=[222,131,68,0][ring];return [235+Math.cos(theta)*r,235+Math.sin(theta)*r]};
+const loc=seq(16).map(locationOf);
+let data,mode=0,turn='f',selected=[],index=0;
+const tabMarkup=seq(5).map((i)=>'<button data-tab="'+i+'">'+chooseNames[i]+'</button>').join('');
+get('tabs').innerHTML=tabMarkup;
+n.innerHTML=seq(20).map(i=>'<option value="'+i+'">'+two(i)+' / 19</option>').join('');
+for(let e of [f,g])e.innerHTML=faces.map((abc,i)=>'<option value="'+i+'">'+two(i+1)+'　顶点 '+abc.join(' · ')+'</option>').join('');
+const common=(i,j)=>faces[i].filter(x=>faces[j].includes(x)).length;
+const sum=v=>v.reduce((s,t)=>s+t[2],0);
+const rows=(arr,k)=>arr.map((r,i)=>'<div><small>'+k+(i+1)+'</small>　<code>'+r.join('').slice(0,5)+' '+r.join('').slice(5)+'</code></div>').join('');
+function pick(i){
+ let first=turn==='f';
+ if(+f.value===i){turn='g'; paint();return}if(+g.value===i){turn='f';paint();return}
+ (first?f:g).value=i; turn=first?'g':'f'; paint();
+}
+function jump(list){
+ if(!list.length)return;
+ let k=list.findIndex(v=>v[0]===+f.value&&v[1]===+g.value),u=list[(k+1)%list.length];
+ f.value=u[0];g.value=u[1];turn='f';paint();
+}
+function frame(i,start){
+ index=(i+20)%20; n.value=index; data=book(index);
+ get("trace").textContent='倒读　'+seq(6).map(v=>two((index-v+20)%20)).join(' → ');
+ if(start){f.value=data.odd[0][0];g.value=data.odd[0][1];turn='f';mode=0}
+ let pos=data.nn.filter(x=>x[2]>0),neg=data.nn.filter(x=>x[2]<0);
+ get('stats').innerHTML=[['奇数对',data.odd.length],['非零对',data.nn.length],['带符号总和',num(sum(data.pairs))]].map(v=>'<span>'+v[0]+'<b>'+v[1]+'</b></span>').join('');
+ get('bill').textContent='正项合计 '+num(sum(pos))+'，负项合计 '+num(sum(neg))+'。全部 300 对只计一次。换一帧，承担差额的面会换，总和保持。';
+ get('bits').innerHTML=rows(data.p,'读');get('hinges').innerHTML=rows(data.H,'窗');
+ get('even').disabled=!data.nn.some(a=>a[2]%2===0);
+ let u=data.H.flatMap((X,i)=>X.filter((v,j)=>v!==data.X[i][j])).length;
+ get('why').textContent='逐个坐标沿同号路径查外圈，再把保留的边差积分。这一帧有 '+u+' 处坐标读数经过调整。两张面与总表都使用调整后的同一组坐标。';
+ paint();
+}
+function paint(){
+ let i=+f.value,j=+g.value,b=data.rows[i],c=data.rows[j],v=data.table[i][j],odd=Math.abs(v)%2;
+ const map=get('map'),was=map.contains(document.activeElement)?document.activeElement.getAttribute('data-map'):null;
+ let gain=k=>data.rows[k].filter(z=>z!==0).length;
+ let dot=(x,y,s,t,r,fill,ink)=>'<g pointer-events="none"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="#fffefa" stroke-width="1.3"/><text fill="'+ink+'" x="'+x+'" y="'+y+'" style="font-size:'+s+'px">'+t+'</text></g>';
+ let shape=faces.map((a,k)=>{
+  let pts=a.map(x=>loc[x].map(v=>v.toFixed(2)).join(',')).join(' '),fill=k===i?'#00665e':k===j?'#b54a17':mode?'#eef2ef':colors[Math.min(4,gain(k))];
+  return '<polygon points="'+pts+'" fill="'+fill+'" data-map="'+k+'" role="button" tabindex="0" aria-label="面 '+(k+1)+' 顶点 '+a.join(' ')+'" aria-pressed="'+(k===i||k===j)+'"><title>面 '+(k+1)+' · '+a.join(' / ')+'</title></polygon>'
+ }).join('');
+ let nodes=loc.map(([x,y],k)=>dot(x,y,13,k,11.4,mode&&data.X[mode-1][k]?'#163c53':'#fffdf6',mode&&data.X[mode-1][k]?'white':'#152d38')).join('');
+ map.innerHTML=shape+[i,j].map((k,l)=>dot(...[0,1].map(t=>faces[k].reduce((x,y)=>x+loc[y][t]/3,0)),13,l?'乙':'甲',12,l?'#923707':'#00554e','#fff')).join('')+nodes;
+ if(was!==null)map.querySelector('[data-map="'+was+'"]').focus({preventScroll:true});
+ for(let btn of get('tabs').children){let yes=+btn.dataset.tab===mode;btn.classList.toggle("on",yes);btn.setAttribute('aria-pressed',yes)}
+ get('hint').textContent=(mode?'深色顶点在该窗口读一，浅色读零。':'底色越深，非零投影越多。圆点是固定顶点号。')+'下一次点选替换面'+(turn==='f'?'甲。':'乙。');
+ let val=(m,l)=>m.map((z,a)=>'<td class="'+(z&&l?'tint':'')+'">'+num(z)+'</td>').join('');
+ let inds=axes.map(([a,b])=>''+(a+1)+(b+1)),hdr='<tr><th>坐标</th>'+inds.map(x=>'<th>'+x+'</th>').join('')+'</tr>';
+ get('area').innerHTML=hdr+'<tr class="hot"><th>甲</th>'+val(b,true)+'</tr><tr class="warm"><th>乙</th>'+val(c,true)+'</tr><tr><th>全盘</th>'+val(data.rim,0)+'</tr>';
+ let add=b.map((x,a)=>x*c[5-a]*[1,-1,1,1,-1,1][a]), nz=add.map((x,a)=>x?inds[a]+' × '+inds[5-a]:'').filter(Boolean);
+ get('local').innerHTML='四维行列式　<b>'+num(v)+'</b><br><span class="mono">'+add.map(num).join('　')+'</span>';
+ get('explain').innerHTML=(common(i,j)===2?'两张面共用一条边，四个方向里必有重复或相关。':odd?'<span>四个方向模二独立。</span>':v?'<span>实数上独立，模二退化。</span>':'两张面没有共边，仍有方向相关。')+(nz.length?' 贡献来自窗口配对 '+nz.join('、')+'。':' 六个交叉项均为零。')
+}
+get('map').addEventListener('click',e=>{if(e.target.hasAttribute('data-map'))pick(+e.target.dataset.map)});
+get('map').addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)&&e.target.hasAttribute('data-map')){e.preventDefault();pick(+e.target.dataset.map)}});
+get("tabs").onclick=e=>{if(e.target.tagName==="BUTTON"){mode=+e.target.dataset.tab;paint()}};
+get("next").onclick=()=>frame(index+1);get('prev').onclick=()=>frame(index-1);get('reset').onclick=()=>frame(0,true);
+n.onchange=()=>frame(+n.value);f.onchange=()=>{if(f.value===g.value)g.value=(+g.value+1)%25;turn='g';paint()};
+g.onchange=()=>{if(f.value===g.value)f.value=(+f.value+1)%25;turn='f';paint()};
+get('odd').onclick=()=>jump(data.odd);
+get('even').onclick=()=>jump(data.nn.filter(t=>!(t[2]%2)));
+get('adjacent').onclick=()=>jump(data.pairs.filter(t=>common(t[0],t[1])===2));
+frame(0,true)
+</script></html>
