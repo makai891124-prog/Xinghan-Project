@@ -54,6 +54,7 @@ import ThirteenTableCoreResult
 import ThirteenFibreResult
 import ThirteenFillRimResult
 import ThirteenCompletionResult
+import ThirteenOverlapsResult
 
 /-!
 星汉计划 · 观测与四色
@@ -206,5 +207,7 @@ Panel.innerWay.barrier 证明一份实现中的纯内段能排除所有行的外
 在临界图上若每个非分离无弦圈为三角形，可以直接构造五轮和面表。
 已在有限支撑的禁子式表述中证明非分离圈补弦的条件和五轮几何归约。
 Completion.four_iff_exit 将一般目标归到同一张最短表、五个起读位置均有三种内部分组的场景。
+Windows.incompatible 排除相隔四步的 D 集复原与分组复原。Overlaps.at_most_one 限制每三个连续十步窗口。
+Neighbor.four_iff_rich 把一般目标等价归约到连续三席各有四种真实分组的同表五轮出口。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
