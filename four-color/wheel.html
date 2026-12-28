@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从五张空位报告还原五角轮 · 星汉计划</title>
+<style>
+:root{--ink:#132e3c;--sub:#48616b;--bg:#f6f4ed;--line:#ccd8d4;--cold:#006f64;--warm:#af3d1a;--thin:#f2f6f1}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1140px,94%);margin:auto;padding:17px 0 30px}
+h1,h2,p,h3{margin:0}
+h1{font:700 clamp(25px,3.1vw,38px)/1.4 SimSun,serif;margin:18px 0 6px}
+h2{font-size:18px}h3{font-size:16px}
+nav,footer,.bar,.top,.legend,.chooser,#numbers{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+nav,footer,.top{justify-content:space-between}
+nav,footer{font-size:13px;letter-spacing:.07em;padding:0 0 11px;border-bottom:1px solid #b1c4bd}
+a{color:var(--cold);text-underline-offset:4px}
+.lead,.muted{color:var(--sub)}
+.bar{margin:14px 0 16px}
+button,input{font:inherit;border-radius:8px;border:1px solid var(--line);background:#fff;color:inherit;line-height:1.48;padding:7px 13px}
+button{cursor:pointer} button:hover{border-color:var(--cold)}
+button[aria-pressed="true"]{color:#fff;background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid #cf7127;outline-offset:3px}
+.row{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(360px,1fr);align-items:start;gap:15px}
+.card,aside{background:#fffffc;border:1px solid var(--line);border-radius:16px;padding:16px 19px;min-width:0}
+.top{font-size:13px;color:var(--sub)}.top h2{color:var(--ink)}
+#map{display:block;width:100%;max-height:506px;overflow:visible}
+.face{cursor:pointer}.face:hover .tab{stroke:var(--cold);stroke-width:3}
+#map text{font-family:system-ui,"Microsoft YaHei",sans-serif;pointer-events:none}
+.legend{font-size:13px;color:var(--sub);justify-content:center}
+.legend i{display:inline-block;vertical-align:middle;width:23px;border-top:3px solid var(--cold);margin:0 3px 2px 0}
+.legend .orange{border-color:var(--warm)}
+.legend .dark{border-color:var(--ink);border-top-width:1.7px}
+.chooser{justify-content:space-between;gap:7px;margin:8px 0}
+.chooser label{flex:1;text-align:center;min-width:0;font:600 13px/1.6 system-ui;color:var(--sub)}
+.chooser input{width:100%;text-align:center;font:600 19px/1.5 system-ui;padding:7px 0}
+.chooser input:disabled{background:#e7efed;color:var(--ink);opacity:1}
+.chooser input:invalid{border-color:var(--warm)}
+small{color:var(--sub);font-size:13px;display:block}
+#box{margin:15px 0 12px;padding:13px 15px;background:#e5f4ed;border-radius:11px;overflow-wrap:anywhere}
+#box.bad{background:#fbece4}
+#status{font-size:18px;color:var(--cold)}.bad #status{color:var(--warm)}
+#path{font-weight:650;margin:4px 0}#explain{font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}
+th,td{padding:5px;border-bottom:1px solid #d7e2dd}
+th{color:var(--sub);font-size:12px;font-weight:600}
+tr.mark{background:#fbece4}td:last-child{font-weight:600}
+#numbers{margin-top:12px}
+#numbers span{font-size:14px;border-radius:6px;background:var(--thin);padding:3px 9px}
+#check{margin-top:8px;font-size:14px;color:var(--sub)}
+article{margin-top:17px;padding:16px 0 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid var(--line)}
+article p{margin-top:4px;font-size:14px;color:var(--sub)}
+footer{border:0;margin-top:18px;letter-spacing:0}
+@media(max-width:860px){.row{grid-template-columns:1fr}#map{max-height:445px}article{grid-template-columns:1fr}.card,aside{padding:14px}}
+@media(max-width:485px){.lead{font-size:14px}.bar{gap:6px}button{font-size:14px;padding:7px 10px}.card,aside{padding:12px}.legend{font-size:12px}.legend i{width:15px}.top{gap:2px}.chooser{gap:4px}.chooser input{font-size:16px}#box{padding:11px}td{padding:5px 3px}#map{margin:5px 0}}
+</style>
+<body><main>
+<nav><b>星汉计划　／　观测与四色</b><a href="empty-place.md">返回推演</a></nav>
+<h1>只有空位开口，能听出点的名字吗？</h1>
+<p class="lead">五张面都含中心 O。把第一张的 O、P、Q、空位依次叫作 0、1、2、3。其余四张面只报告空位。试着改一个数。</p>
+<div class="bar" id="modes">
+<button data-case="0">全报 3</button><button data-case="1">改一处</button><button data-case="2">改两处</button><button data-case="3">次数对，顺序错</button><button data-case="4">加入新名字</button>
+</div>
+<div class="row">
+<section class="card">
+<div class="top"><h2>五张面共用六个点</h2><span>点击面内的数字切换报告</span></div>
+<svg id="map" viewBox="0 0 550 508" role="group" aria-label="五角轮和给第三点连起的等值路径"></svg>
+<div class="legend"><span><i class="dark"></i>原图的边</span><span><i></i>第三点等值</span><span><i class="orange"></i>冲突所走的等值路径</span></div>
+<div id="numbers"></div><p id="check"></p>
+</section>
+<aside>
+<h2>改空位的报告</h2>
+<div class="chooser" id="edits"></div>
+<small>面用外侧两点标记。输入 0 至 999，或点击图中面在 0 至 4 间轮换。第一张固定。</small>
+<div aria-live="polite" id="box"><h3 id="status"></h3><p id="path"></p><p id="explain"></p></div>
+<h3>每条辐边传了什么</h3>
+<table><thead><tr><th>共边</th><th>两面报告</th><th>第三点收到的约束</th></tr></thead><tbody id="rows"></tbody></table>
+<small style="margin-top:9px">点名旁的叹号表示该点所在的等值簇收到了不同指定。表和图使用同一份报告。</small>
+</aside>
+</div>
+<article>
+<section><h3>01　相同就接通</h3><p>两面共用一条边。两处空位同名，剩下两个第三点也要同名。绿线只表示等值，交叉处没有增加顶点。</p></section>
+<section><h3>02　不同就互相指定</h3><p>若两个空位不同，左面第三点只能取右面空位的名字，反过来也一样。指定沿等值线传递。两个不同的指定落在同一点，路径长度就是零。</p></section>
+<section><h3>03　只数次数会怎样</h3><p>若能还原，空位应报 1、2、3 各奇数次。一次都不报 0。再试“次数对，顺序错”，看一处相邻关系在哪里被遗漏了。</p></section>
+</article>
+<footer><span>这里只演示一张五角轮。一般图的存在问题仍未解决。</span><a href="odd-fans.md">奇数步的计算</a><a href="pin-paths.md">充要条件</a><a href="Lean/FourteenPinsResult.lean">Lean 4</a></footer>
+</main>
+<script>
+"use strict"
+const $=id=>document.getElementById(id), rim="PQRST", edge=(i)=>rim[i]+rim[(i+1)%5]
+const examples=[[3,3,3,3,3],[3,3,3,1,3],[3,3,3,1,2],[3,1,3,3,2],[3,3,3,1,4]]
+const paints=["#dfe8ee","#dce8f8","#f8e7bd","#d6efe7"],shade=n=>paints[n]||"#eadff2"
+let F=examples[0].slice()
+const indices=[0,1,2,3,4]
+$("edits").innerHTML=indices.map(i=>'<label>'+edge(i)+'<input id="f'+i+'" aria-label="'+edge(i)+' 的空位" inputmode="numeric" maxlength="3" pattern="[0-9]{1,3}" required '+(i===0?'disabled':'')+'></label>').join("")
+function solve(f){
+ const links=indices.map(()=>[]), notes=[{v:0,c:1,src:"初始 P"},{v:1,c:2,src:"初始 Q"}], ops=[]
+ for(let i of indices){
+   let j=(i+1)%5,k=(i+2)%5,c=f[i],d=f[j]
+   if(c===d){
+     links[i].push(k);links[k].push(i)
+     ops.push({i,k,c,d,what:rim[i]+" ＝ "+rim[k]})
+   }else{
+     notes.push({v:i,c:d,src:edge(j)+" 面给 "+rim[i]},{v:k,c:c,src:edge(i)+" 面给 "+rim[k]})
+     ops.push({i,k,c,d,what:rim[i]+" ← "+d+"　"+rim[k]+" ← "+c})
+   }
+ }
+ const roads=indices.map(i=>{
+   let paths=indices.map(()=>null),q=[i]
+   paths[i]=[i]
+   for(let v of q) for(let w of links[v]) if(!paths[w]){paths[w]=paths[v].concat([w]);q.push(w)}
+   return paths
+ })
+ let conflict=null
+ for(let a of notes)for(let b of notes){
+   let path=roads[a.v][b.v]
+   if(path&&a.c!==b.c&&(!conflict||conflict.path.length>path.length))conflict={a,b,path}
+ }
+ const vals=indices.map(i=>[...new Set(notes.filter(t=>roads[i][t.v]).map(t=>t.c))])
+ const nums=vals.map(v=>v.length===1?v[0]:null)
+ const exact=indices.every(i=>[0,nums[i],nums[(i+1)%5],f[i]].slice().sort((a,b)=>a-b).join(",")==="0,1,2,3")
+ const counts=[1,2,3].map(k=>f.filter(c=>c===k).length)
+ return {ops,conflict,vals,nums,exact,counts}
+}
+const center=[275,236],pi=Math.PI
+function at(i,r){
+ let a=pi*(-.7+i*.4)
+ return [center[0]+r*Math.cos(a),center[1]+r*Math.sin(a)]
+}
+const xy=i=>at(i,208),point=p=>p.map(x=>x.toFixed(2)).join(",")
+function draw(result){
+ const {ops,vals,nums,conflict}=result
+ const warn=conflict?.path||[]
+ let svg=""
+ for(let i of indices){
+   let j=(i+1)%5
+   svg+='<polygon points="'+[center,xy(i),xy(j)].map(point).join(" ")+'" fill="'+shade(F[i])+'" stroke="#345463" stroke-width="2"/>'
+ }
+ for(let o of ops)if(o.c===o.d){
+   const warnPath=warn.some((v,k)=>k>0&&((v===o.i&&warn[k-1]===o.k)||(v===o.k&&warn[k-1]===o.i)))
+   svg+='<path d="M '+point(xy(o.i))+' L '+point(xy(o.k))+'" stroke="'+(warnPath?'#b13f18':'#00796d')+'" stroke-width="'+(warnPath?6:3.5)+'" opacity="'+(warnPath?1:.8)+'" stroke-linecap="round"/>'
+ }
+ for(let i of indices){
+   let [a,b]=at(i+.5,113)
+   svg+='<g transform="translate('+a+' '+b+')" '+(i?'role="button" tabindex="0" class="face" data-face="'+i+'"':'role="img"')+' aria-label="'+edge(i)+' 空位 '+F[i]+(i?'，按下切换':'，固定')+'"><rect class="tab" x="-30" y="-27" width="60" height="54" rx="11" fill="#fffffff0" stroke="#90a89e"/><text y="-8" font-size="14" text-anchor="middle" fill="#48616b">'+edge(i)+'</text><text y="18" text-anchor="middle" font-size="24" font-weight="700" fill="#142f39">'+F[i]+'</text></g>'
+ }
+ for(let i of [5,...indices]){
+   let [a,b]=i===5?center:xy(i),c=i===5?0:nums[i],name=i===5?"O":rim[i]
+   let bad=i!==5&&vals[i].length>1
+   let show=bad?"!":c===null?"?":String(c)
+   let tip=name+"　"+(bad?vals[i].join("、"):show)
+   svg+='<g class="site" transform="translate('+a+' '+b+')"><title>'+tip+'</title><rect x="-39" y="-20" width="78" height="40" rx="19" fill="'+(bad?'#a73817':'#142f39')+'" stroke="#fffffc" stroke-width="2"/><text x="0" y="6" text-anchor="middle" font-size="'+(show.length>2?16:18)+'" font-weight="600" fill="#fff">'+name+' · '+show+'</text></g>'
+ }
+ $("map").innerHTML=svg
+}
+function render(reset=true){
+ if(reset)for(let i of indices)$("f"+i).value=String(F[i])
+ const res=solve(F)
+ const {ops,vals,nums,conflict,counts,exact}=res
+ draw(res)
+ let mark=[]
+ $("box").className=conflict?"bad":""
+ for(let btn of document.querySelectorAll("[data-case]"))btn.setAttribute("aria-pressed",String(examples[+btn.dataset.case].join()===F.join()))
+ if(conflict){
+   let {a,b,path}=conflict
+   let route=path.map(i=>rim[i]).join(" → ")
+   mark=path
+   $("status").textContent="有冲突 · "+(path.length-1)+" 条等值线"
+   $("path").textContent=route+(path.length===1?" 同时收到":" 传来")+" "+a.c+" 和 "+b.c
+   $("explain").textContent=a.src+" 指定 "+a.c+"，"+b.src+" 指定 "+b.c+"。"+(path.length===1?"它们落在同一点。":"两处已被要求同名。")+"这里只列一条最短证据。"
+ }else{
+   $("status").textContent=exact?"六个点都确定了":"请核查读数"
+   $("path").textContent="O 为 0　P Q R S T 为 "+nums.join(" ")
+   $("explain").textContent="逐面核对，O、两个外点和本面空位恰好读到 0、1、2、3 各一次。三次重复的空位排在相连的三张面上。"
+ }
+ $("rows").innerHTML=ops.map(o=>{
+   let on=o.c===o.d&&mark.some((v,k)=>k>0&&((v===o.i&&mark[k-1]===o.k)||(v===o.k&&mark[k-1]===o.i)))
+   return '<tr'+(on?' class="mark"':'')+'><td>O'+rim[(o.i+1)%5]+'</td><td>'+o.c+' ／ '+o.d+'</td><td>'+o.what+'</td></tr>'
+ }).join("")
+ $("numbers").innerHTML="<b>空位次数</b>"+[...new Set([1,2,3,...F])].map(k=>"<span>"+k+" 有 "+F.filter(c=>c===k).length+" 次</span>").join("")
+ let pass=counts.every(n=>n%2===1)&&counts.reduce((a,b)=>a+b,0)===5
+ $("check").textContent=pass?(conflict?"次数通过，路径检验没有通过。":"次数与全部指定均已核对。"):"次数已不合。合法时 1、2、3 的次数分别为奇数，三者相加为五。"
+}
+function pick(button){
+ if(!button)return
+ let d=button.dataset
+ if(d.face!==undefined){
+   let i=+d.face;F[i]=(F[i]+1)%5;render()
+   document.querySelector('[data-face="'+i+'"]').focus({preventScroll:true})
+ }else if(d.case!==undefined){F=examples[+d.case].slice();render()}
+}
+document.addEventListener("click",e=>pick(e.target.closest("[data-face],[data-case]")))
+$("map").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e.target.closest("[data-face]"))}})
+$("edits").addEventListener("input",()=>{
+ if(!indices.every(i=>$("f"+i).checkValidity())){
+   $("status").textContent="等您填好数字"
+   $("path").textContent="图表暂时保留上一次的输入"
+   $("explain").textContent="请给每张面填一个 0 至 999 之间的整数。"
+   return
+ }
+ F=indices.map(i=>Number($("f"+i).value));render(false)
+})
+$("edits").addEventListener("change",()=>render())
+render()
+</script>
+</body></html>

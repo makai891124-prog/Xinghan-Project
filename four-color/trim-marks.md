@@ -51,4 +51,6 @@ $$
 
 删去标记后还能一次保住哪些边界选择，见[下一篇](shared-pairs.md)。
 
+[三套同时取最少](three-masks.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

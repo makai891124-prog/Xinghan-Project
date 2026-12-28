@@ -77,4 +77,6 @@ $$
 
 [两份报告合在一起能恢复多少](two-readings.md) · [九点删标记实验](trim.html)
 
+[拿走三点，只留下一个空位](empty-place.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)
