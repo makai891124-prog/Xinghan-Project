@@ -36,4 +36,6 @@
 
 [沿十层交换后续路径](time-splice.md) · [退回到原始的两份实现](two-samples.md)
 
+[从唯一恢复到完整计数](free-axes.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

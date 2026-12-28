@@ -34,4 +34,6 @@ $$
 
 [能否把规范轨道的结论交给任意改道](path-label.md)
 
+[什么时候有机会占满一半](power-at-gate.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

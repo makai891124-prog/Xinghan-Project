@@ -51,4 +51,6 @@ $$
 
 [读数单一在平面上意味着什么](small-mass.md)
 
+[把一整批分支的容量都算上](branch-total.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

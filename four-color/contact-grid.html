@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>十六格里，九格可接 · 星汉计划</title>
+<style>
+:root{color-scheme:light;--bg:#f6f4ee;--paper:#fffefb;--ink:#16383b;--tea:#006865;--clay:#934318;--line:#c9d5cd;--muted:#445f61;--rose:#a32434}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:22px 32px 42px}
+a{color:var(--tea);text-underline-offset:4px}
+header,nav,.twoline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+header{padding-top:9px;border-top:3px solid var(--ink);font-size:.86rem;letter-spacing:.07em}
+h1,h2,p,figure{margin:0}
+h1{font:700 clamp(1.8rem,4.5vw,2.6rem)/1.3 Georgia,"Songti SC",SimSun,serif;letter-spacing:.02em;margin:20px 0 10px}
+h2{font-size:1.12rem;line-height:1.5}
+.intro{max-width:54em;color:var(--muted)}
+nav{justify-content:flex-start;margin:19px 0 16px}
+button{font:inherit;font-size:.9rem;color:inherit;border-radius:6px;padding:6px 12px;border:1px solid var(--line);background:var(--paper);cursor:pointer}
+button:hover{border-color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #0068b5;outline-offset:2px}
+.panels{display:grid;grid-template-columns:minmax(0,1.33fr) minmax(0,1fr);gap:14px}
+figure,section{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:19px;min-width:0}
+small,figcaption,.hint,footer{display:block;font-size:.87rem;color:var(--muted)}
+svg{display:block;width:100%;margin:11px auto 7px;max-width:680px}
+.point{text-anchor:middle;fill:#173439;font-family:Arial,sans-serif}
+.legend{display:flex;gap:15px;flex-wrap:wrap;margin:9px 0 0;font-size:.86rem;font-weight:600}
+.legend span::before{display:inline-block;vertical-align:1px;content:"";width:14px;height:5px;border-radius:2px;background:currentColor;margin-right:6px}
+.teal,.good{color:var(--tea)}.clay{color:var(--clay)}.bad{color:var(--rose)}
+table{width:calc(100% + 10px);border-spacing:5px;table-layout:fixed;margin:4px -5px 8px;text-align:center}
+th{font-size:.87rem;font-weight:560;color:var(--muted)}
+th:first-child{width:15%}
+td,th{padding:0}
+td button{width:100%;border:1px solid transparent;min-height:44px;padding:4px 0;font-weight:600}
+.yes{background:#daf1e9;color:#075e55}.no{background:#fae8dd;color:#833c23}
+td button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:#fff;box-shadow:0 0 0 2px var(--ink)}
+#status{border-top:1px solid var(--line);padding-top:12px;margin-top:9px}
+#read{font-size:.83rem;color:var(--muted)}
+#state{font-weight:720;font-size:1.22rem;margin:2px 0 6px}
+#why{font-size:.94rem;min-height:3.2em}
+.request{margin-top:12px;font-size:.84rem;font-variant-numeric:tabular-nums;display:grid;grid-template-columns:auto 1fr;gap:1px 10px}
+.request b{font-weight:650}
+footer{margin-top:15px;padding:14px 0 0;border-top:1px solid var(--line)}
+details{margin-top:12px;max-width:65em}summary{cursor:pointer;color:var(--tea)}
+details p{margin:7px 0}
+@media(max-width:900px){.panels{grid-template-columns:1fr}main{max-width:710px;padding:16px}figure,section{padding:14px}svg{max-width:550px}td button{font-size:1rem}}
+@media(max-width:460px){main{padding:12px}figure,section{padding:10px}h1{font-size:1.64rem}.intro{font-size:.94rem}nav{display:grid;grid-template-columns:1fr 1fr;margin-top:14px}nav button,th{font-size:.83rem}td button{font-size:.88rem}table{border-spacing:4px;width:calc(100% + 8px);margin-inline:-4px}.legend{gap:7px 14px}.twoline{gap:2px}.request{font-size:.82rem;gap:0 6px}}
+.scroll{overflow:auto;padding:1px 3px}.expand{display:flex;align-items:center;gap:10px;margin:2px 0 9px}.expand button{white-space:nowrap;color:var(--tea);border-color:var(--tea)}.full{border-spacing:4px;min-width:407px}.full button{font-size:.77rem;min-height:35px}.full th{font-size:.78rem}.full th:first-child{width:12%}
+@media(max-width:530px){.full{min-width:0}.full button{min-height:36px;font-size:.73rem;line-height:1.15}.full th{font-size:.74rem;line-height:1.2}.full th:first-child{width:10%}table.full{margin:3px -4px}}
+</style>
+</head>
+<body><main>
+<header><span>星汉计划　／　观测与四色　14</span><a href="contact-example.md">读图与推导 ↗</a></header>
+<h1>两批改动，哪些能拼回同一张图</h1>
+<p class="intro">固定一份着色。行决定哪些地方交换 A 和 C，列决定哪些地方交换 A 和 D。两边单独都合法。点选表格，看看同一批顶点能不能同时交出这两份读数。</p>
+<nav aria-label="四个入口"><button data-demo="0,0">从原图开始</button><button data-demo="1,1">左区共点</button><button data-demo="2,2">右区接边</button><button data-demo="1,2">跨区同时翻</button></nav>
+<div class="panels">
+<figure>
+<div class="twoline"><h2>原图的两个三角区</h2><small>字母是颜色，数字是顶点编号</small></div>
+<svg id="graph" viewBox="0 0 640 420" role="img"></svg>
+<figcaption>两区共用边 6—7。图中只展开十五点盘里会用到的部分，边界点 0、2、3、4 保持不变。下方的颜色清单包含所有点。</figcaption>
+<div class="legend"><span class="teal">AC 交换</span><span class="clay">AD 交换</span><span class="bad">同一点或同色边冲突</span></div>
+</figure>
+<section aria-label="联合读数表">
+<div class="twoline"><h2>行选 AC，列选 AD</h2><small id="many">9 格可接 ／ 7 格冲突</small></div>
+<div class="scroll"><table id="grid" aria-label="所有联合要求"></table></div>
+<div class="expand"><button type="button" id="more">加入中线</button><span class="hint" id="help"></span></div>
+<p class="hint">也可用方向键移动。若两种冲突同时出现，表中优先标“共点”。</p>
+<div id="status" aria-live="polite" aria-atomic="true">
+<p id="read"></p><p id="state"></p><p id="why"></p>
+<div class="request"><b class="teal">要求为 C</b><span id="cset"></span><b class="clay">要求为 D</b><span id="dset"></span><b>固定为 B</b><span>1、5、8、12</span></div></div>
+</section>
+</div>
+<footer>
+<p>表里的行和列都从同一份着色出发。这里检查这两批改动能否同时实现。全组共 48 份着色，另有不在这张表里的选择。这张盘有出口。</p>
+<details><summary>为什么剩下的点要读作 A</summary>
+<p>左投影给出 B、D 的所有位置，右投影给出 B、C 的所有位置。三个颜色全都指定，余下就只能读作 A。红圈内的 C / D 表示两个要求冲突。若两个余下的点相邻，就会出现红边。</p>
+<p>左区的 AC 分量是 9、11，AD 分量是 10、11。右区的两个分量各只有一个点，分别是 13 和 14。颜色清单按两份读数分别给出，即便合并失败也能逐项核对。</p></details>
+</footer><noscript>此页需要启用 JavaScript。也可以直接阅读随附的推导文章。</noscript>
+</main><script>
+const el=id=>document.getElementById(id), mask=(m,k)=>(m&k)!==0;
+const xy={1:[600,210],5:[40,210],6:[320,24],7:[320,396],8:[284,210],9:[185,277],10:[185,143],11:[220,210],12:[356,210],13:[455,277],14:[455,143]};
+const base=Array.from('ABACDBCDBCDABCD'), group=[[9,11],[13],[6],[10,11],[14],[7]];
+const colors={A:'#ffe39c',B:'#99c9fa',C:'#91dec5',D:'#f7b699',X:'#ffd3d5'};
+let count=4,row=1,col=2;const edges=[];
+function edge(u,v){edges.push([u,v])}
+function tri(u,v,w){edge(u,v);edge(v,w);edge(w,u)}
+function insert(ids,n){
+  tri(n,n+1,n+2);
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(i!==j)edge(ids[i],n+j)
+}
+tri(1,3,4);edge(0,1);edge(4,0);edge(2,1);edge(2,3);
+insert([1,3,4],5);insert([5,6,7],8);insert([1,6,7],12);
+for(let y of [8,9,10])edge(11,y);
+function change(i,t){
+ const f=base.slice();for(let k=0;k<3;k++)if(mask(i,2**k))for(let x of group[k+(t==='C'?0:3)])f[x]=base[x]==='A'?t:'A';
+ return f;
+}
+const which=(f,t)=>f.map((c,i)=>t.includes(c)?i:-1).filter(i=>i>=0);
+function merged(a,b){
+ const ac=change(a,'C'),ad=change(b,'D');
+ const u=base.map((t,x)=>ac[x]==='C'&&ad[x]==='D'?'X':ac[x]==='C'?'C':ad[x]==='D'?'D':t==='B'?'B':'A');
+ const bad=edges.filter(([x,y])=>u[x]===u[y]);
+ const shared=which(u,'X');
+ return {u,ac,ad,bad,shared,ok:!bad.length&&!shared.length}
+}
+const names=['不动','左区','右区','两区','中线','中左','中右','全部'];
+const result=(v)=>v.ok?'可接':v.shared.length?'共点':'接边';
+function draw(v){
+ const {u,ac,ad,bad,shared}=v;
+ let s='<path d="M40 210L320 24V396Z" fill="#e4f1ea"/><path d="M600 210L320 24V396Z" fill="#f6eee4"/>';
+ const line=([x,y],c,w)=>'<line x1="'+xy[x][0]+'" y1="'+xy[x][1]+'" x2="'+xy[y][0]+'" y2="'+xy[y][1]+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+ const local=edges.filter(([x,y])=>xy[x]&&xy[y]);
+ for(const e of local)s+=line(e,'#657a76',1.8);
+ if(mask(row,1))s+=line([9,11],'#006865',6);
+ if(mask(col,1))s+=line([10,11],'#994908',6);
+ for(const e of bad)s+=line(e,'#b12332',8);
+ for(const k of Object.keys(xy)){
+  const x=Number(k),[a,b]=xy[x],t=u[x],w=ac[x]!==base[x],o=ad[x]!==base[x];
+  const c=t==='X'?'#b12332':w?'#006865':o?'#994908':'#254144';
+  const nm=t==='X'?'C / D':t, txt='点 '+x+'，原来是 '+base[x]+'，'+(t==='X'?'两种读数冲突':'当前为 '+t);
+  s+='<g class="point" transform="translate('+a+' '+b+')"><title>'+txt+'</title>'+
+   '<circle r="20" fill="'+colors[t]+'" stroke="'+c+'" stroke-width="'+(w||o?3.8:1.5)+'"/>'+
+   '<text y="-2" font-weight="800" font-size="'+(t==='X'?12:17)+'">'+nm+'</text>'+
+   '<text y="13" font-size="13.5">'+x+'</text></g>'
+ }
+ el('graph').innerHTML=s;
+ el('graph').setAttribute('aria-label','图中显示十五点盘的局部。'+el('why').textContent+'。各点颜色为 '+Object.keys(xy).map(x=>x+' '+(u[x]==='X'?'冲突':u[x])).join('，'))
+}
+function select(i,j){row=i;col=j;refresh()}
+function refresh(){
+ const v=merged(row,col);
+ el('state').textContent=v.ok?'两份读数可以共存':v.bad.length&&v.shared.length?'两种冲突同时发生':v.shared.length?'同一点要求两种颜色':'同一条边的两端撞色';
+ el('state').className=v.ok?'good':'bad';
+ const why=[];
+ if(v.shared.length)why.push('点 11 原为 A，左边两次交换各自要它变为 C、D。');
+ if(v.bad.length)why.push('实边 '+v.bad.map(([x,y])=>x+'—'+y).join('、')+' 的两端原为 C、D，现在都要求变为 A。');
+ if(v.ok)why.push(row&&col?'两批改动之间没有共点或连边，原图的 37 条边都通过了检查。':row||col?'只作一类交换，原图的 37 条边都通过了检查。':'起始实现。观察点 11 的两个邻点 9、10，再看右边相邻的 13、14。');
+ el('why').textContent=why.join('');
+ el('read').textContent='AC 取'+names[row]+'，AD 取'+names[col];
+ el('cset').textContent=which(v.ac,'C').join('、');
+ el('dset').textContent=which(v.ad,'D').join('、');
+ for(let b of document.querySelectorAll('td button'))b.setAttribute('aria-pressed',b.dataset.cell===(row+','+col));
+ draw(v)
+}
+function render(){
+let s='<thead><tr><th scope="col" aria-label="行是 AC，列是 AD">↓ →</th>'+names.slice(0,count).map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>';
+for(let i=0;i<count;i++){
+ s+='<tr><th scope="row">'+names[i]+'</th>';
+ for(let j=0;j<count;j++){
+  const v=merged(i,j),txt=result(v);
+  s+='<td><button type="button" class="'+(v.ok?'yes':'no')+'" data-cell="'+i+','+j+'" aria-label="AC '+names[i]+'，AD '+names[j]+'，'+txt+'">'+txt+'</button></td>'
+ }
+ s+='</tr>'
+}
+el('grid').innerHTML=s+'</tbody>';
+for(let b of document.querySelectorAll('td button')) {
+ let [i,j]=b.dataset.cell.split(',').map(Number);
+ b.onclick=()=>select(i,j);
+ b.onkeydown=e=>{
+   let delta={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];
+   if(!delta)return;e.preventDefault();
+   let [m,n]=[(i+delta[0]+count)%count,(j+delta[1]+count)%count];
+   select(m,n);el('grid').rows[m+1].cells[n+1].firstChild.focus()
+ }
+}
+el('grid').className=count===8?'full':'';
+el('more').textContent=count===8?'收起中线':'加入中线';
+el('more').setAttribute('aria-pressed',count===8);
+el('many').textContent=count===8?'17 格可接 ／ 47 格冲突':'9 格可接 ／ 7 格冲突';
+el('help').textContent=count===8?'左、右之外，AC 还可交换中线的点 6，AD 还可交换点 7。“中左”指同时选中中线和左区。':'暂时固定点 6 和 7。选择“加入中线”可查看全部 64 格。';
+refresh();
+}
+el('more').onclick=()=>{count=12-count;row%=count;col%=count;render()};
+render();
+for(let b of document.querySelectorAll('[data-demo]'))b.onclick=()=>select(...b.dataset.demo.split(',').map(Number));
+refresh();
+</script></body></html>

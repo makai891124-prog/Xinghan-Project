@@ -78,6 +78,7 @@ import FourteenFanIndexResult
 import FourteenJointFanResult
 import FourteenLastPortResult
 import FourteenGateMarkChain
+import FourteenGateSumResult
 
 /-!
 星汉计划 · 观测与四色
@@ -266,5 +267,6 @@ ExchangeDisk.order_of_choices 在一张九点图上分开每次有路与同一�
 相邻时间缺口限定同一三角面的两种三循环读数。六对颜色同时有路，AC 与 AD 同抵一个外圈 A 根。两种根各占一半，保持分组的双色交换不能互通。
 有交替点且恰两份实现时，改动点必须强连通。用三角面的整数权证明互补森林与接回五圈等价。恰有两份且存在交替点时，BC 和 BD 都是森林，各至多一个自由分量。
 两种交界读数给出联合容量限制，读数唯一等价于双色森林。恰占半组时，标签沿十层任意相容改道保持，回到起始层必取反。
+自由双色分量精确给出交界读数的二次幂重数。两批独立方向能否同用，等价于它们既不共点也不接边。分支总重进一步限制整组。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
