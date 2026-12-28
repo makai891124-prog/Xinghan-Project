@@ -39,4 +39,6 @@
 
 一条路线能走到哪一个外圈位置是更细的问题。加入前后两层之后，$AC,AD$ 的[同根关系](twin-roots.md)完全由中间层的方向决定。
 
+[从三角面到全图](last-port.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

@@ -32,4 +32,6 @@ $$
 
 反过来，若能在某层证明这个较宽的操作关系让所有实现互达，就能排除那一层出现这种三角面。与[五圈的有向计数](same-turn.md)合起来，可以得到[五个层位同时受限](joint-layers.md)。
 
+[两份完整着色之间的改动方向](splice-arrows.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

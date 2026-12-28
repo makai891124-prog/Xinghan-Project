@@ -76,6 +76,7 @@ import FourteenInsideSplitResult
 import FourteenFourBeatResult
 import FourteenFanIndexResult
 import FourteenJointFanResult
+import FourteenLastPortResult
 
 /-!
 星汉计划 · 观测与四色
@@ -262,5 +263,6 @@ ExchangeDisk.order_of_choices 在一张九点图上分开每次有路与同一�
 对半事件图的负闭路净时差为十的非零倍数。单点负闭路等价于两色对半严格交替，真实轮转周期恰为四。
 交替点的邻点必有分歧，排除三色分歧时层数恰三或至少五。全为三层时，对边在时间五圈上守向计数。任取这一类中心，其面总量都是十五的倍数，外面仍有非零面。
 相邻时间缺口限定同一三角面的两种三循环读数。六对颜色同时有路，AC 与 AD 同抵一个外圈 A 根。两种根各占一半，保持分组的双色交换不能互通。
+有交替点且恰两份实现时，改动点必须强连通。用三角面的整数权证明互补森林与接回五圈等价。恰有两份且存在交替点时，BC 和 BD 都是森林，各至多一个自由分量。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
