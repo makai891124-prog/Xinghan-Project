@@ -47,4 +47,6 @@ $$
 
 把异或结果相同的无序对并在一起，任何非零结果仍出现偶数次。Lean 的 [`even`](Lean/FourteenPairedEdgesResult.lean#L79) 只对实际出现的有限边表归纳，无须给所有可能的标签编号。取所有核向量为坐标就得到[公共边定理](shared-edge.md)。
 
+[每簇究竟贡献多少](angle-count.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

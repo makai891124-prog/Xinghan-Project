@@ -44,4 +44,6 @@ $$
 
 打开[一张盘的两种读法](paired-rim.html)，选相邻两面，点左侧的一号位置。右侧零号、二号始终要一起变化。原因见[互补两侧的成对约束](paired-terms.md)。要知道每个位置保留多少内部实现，见[按簇计重](whole-cluster.md)。严格性目前停在[中间层的阈值](middle-mass.md)。
 
+[只沿角追踪的判据](angle-paths.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)
