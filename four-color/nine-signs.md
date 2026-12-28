@@ -51,4 +51,6 @@
 
 [为什么这一次能换](face-switch.md) · [交换中共用哪条路](switch-routes.md)
 
+[从甲和乙走到同一份面和](nine-trim.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

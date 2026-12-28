@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哪些标记能一起拿掉？ · 星汉计划</title>
+<style>
+:root{--ink:#142f39;--muted:#506571;--paper:#f6f4ed;--line:#d6dcd6;--orange:#bf4b23;--jade:#007263}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1150px,94%);margin:0 auto;padding:20px 0 38px}
+nav,footer,.legend,.tabs,.mode,.plothead,.readrow,.endnote{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav,footer,.plothead{justify-content:space-between}
+nav{font-size:13px;border-bottom:1px solid #b1c1bb;padding:0 0 12px;letter-spacing:.12em}
+nav b{letter-spacing:.18em} a{color:var(--jade);text-decoration-thickness:1px;text-underline-offset:4px}
+h1,h2,h3,p{margin:0} h1{font:700 clamp(24px,3.1vw,39px)/1.32 "Songti SC",SimSun,serif;margin-top:20px}
+.lead{margin-top:8px;color:var(--muted);font-size:16px}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(350px,1fr);gap:18px;align-items:start;margin-top:19px}
+.plot,aside{min-width:0;background:#fffffc;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.plot{padding:16px 18px}.plothead{margin:0 4px 9px;font-size:14px;color:var(--muted)}
+h2{font-size:19px;letter-spacing:.02em;color:var(--ink)}h3{font-size:16px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:9px;background:#f3f5f1;border:1px solid #d8e0d8;line-height:1.48;padding:.53em .62em;transition:background-color .14s}
+button:focus-visible,svg [role=button]:focus-visible{outline:3px solid #db641b;outline-offset:3px}
+button:hover{background:#e7f0e9}button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.tabs{margin-bottom:10px;gap:6px}
+.tabs button{flex:auto;font-size:15px;font-weight:600}
+#map{display:block;width:100%;max-height:565px;margin:0 auto;overflow:visible}
+svg [role=button]{cursor:pointer}
+.legend{justify-content:center;font-size:13px;color:var(--muted);margin-top:8px}
+.legend .key{display:inline-flex;align-items:center;gap:5px;margin-right:6px}
+.round{border-radius:50%;width:14px;height:14px;display:inline-block}
+.cap{font-size:14px;text-align:center;min-height:24px;color:var(--muted);margin-top:5px}
+aside{padding:20px 21px}.eyebrow{color:var(--jade);font-size:13px;font-weight:700;letter-spacing:.14em}
+.readrow{gap:7px;margin:11px 0 8px;align-items:end}
+.rimword{display:flex;flex-direction:column;align-items:center;font:600 13px/1.42 ui-monospace,Consolas,monospace;gap:4px;color:var(--muted)}
+.rimword strong{display:grid;place-items:center;font:700 17px ui-monospace,Consolas,monospace;width:33px;height:33px;border-radius:6px;color:white}
+#center{font-size:14px;margin-left:auto}
+#read{padding:14px 0 16px}#route{font:700 clamp(20px,2.3vw,27px)/1.3 ui-monospace,Consolas,monospace;letter-spacing:.025em;color:var(--orange);margin:9px 0}
+#note,aside p{font-size:15px;color:#344f5a}
+.mode{gap:5px;border-top:1px solid var(--line);padding-top:15px}
+.mode button{font-size:14px;padding:.42em .64em;flex:auto}
+#details{padding:14px;background:#f0f6f1;border-radius:10px;margin-top:12px;min-height:150px}
+#details p{margin-top:6px;font-size:14px}
+dl{display:grid;grid-template-columns:65px 1fr;font-size:14px;margin:8px 0 0;gap:3px 8px}
+dt{color:var(--muted)}dd{margin:0;font-weight:bold;letter-spacing:.09em;overflow-wrap:anywhere;font-family:ui-monospace,Consolas,monospace}
+.more{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.more div{padding:15px 4px;border-top:1px solid #bac8c2}
+.more p{color:#405763;font-size:15px;margin-top:6px}
+footer{border-top:1px solid #bac8c2;font-size:13px;color:var(--muted);padding:14px 0}
+[hidden]{display:none!important}
+@media(max-width:895px){.layout{grid-template-columns:1fr}.plot{padding:13px}main{width:min(95%,720px)}.more{gap:10px}.more p{font-size:14px}.tabs button{font-size:14px}#center{margin-left:10px}}
+@media(max-width:550px){nav{font-size:12px;letter-spacing:0}.lead{font-size:14px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{padding:8px 4px}.more{grid-template-columns:1fr}.layout{gap:12px}.plothead{font-size:12px}.cap{font-size:13px}aside{padding:15px}.legend{gap:3px}.readrow{gap:5px}.rimword strong{width:30px;height:30px}.plot{padding:11px 9px}h2{font-size:17px}main{padding-top:12px}#center{margin-left:5px}}
+
+.tabs{display:flex!important} .tabs button{flex:1 1 90px}
+#route{font-size:clamp(19px,2vw,23px)}.badge{font-weight:700;color:var(--orange)}
+#map text,#map line{pointer-events:none}
+#details{min-height:0;padding:12px 14px}#details dd{letter-spacing:.02em}
+.facts{margin:14px 0 2px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.facts div{background:#f1f3ef;border:1px solid #e1e6e0;border-radius:8px;padding:8px 6px 7px;text-align:center}
+.facts b{font:700 24px Consolas,monospace;display:block}.facts span{font-size:13px;color:#4b5f6d}
+.legend i{display:inline-block;width:18px;height:7px;border-radius:3px;vertical-align:middle}
+#details .line{font-size:13px;margin-top:6px;color:#496065}
+#info{margin-top:4px}.mode{display:grid;grid-template-columns:repeat(3,1fr)}.mode button{padding:7px 1px}.readrow{margin:9px 0 13px}
+@media(max-width:550px){.tabs button{flex:1 1 66px;font-size:13px}.facts span{font-size:12px}.mode button{font-size:13px;padding:7px 4px}.legend{gap:5px;font-size:12px}}
+
+body{background:#f5f4ed}
+#map .focus{stroke:none;fill:transparent}#map [role=button]:hover .focus,#map [role=button]:focus-visible .focus{stroke:#096d68;stroke-width:4}
+#map [role=button]:focus-visible{outline:none}
+#map .city text {font-family:ui-monospace,Consolas,monospace}
+.hint{font-size:14px;line-height:1.5;color:#495f65}
+#note{margin-top:6px;min-height:76px}
+#note strong{color:#9c431d}
+.tabs button{flex:1 1 auto}
+.key b{font-weight:650}
+.mode{margin-top:13px}
+#field{display:flex;gap:4px;margin:10px 0;flex-wrap:nowrap}
+#field div{flex:auto;border-bottom:3px solid transparent;text-align:center;line-height:1.32}
+#field small{font:600 13px Consolas,monospace;display:block}
+#field strong{display:block;border-radius:5px;padding:4px 1px;font:600 17px Consolas,monospace;margin:3px 0}
+#field .flipped{border-color:#c97d23}
+#field .lit{background:#f8e3c0;color:#6a4109}
+#field .off{background:#d6e8e5;color:#00484a}
+#field .void{background:#f5caca;color:#9a1629}
+#step{font-family:Consolas,monospace;font-size:18px;color:#a34521}
+.signs{font:600 19px Consolas,monospace;letter-spacing:1px}
+#moves {display:grid;grid-template-columns:repeat(3,1fr)}
+#moves button{font-size:14px}
+#moves button:not([aria-pressed=true]){background:#fef9ef}
+#family {margin-bottom:8px}
+#family button{padding:.4em .6em}
+#field div,#moves button{min-width:0}
+#debug{font-size:14px;color:#5c705e}
+#details{margin:14px 0 10px}
+#details h3{color:var(--jade)}
+#read{padding:0 0 4px}
+#collect{font:600 17px Consolas,monospace;letter-spacing:.02em;margin-top:4px}
+#center{margin-left:0}#fact-label{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+#status{font-size:14px;color:var(--orange);font-weight:700}
+button:disabled{opacity:.42;cursor:default}
+@media(max-width:550px){.layout{display:flex;flex-direction:column}.plot,aside{width:100%}#moves button{font-size:13px;padding:.55em .18em}#note{min-height:0}.mode{margin-top:8px}}
+</style>
+<body>
+<main>
+<nav><b>星汉计划　/　观测与四色</b><span>九点实验　·　03</span></nav>
+<h1>哪些标记能一起拿掉？</h1>
+<p class="lead">两侧三角面同号，就在共边上画一条粗线。先试着只翻 I，再看同时改变相连的点，会发生什么。</p>
+<section class="layout">
+<div class="plot">
+<div class="tabs" id="family" aria-label="选起始实现">
+<button data-family="0">从甲出发</button><button data-family="1">从乙出发</button></div>
+<div class="tabs" id="moves" aria-label="三步演示">
+<button data-pick="0">① 原始记录</button><button data-pick="1">② 一起消去</button><button data-pick="2">③ 补回中心</button></div>
+<div class="plothead"><span>三角面上的数是整数和</span><span id="status"></span></div>
+<svg id="map" viewBox="0 0 685 562" role="group" aria-label="三角面图，点按 I 或 W 可以单独翻动第二位"></svg>
+<div class="legend">
+<span class="key"><i style="background:#b74624"></i>同号标记</span>
+<span class="key"><i style="background:#2c7777"></i>其余零边</span>
+<span class="key"><i style="background:#8cabc0"></i>异位边</span>
+<span class="key"><i style="background:#efd8a7"></i>反号面</span>
+</div>
+<div class="cap">点旁的小数字随下方读法变化。每个字母始终是同一个顶点。</div>
+<div class="mode" aria-label="点的读法">
+<button data-mode="0">看完整余数</button><button data-mode="1">只看第一位</button><button data-mode="2">只看第二位</button>
+</div>
+</div>
+<aside aria-live="polite">
+<div id="fact-label"><b class="eyebrow">九点余数　/　橙线标出改动</b><span id="step"></span></div>
+<div id="field"></div>
+<div id="read"><h2 id="question"></h2><p id="note"></p></div>
+<div class="facts">
+<div><span>标记边</span><b id="num"></b></div>
+<div><span>反号面</span><b id="changed"></b></div>
+<div><span>面和总量</span><b id="mass"></b></div>
+</div>
+<div id="details">
+<h3 id="report"></h3>
+<div id="collect"></div>
+<dl>
+<dt>改动点</dt><dd id="vertices"></dd>
+<dt>反号面</dt><dd id="flips"></dd>
+<dt>第一位</dt><dd id="bits"></dd>
+<dt>五圈余数</dt><dd id="ports"></dd>
+<dt>中心 O</dt><dd id="center"></dd>
+</dl>
+</div>
+<h3>自己翻一次第二位</h3>
+<div class="tabs" style="margin:7px 0"><button data-flip="I">翻 I</button><button data-flip="W">翻 W</button><button data-pick="0">复原</button></div>
+<p class="hint" id="debug">相邻点取同一余数时，先标出冲突。无效记录不计入面和。</p>
+</aside>
+</section>
+<section class="more">
+<div><h3>怎么从一张面读出正负？</h3><p>从点 x 到点 y，先取 y 的余数减去 x 的余数，模四后减二。按面表的方向绕一圈，把三项相加。零边的两个端点第一位相同。只有零边才有可能成为粗线标记。</p></div>
+<div><h3>两步各自保留什么？</h3><p>第二步不改五圈原色，逐点保留第一位。第三步固定第二步的每张面和，改动五圈，给中心留一个余数。甲和乙到达的第二步有相同的面和，内部颜色依然不同。</p></div>
+</section>
+<footer><span>马凯提出观测视角　·　OpenAI Codex 协助　·　2026 年 12 月</span>
+<span><a href="nine-trim.md">读证明</a>　<a href="two-units.html">回到两单位实验</a>　<a href="two-readings.md">两份一位报告</a></span></footer>
+</main>
+<script>
+"use strict"
+const letter="PQRSTUIVW", names=[...letter], rim="PQRST"
+const faces=["PQU","QRS","QSU","USI","IST","PUV","UWV","UIW","ITW","TVW","TPV"]
+const cycle=(s,i)=>s[(i+1)%s.length], edges=[], paired=[], third={}
+for(const f of faces)for(let i=0;i<3;i++){
+ const a=f[i],b=cycle(f,i),c=cycle(f,i+1)
+ if(third[a+b]) throw Error("repeat "+a+b)
+ third[a+b]=c;if(third[b+a])paired.push(a+b);else edges.push(a+b)
+}
+const bySide={}
+faces.forEach((f,k)=>{for(let i=0;i<3;i++)bySide[f[i]+cycle(f,i)]=k})
+const coords={"P":[46,126],"Q":[391,40],"R":[635,173],"S":[557,505],"T":[98,517],"U":[325,180],"I":[368,390],"V":[147,277],"W":[260,322]}
+const $=id=>document.getElementById(id)
+let stage=0,mode=0,family=1,mask=0
+const dot=(x,y,r,fill,stroke="none",w=0)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'
+const line=(pair,c,w,dash="",arrow=false)=>{
+ const [[x,y],[u,v]]=[...pair].map(k=>coords[k]), d=Math.hypot(u-x,v-y), t=arrow?35/d:0
+ return '<line x1="'+x+'" y1="'+y+'" x2="'+(u-(u-x)*t)+'" y2="'+(v-(v-y)*t)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'" stroke-linecap="round" '+(arrow?'marker-end="url(#head)"':'')+'/>'
+}
+const title=(x,y,label,size,c)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dy=".34em" fill="'+c+'" font-size="'+size+'" font-family="system-ui, sans-serif" font-weight="700">'+label+'</text>'
+
+
+const seeds=[[0,2,0,3,1,1,0,2,3],[0,2,0,3,1,1,0,3,2]],answer=[0,3,2,0,2,2,3,3,0]
+const inks=["#945300","#554399","#007067","#a73953"],accent="#a44822"
+const name=k=>family?"乙":"甲"
+const word=a=>a.join("、")||"无"
+const bit=(v,i)=>i===1?(v&1):i===2?(v>>1):v
+const data=vals=>{
+ const g=Object.fromEntries(names.map((k,i)=>[k,vals[i]]))
+ const W=(x,y)=>(g[y]+4-g[x])%4-2
+ const clashes=edges.filter(([x,y])=>g[x]===g[y])
+ const q=faces.map(f=>[...f].some((x,i)=>g[x]===g[cycle(f,i)])?0:[...f].reduce((s,x,i)=>s+W(x,cycle(f,i)),0))
+ const active=paired.filter(([x,y])=>q[bySide[x+y]]===q[bySide[y+x]])
+ return {g,q,W,clashes,active}
+}
+const toPoint=(pt,side)=>[0,1].map(t=>pt.reduce((s,v,i)=>s+v[t]*side[i],0)/side.reduce((x,y)=>x+y))
+const centres=faces.map(f=>{let p=[...f].map(v=>coords[v]);return toPoint(p,p.map((_,i)=>Math.hypot(...[0,1].map(j=>p[(i+1)%3][j]-p[(i+2)%3][j]))))})
+const model=()=>{
+ const orig=seeds[family], actual=stage===2?answer:orig.map((v,i)=>v^((i===6&&(mask&1)||i===8&&(mask&2))?2:0))
+ const {g,q,W,clashes,active}=data(actual),before=data(orig)
+ const valid=clashes.length===0,changed=faces.filter((f,i)=>q[i]!==before.q[i]),namesChanged=names.filter((x,i)=>orig[i]!==g[x])
+ let surf="",lines="",front="",cities=""
+ faces.forEach((f,i)=>{
+   const pt=[...f].map(c=>coords[c]), [x,y]=centres[i], v=q[i]
+   const fill=v===0?"#fbe0df":changed.includes(f)?"#f4dfb4":v===2?"#e4f1ee":"#edf0f6"
+   surf+='<polygon fill="'+fill+'" points="'+pt.map(a=>a.join(",")).join(" ")+'"/>'
+   front+=title(f==="TPV"?x-6:x,f==="TPV"?y+12:y,v===0?"×":v===2?"+2":"−2",25,v===0?"#a0192d":v===2?"#0b594e":"#654075")
+ })
+ for(let pair of edges){
+   let [x,y]=pair,err=clashes.includes(pair),big=valid&&(active.includes(pair)||active.includes(y+x))
+   const zero=W(x,y)===0
+   lines+=line(pair,err?"#cb143a":big?"#b74624":zero?"#2c7777":"#8cabc0",err?10:big?11:zero?5.2:2.7,err?"":zero&&!big?"12 6":"")
+   if(big||err){
+     let x0=(coords[x][0]+coords[y][0])/2,y0=(coords[x][1]+coords[y][1])/2
+     lines+=dot(x0,y0,10,err?"#a0192d":"#b74624","#fff",2)+title(x0,y0,err?"×":"•",18,"white")
+   }
+ }
+ for(let k of names){
+   const [x,y]=coords[k], interactive="IW".includes(k)&&stage!==2,v=bit(g[k],mode)
+   const col=mode?["#176460","#663975"][v]:inks[v]
+   const attr=interactive?'role="button" data-flip="'+k+'" tabindex="0" aria-pressed="'+namesChanged.includes(k)+'"':'role="img"'
+   cities+='<g class="city" '+attr+' aria-label="'+(interactive?"翻动 ":"")+k+"，当前显示 "+v+'">'+(interactive?'<circle class="focus" r="35" cx="'+x+'" cy="'+y+'"/>':"")+(namesChanged.includes(k)?dot(x,y,30,"#fad18c"):interactive?dot(x,y,29,"#e4efec"):"")+dot(x,y,24,col,"white",3)+title(x,y,k,25,"white")+'<rect x="'+(x+6)+'" y="'+(y+4)+'" rx="6" width="26" height="24" fill="#fffefa" stroke="#9bafa7"/>'+title(x+19,y+16,v,18,col)+'</g>'
+ }
+ $("map").innerHTML=surf+lines+front+cities
+ $("step").textContent=name()+" / "+(stage===0?"01":stage===1?"02":stage===2?"03":"试翻")
+ $("field").innerHTML=names.map((k,i)=>'<div class="'+(namesChanged.includes(k)?"flipped":"")+'"><small>'+k+'</small><strong class="'+(clashes.some(e=>e.includes(k))?"void":(g[k]&1)?"lit":"off")+'">'+g[k]+'</strong></div>').join("")
+ $("status").textContent=valid?["完整余数","第一位 · 奇偶","第二位 · 高位"][mode]:"冲突　"+word(clashes)
+ $("question").textContent=!valid?"这一次有同色的相邻点":stage===2?"中心终于有了空位":stage===1?"标记消失，首位保持":family?"先看乙的三条标记":"先看甲的三条标记"
+ $("note").innerHTML=!valid?"<strong>"+word(clashes)+" 的两个端点同色。</strong> "+(family?"I 和 W 首位相同又相邻，第二位必须相反。现在把另一点也翻过来。":"W 与 U、T 在同一首位簇中，单独翻 W 会冲突。请翻回 W，保留 I 的改动。"):stage===2?"让两条输入移到 PQ、QR。五圈只用了 0、2、3，中心取 1。和第二步相比，十一张面仍各自同号。":stage===1?(family?"同时翻 I 和 W，围着它们的六张面一起反号。":"只翻 I，围着它的四张面一起反号。")+" 五圈还是原色。换到另一组看第二步，面和逐张相同。":family?"顺着 S、U、V、T，三条标记连成一路。I 和 W 同属一个首位簇，试试只翻其中一个点。":"标记经过 S、U、W、T。I 的第一位与邻居都不同，可以单独翻动第二位。"
+ $("num").textContent=valid?active.length:"—"
+ $("mass").textContent=valid?q.reduce((s,v)=>s+v):"—"
+ $("changed").textContent=valid?changed.length:"—"
+ $("report").textContent=valid?"同号标记所在的边":"冲突边"
+ $("collect").textContent=valid?word(edges.filter(([x,y])=>active.includes(x+y)||active.includes(y+x))):word(clashes)
+ $("vertices").textContent=word(namesChanged)
+ $("flips").textContent=valid?word(changed):"—"
+ $("bits").textContent=actual.map(v=>v&1).join(" ")
+ $("ports").textContent=actual.slice(0,5).join(" ")
+ $("center").textContent=stage===2?"1　可以补回":"当前五圈已用齐四种"
+ $("debug").textContent=stage===2?"最后一步只保留面和。可返回第二步，比较改动前后的五圈读数。":"手动试翻保持第一位不变。出现冲突时，仅供核对边的身份，不计入合法实现。"
+ for(let key of ["mode","family","pick"]){
+   for(let b of document.querySelectorAll("button[data-"+key+"]"))b.setAttribute("aria-pressed",String(+b.dataset[key]===({mode,family,pick:stage})[key]))
+ }
+ for(let b of document.querySelectorAll("button[data-flip]")){
+   b.disabled=stage===2
+   b.setAttribute("aria-pressed",String(stage!==2&&!!(mask&(b.dataset.flip==="I"?1:2))))
+ }
+}
+function select(node){
+ const el=node.closest("[data-pick],[data-mode],[data-family],[data-flip]")
+ if(!el)return
+ let d=el.dataset
+ if(d.family!==undefined){family=+d.family;if(stage===3)stage=0;mask=stage===1?(family?3:1):0}
+ if(d.pick!==undefined){stage=+d.pick;mask=stage===1?(family?3:1):0}
+ if(d.mode!==undefined)mode=+d.mode
+ if(d.flip&&stage!==2){mask^=d.flip==="I"?1:2;stage=mask===0?0:mask===(family?3:1)?1:3}
+ model()
+ if(d.flip&&el.tagName==="g")document.querySelector('#map [data-flip="'+d.flip+'"]')?.focus()
+}
+document.addEventListener("click",ev=>select(ev.target))
+$("map").addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();select(ev.target)}})
+model()
+</script>
+</body>
+</html>

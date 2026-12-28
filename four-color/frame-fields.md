@@ -75,4 +75,6 @@ $$
 
 [相邻面交换](face-switch.md) · [同号标记与奇度流](switch-signs.md) · [共同绕行](switch-routes.md)
 
+[两份报告合在一起能恢复多少](two-readings.md) · [九点删标记实验](trim.html)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

@@ -62,6 +62,7 @@ import FourteenExchangeDiskResult
 import FourteenChangeFieldResult
 import FourteenPortReachResult
 import FourteenTracePriceResult
+import FourteenNineTrimResult
 
 /-!
 星汉计划 · 观测与四色
@@ -234,5 +235,6 @@ ExchangeDisk.order_of_choices 在一张九点图上分开每次有路与同一�
 把一位补全化成每面两值与每内簇奇度点为偶数。一般四色等价于加上五圈恰有一个亮点。沿旧着色的边流可检验任意一批翻动。
 模四面和的两个相邻输入等价于一般四色。证明区域不等式、可搭配的圈边、固定逐面和时的两条共同迹与顶点冻结，并用九点图说明不同面和的区别。
 精确刻画相邻面的交换，分别保持两类同号邻接数，并给出所有重填共有的绕行。
+标记与首位可以逐点逐边精确还原，校准两点后唯一。可只沿异号面连通，按同号面簇检查整数差，删标记时保住原先所有双输入搭配。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
