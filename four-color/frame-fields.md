@@ -81,4 +81,6 @@ $$
 
 [平面与格点的亲手比较](planes.html)
 
+[如何验证两簇确实独立](two-free-fields.md) · [五点互动](kernel.html)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

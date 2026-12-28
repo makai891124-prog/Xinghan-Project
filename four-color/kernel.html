@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五个符号与八批边 · 星汉计划</title>
+<style>
+:root{--ink:#132e3c;--sub:#48616b;--bg:#f6f4ed;--line:#ccd8d4;--cold:#006f64;--warm:#af3d1a;--thin:#f2f6f1}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1140px,94%);margin:auto;padding:17px 0 30px}
+h1,h2,p,h3{margin:0}
+h1{font:700 clamp(25px,3.1vw,38px)/1.4 SimSun,serif;margin:18px 0 6px}
+h2{font-size:18px}h3{font-size:16px}
+nav,footer,.bar,.top,.legend,.chooser,#numbers{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+nav,footer,.top{justify-content:space-between}
+nav,footer{font-size:13px;letter-spacing:.07em;padding:0 0 11px;border-bottom:1px solid #b1c4bd}
+a{color:var(--cold);text-underline-offset:4px}
+.lead,.muted{color:var(--sub)}
+.bar{margin:14px 0 16px}
+button,input{font:inherit;border-radius:8px;border:1px solid var(--line);background:#fff;color:inherit;line-height:1.48;padding:7px 13px}
+button{cursor:pointer} button:hover{border-color:var(--cold)}
+button[aria-pressed="true"]{color:#fff;background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid #cf7127;outline-offset:3px}
+.row{display:grid;grid-template-columns:minmax(0,0.96fr) minmax(450px,1.04fr);align-items:start;gap:15px}
+.card,aside{background:#fffffc;border:1px solid var(--line);border-radius:16px;padding:16px 19px;min-width:0}
+.top{font-size:13px;color:var(--sub)}.top h2{color:var(--ink)}
+
+:root{--blue:#315b99}
+button:focus-visible{outline-offset:1px}
+.num{font:600 1.06em/1.3 Consolas,monospace;font-variant-numeric:tabular-nums}
+#map{width:100%;max-height:382px;display:block;margin:auto}
+#map text{font-family:system-ui,"Microsoft YaHei",sans-serif;pointer-events:none}
+#map .site{cursor:pointer}
+#map .site:focus-visible{outline:none}
+.site:hover .halo,.site:focus-visible .halo{stroke:#d69445;stroke-width:4}
+#map .edge{stroke:#a8bcbf;stroke-width:2.2}
+#map .chosen{stroke:var(--cold);stroke-width:5;stroke-linecap:round}
+#map .neg{stroke:var(--warm)}
+.legend{font-size:13px;color:var(--sub);gap:14px;justify-content:center}
+.legend b{display:inline-block;width:18px;border-top:4px solid var(--cold);vertical-align:middle}
+.legend b.neg{border-color:var(--warm)}
+.top strong{font:600 15px/1.5 Consolas,monospace;color:var(--ink)}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}
+.readout div{padding:9px 10px;background:var(--thin);border-radius:9px;color:var(--sub);font-size:13px}
+.readout strong{display:block;font-size:22px;color:var(--ink)}
+#rows{margin:9px 0 5px}
+.line{display:grid;grid-template-columns:1.16fr .83fr .7fr .91fr .8fr;align-items:center;justify-items:center;text-align:center;gap:4px;font-size:15px;width:100%;padding:6px 5px}
+#rows button{margin-bottom:5px;border-radius:7px}
+#rows button[aria-pressed=true]{background:#e4efe8;color:var(--ink);border-color:var(--cold);box-shadow:inset 4px 0 var(--cold)}
+.mini{font-size:13px;color:var(--sub)}
+.line.ch{font-size:13px;color:var(--sub);padding-bottom:0}
+.same{color:var(--cold)}.different{color:var(--warm)}
+.line small{font-size:13px;letter-spacing:.02em}
+.pick{font-weight:700}
+.note,.out{padding:12px 14px;border-radius:10px;background:var(--thin);margin-top:11px;line-height:1.7;font-size:15px}
+.out{border-left:4px solid var(--cold);background:#edf5f1;min-height:80px}
+.out.bad{border-color:var(--warm);background:#faf0e7}
+.out b{display:block;margin-bottom:3px}.out.bad b{color:#97381f}
+h3{margin:12px 0 4px}
+.r2{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#weights{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+#weights div{background:var(--thin);border-radius:8px;text-align:center;font-size:14px;padding:8px 1px}
+#weights b{display:block;font-size:22px}
+footer{margin-top:20px;border-top:1px solid #b1c4bd;border-bottom:0;padding:16px 0}
+details{padding:12px 0}
+summary{color:var(--cold);cursor:pointer;font-weight:600}
+details p{margin-top:7px}
+@media(max-width:925px){.row,.r2{grid-template-columns:1fr}.card,aside{padding:14px}.bar button{font-size:14px}.out{min-height:0}}
+@media(max-width:520px){main{width:94%;padding-top:10px}.card,aside{padding:12px}.line{gap:2px;font-size:14px;grid-template-columns:1.1fr .95fr .8fr .86fr .69fr}.line small,.line.ch{font-size:12px}.bar button{padding:7px 9px}.readout div{padding:6px 4px;text-align:center}.readout strong{font-size:18px}#weights{gap:4px}.top{font-size:12px}.legend{gap:8px}}
+</style>
+</head>
+<body>
+<main>
+<nav><span>星汉计划　/　观测与四色</span><a href="kernel-field.md">推导与 Lean 证明 ↗</a></nav>
+<h1>五个符号，八批边</h1>
+<p class="lead">一张图，五个点。每个点只报一次正负号。改动一个点，看看哪些边集会同时进出这笔和。</p>
+<div class="bar" aria-label="试验起点">
+<button data-p="1">四比一 · 可补</button>
+<button data-p="2">四比一 · 受阻</button>
+<button data-p="5">三比二 · 可补</button>
+<button data-p="0">全部同号</button>
+<button id="flip">全体换号 ⇄</button>
+</div>
+<div class="row">
+<section class="card">
+<div class="top"><h2>一　点一下顶点换号</h2><strong id="word"></strong></div>
+<svg id="map" viewBox="0 0 448 390" role="group" aria-label="点选五个顶点改变第一位标价"></svg>
+<div class="legend"><span><b></b> 选中且保留</span><span><b class="neg"></b> 选中但淘汰</span><span>圈外为编号</span></div>
+<div class="readout">
+<div>符号和 R<strong id="level"></strong></div><div>平方 R²<strong id="square"></strong></div><div>本簇权重 Sₚ<strong id="slice"></strong></div>
+</div>
+<div class="out" id="result" aria-live="polite"></div>
+<p class="mini" style="margin-top:8px">图中只标第一位。若能补全，结果栏会列出一份第二位。把同一编号的两位合读，就得到一份合法四色。</p>
+</section>
+<aside>
+<div class="top"><h2>二　选一批边看每行奇偶</h2><span>面相加时，共边抵消</span></div>
+<div class="line ch"><span>选面</span><span>边数</span><span>核大小</span><span>全图项</span><span>本簇项</span></div>
+<div id="rows"></div>
+<div class="mini">全图项以核的大小计权。本簇项只问当前这份读数是否在核中。奇数条边取负号，偶数条边取正号。</div>
+<div class="note" id="audit" aria-live="polite"></div>
+</aside>
+</div>
+<div class="r2">
+<section class="card">
+<h2>三　换一份读数，总量不变</h2>
+<div class="readout">
+<div>总量 Z<strong id="total"></strong></div><div>复用余量 M<strong id="margin"></strong></div><div>四比一权重 W<strong id="mass"></strong></div>
+</div>
+<p>每对点只保留那些迫使全部核向量在这两个点同号的边集。所得五个系数依次为</p>
+<div id="weights"></div>
+<div class="note" id="balance"></div>
+</section>
+<section class="card">
+<h2>四　这张小图为什么可以手算</h2>
+<h3>从三个三角形开始</h3>
+<p>点 0 向五环内连出两条边，三个面 A、B、C 依次为 012、023、034。外沿的 12、23、34 分别决定取哪张面。扣去所取面后只剩点 0 向外的边，若各点度数为偶数，就再也留不下一条。</p>
+<h3>再从染色反向核对</h3>
+<p>前三个点依次有 4、3、2 个名字可挑，后两点各有 2 个，共 96 份。若要求五环只用三个名字，先选空出的一个，再给前三个点取不同名字，最后两点都已确定，共 24 份。</p>
+<details><summary>怎样从矩阵得到五个系数</summary>
+<p>行与列都按 0 到 4 排列。点 x 这行只在选中的邻点处填一。将行向量在二进制下消元，秩为 r 时核有 2 的 5−r 次方个读数。试把只在待测两点上填一的行再加入，如果秩没提高，两点在所有核向量中必同号。其余情形可从行最简形的自由位构造一份异号读数。</p>
+<p>这里的消元只服务这一张图的演示。通用恒等式按有限表归纳，未引用本页的数值。此图有两条边界弦，用来讲清计算，不能代替一般归约场景。</p>
+</details>
+</section>
+</div>
+<footer><a href="signed-kernel.md">符号和的来由</a><a href="five-diagonals.md">复用余量</a><a href="odd-square.md">五个符号的平方</a><a href="README.md">研究目录</a></footer>
+</main>
+<script>
+"use strict"
+const $=id=>document.getElementById(id)
+const V=[0,1,2,3,4], E=[[0,1],[1,2],[2,3],[3,4],[4,0],[0,2],[0,3]]
+const faces=[0b0100011,0b1100100,0b1011000]
+const points=[[224,49],[394,168],[330,334],[118,334],[54,168]]
+const labels=[[224,12],[431,158],[350,371],[96,371],[17,158]]
+const bit=(p,i)=>(p>>i)&1, plus=i=>i>0?"+"+i:String(i).replace("-","−")
+const sum=a=>a.reduce((u,v)=>u+v,0)
+const dot=(u,v)=>sum(V.map(i=>bit(u&v,i)))%2
+function rank(rows){
+ let a=[...rows],n=0
+ for(const j of V){
+  const k=a.findIndex((v,i)=>i>=n&&bit(v,j))
+  if(k<0)continue
+  ;[a[k],a[n]]=[a[n],a[k]]
+  for(let i=n+1;i<a.length;i++)if(bit(a[i],j))a[i]^=a[n]
+  n++
+ }
+ return n
+}
+const batch=([0,1,2,4,3,6,5,7]).map(f=>{
+ let name="",mask=0
+ faces.forEach((e,i)=>{if(bit(f,i)){mask^=e;name+="ABC"[i]}})
+ const matrix=V.map(()=>0),edges=E.filter((_,i)=>bit(mask,i))
+ for(const [i,j] of edges){matrix[i]|=1<<j;matrix[j]|=1<<i}
+ let r=rank(matrix),sign=edges.length%2?-1:1,size=2**(5-r)
+ return {f,name:name||"空集",mask,matrix,edges,r,size,sign,weight:size*sign}
+})
+const Z=sum(batch.map(b=>b.weight))
+const C=V.map(i=>sum(batch.map(b=>
+ rank([...b.matrix,(1<<i)|(1<<((i+2)%5))])===b.r?b.weight:0)))
+const M=Z+3*sum(C)
+function solve(p){
+ const q=V.map(()=>-1)
+ let count=1
+ for(const a of V){
+  if(q[a]!==-1)continue
+  let todo=[a]
+  q[a]=0; count*=2
+  for(const x of todo){
+   for(const [u,v] of E){
+    const y=u===x?v:v===x?u:-1
+    if(y<0||bit(p,x)!==bit(p,y))continue
+    if(q[y]===q[x])return {count:0,q:null}
+    if(q[y]<0){q[y]=1-q[x];todo.push(y)}
+   }
+  }
+ }
+ return {count,q}
+}
+function state(p){
+ let R=sum(V.map(i=>bit(p,i)?-1:1))
+ let rows=batch.map(b=>{
+  let checks=b.matrix.map(r=>dot(r,p)),ok=checks.every(k=>k===0)
+  return {...b,checks,ok,contribution:ok?b.sign:0}
+ })
+ return {R,rows,mass:sum(rows.map(b=>b.contribution)),...solve(p)}
+}
+let current=1,choice=2
+function buttonText(p,i){return "点 "+i+" 当前为"+(bit(p,i)?"负号":"正号")+"，按键切换"}
+function select(p){
+ current=p
+ const {rows}=state(p)
+ choice=rows.find(b=>b.ok&&b.sign===-1)?.f??rows.find(b=>!b.ok)?.f??0
+ render()
+}
+function picture(row){
+ const seg=E.map(([x,y],i)=>{
+  let [a,b]=points[x],[c,d]=points[y]
+  return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" class="edge'+(bit(row.mask,i)?" chosen"+(row.ok?"":" neg"):"")+'"/>'
+ }).join("")
+ let text=[[307,182],[224,252],[141,182]].map(([x,y],i)=>
+  '<text x="'+x+'" y="'+y+'" fill="'+(bit(row.f,i)?"#173d54":"#7d919b")+'" font-weight="600" font-size="23">'+"ABC"[i]+'</text>').join("")
+ const nodes=V.map(i=>{
+  let [x,y]=points[i],[u,v]=labels[i],neg=bit(current,i)
+  return '<g role="button" tabindex="0" class="site" data-i="'+i+'" aria-label="'+buttonText(current,i)+'"><circle class="halo" cx="'+x+'" cy="'+y+'" r="31" fill="#fffffc" stroke="'+(row.checks[i]?"#af3d1a":"none")+'" stroke-width="3"/><circle cx="'+x+'" cy="'+y+'" r="26" fill="'+(neg?"#315b99":"#006f64")+'"/><text x="'+x+'" y="'+(y+1)+'" font-size="31" fill="#fff">'+(neg?"−":"+")+'</text><text x="'+u+'" y="'+v+'" font-size="17" fill="#132e3c" font-weight="600">'+i+'</text></g>'
+ }).join("")
+ $("map").innerHTML='<g text-anchor="middle" dominant-baseline="central">'+seg+text+nodes+'</g>'
+}
+function render(){
+ const {R,rows,mass,q,count}=state(current)
+ const chosen=rows.find(b=>b.f===choice)
+ const active=document.activeElement
+ let id=active?.dataset.i!=null?'[data-i="'+active.dataset.i+'"]':active?.dataset.f!=null?'[data-f="'+active.dataset.f+'"]':null
+ document.querySelectorAll("[data-p]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.p===current)))
+ $("word").textContent=V.map(i=>bit(current,i)?"−":"+").join(" ")
+ $("level").textContent=plus(R);$("square").textContent=R*R;$("slice").textContent=mass
+ $("rows").innerHTML=rows.map(b=>'<button type="button" class="line" data-f="'+b.f+'" aria-pressed="'+(choice===b.f)+'"><span class="pick">'+b.name+'</span><span>'+b.edges.length+'</span><span>'+b.size+'</span><span class="num">'+plus(b.weight)+'</span><span class="num '+(b.contribution===0?"":b.contribution>0?"same":"different")+'">'+plus(b.contribution)+'</span></button>').join("")
+ let no=rows.find(b=>b.contribution===-1)
+ $("result").className="out"+(q?"":" bad")
+ $("result").innerHTML=q?
+   '<b>可补成四色 · 有 '+count+' 份第二位</b>按编号从 0 到 4，可取 <span class="num">'+q.join(" ")+"</span>。"+(Math.abs(R)===3?"这份第一位为四比一，任何补全都能给中心留出一个名字。":"本簇是三比二，计入总量 Z，在四比一的总权 W 里不计。"):
+   "<b>不能补全 · 正负两类恰好抵消</b>选面 "+no.name+" 就给出奇数见证。其 "+no.edges.length+" 条边通过了所有行，却贡献 −1。"
+ let r=chosen
+ let tag=V.filter(i=>r.checks[i]).join("、")
+ $("audit").innerHTML="<b>"+r.name+" · "+(r.ok?"全行通过":"第 "+tag+" 行未通过")+"</b><br>选中边为 "+(r.edges.map(([x,y])=>""+x+y).join("、")||"空集")+"。<br>各点通向负号邻点的边数模二为 <span class='num'>"+r.checks.join(" ")+"</span>。"+(r.ok?"这批边留在当前簇内。":"图上带橙圈的点给出奇数。")
+ picture(chosen)
+ if(id)document.querySelector(id)?.focus({preventScroll:true})
+}
+document.addEventListener("click",ev=>{
+ const el=ev.target.closest("[data-i],[data-p],[data-f],#flip")
+ if(!el)return
+ if(el.dataset.i!=null)select(current^(1<<+el.dataset.i))
+ else if(el.dataset.p!=null)select(+el.dataset.p)
+ else if(el.dataset.f!=null){choice=+el.dataset.f;render()}
+ else{current^=31;render()}
+})
+$("map").addEventListener("keydown",ev=>{
+ if(ev.target.dataset.i!=null&&(ev.key==="Enter"||ev.key===" ")){
+  ev.preventDefault();select(current^(1<<+ev.target.dataset.i))
+ }
+})
+$("weights").innerHTML=C.map((v,i)=>"<div>"+i+" · "+((i+2)%5)+"<b class='num'>"+plus(v)+"</b></div>").join("")
+$("total").textContent=Z;$("margin").textContent=M;$("mass").textContent=M/12
+$("balance").textContent="Z + 3 × 五项之和 = "+Z+" + 3 × "+sum(C)+" = "+M+"。四比一的少数点只能放在 0 号，其余点任选一处作少数，都至少留下一个同号三角形。两份互为反号的读数各重一，所以 W = 2，也有 M = 12 W。"
+select(1)
+</script>
+</body>
+</html>

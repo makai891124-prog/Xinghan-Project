@@ -1,5 +1,28 @@
 # 星汉计划
 
+**观测与构造 · 马凯的研究档案**
+
+Xinghan Project · Observation and Construction
+
+如果没有预先给定长度，只知道两个方向、单元可以复用，以及哪些差别暂时观察不到，能从这些条件中确定什么？为什么接上一段未来，原本看起来相同的两个过程又能被区分？九册报告从这些问题出发，逐步研究计数、记忆、时间相关性与几何标定。
+
+[读第一册](reports/01/pdf/方向、复用与尺度.pdf) · [读第九册](reports/09/pdf/记住过去要占多少个单元.pdf) · [原始文稿](originals/) · [九册原版下载](https://github.com/makai891124-prog/Xinghan-Project/releases/tag/v1.0.0) · [许可证与署名](LICENSE-DOCS.md)
+
+## 2026 年末回望 · [谁看见了整条直线？](reflections/2026/README.md)
+
+如果你生活在一条直线上，只看见眼前的点亮了、暗了、又亮了，凭什么知道第二次亮起的还是第一盏灯？马凯与 ChatGPT 从这次追问回看 2025 年的 DeepSeek 对话和《宣言》，一路谈到点与度量、四色地图、时间、记忆，以及人为什么愿意信任一面会回答的镜子。
+
+[图文阅读版 PDF](reflections/2026/谁看见了整条直线.pdf) · [九次发言摘录](reflections/2026/voices.md) · [复算文中的例子](reflections/2026/check.py)
+
+## 观测与四色 · [能在同一张地图上省下两次颜色吗？](four-color/README.md)
+
+五个位置上，每一对允许同色的点都能分别找到一份合适的着色。能否找到一份着色，同时兑现两次复用？这次尝试从边界观察出发，用 Lean 4 推出边数界和一般五色定理，证明一般四色与五邻点复用条件等价。**绕开构型分类的四色证明仍未完成。**
+
+**从最初的标价问题重读四色**　[简明导读](four-color/valuation-atlas.md) · [五点互动页](four-color/kernel.html) · [已排除的十二项分支](four-color/twelve-defect.md) · [核计数和四比一](four-color/kernel-field.md)
+
+<details>
+<summary>展开第四至十四次推演与形式化入口</summary>
+
 [第十四次推演 · 把四个色名都收走](four-color/frame-fields.md)　各点独立选择零点，每张面只报正负。在同一张五边界面表上，撤去整体反号恰好保留支撑内全部同色关系。[逐点对齐与两位积分](four-color/local-integrals.md)把一般四色目标归到两处相邻边界同时归零。[三簇判据](four-color/field-clusters.md)允许共用面。若没有出口，任取异席三份实现，都有[同一内点的四种组合](four-color/triple-fields.md)。一般存在性仍待证明。[动手换零与翻面](four-color/frame-fields.html)
 
 [五圈的整数绕数](four-color/winding-field.md)给出相邻两零的三阶判据。把两份记录拆成[互补的两簇](four-color/blank-faces.md)，其中一簇已经有相邻两零，难处在补齐空面。沿[两组方向穿面行走](four-color/edge-directions.md)，在两位读数组成的方形上得到[负二的有向面积等式](four-color/signed-area.md)。假定没有出口，固定一份标准实现，从指定的两条圈边之间穿面走过[两个根区的交界](four-color/root-strip.md)，任何一条跨根边都不能省去。
@@ -17,6 +40,8 @@
 [只让空位说话](four-color/empty-place.md)回到一簇簇标价。每个三角形添一处空位，[四项的重数随共边保持](four-color/four-slots.md)。若只由面报告[任意符号](four-color/free-symbols.md)，校准一页后，[唯一的失败证据类型是不同指定之间的一条等值路](four-color/pin-paths.md)，自然数报告自动回到四个值以内。[奇数步、隔段次序](four-color/odd-fans.md)可在[五角轮](four-color/wheel.html)上手试。[三种二分](four-color/three-masks.md)可以用同一份染色各自取最小。仍需证明总能选出无冲突报告。
 
 [同一张平面能分出几个名字](four-color/same-plane.md)和[互动页](four-color/planes.html)比较欧氏距离相同的读数。精确平方长为二时，[有理水平面、斜面、空间](four-color/rational-points.md)分别对应二、三、四色。[二进制层](four-color/scale-powers.md)受[法向量奇偶](four-color/integer-planes.md)约束，[三进制层](four-color/three-layers.md)在正交轴间轮换。另一条路只看[四项平方和](four-color/moments.md)，把[五进赋值与第一非零位](four-color/five-valuation.md)分开，最后[每条边一个二次式](four-color/edge-equation.md)就能刻画可四色性。一般平面图的统一构造仍是待证目标。
+
+[从闪烁的一个点到五个符号](four-color/valuation-atlas.md)回看原问题。[五点实验](four-color/kernel.html)展示[带符号核计数](four-color/signed-kernel.md)和[两簇标价](four-color/two-free-fields.md)怎样在[三角网](four-color/triangle-count.md)上相接。[只读两点](four-color/kernel-probes.md)得到[五条对角线的余量](four-color/five-diagonals.md)，它等于[四比一总权的十二倍](four-color/odd-square.md)。[是否必有正权](four-color/kernel-field.md)仍待证明。
 
 [第十三次推演 · 从十二项的四处余量，到五边界上的两个单位](four-color/two-halvings.md)　[十二项双向非零已排除](four-color/twelve-defect.md)。[四个余位的旧校正项恰为两正两负](four-color/exact-slots.md)，[两行的净量都为零](four-color/local-pair.md)。[原始零项的方向差等于两倍内项](four-color/raw-winding.md)，任意长度下若两向净量均非零，分量内必有两点相隔至少五步。在固定平面五圈、有限支撑和有向三角面条件下，所有同边界实现至多给出两张 AD／BC 分组图时，已推出五邻点双重复用，不限对边表长度。[至少三分之一的起点在前五次检查内有出口](four-color/third.md)。若无双重复用，任意两块合计至多占全部实现的四分之三。恰有三块时，大小只能是 2∶1∶1，[同一自由位同时决定去向和来向](four-color/same-bit.md)。若该位属于 BC，从[两处交点的十时刻记录](four-color/contacts.md)进一步推出[至少十二次接触面](four-color/star-flux.md)。反设取等且邻点沿面连通时，整个控制分量恰是一条边，[每端各有六个不同外邻点，两类路分别必经两端](four-color/fan-order.md)。[控制边两侧的公共邻点分别在正向与倒推一步后换根](four-color/reverse-roots.md)。[两列邻点的六格读数相互矛盾，故此时至少十四次接触面](four-color/fan-contradiction.md)。若该位属于 AD，加入三角形生成闭走条件后，[有另一个自由 BC 分量把它与五圈隔开，且含至少十个不同顶点的简单圈](four-color/ad-wall.md)。上述三角形生成条件下，三块情形都有[一个固定 BC 位在大块每行十步后翻向，全部实现分成等大的四相](four-color/inner-turn.md)。若由 AD 控制，[控制位必须保持原向，每个小块的两接点之间有五道净穿越数相同且为奇数的切口](four-color/ad-return.md)。[十五步出口](four-color/fifteen.md)禁止受阻轨道连续出现分组 P、Q、P、Q，从而在上述三角形生成条件下排除 AD 控制。三块反设只剩 BC 控制，两个小块必须轮流出现。[大块每行的四组双色路恰好用完 2n−5 条跨组边](four-color/cross-forest.md)，单翻后改道必经另一侧。若只交换一条边的 B、C，两端[共首尾的简单外邻点列等长，四套配对逐位同步](four-color/strip-order.md)。仅给一条初色固定、净次数非零的邻边，就能构造两列并推出[两个读数与整数净次数一起反号](four-color/integer-shore.md)。这一约束与总环量 2 结合后[排除整个单边控制分支](four-color/single-edge.md)，控制分量至少有三个点。[多入口的分块整数守恒](four-color/many-entrances.md)给出反号回应点，三个候选中心中至少一个截断其余两个之间的分量内路径。再取[同一张最短面表](four-color/minimal-surface.md)，允许任意割点，每一行的每种分组中，非零回应唯一，净次数严格反号。[沿共边传播证明每张面恰有一个单位](four-color/unit-faces.md)。若 A、D 两类交接点各至多两个，整翻前后与两种分组的[四次配对选中同一张面](four-color/gate-sync.md)。这个条件只需观察一行，即可[确定所有行的搭档](four-color/all-rows.md)。两端可见的跨组实边与相应层的通路均能[放回同一张面表](four-color/visible-paths.md)，临时接根边单列。
 
@@ -40,22 +65,7 @@
 
 [第四次推演 · 所有阻挡路能一起堵住每一种选择吗？](four-color/fixed-fiber.md)　固定五圈每个位置的颜色，八点小图的两份内部实现都有六对阻挡路。再观察两次换色之间的干扰，就能分出其中一份出口。附三种投影对实际可达性的精确刻画、容斥与消元的等价判据，以及[算术、张量、几何和分析工具的迁移](four-color/tools-of-analysis.md)。
 
-**观测与构造 · 马凯的研究档案**  
-Xinghan Project · Observation and Construction
-
-如果没有预先给定长度，只知道两个方向、单元可以复用，以及哪些差别暂时观察不到，能从这些条件中确定什么？为什么接上一段未来，原本看起来相同的两个过程又能被区分？九册报告从这些问题出发，逐步研究计数、记忆、时间相关性与几何标定。
-
-[读第一册](reports/01/pdf/方向、复用与尺度.pdf) · [读第九册](reports/09/pdf/记住过去要占多少个单元.pdf) · [原始文稿](originals/) · [九册原版下载](https://github.com/makai891124-prog/Xinghan-Project/releases/tag/v1.0.0) · [许可证与署名](LICENSE-DOCS.md)
-
-## 2026 年末回望 · [谁看见了整条直线？](reflections/2026/README.md)
-
-如果你生活在一条直线上，只看见眼前的点亮了、暗了、又亮了，凭什么知道第二次亮起的还是第一盏灯？马凯与 ChatGPT 从这次追问回看 2025 年的 DeepSeek 对话和《宣言》，一路谈到点与度量、四色地图、时间、记忆，以及人为什么愿意信任一面会回答的镜子。
-
-[图文阅读版 PDF](reflections/2026/谁看见了整条直线.pdf) · [九次发言摘录](reflections/2026/voices.md) · [复算文中的例子](reflections/2026/check.py)
-
-## 观测与四色 · [能在同一张地图上省下两次颜色吗？](four-color/README.md)
-
-五个位置上，每一对允许同色的点都能分别找到一份合适的着色。能否找到一份着色，同时兑现两次复用？这次尝试从边界观察出发，用 Lean 4 推出边数界和一般五色定理，证明一般四色与五邻点复用条件等价。**绕开构型分类的四色证明仍未完成。**
+</details>
 
 [第三次推演 · 阻挡路真的能永远改道吗？](four-color/whole-cycle.md)　在一张有限平面图上，指定换色规则使每个时刻都受阻，20 步后整图复原。换一种走法，从这条轨道的任意一帧出发，至多三步可以补色。附[交互图](four-color/ck-orbit.html)、容斥计数和缩边回填的 Lean 证明。
 
