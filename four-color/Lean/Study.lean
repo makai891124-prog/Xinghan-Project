@@ -56,6 +56,7 @@ import ThirteenFillRimResult
 import ThirteenCompletionResult
 import ThirteenOverlapsResult
 import ThirteenFourSeatsResult
+import FourteenCreaseResult
 
 /-!
 星汉计划 · 观测与四色
@@ -212,5 +213,8 @@ Windows.incompatible 排除相隔四步的 D 集复原与分组复原。Overlaps
 Neighbor.four_iff_rich 把一般目标等价归约到连续三席各有四种真实分组的同表五轮出口。
 Translate.spacing 给出六个起点内十步分组回返的间距。MassClock.growth 给出相隔三步的严格增大。
 GateClock.single_half 排除两处半数块，FourSeats.four_iff_wide 将一般目标归到连续四席的出口命题。
+第十四次从局部标架与面符号出发。SignField.four_iff_sign 把一般目标等价归到两个相邻零点。
+Crease.exact_reading 证明撤去整体正负后，面符号恰好保留所有同色关系。
+Clusters.three 给出三簇判据。TripleField.joint_point 说明没有出口时任取异席三场必有同一内点的四类面。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
