@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 11 与 12 · 多放一个点</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#183637;--mute:#536666;--paper:#fffef9;--line:#bdcbc4;--wire:#81958f;--sea:#126c64;--sea0:#dfefea;--rust:#a04018;--rust0:#f8e6d9;--blue:#375587;--blue0:#e2e9fa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b9c7c2;--paper:#1b2a2b;--line:#466060;--wire:#829995;--sea:#8adbd5;--sea0:#224a47;--rust:#ffb683;--rust0:#482e29;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}body{margin:auto;max-width:1010px;padding:33px 32px 75px;background:var(--bg);color:var(--ink);font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+nav,footer,.flex,.examples,.stat{display:flex;align-items:center;gap:9px 16px;flex-wrap:wrap}
+nav,footer{font-size:14px;color:var(--mute);border-bottom:1px solid var(--line);padding:0 0 12px}
+footer{border-block:1px solid var(--line);padding:15px 0;margin-top:32px}
+nav strong{font-family:var(--serif);color:var(--sea);margin-right:auto;letter-spacing:.09em}
+a{color:var(--sea);text-underline-offset:4px}h1,h2,h3{font-family:var(--serif);font-weight:650;line-height:1.4;text-wrap:balance}
+h1{margin:44px 0 12px;letter-spacing:.02em;font-size:clamp(26px,4.35vw,44px)}
+h2{font-size:clamp(22px,3.1vw,29px);margin:42px 0 12px;padding-top:27px;border-top:1px solid var(--line)}
+h2 span{font:19px var(--mono);color:var(--sea);margin-right:.7em}h3{font-size:21px;margin:0 0 15px}
+p{margin:8px 0 18px}header p{max-width:45em}strong{font-weight:650}small,.small{display:block;font-size:14px;line-height:1.72;color:var(--mute)}
+button,select{font:inherit;line-height:1.3;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:7px 12px;cursor:pointer}
+select{font:17px var(--mono);margin-left:6px}button:hover,select:hover{border-color:var(--sea)}
+
+.row,.query,.files,.read,.flexend,.records,.cands,.identity{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+button[aria-pressed=true],.hot{background:var(--sea);color:var(--paper);border-color:var(--sea)}
+button[aria-pressed=true]::before{content:'✓ ';font-size:13px}
+button[disabled]{cursor:auto;opacity:.52}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+button.ghost{background:none;border-color:transparent;text-decoration:underline;text-underline-offset:4px;color:var(--sea)}
+.flexend{justify-content:space-between}.wbox{background:var(--paper);padding:24px 27px;margin:26px 0 0;border:1px solid var(--line);border-radius:16px}
+.nums{font:15px/1.6 var(--mono);letter-spacing:.018em}
+hr{margin:20px 0;border:0;border-top:1px solid var(--line)}
+select{min-width:55px;margin:0 2px;padding:8px 9px}
+label{font-size:15px}
+#hiddenSeq{font:18px/1.5 var(--mono)}
+.set{display:flex;gap:8px 22px;flex-wrap:wrap;align-items:center;margin:13px 0}
+#toggles button{position:relative;padding:1px 9px;min-height:53px;min-width:54px;border-radius:7px;font:600 21px/1.1 var(--mono)}
+#toggles button::before{content:""}
+#toggles span{font:12px/1.5 system-ui;display:block}
+#toggles{display:flex;gap:6px;flex-wrap:wrap}
+.quiet{border-left:3px solid var(--sea);padding:4px 0 4px 14px}
+.mini{color:var(--mute);font-size:14px}
+#qpick{margin-top:16px}
+#qpick button{font-size:15px}
+#ownDots{display:flex;flex-wrap:wrap;gap:8px}
+#ownDots input{font:17px var(--mono);width:75px;min-height:44px;background:var(--paper);border:1px solid var(--line);border-radius:6px;color:inherit;padding-left:8px}
+#ownDots label{display:flex;flex-direction:column;gap:3px}
+.wide{display:grid;grid-template-columns:1fr auto;gap:22px 32px;align-items:center;margin:16px 0 14px}
+.marks{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.marks b{display:block;text-align:center;background:var(--blue0);color:var(--blue);font:600 18px/40px var(--mono);width:43px;border-radius:50%}
+.marks span{display:flex;align-items:center;gap:5px;flex-direction:column;color:var(--mute);font-size:12px}
+.marks .mid b{background:var(--rust0);color:var(--rust)}
+.marks .right b{background:var(--sea0);color:var(--sea)}
+.data{display:grid;grid-template-columns:1.15fr 1fr;gap:0;background:var(--sea0);border-radius:13px;padding:20px 21px}
+.data article+article{border-left:1px solid var(--line);padding-left:24px}
+.data article:first-child{padding-right:18px}
+#out{display:block;font:600 clamp(26px,3.1vw,34px)/1.6 var(--serif);color:var(--sea)}
+#trace{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#trace b{font:600 24px var(--mono)}
+#trace span{text-align:center;font-size:16px;padding:6px;background:var(--paper);border-radius:9px;min-width:54px;color:var(--mute)}
+#trace span b{display:block}
+#trace span.y{color:var(--paper);background:var(--sea)}
+#basis{margin-top:8px;font-size:15px}
+#result p{margin-top:10px;margin-bottom:12px}
+#lefts{font:600 24px var(--serif);color:var(--sea)}
+.records{margin:14px 0;display:grid;gap:5px}
+.records li{list-style:none;display:flex;gap:7px 17px;align-items:center;border-bottom:1px dotted var(--line);padding-bottom:5px;flex-wrap:wrap;font-size:15px}
+.records li span:first-child{min-width:11em}
+.records li b{color:var(--sea)}
+ol{padding:0}
+.cands{gap:4px;line-height:1.5}.cands span{padding:5px 7px;background:var(--blue0);font:15px var(--mono);border-radius:5px;color:var(--blue)}
+#wordSpace{margin-top:12px}
+#wrong{color:var(--rust);margin:0}
+summary{cursor:pointer;color:var(--sea);font-weight:550;padding:7px 0}
+details{margin:10px 0}
+#star{background:var(--blue0);padding:13px;border-radius:8px}
+#star b{background:var(--paper);padding:4px 9px;display:inline-block;margin:4px 8px 5px 0;border-radius:7px}
+#star .k1{color:var(--sea)}#star .k2{color:var(--blue)}#star .k3{color:var(--rust)}
+[hidden]{display:none!important}
+.track{background:var(--paper);margin-top:22px;border-block:1px solid var(--line);padding:18px 20px}
+.track b{color:var(--rust)}
+#path{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#path i{font:600 18px var(--mono);background:var(--sea0);color:var(--sea);padding:6px 9px;border-radius:6px}
+#path i:first-child,#path i:last-child{background:var(--sea);color:var(--paper)}
+.clip{max-width:44em}
+@media(max-width:750px){body{padding:20px 16px 42px;font-size:16px}.wbox{padding:14px}h1{margin-top:25px}.wide{display:flex;flex-wrap:wrap;gap:10px}.data{padding:15px;grid-template-columns:1fr}.data article:first-child{padding:0}.data article+article{border:none;border-top:1px solid var(--line);padding:12px 0 0;margin-top:11px}.track{padding:14px}.marks{gap:7px}.marks b{width:39px;font-size:16px}.marks span{font-size:12px}.records li{gap:5px}.wbox h3{font-size:19px}}
+@media(max-width:375px){body{padding:15px 10px 34px}.wbox{padding:12px}.marks b{width:37px;line-height:37px}.row{gap:5px}button{padding:7px 9px}nav{gap:4px 12px}}
+@media print{body{font-size:12pt;padding:0}nav,footer,.hot,.ghost{display:none}button{color:inherit}article,li,.track{break-inside:avoid}}
+</style></head>
+<body>
+<nav><strong>星汉计划 · 观测 11 / 12</strong><a href="shore.html">上一题</a><a href="reach.md">两端的距离</a><a href="tangent.md">读表指南</a></nav>
+<header>
+<h1>多放一个点，能找回哪一段过去？</h1>
+<p>同一张图的左端有三种封口，每一段中间接头有两种开关。图上哪些边相邻始终不变。你可以把一问的完整式子留下来，也可以只读把字母都换成零后的数。</p>
+</header>
+<div class="flexend"><label>中间段数　<select id="size" aria-label="中间段数"></select></label><div class="small" id="scale"></div></div>
+<div class="wbox">
+<div class="flexend"><h3 style="margin:0">同一张图，换一份记录</h3><button id="cover">随机抽一份，盖住答案</button></div>
+<div id="open">
+<div class="set"><span class="small">左端卡片</span><div class="row" id="cards" role="group" aria-label="左端卡片"><button data-k="D">D</button><button data-k="C">C</button><button data-k="S">S</button></div></div>
+<div class="set" id="togSet"><span class="small">点一下换开关</span><div id="toggles"></div></div>
+</div>
+<p class="quiet" id="hiddenSeq" hidden></p>
+<span class="small">更改卡片、开关或段数会清空答卷。右端的封口始终相同。</span>
+<hr>
+<div class="flexend"><strong>这次把点放在哪里？</strong><label id="whichBox">问第 <select id="which"></select> 段</label></div>
+<div class="row" id="qpick" role="group" aria-label="选择点位"><button data-probe="pair">两点找亮格</button><button data-probe="card">四点认卡</button><button data-probe="switch">四点问段</button><button data-probe="five">五点问段</button><button data-probe="own">自己放点</button></div>
+<div id="custom" hidden>
+<div class="set"><label>点数　<select id="count"></select></label><div id="ownDots"></div></div>
+<p id="wrong" role="alert"></p>
+</div>
+<div class="wide">
+<div><div class="marks" id="positions"></div></div>
+<div class="row"><label>保留<select id="scope"><option value="full">完整式子</option><option value="origin">原点值</option></select></label></div>
+</div>
+<div id="result" aria-live="polite">
+<div class="data">
+<article><span class="small" id="readTitle">完整读数</span><strong id="out"></strong><div id="scalar" class="small"></div></article>
+<article><div id="trace"></div><div id="basis"></div></article>
+</div>
+<p id="hint"></p></div>
+<div class="row"><button class="hot" id="record">记下这一问</button><button id="batch">把每一段都问完</button><button class="ghost" id="clear">清空答卷</button></div>
+<hr>
+<div class="flexend"><strong>只凭已记下的答卷</strong><span id="lefts" aria-live="polite"></span></div>
+<ol id="ledger" class="records"></ol>
+<div id="wordSpace" class="cands"></div>
+<p class="small" id="note"></p><span class="small">换一种保留方式会按相同的点位重新计算整张答卷。</span>
+<div id="solved" hidden><h3>认回的过去与配色</h3><p id="colored"></p><div id="star"><label>查看三岔口 <select id="vertex"></select></label><div id="local"></div></div></div>
+</div>
+
+<h2><span>01</span>这两点到底隔了多远？</h2>
+<p class="clip">在同一面上的任意两条边之间可以跳一步。两端都碰到以前，内部记录会两两抵消。有些点放得太近，放再多也没有用。下面从图上的各个面重新找一条最短路线。</p>
+<div class="track">
+<div id="path" aria-live="polite"></div><p id="cost"></p>
+<span class="small">此处指定 C 或 S 卡的最近亮格。D 卡全部原点读数都为 0。每加三段，至少要多跳两步。</span>
+</div>
+<h2><span>02</span>怎样试出开关藏在哪里？</h2>
+<p>先选 D，选“四点问段”，把每段都问完。候选里的开关还在自由变化。改问五点，再问一轮。试试用 C 或 S 重做一遍。你也可以自己输入任意边号，同一处允许多次放点。</p>
+<p>五点的三格从左到右代表三种图样在式子里有没有出现，出现写 1。按“五点问段”给出的点位，前两格的三种组合是 00、11、10，依次对应 D、C、S。第三格代表本段开关，D 照读，另两张反过来读。</p>
+<details><summary>为什么能从同一张图得出不同的答案？</summary>
+<p>卡片与开关指定的是做出这张图的过去。问“随便交一份图上的配色”和问“交一份与这段过去相容的配色”，要求不同。第一道题可以挑一张能用的卡。第二道题要跟真实卡片匹配。把卡片盖住后，候选栏只用你记下的答卷来排除选择。</p>
+<p>本页最多八段，逐份试候选是为了让人看见哪些可能性被排除了。证明和程序按每一段独立读回，不必生成整张候选表。</p></details>
+<details><summary>怎样得到这些式子？</summary>
+<p>把三个名字写作 x、y、z，按奇偶相加。s = x+y+z，d = xy+yz+zx+s²，p = (x+y)(y+z)(z+x)。一起给 x、y、z 加上同一个量时，只有 s 会改变。其余信息可以先放到一边单独计算。</p>
+<p>本页用每端的实边表、单侧盘与横档因子生成四元域多项式，读常数和一次变化项。全部计算在本地完成。五点的公式提供比原点标量多的信息，无法据此断言任意图都有非零原点标记。</p></details>
+<footer><a href="tangent-proof.md">为什么五点恰够</a><a href="tangent-checks.md">复算记录</a><a href="tangent.py">计算程序</a><a href="reach-proof.md">最短路证明</a><a href="README.md">研究目录</a></footer>
+<script>
+"use strict"
+const A={"D":[[2,2,4,6,1,2,6,4,3,2,6,4,1,6,4,3,2,2,8,10,2,10,8,2,10,8,10,8,2,2,8,2,10,2,8,10],[2,10,4,1,8,6,6,2,3,1],[1,2,1,1]],"C":[[2,5,1,4,1,5,3,6,3,2,3,6,6,4,1,4,5,5,8,13,5,13,8,5,13,8,13,8,5,5,13,5,8,5,13,8],[13,8,3,1,5,6,2,4,2,5],[1,2,3,1]],"S":[[2,2,1,3,1,1,3,2,3,1,3,2,2,3,1,3,1,2,8,6,1,9,8,2,9,4,6,4,1,14,8,13,9,2,4,6],[1,2,6,9,3,4,13,8,3,14],[1,2,1,2]],"Y":[[2,5,3,1,1,8,1,3,3,15,11,4,11,11,4,4,2,2,16,18,15,18,32,15,47,32,47,16,50,2,18,15,32,63,47,16,32,47,15],[2,1,11,15,32,63,3,8,4,47,16,18,5,50,15],[1,2,2,2,1,1]],"H":[[2,1,1,2,2,3,3,2,1,1,3,3],[2,1,1,2,1,3,3,1,2,2,3,3]]},[X,Y,H]=[[[4,0,8],[8,5,12],[12,9,15],[15,1,4],[0,2,6],[16,7,6],[5,7,10],[20,11,10],[9,11,13],[23,14,13],[1,14,3],[17,2,3],[16,18,21],[28,22,21],[20,22,24],[31,25,24],[23,25,26],[33,27,26],[17,27,19],[29,18,19],[32,28,30],[34,31,32],[35,33,34],[30,29,35]],[[4,0,8],[8,5,12],[12,9,15],[15,1,4],[0,2,6],[16,7,6],[5,7,10],[20,11,10],[9,11,13],[23,14,13],[1,14,3],[17,2,3],[16,18,21],[28,22,21],[20,22,24],[31,25,24],[23,36,26],[33,27,26],[17,27,19],[29,18,19],[32,28,30],[34,31,32],[35,33,37],[30,29,35],[38,37,36],[38,25,34]],[[2,0,5],[5,4,8],[8,7,11],[11,10,13],[13,1,2],[6,0,3],[9,4,6],[12,7,9],[14,10,12],[3,1,14]]]
+
+const $=id=>document.getElementById(id),qsa=q=>[...document.querySelectorAll(q)],range=n=>Array.from({length:n},(_,i)=>i)
+const opt=a=>a.map(x=>'<option>'+x+'</option>').join("")
+const products=[[0,0,0,0],[0,1,2,3],[0,2,3,1],[0,3,1,2]]
+const mul=(a,b)=>products[a][b],sq=x=>mul(x,x), tr=x=>x^sq(x),pair=([a,b],[c,d])=>[mul(a,c),mul(a,d)^mul(b,c)]
+const cache=new Map(),weights={}
+function times(P,z){
+ const T={}
+ function plus(k,v){if(v)T[k]=(T[k]||0)^v}
+ for(const e in P){
+  const k=+e,v=P[e]
+  plus(k,mul(v,z&3))
+  for(let a=z>>>2,h=0;a;a>>>=1,h+=2)if(a&1)plus(k+((((k>>h)&3)===3?-2:1)<<h),v)
+ }
+ return T
+}
+for(const k of "DCSY")weights[k]=A[k][1].reduce(times,{0:1})
+function moment(k,edges){
+ const t=edges.slice().sort((a,b)=>a-b),key=k+t.join("/")
+ if(cache.has(key))return cache.get(key)
+ const [rows,linear,axes]=A[k], top=4**(axes.length-2)-1
+ const z=t.map(i=>rows[i]),P=z.reduce(times,weights[k]),d=[...linear,...z].reduce((a,b)=>a^b)
+ const value=[P[top]||0,times(P,d)[top]||0]
+ if(cache.size>8000)cache.clear()
+ cache.set(key,value);return value
+}
+const rids=range(39).filter(i=>![4,8,0].includes(i)),fresh=range(15).filter(i=>![2,5,0].includes(i))
+function trace(k,w,edges){
+ let l=[],r=[],h=[1,0]
+ for(const e of edges){
+  if(e<36)l.push(e)
+  else if(e>=36+12*w.length)r.push(rids[e-36-12*w.length])
+  else{
+   let t=A.H[w[Math.floor((e-36)/12)]][e%12]
+   h=pair(h,[t,sq(t)])
+  }
+ }
+ if(!l.length||!r.length)return [0,0]
+ return pair(pair(moment(k,l),moment("Y",r).map(sq)),h)
+}
+function answer(k,w,q,origin=false){
+ if(origin&&q.length!==2)return 0
+ let a=0
+ for(let s=0;s<(1<<q.length);s++){
+  const t=q.filter((e,i)=>s>>i&1)
+  if(t.length===2)a^=tr(trace(k,w,t)[0])
+  if(t.length===4)a^=2*tr(trace(k,w,t)[1])
+  if(t.length===5)a^=4*tr(trace(k,w,t)[0])
+ }
+ return a
+}
+const basis=[[],[],["1"],["s"],["s²","d"],["s³","sd","p"]]
+const formula=(q,a,o=false)=>o?''+a:basis[q.length].filter((_,i)=>a>>i&1).join(' + ')||'0'
+function graph(m){
+ const rows=X.slice(1)
+ let old=[4,0,8]
+ for(let i=0;i<m;i++){
+  const ref=[]
+  ;[2,5,0].forEach((x,j)=>ref[x]=old[j])
+  fresh.forEach((x,j)=>ref[x]=36+12*i+j)
+  H.forEach((v,t)=>{if(t!==0&&t!==6)rows.push(v.map(e=>ref[e]))})
+  old=[4,6,9].map(e=>ref[e])
+ }
+ const ref=[]
+ ;[4,8,0].forEach((x,j)=>ref[x]=old[j])
+ rids.forEach((x,j)=>ref[x]=36+12*m+j)
+ for(const v of Y.slice(1))rows.push(v.map(e=>ref[e]))
+ return rows
+}
+function walk(g,start,goal){
+ const across=[],adj=[]
+ for(const v of g)v.forEach(e=>(across[e]??=[]).push(v))
+ const arcs=new Set()
+ g.forEach((v,j)=>v.forEach(e=>arcs.add(j+"/"+e)))
+ const order=new Map(g.map((v,i)=>[v,i]))
+ while(arcs.size){
+  const first=arcs.values().next().value.split("/").map(Number)
+  let [j,e]=first,r=[]
+  while(arcs.delete(j+"/"+e)){
+   r.push(e)
+   const a=g[j],v=across[e].find(x=>x!==a)
+   j=order.get(v)
+   e=v[(v.indexOf(e)+1)%3]
+  }
+  for(const x of r)for(const y of r)(adj[x]??=new Set()).add(y)
+ }
+ const seen=new Map([[start,null]]),todo=[start]
+ for(const x of todo)for(const y of adj[x])if(!seen.has(y)){seen.set(y,x);todo.push(y)}
+ const line=[]
+ if(!seen.has(goal))throw Error("目标边不连通")
+ for(let x=goal;x!=null;x=seen.get(x))line.push(x)
+ return line.reverse()
+}
+function coloring(k,w){
+ const read=k=>A[k][0].map(e=>A[k][2].reduce((a,x,j)=>a^((e>>j&1)?x:0),0))
+ const r=read("Y")
+ return [...read(k),...[...w].flatMap(x=>A.H[x]),...rids.map(i=>sq(r[i]))]
+}
+function request(p,m,i=1){
+ const y=55+12*m,h=40+12*(i-1)
+ if(p==="pair")return [18,y+(m%3===2?4:0)]
+ if(p==="card")return [18,y,4,4]
+ if(p==="switch")return [19,y,h,h]
+ return [18,y,h,0,0]
+}
+function candidates(m){
+ const z=[]
+ for(const k of "DCS")for(const i of range(2**m))z.push([k,m?i.toString(2).padStart(m,'0'):""])
+ return z
+}
+
+let k="S",w="010",probe="five",m=3,covered=false,historyLog=[],remain=[],net=[],marks=[18,91,40,0,0],colors=[]
+function route(){
+ net=graph(m)
+ const [i,j]=request("pair",m),path=walk(net,i,j)
+ $("scale").textContent=net.length+" 个三岔口　"+(72+12*m)+" 条边，编号从 0 到 "+(71+12*m)
+ $("path").innerHTML=path.map(e=>"<i>"+e+"</i>").join("<span>→</span>")
+ $("cost").innerHTML="左边走到右边，最少要跳 <b>"+(path.length-1)+" 次</b>。每一支箭头都表示两条边共用一个面。"
+ $("vertex").innerHTML=opt(range(net.length).map(i=>i+1))
+}
+function scope(){return $("scope").value==="origin"}
+function customReady(){
+ $("ownDots").innerHTML=range(+$("count").value).map(i=>'<label>点 '+(i+1)+'<input type="number" step="1" min="0" max="'+(71+12*m)+'" value="'+marks[i]+'"></label>').join("")
+ qsa("#ownDots input").forEach((el,i)=>el.oninput=()=>{
+   if(el.validity.valid&&Number.isInteger(el.valueAsNumber))marks[i]=el.valueAsNumber
+   preview()
+ })
+}
+function current(){
+ if(probe!=="own")return request(probe,m,+$("which").value)
+ let q=qsa("#ownDots input").map(el=>el.valueAsNumber)
+ return q.every(x=>Number.isInteger(x)&&x>=0&&x<=71+12*m)?q:null
+}
+function preview(){
+ let q=current(),o=scope()
+ $("record").disabled=!q
+ $("wrong").textContent=q?"":"请给每一点选择 0 到 "+(71+12*m)+" 之间的整数。"
+ $("positions").hidden=$("result").hidden=!q
+ if(!q)return
+ $("positions").innerHTML=q.length?q.map(e=>{
+  const lens=e<36?["","左端"]:e>=36+12*m?["right","右端"]:["mid","段 "+(Math.floor((e-36)/12)+1)]
+  return '<span class="'+lens[0]+'"><b>'+e+'</b>'+lens[1]+'</span>'
+ }).join(""):"空点表"
+ const a=answer(k,w,q,o),b=o?["原点"]:basis[q.length]
+ const text=formula(q,a,o)
+ $("readTitle").textContent=o?"只读原点":"完整读数"
+ $("out").textContent=text
+ $("scalar").textContent=o?"其他系数已隐藏":"字母全部换成零，得到 "+(q.length===2?a:0)
+ $("trace").innerHTML=b.map((e,i)=>'<span class="'+((a>>i&1)?"y":"")+'">'+e+'<b>'+(a>>i&1)+'</b></span>').join("")
+ $("basis").textContent=o?"只保留一个数":!b.length?"不足两点，必为零。":b.length===1?"这一问有一格。":"每格显示对应项的系数。"
+ const left=remain.filter(([c,v])=>answer(c,v,q,o)===a).length
+ let hint=left===remain.length?"这次没有排除新的候选。":"记下这次读数，候选会从 "+remain.length+" 种减到 "+left+" 种。"
+ if(o&&q.length!==2)hint+=" 这张图在原点只有两点可能读出 1。"
+ if(!o&&probe==="five")hint+=" 前两格看左端，末格看这一段。"
+ if(!o&&probe==="card")hint+=" 0 对应 D，s² 对应 C，s² + d 对应 S。"
+ if(!o&&probe==="switch")hint+=" 若已知左端为 C 或 S，第二格取反就是开关。"
+ $("hint").textContent=hint
+}
+function choose(){
+ if(!m&&(probe==="switch"||probe==="five"))probe="card"
+ qsa("[data-probe]").forEach(el=>{
+  el.setAttribute("aria-pressed",String(el.dataset.probe===probe))
+  el.hidden=!m&&["five","switch"].includes(el.dataset.probe)
+ })
+ $("whichBox").hidden=!m||!["five","switch"].includes(probe)
+ $("batch").textContent=probe==="five"?"把每一段都问完":probe==="switch"?"四点认卡并问完每段":"用五点问完每段"
+ $("batch").hidden=!m||!["five","switch"].includes(probe)
+ $("custom").hidden=probe!=="own"
+ preview()
+}
+function local(){
+ if(!colors.length)return
+ const v=net[+$("vertex").value-1]
+ $("local").innerHTML=v.map(e=>'<b class="k'+colors[e]+'">'+e+' 号边　色 '+colors[e]+'</b>').join("")+"　颜色各一个"
+}
+function ledger(){
+ $("lefts").textContent="还剩 "+remain.length+" / "+(3*2**m)+" 种"
+ $("ledger").innerHTML=historyLog.map(({q,a,o,n})=>'<li><span class="nums">'+(q.join(" · ")||"无点")+'</span><span>'+(o?"原点":"完整")+'　<b>'+formula(q,a,o)+'</b></span><span class="small">剩 '+n+' 种</span></li>').join("")
+ $("wordSpace").innerHTML=remain.slice(0,12).map(([c,v])=>"<span>"+c+" "+v+"</span>").join("")+(remain.length>12?" …":"")
+ $("note").textContent=(remain.length>12?"只列前十二种。":"")+"字母是左端的卡片，后面的数字从左到右表示各段开关。"
+ $("solved").hidden=remain.length!==1
+ colors=[]
+ if(remain.length===1){
+  const [c,v]=remain[0]
+  colors=coloring(c,v)
+  if(!net.every(t=>new Set(t.map(e=>colors[e])).size===3&&t.every(e=>colors[e]>=1&&colors[e]<=3)))throw Error("配色冲突")
+  $("colored").textContent="只剩 "+c+(v?" 和 "+v:"")+"。按这份记录构造的配色已经通过 "+net.length+" 个三岔口。边 4、0、8 依次用色 1、2、3。"
+  local()
+ }
+ $("clear").disabled=!historyLog.length
+}
+function keep(list){
+ const o=scope()
+ for(const q of list){
+  if(!q)continue
+  const a=answer(k,w,q,o)
+  remain=remain.filter(([c,v])=>answer(c,v,q,o)===a)
+  historyLog.push({q,a,o,n:remain.length})
+ }
+ ledger();preview()
+}
+function clean(){
+ historyLog=[];remain=candidates(m)
+ ledger();choose()
+}
+function face(){
+ $("open").hidden=covered
+ $("hiddenSeq").hidden=!covered
+ $("hiddenSeq").textContent="？ "+Array(m).fill("·").join(" ")
+ $("cover").textContent=covered?"揭开答案":"随机抽一份，盖住答案"
+ qsa("[data-k]").forEach(el=>el.setAttribute("aria-pressed",String(!covered&&el.dataset.k===k)))
+ $("togSet").hidden=m===0
+ $("toggles").innerHTML=covered?"":Array.from(w,(x,i)=>'<button aria-pressed="'+(x==="1")+'" data-i="'+i+'" aria-label="第 '+(i+1)+' 段，开关 '+x+'"><span>第 '+(i+1)+' 段</span>'+x+'</button>').join("")
+ qsa("[data-i]").forEach(el=>el.onclick=()=>{
+  const j=+el.dataset.i
+  w=w.slice(0,j)+(w[j]==="1"?"0":"1")+w.slice(j+1)
+  $("which").value=String(j+1)
+  face();clean();$("toggles").children[j].focus()
+ })
+}
+function lengthChanged(){
+ m=+$("size").value
+ covered=false
+ w=(w+"01010101").slice(0,m)
+ $("which").innerHTML=opt(range(m).map(i=>i+1))
+ marks=m?request("five",m):[18,55,4,4,0]
+ customReady();route();face();clean()
+}
+$("size").innerHTML=opt(range(9));$("size").value="3"
+$("count").innerHTML=opt(range(6));$("count").value="5"
+$("size").onchange=lengthChanged
+$("count").onchange=()=>{customReady();preview()}
+$("which").onchange=preview;$("scope").onchange=()=>{
+ const old=historyLog.map(e=>e.q)
+ historyLog=[];remain=candidates(m)
+ keep(old)
+}
+$("vertex").onchange=local
+$("cover").onclick=()=>{
+ covered=!covered
+ if(covered){const all=candidates(m);[k,w]=all[Math.floor(Math.random()*all.length)];clean()}
+ face()
+}
+qsa("[data-k]").forEach(el=>el.onclick=()=>{k=el.dataset.k;face();clean()})
+qsa("[data-probe]").forEach(el=>el.onclick=()=>{
+ if(el.dataset.probe==="own"&&probe!=="own"){
+  const q=current()
+  marks=[...q,...[0,0,0,0,0]].slice(0,5)
+  $("count").value=String(q.length);customReady()
+ }
+ probe=el.dataset.probe;choose()
+})
+$("record").onclick=()=>keep([current()])
+$("batch").onclick=()=>keep([...(probe==="switch"?[request("card",m)]:[]),...range(m).map(i=>request(probe,m,i+1))])
+$("clear").onclick=clean
+lengthChanged()
+</script>
+</body></html>

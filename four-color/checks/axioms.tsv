@@ -1566,6 +1566,115 @@ Xinghan.Marked.meet_any	Classical.choice, Quot.sound, propext
 Xinghan.Marked.full_iff	Classical.choice, propext
 Xinghan.Marked.pair_switch	none
 Xinghan.Marked.valid_joint	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.fitted	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.recover_left	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.identifies	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.unique_past	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.from_five	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.same_goal	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.cs_inj	none
+Xinghan.Marked.Contact.Span.Reach.Tangent.four_color_bound	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.five_color_bound	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.prearranged	Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.two_paths	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.necessary	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.line_closed	propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.axis_closed	propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.left_line	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.right_line	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.onLeft	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.onRight	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.read_left	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.read_bit	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.read_fused	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.combined_decodes	none
+Xinghan.Marked.Contact.Span.Reach.Tangent.four_reads	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.five_reads	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.no_middle	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.integrate_add	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.single_add	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.Measure.two_add	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.Measure.two_swap	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.SpanOf.zero	Quot.sound
+Xinghan.Marked.Contact.Span.Reach.Tangent.SpanOf.gated	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.extend	none
+Xinghan.Marked.Contact.Span.Reach.Tangent.extend_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.counts	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.same2	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.same4	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.same_sum	propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.vanish_sum	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.whole_sum	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.linear_left	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.linear_right	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.const_left	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.const_right	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.noL	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.noR	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.opening	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.closing	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.chosenL	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.chosenR	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.validL	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.validR	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.validH	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.ports	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.four_enough	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.five_enough	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.uncons_inj	Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.four_min	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.five_min	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.separates	none
+Xinghan.Marked.Contact.Span.Reach.Tangent.impossible3	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.impossible4	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.impossible_all3	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.end_only	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.not_empty	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.select_good	propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.good2	propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.good4	propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.product_ok	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.chooseL_good	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.chooseR_good	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.unit_right	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.kill_zero	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.kill_right	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.l1	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.r1	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.l2	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.r2	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.absentL	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.absentR	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.through2	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.through4	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.sq_add	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.jet_add	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.mul_comm	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.mul_assoc	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.mul_add	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.add_mul	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.hi_add	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.square	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.bar_mul	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.triple	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.lift_formula	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.jet_weight	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.one_switch	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.loss	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.first	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.vanish1	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.vanish2	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.vanish3	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.two_tags	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.faithful	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.projections	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.known	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.fixed4	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.mark_lit	Classical.choice, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.no_three	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.no_four	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.one_four	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.Reach.Tangent.one_five	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Belt.prices_extend	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Belt.succeed	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Belt.all_ports	Classical.choice, Quot.sound, propext

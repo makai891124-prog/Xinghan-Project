@@ -32,6 +32,7 @@
 |不知道朝向，先交什么？|[实验 09](frames.html) · [一间只有 256 个空位的房间](frames.md) · [证明](frames-proof.md) · [复核](frames-checks.md)|隐去中心方向，仍有共同亮点。两张表能共用一种颜色，但配色和全表的最坏问数可以完全相同|
 |只许沿着一个面看，哪些问题还能问？|[实验 10](shore.html) · [十七段上的两道题](shore.md) · [分组证明](shore-proof.md) · [复算](shore-checks.md)|同面走四步才能比较隔段开关。独立路径上的一次纠错恰好等价于整份容量分配|
 |两点要离多远才可能亮？|[两端一起看](reach.md) · [证明](reach-proof.md) · [复算](reach-checks.md)|面长至多十，至少要跳 $3+\lfloor(2m+1)/3\rfloor$ 次，所有原点读数相同仍不能共用相容配色|
+|多留一层系数能读出过去吗？|[五点问一段](tangent.html) · [入门](tangent.md) · [证明](tangent-proof.md) · [复算](tangent-checks.md)|三种封口、$m\ge1$ 段，至多四点分不开，五点恰需 $m$ 问|
 |一段过去需要记住多少？|[八元数基元左乘](action.md)|固定观察范围后，位置、相对符号、全部带号作用分别恰需 3、6、7 位|
 |实际机器会保留什么？|[离线量子信道模型](hardware/README.md)|三步回返与两比特 Pauli 模型。只含线路与合成对照，不涉及硬件提交|
 
@@ -64,7 +65,7 @@ cd ../marked
 python -B -X utf8 replay.py --full --lean
 ```
 
-主工程 [Study](../Lean/Study.lean) 和[声明索引](../checks/proofs.tsv)中的 `Fifteen` 系列有 211 个模块、1666 条定理和辅助引理。工程共 10,284 条，按[公理依赖表](../checks/axioms.tsv)和 `leanchecker --fresh` 复核。另 76 份具体图的 Lean 输入由 [certificates.py](certificates.py) 临时生成，单独核验。[这次对照](guard-results.md)另有 46 份首轮标记、2 份追加标记和 10 份逐边预报。加上旧例共 124 份选点证书，预报单列。另有 [11 种接合类型的共同见证](contact-checks.md)。可选 `--quantum` 增加 [NumPy 和 Qiskit 的离线测试](hardware/README.md)。
+主工程 [Study](../Lean/Study.lean) 和[声明索引](../checks/proofs.tsv)中的 `Fifteen` 系列有 225 个模块、1775 条定理和辅助引理。工程共 10,393 条，按[公理依赖表](../checks/axioms.tsv)和 `leanchecker --fresh` 复核。另 76 份具体图的 Lean 输入由 [certificates.py](certificates.py) 临时生成，单独核验。[这次对照](guard-results.md)另有 46 份首轮标记、2 份追加标记和 10 份逐边预报。加上旧例共 124 份选点证书，预报单列。另有 [11 种接合类型的共同见证](contact-checks.md)。可选 `--quantum` 增加 [NumPy 和 Qiskit 的离线测试](hardware/README.md)。
 
 [扩张复核](future.py)已包含在上述重放中。也可以单独用 `python -B future.py` 检查。浏览器直接打开 [future.html](future.html)，在同一张图上比较两条边。两行点位读数全同，就能决定这次指定的共同接入会失去原点信号。允许改动单侧历史时需要重新计算。
 
