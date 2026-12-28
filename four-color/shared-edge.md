@@ -44,4 +44,6 @@ $$
 
 [把带符号和改写成选面](face-expansion.md)后，每个奇数项都有[一次删面而不减核重的选择](triangle-toggle.md)。这样的选择数甚至为奇数。但许多负项可能指向同一正项。又因为最终需要保住[四比一](boundary-weight.md)，换权以后会出现[所有单删都变轻的情形](last-face.md)。所以还没有从这条公共边推出严格正性。
 
+[角标签还能用来指定任意一簇的读数](outer-classes.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一张盘的两种读法 · 星汉计划</title>
+<style>
+:root{--ink:#182e35;--muted:#496165;--teal:#076c63;--red:#a34121;--paper:#f4f3eb;--line:#c9d5cf}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1160px,94%);margin:0 auto;padding:18px 0 30px}
+nav,footer,header,.bar,.keys,.tile,.sum{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav,footer,header,.sum{justify-content:space-between}nav,footer{font-size:13px;color:var(--muted);letter-spacing:.06em}
+nav{border-bottom:1px solid var(--line);padding-bottom:12px}
+a{color:var(--teal);text-underline-offset:4px}
+h1,h2,p{margin:0}h1{font:700 clamp(26px,3vw,38px)/1.35 SimSun,serif;margin:17px 0 7px}
+h2{font-size:18px}p{color:var(--muted)}.bar{margin:15px 0}
+button{font:inherit;color:inherit;background:white;border:1px solid #bccac6;border-radius:9px;padding:6px 11px;cursor:pointer;line-height:1.5}
+button[aria-pressed=true],button.flip{background:var(--ink);border-color:var(--ink);color:white}
+button:hover{box-shadow:0 0 0 2px var(--side,var(--teal))}
+:focus-visible{outline:3px solid #cc720e;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article,aside{padding:16px 18px;border:1px solid var(--line);border-radius:15px;background:#fffefa;min-width:0}
+article{border-top:4px solid var(--side)}
+#left{--side:var(--teal);--fill:#d9f0e9}
+#right{--side:var(--red);--fill:#f7e4d9}
+header span{font-size:14px;color:var(--muted)}
+header b,.side,.tile strong{color:var(--side)}
+.view{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(145px,1fr);align-items:center;gap:10px}
+.map svg{display:block;width:100%;max-height:359px;overflow:visible}
+.map text{font-family:system-ui,sans-serif;fill:var(--ink);text-anchor:middle;user-select:none;pointer-events:none}
+.face,.point{cursor:pointer}
+.face polygon{fill:#f5f3ed;stroke:#fffefa;stroke-width:1}
+.face.on polygon{fill:var(--fill)}
+.face:hover polygon,.face:focus-visible polygon{fill:#ffe69d}
+.face text{fill:#556d70;font-size:15px;font-weight:600}
+.face.on text{fill:var(--side)}
+.map .edge{stroke:#afbfbe;stroke-width:1.7;stroke-dasharray:4 4;pointer-events:none}
+.map .chosen{stroke:var(--side);stroke-width:4.1;stroke-dasharray:none}
+.map circle{fill:#fffefa;stroke:var(--side);stroke-width:2.2}
+.map .on:is(.point,.core) circle{fill:var(--side)}
+.map .on:is(.point,.core) .bit{fill:white}
+.map .bit{font-weight:700;font-size:19px}
+.map .address{font-size:16px;font-weight:600}
+.point:hover circle,.point:focus-visible circle{stroke:#c27e09;stroke-width:5}
+.keys{align-content:flex-start;gap:7px}
+.keys button{font-size:14px;text-align:left;flex-grow:1;padding:6px 8px}
+.keys button[aria-pressed=true]{background:var(--side)}
+.fields small{display:block;color:var(--muted);font-size:13px;margin:6px 0}
+.tile{border-top:1px solid var(--line);padding-top:10px;justify-content:space-between}
+.tile div{display:grid;gap:1px;font-size:13px;color:var(--muted)}
+.tile strong,.num{font-family:Consolas,ui-monospace,monospace;font-size:20px;font-variant-numeric:tabular-nums}
+.report{margin:4px 0 10px;font-size:14px}
+.math{font-size:14px;margin-top:8px}
+aside{margin-top:14px}
+aside p{margin-top:6px}
+.sum b{font-size:19px}.sum .num{padding:4px 12px;border-radius:8px;background:#edf3ec;color:var(--teal)}
+.sum .neg{color:var(--red);background:#fae9dc}
+.details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;color:var(--teal);font-weight:600}
+.details p{font-size:14px}
+footer{margin-top:16px}
+@media(max-width:980px){.view{grid-template-columns:1fr}.map{max-width:330px;width:100%;margin:auto}.keys button{flex-grow:0}.fields{padding-bottom:5px}}
+@media(max-width:710px){.grid{grid-template-columns:1fr}body{font-size:15px}.view{grid-template-columns:minmax(0,1.35fr) minmax(134px,1fr)}article,aside{padding:14px}button{padding:7px 9px}.keys button{flex-grow:1}}
+@media(max-width:450px){.view{grid-template-columns:1fr}.keys button{flex-grow:0}.bar{gap:5px}.tile{gap:5px}.tile div{font-size:12px}.sum .num{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+<nav><b>星汉计划　/　观测与四色</b><a href="outer-classes.md">回到标价场的推导</a></nav>
+<h1>一张盘的两种读法</h1>
+<p>点一个三角面，把它从一侧移到另一侧。点边界小圆，和它分不开的各处一起翻转。字母只在本侧认同一簇，数字是各点的当前读数。</p>
+<div id="bar" class="bar" aria-label="选面示例"></div>
+<div class="grid">
+<article id="left" aria-label="选中的面"></article>
+<article id="right" aria-label="余下的面"></article>
+</div>
+<aside aria-live="polite">
+<div class="sum"><h2>把互补的两项放在一起</h2><b class="num" id="net"></b></div>
+<p id="why"></p><p id="cross"></p><p id="explain"></p>
+<details class="details"><summary>图上怎样算出这些数？</summary>
+<p>这是一张外五环加一个内点的示意图。面 F0 夹在 0、1 之间，以下顺次类推。选中的面染底色。每条边看它被这一侧的面覆盖几次，奇数次才画实线。只沿实线计数，每个顶点通向读数一的邻点数必须是偶数。空心圈读零，实心圈读一。</p>
+<p>每个三角形先为三个角各留一个位置。过实线时把两端交换后相接，过虚线时按原端点相接。外侧的五个位置也参与连接。沿接法走到一起的角共用一位。给它们赋值以后，内点可由一张面上两个角的差和一个已知边界值恢复。点击“内部”可翻动完全没有碰到边界的那一簇。重新选面会把两边的读数重置为零。</p>
+<p>用 h 数只含一个边界位置的簇，用 d 数除参考簇外的边界簇，用 c 数五处全同的内部实现，包含两种统一读数。全核有 k = 2<sup>d</sup>c 份，四比一有 b = hc 份。全图中的贡献取偶数张面一侧的 b 减奇数张面一侧的 b。两边对换，正负归属也一起对换，净量不变。</p>
+<p>互动页只解释一张图的等式，不承担一般证明。核中的一位报告还需要补第二位，才可能成为合法的四色。</p>
+</details></aside>
+<footer><a href="paired-terms.md">补表的净贡献</a><a href="rim-space.md">四位上界</a><a href="middle-mass.md">中间层的缺口</a><a href="README.md">研究首页</a></footer>
+</main>
+<script>
+"use strict"
+const $=id=>document.getElementById(id)
+const seats=[0,1,2,3,4],faces=seats,vertices=[...seats,5]
+const next=i=>(i+1)%5,prev=i=>(i+4)%5
+const bit=(k,i)=>(k>>i)&1
+const size=k=>seats.reduce((n,i)=>n+bit(k,i),0)
+const lettr=i=>String.fromCharCode(65+i)
+const mod=(i,j)=>5+3*i+j
+
+function analyze(mask){
+  const v=Array.from({length:20},(_,i)=>i)
+  function root(a){while(v[a]!==a)a=v[a];return a}
+  function join(a,b){v[root(a)]=root(b)}
+  function connect(a,b,c,d,x){join(a,x?d:c);join(b,x?c:d)}
+  let edges=[]
+  for(const i of faces){
+    let x=bit(mask,i),y=x^bit(mask,prev(i))
+    connect(i,next(i),mod(i,0),mod(i,1),x)
+    connect(mod(i,0),mod(i,2),mod(prev(i),1),mod(prev(i),2),y)
+    edges.push([i,next(i),x],[i,5,y])
+  }
+  const kinds=[...new Set(v.map((_,i)=>root(i)))]
+  const at=i=>kinds.indexOf(root(i))
+  let clusters=kinds.map((_,a)=>seats.filter(i=>at(i)===a))
+  let singles=clusters.filter(l=>l.length===1).flat()
+  let hidden=clusters.filter(l=>!l.length).length,d=clusters.length-hidden-1
+  const k=1<<kinds.length,c=2<<hidden,h=singles.length,b=h*c
+  function reading(bits){
+    const read=i=>bit(bits,at(i))
+    let p=seats.map(read)
+    p.push(read(0)^read(mod(0,0))^read(mod(0,2)))
+    return p
+  }
+  return {mask,n:size(mask),at,edges,clusters,singles,h,k,c,b,d,reading}
+}
+const center=[165,156],radius=117
+const coord=(i,r=radius)=> i===5?center: [165+Math.sin(2*Math.PI*i/5)*r,156-Math.cos(2*Math.PI*i/5)*r]
+const pt=i=>coord(i).map(x=>x.toFixed(2)).join(',')
+function map(state,bits){
+  const p=state.reading(bits)
+  let s='<svg viewBox="0 -4 330 307" role="group" aria-label="五个三角面和各点报告">'
+  for(const i of seats){
+    const [x,y]=coord(i+.5,62),on=bit(state.mask,i)
+    s+='<g role="button" tabindex="0" class="face '+(on?'on':'')+'" data-f="'+i+'" aria-pressed="'+!!on+'" aria-label="换侧 F'+i+'"><polygon points="'+[i,next(i),5].map(pt).join(' ')+'"/><text x="'+x+'" y="'+(y+5)+'">F'+i+'</text></g>'
+  }
+  for(const [i,j,a] of state.edges)s+='<path d="M'+pt(i)+' L'+pt(j)+'" class="edge '+(a?'chosen':'')+'"/>'
+  for(const i of vertices){
+    const [x,y]=coord(i)
+    const sx=[165,297,253,77,33,165][i],sy=[10,82,285,285,82,156][i]
+    const ext=i!==5
+    const act=ext?'role="button" tabindex="0" data-a="'+state.at(i)+'" aria-pressed="'+!!p[i]+'" aria-label="位置 '+i+' 换 '+lettr(state.at(i))+' 簇"':'role="img" aria-label="内点读 '+p[i]+'"'
+    s+='<g '+act+' class="'+(ext?'point ':'core ')+(p[i]?'on':'')+'"><circle cx="'+x+'" cy="'+y+'" r="17"/><text class="bit" x="'+x+'" y="'+(y+6.5)+'">'+p[i]+'</text>'
+    if(ext)s+='<text class="address" x="'+sx+'" y="'+(sy+5)+'">'+i+'·'+lettr(state.at(i))+'</text>'
+    s+='</g>'
+  }
+  return s+'</svg>'
+}
+let current=3,batches,flags
+function renderCard(side){
+  const obj=batches[side],bits=flags[side],p=obj.reading(bits),n=obj.n
+  const elem=$(side?'right':'left')
+  const k=obj.clusters.map((a,i)=>'<button data-cluster="'+i+'" aria-pressed="'+!!bit(bits,i)+'">'+lettr(i)+'　'+(a.length?a.join(' · '):'内部')+'</button>').join('')
+  let info=[["相对位 d",obj.d],["单点 h",obj.h],["全同 c",obj.c],["全核 k",obj.k],["四比一 b",obj.b]]
+  let list=info.map(([t,z])=>'<div>'+t+'<strong>'+z+'</strong></div>').join('')
+  let s=p.slice(0,5).reduce((a,x)=>a+x,0)
+  let msg=s===0||s===5?'五处全同':s===1||s===4?'四比一':'三比二'
+  let name=side?'余下的面':'选中的面'
+  elem.innerHTML='<header><h2>'+name+'</h2><span>'+n+' 张 · <b>'+(n%2?'负项':'正项')+'</b></span></header>'+
+    '<div class="view"><div class="map">'+map(obj,bits)+'</div>'+
+    '<div class="fields"><b>按簇换号</b><small>圈内是读数，圈外是位置与簇名。</small><div class="keys">'+k+'</div>'+
+    '<p class="report">外环 '+p.slice(0,5).join('')+'　'+msg+'<br>内点读 '+p[5]+'</p></div></div>'+
+    '<div class="tile">'+list+'</div>'+
+    '<p class="math">四比一实现数　'+obj.h+' × '+obj.c+' = <b>'+obj.b+'</b></p>'
+}
+function render(){
+  renderCard(0);renderCard(1)
+  document.querySelectorAll('[data-example]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.example===current))
+  const [l,r]=batches,[a,b]=l.n%2?[r,l]:[l,r]
+  let gain=a.b-b.b
+  $('net').innerText=a.b+' − '+b.b+' = '+gain
+  $('net').classList.toggle('neg',gain<0)
+  $('why').innerText='两侧同有 '+a.c+' 份五处全同的实现。偶数一侧有 '+a.h+' 个单点，奇数一侧有 '+b.h+' 个。'+(gain>0?'这一对留下正数。':gain<0?'这一对留下负数，别的项得补上这部分。':'这一对完全抵消。')
+  const [s,t]=l.h?[l,r]:[r,l],i=s.singles[0]
+  $('explain').innerText=s.h?(s===l?'左':'右')+'侧的 '+i+' 号位置可以单独点亮。因此另侧的 '+prev(i)+'、'+next(i)+' 在同一簇，任意翻动也分不开。':'两侧都没有单点，四比一读数在这两项中都没有出现。'
+  const p=l.reading(flags[0]),q=r.reading(flags[1])
+  const n=seats.reduce((n,i)=>n+p[i]*q[next(i)]+q[i]*p[next(i)],0)
+  $('cross').innerText='相对自由位数合计 '+l.d+' + '+r.d+' = '+(l.d+r.d)+'。'+(l.d+r.d===4?'四位用满，可以由对侧的交叉检验判断本侧能否实现。':'未用满四位，对侧的交叉检验还会漏掉限制。')+'当前把左侧每个一和右侧相邻位置的一配对，共得到 '+n+' 对，始终是偶数。'
+}
+function select(mask){
+  current=mask
+  batches=[analyze(mask),analyze(31^mask)]
+  flags=[0,0]
+  render()
+}
+function activate(e,side){
+  let el=e.target.closest('[data-f],[data-a],[data-cluster]')
+  if(!el)return
+  let key=['f','a','cluster'].find(k=>el.dataset[k]!=null),i=+el.dataset[key]
+  let root=$(side?'right':'left'),idx=Array.from(root.querySelectorAll('[data-'+key+']')).indexOf(el)
+  if(key==='f')select(current^(1<<i))
+  else{flags[side]^=1<<i;render()}
+  const dest=root.querySelectorAll('[data-'+key+']')[idx]
+  if(dest)dest.focus({preventScroll:true})
+}
+for(let [i,id] of ['left','right'].entries()){
+  $(id).addEventListener('click',e=>activate(e,i))
+  $(id).addEventListener('keydown',e=>{
+    if(e.target.matches('g[role=button]')&&['Enter',' '].includes(e.key)){e.preventDefault();activate(e,i)}
+  })
+}
+for(const [m,label] of [[0,'空选'],[1,'单选一面'],[3,'相邻两面'],[5,'相隔两面'],[31,'全选']]){
+  let b=document.createElement('button')
+  b.dataset.example=m;b.innerText=label
+  b.addEventListener('click',()=>select(m));$('bar').append(b)
+}
+let swap=document.createElement('button')
+swap.id='swap';swap.innerText='左右对换';swap.className='flip'
+swap.addEventListener('click',()=>{current^=31;batches.reverse();flags.reverse();render()})
+$('bar').append(swap)
+select(3)
+flags[0]=1<<batches[0].at(1)
+render()
+</script>
+</body>
+</html>

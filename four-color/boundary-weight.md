@@ -45,4 +45,6 @@ $$
 
 这最后一行是前一式的手算推论。它说明为何两种计权在总和里给同一问题，在某一次局部手术上却可能给出完全不同的引导。下一节的[全选情形](last-face.md)把差异放到最大，所有核向量在边界都同号。
 
+[局部差额的 Lean 验证](whole-cluster.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

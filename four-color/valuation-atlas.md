@@ -60,4 +60,6 @@ $$
 
 [整张核共同的边](shared-edge.md)
 
+[从分别可分到同时换尺](outer-classes.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)
