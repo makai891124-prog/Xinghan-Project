@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="从初中数学出发读星汉计划的点、度量、地图、四色换色与旋转坐标。配图、纸笔练习、解答和离线实验。">
+<title>从一个点到一张四色地图</title>
+<style>__Style__</style>
+</head>
+<body>
+<div class="tools" id="tools">
+<nav aria-label="阅读工具">
+<button id="browse" title="目录与全文搜索">目录与搜索</button>
+<button id="experiments">实验</button>
+<div class="stepper"><button id="lastpage" title="上一页" aria-label="上一页">‹</button>
+<form id="jump"><input type="text" id="goPage" value="1" inputmode="numeric" aria-label="输入页码后按回车" maxlength="3"><span>/ 100</span></form>
+<button id="nextpage" title="下一页" aria-label="下一页">›</button></div>
+<button id="zoom" aria-label="文字大小">字号</button>
+<button id="notes">笔记</button>
+<button id="more">更多</button>
+</nav><div id="progress"></div>
+</div>
+<main id="book">__Pages__</main>
+<dialog id="library" class="dialogbox"><div class="dialoghead"><b>离线实验</b><button data-close>关闭</button></div>
+<p>前十项在正文有引导。第 01 项为本书配制，其余来自星汉计划公开演示，沿用各篇的记号。实验无需联网，查阅原稿需联网。</p><div id="demolist">__Library__</div></dialog>
+<dialog id="demo" class="dialogbox large"><div class="dialoghead"><b id="dcaption">实验</b><button id="showlib">实验目录</button><button data-close>回书里</button></div>
+<iframe id="screen" title="离线实验" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+</dialog>
+<dialog id="find" class="dialogbox"><div class="dialoghead"><b>从一个点到一张四色地图</b><button data-close>关闭</button></div>
+<input id="query" type="search" placeholder="搜标题、正文或页码" aria-label="搜索全书">
+<div id="results"></div></dialog>
+<dialog id="picture" class="dialogbox large"><div class="dialoghead"><b id="picname">看图</b><button id="narrow">缩小</button><button id="wide">放大</button><button data-close>回书里</button></div>
+<div id="picbody"><div id="bigfig"></div></div><p id="piccaption"></p></dialog>
+<dialog id="memo" class="dialogbox"><div class="dialoghead"><b id="ntitle">这一页的笔记</b><button data-close>关闭</button></div>
+<p>笔记留在本机当前打开的书里。关掉网页前，可用“保存副本”下载带笔记的完整书，或用“导出笔记”只存文字。</p>
+<textarea aria-label="输入笔记" id="draft" placeholder="试着用自己的话复述一下。"></textarea>
+<div class="opts"><button id="putnote" class="primary">记在这一页</button><button class="savefile">保存副本</button><button id="saveNotes">导出笔记</button></div>
+<div id="mylist"></div></dialog>
+<dialog id="settings" class="dialogbox"><div class="dialoghead"><b>阅读和保存</b><button data-close>关闭</button></div>
+<h3>怎样使用这本书</h3>
+<p>用目录搜索关键词，或在页码框里输入号码按回车。点击插图可放大。练习的解答和原题可以互相跳转。按 Esc 退出弹窗。</p>
+<p>网页和实验都能离线阅读。点页脚原稿时会联网打开公开资料。打印建议使用配套的 PDF，它保留了目录、图表与全部习题。</p>
+<h3>我的阅读副本</h3>
+<p>可以在笔记里写想法，也可以修改当前页的段落、标题或表格。修改只在本次打开中生效。保存副本后，用下载的 HTML 文件接着读。改写不改变页码与所链接的原文。</p>
+<div class="opts"><button class="primary savefile">保存副本</button><button id="edit">修改本页文字</button><button id="exportText">导出文字稿</button></div>
+<p id="summary"></p></dialog>
+<div id="editbar" hidden><b id="editmsg">点选有底色的正文修改</b><button id="cancelEdit">撤销本次修改</button><button id="doneEdit">完成编辑</button></div>
+<div id="message" role="status" aria-live="polite" hidden></div>
+<script type="application/json" id="packed">__Packed__</script>
+<script>__JavaScript__</script>
+</body></html>

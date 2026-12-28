@@ -1,0 +1,695 @@
+{
+ "letter": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "contents": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "routes": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "warm": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "scale": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "charged": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "identity": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "four": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "plane": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "degree": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "contract": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "exitRoute": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "surgery": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "faces": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "signFaces": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "split41": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "address": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "minors": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "gates": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "fourth": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "product": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "choice": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "xorGrid": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "mirror": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "lean": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "answersA": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "answersC": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "answersD": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "end": {
+  "fs": 18.7,
+  "lh": 1.79,
+  "gap": 16,
+  "scale": 1,
+  "ty": 10
+ },
+ "missing": {
+  "fs": 18.35,
+  "lh": 1.76,
+  "gap": 15,
+  "scale": 1,
+  "ty": 9
+ },
+ "dimension": {
+  "fs": 18.35,
+  "lh": 1.76,
+  "gap": 15,
+  "scale": 1,
+  "ty": 9
+ },
+ "five": {
+  "fs": 18.35,
+  "lh": 1.76,
+  "gap": 15,
+  "scale": 1,
+  "ty": 9
+ },
+ "twice": {
+  "fs": 18.35,
+  "lh": 1.76,
+  "gap": 15,
+  "scale": 1,
+  "ty": 9
+ },
+ "swap": {
+  "fs": 18.35,
+  "lh": 1.76,
+  "gap": 15,
+  "scale": 1,
+  "ty": 9
+ },
+ "twoMoves": {
+  "fs": 18.35,
+  "lh": 1.76,
+  "gap": 15,
+  "scale": 1,
+  "ty": 9
+ },
+ "shortList": {
+  "fs": 18.35,
+  "lh": 1.76,
+  "gap": 15,
+  "scale": 1,
+  "ty": 9
+ },
+ "rates": {
+  "fs": 18.35,
+  "lh": 1.76,
+  "gap": 15,
+  "scale": 1,
+  "ty": 9
+ },
+ "fifteen": {
+  "fs": 18.35,
+  "lh": 1.76,
+  "gap": 15,
+  "scale": 1,
+  "ty": 9
+ },
+ "allEdge": {
+  "fs": 18.35,
+  "lh": 1.76,
+  "gap": 15,
+  "scale": 1,
+  "ty": 9
+ },
+ "movingInt": {
+  "fs": 18.35,
+  "lh": 1.76,
+  "gap": 15,
+  "scale": 1,
+  "ty": 9
+ },
+ "functions": {
+  "fs": 18.35,
+  "lh": 1.76,
+  "gap": 15,
+  "scale": 1,
+  "ty": 9
+ },
+ "answersB": {
+  "fs": 18.35,
+  "lh": 1.76,
+  "gap": 15,
+  "scale": 1,
+  "ty": 9
+ },
+ "terms": {
+  "fs": 18.35,
+  "lh": 1.76,
+  "gap": 15,
+  "scale": 1,
+  "ty": 9
+ },
+ "lamp": {
+  "fs": 18.1,
+  "lh": 1.72,
+  "gap": 14,
+  "scale": 1,
+  "ty": 8
+ },
+ "zero": {
+  "fs": 18.1,
+  "lh": 1.72,
+  "gap": 14,
+  "scale": 1,
+  "ty": 8
+ },
+ "map": {
+  "fs": 18.1,
+  "lh": 1.72,
+  "gap": 14,
+  "scale": 1,
+  "ty": 8
+ },
+ "delta": {
+  "fs": 18.1,
+  "lh": 1.72,
+  "gap": 14,
+  "scale": 1,
+  "ty": 8
+ },
+ "paths": {
+  "fs": 18.1,
+  "lh": 1.72,
+  "gap": 14,
+  "scale": 1,
+  "ty": 8
+ },
+ "lost": {
+  "fs": 18.1,
+  "lh": 1.72,
+  "gap": 14,
+  "scale": 1,
+  "ty": 8
+ },
+ "cut": {
+  "fs": 18.1,
+  "lh": 1.72,
+  "gap": 14,
+  "scale": 1,
+  "ty": 8
+ },
+ "twoBlocks": {
+  "fs": 18.1,
+  "lh": 1.72,
+  "gap": 14,
+  "scale": 1,
+  "ty": 8
+ },
+ "oneBit": {
+  "fs": 18.1,
+  "lh": 1.72,
+  "gap": 14,
+  "scale": 1,
+  "ty": 8
+ },
+ "integral": {
+  "fs": 18.1,
+  "lh": 1.72,
+  "gap": 14,
+  "scale": 1,
+  "ty": 8
+ },
+ "walk": {
+  "fs": 18.1,
+  "lh": 1.72,
+  "gap": 14,
+  "scale": 1,
+  "ty": 8
+ },
+ "finalTriangle": {
+  "fs": 18.1,
+  "lh": 1.72,
+  "gap": 14,
+  "scale": 1,
+  "ty": 8
+ },
+ "progressA": {
+  "fs": 18.1,
+  "lh": 1.72,
+  "gap": 14,
+  "scale": 1,
+  "ty": 8
+ },
+ "progressB": {
+  "fs": 18.1,
+  "lh": 1.72,
+  "gap": 14,
+  "scale": 1,
+  "ty": 8
+ },
+ "length": {
+  "fs": 17.9,
+  "lh": 1.69,
+  "gap": 13,
+  "scale": 1,
+  "ty": 8
+ },
+ "fiveSteps": {
+  "fs": 17.9,
+  "lh": 1.69,
+  "gap": 13,
+  "scale": 1,
+  "ty": 8
+ },
+ "projections": {
+  "fs": 17.9,
+  "lh": 1.69,
+  "gap": 13,
+  "scale": 1,
+  "ty": 8
+ },
+ "signs": {
+  "fs": 17.9,
+  "lh": 1.69,
+  "gap": 13,
+  "scale": 1,
+  "ty": 8
+ },
+ "square": {
+  "fs": 17.9,
+  "lh": 1.69,
+  "gap": 13,
+  "scale": 1,
+  "ty": 8
+ },
+ "facePair": {
+  "fs": 17.9,
+  "lh": 1.69,
+  "gap": 13,
+  "scale": 1,
+  "ty": 8
+ },
+ "keep": {
+  "fs": 17.9,
+  "lh": 1.69,
+  "gap": 13,
+  "scale": 1,
+  "ty": 8
+ },
+ "direction": {
+  "fs": 17.9,
+  "lh": 1.69,
+  "gap": 13,
+  "scale": 1,
+  "ty": 8
+ },
+ "checkEdge": {
+  "fs": 17.9,
+  "lh": 1.69,
+  "gap": 13,
+  "scale": 1,
+  "ty": 8
+ },
+ "calculus": {
+  "fs": 17.9,
+  "lh": 1.69,
+  "gap": 13,
+  "scale": 1,
+  "ty": 8
+ },
+ "complex": {
+  "fs": 17.9,
+  "lh": 1.69,
+  "gap": 13,
+  "scale": 1,
+  "ty": 8
+ },
+ "scene": {
+  "fs": 17.9,
+  "lh": 1.69,
+  "gap": 13,
+  "scale": 1,
+  "ty": 8
+ },
+ "evidence": {
+  "fs": 17.9,
+  "lh": 1.69,
+  "gap": 13,
+  "scale": 1,
+  "ty": 8
+ },
+ "precision": {
+  "fs": 17.75,
+  "lh": 1.67,
+  "gap": 12,
+  "scale": 1,
+  "ty": 7.5
+ },
+ "code": {
+  "fs": 17.75,
+  "lh": 1.67,
+  "gap": 12,
+  "scale": 1,
+  "ty": 7.5
+ },
+ "cross": {
+  "fs": 17.75,
+  "lh": 1.67,
+  "gap": 12,
+  "scale": 1,
+  "ty": 7.5
+ },
+ "reuse": {
+  "fs": 17.75,
+  "lh": 1.67,
+  "gap": 12,
+  "scale": 1,
+  "ty": 7.5
+ },
+ "masks": {
+  "fs": 17.75,
+  "lh": 1.67,
+  "gap": 12,
+  "scale": 1,
+  "ty": 7.5
+ },
+ "surgeryBool": {
+  "fs": 17.75,
+  "lh": 1.67,
+  "gap": 12,
+  "scale": 1,
+  "ty": 7.5
+ },
+ "signed": {
+  "fs": 17.75,
+  "lh": 1.67,
+  "gap": 12,
+  "scale": 1,
+  "ty": 7.5
+ },
+ "together": {
+  "fs": 17.75,
+  "lh": 1.67,
+  "gap": 12,
+  "scale": 1,
+  "ty": 7.5
+ },
+ "triangles": {
+  "fs": 17.75,
+  "lh": 1.67,
+  "gap": 12,
+  "scale": 1,
+  "ty": 7.5
+ },
+ "origin": {
+  "fs": 17.75,
+  "lh": 1.67,
+  "gap": 12,
+  "scale": 1,
+  "ty": 7.5
+ },
+ "dual": {
+  "fs": 17.75,
+  "lh": 1.67,
+  "gap": 12,
+  "scale": 1,
+  "ty": 7.5
+ },
+ "hit": {
+  "fs": 17.75,
+  "lh": 1.67,
+  "gap": 12,
+  "scale": 1,
+  "ty": 7.5
+ },
+ "threshold": {
+  "fs": 17.75,
+  "lh": 1.67,
+  "gap": 12,
+  "scale": 1,
+  "ty": 7.5
+ },
+ "patches": {
+  "fs": 17.75,
+  "lh": 1.67,
+  "gap": 12,
+  "scale": 1,
+  "ty": 7.5
+ },
+ "dozen": {
+  "fs": 17.75,
+  "lh": 1.67,
+  "gap": 12,
+  "scale": 1,
+  "ty": 7.5
+ },
+ "seams": {
+  "fs": 17.75,
+  "lh": 1.67,
+  "gap": 12,
+  "scale": 1,
+  "ty": 7.5
+ },
+ "powers": {
+  "fs": 17.75,
+  "lh": 1.67,
+  "gap": 12,
+  "scale": 1,
+  "ty": 7.5
+ },
+ "symbols": {
+  "fs": 17.75,
+  "lh": 1.67,
+  "gap": 12,
+  "scale": 1,
+  "ty": 7.5
+ },
+ "chord": {
+  "fs": 17.6,
+  "lh": 1.64,
+  "gap": 11,
+  "scale": 0.99,
+  "ty": 7
+ },
+ "records": {
+  "fs": 17.6,
+  "lh": 1.64,
+  "gap": 11,
+  "scale": 0.99,
+  "ty": 7
+ },
+ "winding": {
+  "fs": 17.6,
+  "lh": 1.64,
+  "gap": 11,
+  "scale": 0.99,
+  "ty": 7
+ },
+ "notch": {
+  "fs": 17.6,
+  "lh": 1.64,
+  "gap": 11,
+  "scale": 0.99,
+  "ty": 7
+ },
+ "quantifier": {
+  "fs": 17.5,
+  "lh": 1.62,
+  "gap": 10,
+  "scale": 0.965,
+  "ty": 6.5
+ },
+ "eight": {
+  "fs": 17.5,
+  "lh": 1.62,
+  "gap": 10,
+  "scale": 0.965,
+  "ty": 6.5
+ },
+ "orbit": {
+  "fs": 17.5,
+  "lh": 1.62,
+  "gap": 10,
+  "scale": 0.965,
+  "ty": 6.5
+ },
+ "area": {
+  "fs": 17.5,
+  "lh": 1.62,
+  "gap": 10,
+  "scale": 0.965,
+  "ty": 6.5
+ },
+ "histories": {
+  "fs": 17.5,
+  "lh": 1.62,
+  "gap": 10,
+  "scale": 0.965,
+  "ty": 6.5
+ },
+ "move": {
+  "fs": 17.2,
+  "lh": 1.6,
+  "gap": 9,
+  "scale": 0.9,
+  "ty": 5.75
+ },
+ "mass": {
+  "fs": 17.05,
+  "lh": 1.59,
+  "gap": 9,
+  "scale": 0.875,
+  "ty": 5.5
+ }
+}

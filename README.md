@@ -8,6 +8,12 @@ Xinghan Project · Observation and Construction
 
 [读第一册](reports/01/pdf/方向、复用与尺度.pdf) · [读第九册](reports/09/pdf/记住过去要占多少个单元.pdf) · [原始文稿](originals/) · [九册原版下载](https://github.com/makai891124-prog/Xinghan-Project/releases/tag/v1.0.0) · [许可证与署名](LICENSE-DOCS.md)
 
+## 写给初学者 · [从一个点到一张四色地图](four-color/guide/)
+
+五边形的五个角用齐了四种颜色。只改一个角，能给中心腾出一种颜色吗？翻到第 5 页，拿一支笔就能试。全书从初中数学讲起，配有 26 个离线实验和 22 道带解答的练习。最后几页讲清这条研究路线已经证明了什么，还有哪一步没走通。
+
+**[读 100 页 PDF](four-color/guide/guide.pdf) · [下载离线互动版 ZIP](https://raw.githubusercontent.com/makai891124-prog/Xinghan-Project/refs/heads/main/four-color/guide/interactive.zip) · [看第一题和选读路线](four-color/guide/README.md)**　解压后用浏览器打开 HTML 即可。
+
 ## 2026 年末回望 · [谁看见了整条直线？](reflections/2026/README.md)
 
 如果你生活在一条直线上，只看见眼前的点亮了、暗了、又亮了，凭什么知道第二次亮起的还是第一盏灯？马凯与 ChatGPT 从这次追问回看 2025 年的 DeepSeek 对话和《宣言》，一路谈到点与度量、四色地图、时间、记忆，以及人为什么愿意信任一面会回答的镜子。

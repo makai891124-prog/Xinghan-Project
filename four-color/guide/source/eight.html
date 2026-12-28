@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>八个点，两次换色</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.7 'Microsoft YaHei',sans-serif;color:#18394c;background:#fffefa;margin:0}
+main{margin:auto;padding:1em;max-width:840px}h1{font:700 1.55em/1.5 'Noto Serif SC','Microsoft YaHei',serif;margin:.1em 0}p{margin:.45em 0}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:center;margin:.65em auto}
+button{font:600 16px/1.5 'Microsoft YaHei';padding:.45em .95em;border-radius:6px;background:#fff;border:1px solid #729788;color:#184c4b;cursor:pointer}
+button[aria-pressed=true],button#next{background:#006c63;color:white}button:disabled{opacity:.45;cursor:default}
+#pic{max-width:710px;margin:auto}svg{width:100%;display:block;background:#f3f8f5;border-radius:7px}
+#txt{border-left:4px solid #c47134;background:#fff1d9;padding:.65em .85em;margin:.6em auto;min-height:4.1em}
+.status{color:#00645b;font-weight:700;text-align:center;font-size:17px}
+</style>
+<main><h1>八个点，两次换色</h1>
+<p>从 p 交换 A 和 C，再从 r 交换 A 和 D。每一步都要重找相连的整块。橙色圈标出刚刚动过的点。</p>
+<div class="row"><button id="a" aria-pressed="true">甲起点</button><button id="b" aria-pressed="false">乙起点</button><button id="reset">从头走</button></div>
+<div id="pic"></div>
+<div class="row"><button id="prev">上一步</button><b id="pos"></b><button id="next">下一步</button></div>
+<div id="summary" aria-live="polite"><div class="status" id="line"></div><p id="txt"></p></div>
+<p>试完换另一份起点。比较末行的外圈，再比较 x、y、z。结论相同，参加第二次换色的点可以不同。</p></main>
+<script>
+const S=__pics__,names=['p','q','r','s','t','x','y','z'],edges=['pq','qr','rs','st','tp','xy','yz','zx','px','qx','qy','ry','zp','zr','zs','zt'],msg=[
+['先找 p 连到的全部 A、C 点。能否从 p 走到 x？先试着猜，再按下一步。','p 与 x 都变了。现在沿 r、y、x 读到 A、D、A，所以第二步必须把 x 再换一次。','r、y、x 一起换。外圈只有 B、C、D，可以在另一面补回中心 v，给它 A。'],
+['这份图里 x 为 D，只沿 A、C 不能从 p 踏到 x。先试着找还有哪个点能走。','第一步只换了 p。现在看 r，它的邻居里没有 A 或 D，第二步也只换一个点。','只有 r 动过。外圈同样可以把 A 空给中心 v。x 和 y 在这两步里都没变。']];
+let row=0,k=0;
+const el=id=>document.getElementById(id);
+function build(r){
+ let cur=(r?'ABACDDCB':'ABACDCDB').split(''),out=[cur.join('')];
+ for(let [start,t] of [['p','AC'],['r','AD']]){
+  let touched=new Set([start]);
+  for(let p of touched)for(let e of edges)if(e.includes(p)){let q=e.replace(p,'');if(t.includes(cur[names.indexOf(q)]))touched.add(q)}
+  for(let p of touched){let i=names.indexOf(p);cur[i]=t.replace(cur[i],'')}
+  if(!edges.every(e=>cur[names.indexOf(e[0])]!=cur[names.indexOf(e[1])]))throw Error('邻点撞色');
+  out.push(cur.join(''))
+ }return out
+}
+const results=[build(0),build(1)];
+function show(){
+ el('pic').innerHTML=S[row][k];
+ const t=results[row][k];
+ if(Array.from(document.querySelectorAll('#pic svg text')).filter((_,i)=>!(i%2)).map(o=>o.textContent).join('')!==t)throw Error('图与步骤不一致');
+ el('a').setAttribute('aria-pressed',row===0); el('b').setAttribute('aria-pressed',row===1);
+ el('prev').disabled=k===0;el('next').disabled=k===2;
+ el('pos').textContent=['出发','第一步','第二步'][k];
+ el('line').textContent='外圈 '+t.slice(0,5).split('').join(' ')+'　内部 '+t.slice(5).split('').join(' ');
+ el('txt').textContent=msg[row][k];
+}
+el('a').onclick=()=>{row=0;k=0;show()};el('b').onclick=()=>{row=1;k=0;show()};
+el('prev').onclick=()=>{if(k>0)k--;show()};el('next').onclick=()=>{if(k<2)k++;show()};el('reset').onclick=()=>{k=0;show()};show();
+</script></html>

@@ -1,0 +1,2 @@
+# The original offline reader uses CRLF. Keep the distributed bytes on checkout.
+guide.html -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol linguist-generated=true

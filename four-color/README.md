@@ -4,6 +4,8 @@
 
 马凯提出问题与观测视角，OpenAI Codex 协助推演、Lean 4 形式化、制图与复核。
 
+**第一次接触四色问题？**　从[《从一个点到一张四色地图》](guide/)开始。试着跟踪一个点，看看同样两次换色，为什么它有时动两次，有时一次也不动。[PDF 第 27–29 页](guide/guide.pdf)和[离线互动版](https://raw.githubusercontent.com/makai891124-prog/Xinghan-Project/refs/heads/main/four-color/guide/interactive.zip)的实验 01 讲的是同一张图。
+
 [读数学推导](proof.md) · [读观测与迁移](observer.md) · [看 Lean 源码](Lean/Study.lean) · [查验每条定理](checks/proofs.tsv) · [回到年末对谈](../reflections/2026/README.md)
 
 > **研究进度**　这次尝试没有得到绕开构型分类的一般四色证明。Lean 已验证一般五色定理、四色有时必要、若干情形的四色延拓，以及一般四色与一个五邻点命题的双向等价。后者仍需独立证明。这里的缺口属于本路线，经典四色定理已有证明。

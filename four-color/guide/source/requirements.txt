@@ -1,0 +1,4 @@
+# Optional dependencies for the PDF checks. The offline reader needs none.
+lxml==6.1.1
+pypdf==6.21.4
+pypdfium2==5.13.0
