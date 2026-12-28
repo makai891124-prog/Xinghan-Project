@@ -1,0 +1,57 @@
+"""Offline checks. No network calls or hardware submissions. CPython 3.10+."""
+from pathlib import Path
+import argparse
+import csv
+import os
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+
+def run(*argv):
+    print("checking", *argv, flush=True)
+    args = [sys.executable, "-B", "-X", "utf8", *argv]
+    out = subprocess.run(args, cwd=HERE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         env=dict(os.environ, PYTHONOPTIMIZE="", PYTHONUTF8="1"))
+    body = out.stdout.decode("utf8", "replace")
+    if out.returncode != 0:
+        sys.stderr.write(body)
+        raise SystemExit(out.returncode)
+    return body
+
+def compare(want_proofs):
+    cmd = ["certificates.py", "all"]
+    if want_proofs:
+        cmd.append("--check")
+    rows = run(*cmd).splitlines()
+    with (HERE / "checks/witnesses.tsv").open(encoding="utf8") as f:
+        target = list(csv.reader(f, delimiter="\t"))[1:]
+    parsed = [row.split()[:3] for row in rows]
+    if len(rows) != 76 or parsed != target:
+        raise SystemExit("generated Lean text or order changed")
+    print("PASS 76 Lean sources", "and kernel checks" if want_proofs else "(text only)")
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--full", action="store_true", help="also replay the two search studies")
+    p.add_argument("--lean", action="store_true", help="check all 76 witnesses after lake build")
+    p.add_argument("--quantum", action="store_true", help="offline Qiskit and NumPy checks")
+    args = p.parse_args()
+    if sys.version_info < (3, 10):
+        raise SystemExit("need Python 3.10+")
+    for job in ("check_probe", "check_foam", "six", "graft", "action7"):
+        run(job+".py")
+    if args.quantum:
+        for job in ("gf4_channel", "pauli_twin", "basis_action"):
+            run("hardware/"+job+".py")
+    if args.full:
+        run("policy.py", "check", "checks")
+        run("sweep.py", "--replay")
+        run("directions.py", "--replay")
+        run("challenge.py", "replay")
+        run("rescue.py")
+    compare(args.lean)
+    print("PASS requested replay")
+
+if __name__ == "__main__":
+    main()

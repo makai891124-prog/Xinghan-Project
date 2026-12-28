@@ -81,6 +81,16 @@ import FourteenGateMarkChain
 import FourteenGateSumResult
 import FourteenBoundaryOriginResult
 import FourteenDirectionConeTest
+import FifteenBipartite
+import FifteenEighty
+import FifteenMixed0
+import FifteenMixed2
+import FifteenMixed3
+import FifteenOrigin
+import FifteenRise
+import FifteenRung
+import FifteenShort
+import FifteenSplice
 
 /-!
 星汉计划 · 观测与四色
@@ -272,5 +282,12 @@ ExchangeDisk.order_of_choices 在一张九点图上分开每次有路与同一�
 自由双色分量精确给出交界读数的二次幂重数。两批独立方向能否同用，等价于它们既不共点也不接边。分支总重进一步限制整组。
 原点簇的双控制、点簇的完整恢复条件、共边同象限的限制与沿边旋转闭合的充要条件。
 同一点的联合命中、象限总量的容斥还原、直线读数上界与共同转角的阻碍。
+第十五次把同表五轮场景封成三价网。Marked.four_iff_probe 与 four_iff_binary 给出两种等价目标。
+lock_odd 与 optimal_probe 给出转向记录的奇数重数与最高次项的最短读法。top_budget 和 window_bound 限制实际点数。
+product_zero 区分环带的常数项。closed_coefficient 与 dodeca_certificate 核验圆盘与拉链模型的系数及十二面体端口。
+mixed_certificate 允许成簇平移，recover_ok 逐步回填，cycle_family 给出低价标记的独立偶子图。
+fixed_cycle 检验指定拼接，pulse_minimum 与 dodeca_zip 分别核验六位下界和任意指定双边的端口扩张。
+together_iff、unique_joint 与 joint_euler 核对同一十二面体的两侧交集。joined_sum 证明两种接口保持求和。
+独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
