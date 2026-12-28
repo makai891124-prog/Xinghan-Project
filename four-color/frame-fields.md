@@ -71,4 +71,6 @@ $$
 
 [一位的补全判据](binary-field.md) · [旧流的传递](odd-flow.md)
 
+[模四观测保留的另一种面和](face-cuts.md) · [选面实验](two-units.html)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

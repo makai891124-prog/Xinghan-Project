@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哪两条圈边能接收这两个单位？ · 星汉计划</title>
+<style>
+:root{--ink:#142f39;--muted:#506571;--paper:#f6f4ed;--line:#d6dcd6;--orange:#bf4b23;--jade:#007263}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1150px,94%);margin:0 auto;padding:20px 0 38px}
+nav,footer,.legend,.tabs,.mode,.plothead,.readrow,.endnote{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav,footer,.plothead{justify-content:space-between}
+nav{font-size:13px;border-bottom:1px solid #b1c1bb;padding:0 0 12px;letter-spacing:.12em}
+nav b{letter-spacing:.18em} a{color:var(--jade);text-decoration-thickness:1px;text-underline-offset:4px}
+h1,h2,h3,p{margin:0} h1{font:700 clamp(24px,3.1vw,39px)/1.32 "Songti SC",SimSun,serif;margin-top:20px}
+.lead{margin-top:8px;color:var(--muted);font-size:16px}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(350px,1fr);gap:18px;align-items:start;margin-top:19px}
+.plot,aside{min-width:0;background:#fffffc;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.plot{padding:16px 18px}.plothead{margin:0 4px 9px;font-size:14px;color:var(--muted)}
+h2{font-size:19px;letter-spacing:.02em;color:var(--ink)}h3{font-size:16px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:9px;background:#f3f5f1;border:1px solid #d8e0d8;line-height:1.48;padding:.53em .62em;transition:background-color .14s}
+button:focus-visible,svg [role=button]:focus-visible{outline:3px solid #db641b;outline-offset:3px}
+button:hover{background:#e7f0e9}button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.tabs{margin-bottom:10px;gap:6px}
+.tabs button{flex:auto;font-size:15px;font-weight:600}
+#map{display:block;width:100%;max-height:565px;margin:0 auto;overflow:visible}
+svg [role=button]{cursor:pointer}
+.legend{justify-content:center;font-size:13px;color:var(--muted);margin-top:8px}
+.legend .key{display:inline-flex;align-items:center;gap:5px;margin-right:6px}
+.round{border-radius:50%;width:14px;height:14px;display:inline-block}
+.cap{font-size:14px;text-align:center;min-height:24px;color:var(--muted);margin-top:5px}
+aside{padding:20px 21px}.eyebrow{color:var(--jade);font-size:13px;font-weight:700;letter-spacing:.14em}
+.readrow{gap:7px;margin:11px 0 8px;align-items:end}
+.rimword{display:flex;flex-direction:column;align-items:center;font:600 13px/1.42 ui-monospace,Consolas,monospace;gap:4px;color:var(--muted)}
+.rimword strong{display:grid;place-items:center;font:700 17px ui-monospace,Consolas,monospace;width:33px;height:33px;border-radius:6px;color:white}
+#center{font-size:14px;margin-left:auto}
+#read{padding:14px 0 16px}#route{font:700 clamp(20px,2.3vw,27px)/1.3 ui-monospace,Consolas,monospace;letter-spacing:.025em;color:var(--orange);margin:9px 0}
+#note,aside p{font-size:15px;color:#344f5a}
+.mode{gap:5px;border-top:1px solid var(--line);padding-top:15px}
+.mode button{font-size:14px;padding:.42em .64em;flex:auto}
+#details{padding:14px;background:#f0f6f1;border-radius:10px;margin-top:12px;min-height:150px}
+#details p{margin-top:6px;font-size:14px}
+dl{display:grid;grid-template-columns:65px 1fr;font-size:14px;margin:8px 0 0;gap:3px 8px}
+dt{color:var(--muted)}dd{margin:0;font-weight:bold;letter-spacing:.09em;overflow-wrap:anywhere;font-family:ui-monospace,Consolas,monospace}
+.more{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.more div{padding:15px 4px;border-top:1px solid #bac8c2}
+.more p{color:#405763;font-size:15px;margin-top:6px}
+footer{border-top:1px solid #bac8c2;font-size:13px;color:var(--muted);padding:14px 0}
+[hidden]{display:none!important}
+@media(max-width:895px){.layout{grid-template-columns:1fr}.plot{padding:13px}main{width:min(95%,720px)}.more{gap:10px}.more p{font-size:14px}.tabs button{font-size:14px}#center{margin-left:10px}}
+@media(max-width:550px){nav{font-size:12px;letter-spacing:0}.lead{font-size:14px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{padding:8px 4px}.more{grid-template-columns:1fr}.layout{gap:12px}.plothead{font-size:12px}.cap{font-size:13px}aside{padding:15px}.legend{gap:3px}.readrow{gap:5px}.rimword strong{width:30px;height:30px}.plot{padding:11px 9px}h2{font-size:17px}main{padding-top:12px}#center{margin-left:5px}}
+
+.tabs{display:flex!important} .tabs button{flex:1 1 90px}
+#route{font-size:clamp(19px,2vw,23px)}.badge{font-weight:700;color:var(--orange)}
+#map text,#map line,#map .city,#map .tag{pointer-events:none}
+#map [role=button]{stroke:#fff;stroke-width:1.3}
+#map [role=button]:hover,#map [role=button]:focus-visible{fill:#ffe2b2;stroke:#b66015;stroke-width:3;outline:none}
+#details{min-height:0;padding:12px 14px}#details dd{letter-spacing:.02em}
+.facts{margin:14px 0 2px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.facts div{background:#f1f3ef;border:1px solid #e1e6e0;border-radius:8px;padding:8px 6px 7px;text-align:center}
+.facts b{font:700 24px Consolas,monospace;display:block}.facts span{font-size:13px;color:#4b5f6d}
+.legend i{display:inline-block;width:18px;height:7px;border-radius:3px;vertical-align:middle}
+#details .line{font-size:13px;margin-top:6px;color:#496065}
+#info{margin-top:4px}.mode{display:grid;grid-template-columns:repeat(3,1fr)}.mode button{padding:7px 1px}.readrow{margin:9px 0 13px}
+@media(max-width:550px){.tabs button{flex:1 1 66px;font-size:13px}.facts span{font-size:12px}.mode button{font-size:13px;padding:7px 4px}.legend{gap:5px;font-size:12px}}
+</style>
+<body>
+<main>
+<nav><b>星汉计划　/　观测与四色</b><a href="nine-signs.md">五张面的小证明 ↗</a></nav>
+<h1>哪两条圈边能接收这两个单位？</h1>
+<p class="lead">同一组五圈颜色，交换 V、W 后只有两张面的正负号改变。试着让两个输入挪到相邻边上，让中心多出一种可用的颜色。</p>
+<div class="layout">
+<section class="plot">
+<div class="plothead"><h2>九个点，十一张面</h2><span>按图上顺时针方向读面</span></div>
+<div class="tabs" role="group" aria-label="选择记录">
+<button data-stage="0">甲 · 原图</button><button data-stage="1">乙 · 交换 V、W</button>
+<button data-stage="2">甲 · 移动输入</button>
+</div>
+<svg id="map" viewBox="0 0 685 562" role="group" aria-label="点击三角面可选择或取消，数字是面和"></svg>
+<div class="legend"><span><i style="background:#ffd199"></i> 选中面</span>　<span><i style="background:#bd4c25"></i> 两个输入</span>　<span><i style="background:#007366"></i> 所选区域的内割边</span></div>
+<p class="cap">点任意面增删选区。圆中是顶点，白签是颜色，±2 是面和。</p>
+</section>
+<aside aria-live="polite">
+<div class="eyebrow" id="state"></div>
+<div class="readrow" id="word"></div>
+<div id="read"><h2 id="question"></h2><p id="note"></p></div>
+<div class="mode" role="group" aria-label="选择一批面">
+<button data-mode="0">最小区域</button><button data-mode="1">底部两面</button>
+<button data-mode="2">顶部一面</button><button data-mode="5">五张关键面</button><button data-mode="3">选全部</button><button data-mode="4">清空</button>
+</div>
+<div class="facts"><div><span>选区面和</span><b id="mass"></b></div><div><span>内割边数</span><b id="cut"></b></div><div><span>收到输入</span><b id="ports"></b></div></div>
+<div id="route"></div>
+<div id="details"></div>
+</aside>
+</div>
+<section class="more">
+<div><h3>先看三张，再看五张</h3><p>选乙，再选“底部两面”。TPV、TVW 的面和共 4，只有三条内割边，TP 因此必须收到一个单位。“顶部一面”QRS 的面和是 2，内割边只有 SQ，另一个单位只能落在 QR 或 RS。两者都不邻接 TP。把底部两面和顶部一面合起来，恰好得到乙的最小区域。再点“五张关键面”，可对照文中的四色余数证明。</p></div>
+<div><h3>为什么甲可以移动输入</h3><p>切换到甲，再点“移动输入”。RS 的单位沿同一张面改到 QR，TP 的单位通过 TPV、PUV、PQU 改到 PQ。两次改变都保持每张面上的整数和，中心便能取 D。退回乙，这条通道在两张面交界处关闭。</p></div>
+</section>
+<footer><span>马凯提出观测问题 · OpenAI Codex 协助推演与实现</span><a href="port-pairs.md">等价类怎么来</a><a href="face-cuts.md">区域不等式</a><a href="moving-path.html">九点改道图</a></footer>
+</main>
+<script>
+"use strict"
+const letter="PQRSTUIVW", names=[...letter], rim="PQRST"
+const faces=["PQU","QRS","QSU","USI","IST","PUV","UWV","UIW","ITW","TVW","TPV"]
+const base="ABACDDABC", orders=[base,base.slice(0,7)+"CB"]
+const cycle=(s,i)=>s[(i+1)%s.length], edges=[], paired=[], third={}
+for(const f of faces)for(let i=0;i<3;i++){
+ const a=f[i],b=cycle(f,i),c=cycle(f,i+1)
+ if(third[a+b]) throw Error("repeat "+a+b)
+ third[a+b]=c;if(third[b+a])paired.push(a+b);else edges.push(a+b)
+}
+const bySide={}
+faces.forEach((f,k)=>{for(let i=0;i<3;i++)bySide[f[i]+cycle(f,i)]=k})
+orders.push("ACBABBDCA")
+const send=(row,cod="ADBC")=>{
+ const g=Object.fromEntries([...letter].map((v,i)=>[v,row[i]])),n=x=>cod.indexOf(g[x]),W=(x,y)=>(n(y)-n(x)+4)%4-2
+ const q=faces.map(f=>[...f].reduce((a,x,i)=>a+W(x,cycle(f,i)),0))
+ const port=[...rim].map((x,i)=>x+cycle(rim,i)),r=port.map(e=>W(...e)),seeds=port.filter((_,i)=>r[i]===1)
+ const full=new Set(seeds.map(e=>bySide[e]))
+ for(let k of full){let f=faces[k];for(let i=0;i<3;i++){let x=f[i],y=cycle(f,i);if(bySide[y+x]!=null&&W(x,y)<1)full.add(bySide[y+x])}}
+ const core=[...full].map(k=>faces[k]),act=port.filter(e=>full.has(bySide[e])),bound=Object.keys(bySide).filter(([x,y])=>full.has(bySide[x+y])&&!full.has(bySide[y+x])&&bySide[y+x]!=null)
+ return {g,q,core,act,bound,r,n,W,full,bySide}
+}
+const coords={"P":[46,126],"Q":[391,40],"R":[635,173],"S":[557,505],"T":[98,517],"U":[325,180],"I":[368,390],"V":[147,277],"W":[260,322]}
+const palette={A:"#916008",B:"#007067",C:"#b53e59",D:"#554399"}
+const $=id=>document.getElementById(id)
+let stage=0,mode=0
+const dot=(x,y,r,fill,stroke="none",w=0)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'
+const line=(pair,c,w,dash="",arrow=false)=>{
+ const [[x,y],[u,v]]=[...pair].map(k=>coords[k]), d=Math.hypot(u-x,v-y), t=arrow?35/d:0
+ return '<line x1="'+x+'" y1="'+y+'" x2="'+(u-(u-x)*t)+'" y2="'+(v-(v-y)*t)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'" stroke-linecap="round" '+(arrow?'marker-end="url(#head)"':'')+'/>'
+}
+const title=(x,y,label,size,c)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dy=".34em" fill="'+c+'" font-size="'+size+'" font-family="system-ui, sans-serif" font-weight="700">'+label+'</text>'
+
+const rimEdges=[...rim].map((x,i)=>x+cycle(rim,i)), rows=orders.map(row=>send(row))
+const mark=(f,k,selected,q)=>{
+ const pt=[...f].map(c=>coords[c])
+ const side=pt.map((_,i)=>Math.hypot(...[0,1].map(t=>pt[(i+1)%3][t]-pt[(i+2)%3][t])))
+ const d=side.reduce((s,x)=>s+x), [cx,cy]=[0,1].map(t=>pt.reduce((s,v,i)=>s+v[t]*side[i],0)/d)
+ const tag=q[k]===2?"+2":"−2",hilite=selected.has(k)
+ let area='<polygon data-face="'+k+'" role="button" aria-pressed="'+hilite+'" tabindex="0" aria-label="'+f+' 面和 '+tag+'" points="'+pt.map(c=>c.join(",")).join(" ")+'" fill="'+(hilite?"#ffdfb3":"#f1f5f0")+'"/>'
+ let label=title(cx,cy,tag,24,q[k]===2?"#194043":"#833f28")
+ if(f==="TVW"||f==="UWV")label='<g class="tag"><rect x="'+(cx-24)+'" y="'+(cy-17)+'" rx="8" width="48" height="34" fill="none" stroke="#a85526" stroke-width="2" stroke-dasharray="4 3"/>'+label+'</g>'
+ return [area,label]
+}
+const vertex=(k,g)=>{
+ const [x,y]=coords[k]
+ return '<g class="city" role="img" aria-label="'+k+' 为 '+g[k]+'">'+dot(x,y,24,palette[g[k]],"white",3)+title(x,y,k,25,"white")+'<rect x="'+(x+6)+'" y="'+(y+4)+'" rx="6" width="26" height="24" fill="#fffefa" stroke="#9bafa7"/>'+title(x+19,y+16,g[k],17,palette[g[k]])+'</g>'
+}
+const list=a=>a.join("、")||"无"
+let picked=new Set()
+function view(){
+ const {g,q,full,r}=rows[stage]
+ if(mode>=0)picked=new Set([full,[9,10],[1],faces.map((_,i)=>i),[],[0,1,4,9,10]][mode])
+ const m=[...picked].reduce((s,i)=>s+q[i],0)
+ const inside=([x,y])=>picked.has(bySide[x+y])
+ const cut=paired.filter(([x,y])=>inside([x,y])!==inside([y,x]))
+ const seen=rimEdges.filter(inside)
+ const inputs=rimEdges.filter((_,i)=>r[i]===1)
+ const got=inputs.filter(inside).length
+ const covered=m-cut.length
+ const parts=faces.map((f,i)=>mark(f,i,picked,q))
+ let svg=parts.map(v=>v[0]).join("")
+ for(const e of edges)svg+=line(e,"#879c99",2.6)
+ for(const e of cut)svg+=line(e,"#007366",7.4)
+ for(const e of inputs)svg+=line(e,"#bd4c25",10)
+ svg+=parts.map(v=>v[1]).join("")
+ for(const k of names)svg+=vertex(k,g)
+ $("map").innerHTML=svg
+ $("state").textContent=["甲　/　输入 RS、TP","乙　/　输入 RS、TP","甲　/　输入 PQ、QR"][stage]
+ $("word").innerHTML=[...rim].map(k=>'<span class="rimword">'+k+'<strong style="background:'+palette[g[k]]+'">'+g[k]+'</strong></span>').join("")+'<b id="center">中心 '+(stage===2?'可取 D':'无余色')+'</b>'
+ $("question").textContent=["甲有四条可用的圈边","乙把 TP 固定下来了","面和完全没变"][stage]
+ $("note").textContent=["最小区域碰到 PQ、QR、RS、TP。点“移动输入”，看同一份面和怎样为中心腾出一个颜色。","虚线框里的两张面交换了正负号。选底部两面和顶部一面分别看，两个单位无法落到相邻边上。","比较原图的十一张面。输入现在挨在 Q 的两侧，五圈只用 A、B、C。"][stage]
+ $("mass").textContent=m
+ $("cut").textContent=cut.length
+ $("ports").textContent=got
+ $("route").textContent="至少要 "+Math.max(0,covered)+" 个输入"
+ const detail=mode===5&&stage===1?"这五张面在乙中都取 +2。底部两张正面钉住 TP，其余三张迫使 P、T、Q、S 四点异色。":covered>0?"面和减去内割边数是 "+covered+"，这份下界对保留面和的两个正输入也有效。":"面和没有超过内割边容量。仅凭这个下界，暂时不能强制这里接收输入。"
+ $("details").innerHTML='<h3>'+picked.size+' 张面 · '+(mode===0?'最小区域':mode<0?'自由选区':'选区读数')+'</h3><dl><dt>碰到圈边</dt><dd>'+list(seen)+'</dd><dt>内割边</dt><dd>'+list(cut)+'</dd></dl><p>'+detail+'</p><div class="line">核对两侧　| '+m+' − '+got+' | = '+Math.abs(m-got)+' ≤ '+cut.length+'</div>'
+ document.querySelectorAll("[data-stage]").forEach(el=>el.setAttribute("aria-pressed",+el.dataset.stage===stage))
+ document.querySelectorAll("[data-mode]").forEach(el=>el.setAttribute("aria-pressed",+el.dataset.mode===mode))
+}
+function go(el){
+ if(!el)return
+ let k=el.dataset.face
+ if("stage" in el.dataset)stage=+el.dataset.stage
+ if("mode" in el.dataset)mode=+el.dataset.mode
+ if(k!=null){mode=-1;if(picked.has(+k))picked.delete(+k);else picked.add(+k)}
+ view()
+ if(k!=null)document.querySelector('[data-face="'+k+'"]').focus({preventScroll:true})
+}
+document.addEventListener("click",e=>go(e.target.closest("[data-stage],[data-mode],[data-face]")))
+document.addEventListener("keydown",e=>{if(e.target.matches("[data-face]")&&["Enter"," "].includes(e.key)){e.preventDefault();go(e.target)}})
+view()
+</script>
+</body>
+</html>

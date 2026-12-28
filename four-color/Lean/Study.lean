@@ -60,6 +60,7 @@ import FourteenCreaseResult
 import FourteenDirectedResult
 import FourteenExchangeDiskResult
 import FourteenChangeFieldResult
+import FourteenPortReachResult
 
 /-!
 星汉计划 · 观测与四色
@@ -230,5 +231,6 @@ Relative.all_choices 与 Repaint.independent、exhaust 把固定第一位的全�
 SilentCut.criterion 把同块解除 BD 阻挡等价为一条不含冲突的割。
 ExchangeDisk.order_of_choices 在一张九点图上分开每次有路与同一条路始终可用。
 把一位补全化成每面两值与每内簇奇度点为偶数。一般四色等价于加上五圈恰有一个亮点。沿旧着色的边流可检验任意一批翻动。
+模四面和的两个相邻输入等价于一般四色。证明区域不等式、可搭配的圈边、固定逐面和时的两条共同迹与顶点冻结，并用九点图说明不同面和的区别。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
