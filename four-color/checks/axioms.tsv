@@ -1075,6 +1075,26 @@ Xinghan.Joint.CrossBalance.unchanged	Classical.choice, Quot.sound, propext
 Xinghan.Joint.CrossBalance.commute	Classical.choice, Quot.sound, propext
 Xinghan.Joint.CrossBalance.per_mask	Classical.choice, Quot.sound, propext
 Xinghan.Joint.CrossBalance.four_terms	Classical.choice, Quot.sound, propext
+Xinghan.Joint.CrossGate.capacity	Classical.choice, Quot.sound, propext
+Xinghan.Joint.CrossGate.complete	Classical.choice, Quot.sound, propext
+Xinghan.Joint.CrossGate.reflL	none
+Xinghan.Joint.CrossGate.reflR	none
+Xinghan.Joint.CrossGate.sameL	none
+Xinghan.Joint.CrossGate.sameR	none
+Xinghan.Joint.CrossGate.into	Classical.choice, Quot.sound, propext
+Xinghan.Joint.CrossGate.out	Classical.choice, Quot.sound, propext
+Xinghan.Joint.CrossGate.joint	Classical.choice, Quot.sound, propext
+Xinghan.Joint.CrossGate.lower	Classical.choice, Quot.sound, propext
+Xinghan.Joint.CrossGate.twice	Classical.choice, Quot.sound, propext
+Xinghan.Joint.CrossGate.single	Classical.choice, Quot.sound, propext
+Xinghan.Joint.CrossGate.start	Classical.choice, Quot.sound, propext
+Xinghan.Joint.CrossGate.ban	Classical.choice, Quot.sound, propext
+Xinghan.Joint.CrossGate.sep	Classical.choice, Quot.sound, propext
+Xinghan.Joint.CrossGate.identify	propext
+Xinghan.Joint.CrossGate.inject	Quot.sound, propext
+Xinghan.Joint.CrossGate.unique	Classical.choice, Quot.sound, propext
+Xinghan.Joint.CrossGate.union	Classical.choice, Quot.sound, propext
+Xinghan.Joint.CrossGate.weight	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Cubic.expand	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Cubic.cube_mid	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Cubic.polar_integer	Classical.choice, Quot.sound, propext
@@ -1670,6 +1690,43 @@ Xinghan.Joint.Gap.values	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Gap.signs	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Gap.legal	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Gap.entry	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateExact.detailL	propext
+Xinghan.Joint.GateExact.detailR	propext
+Xinghan.Joint.GateExact.along	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateExact.edge	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateExact.use_root	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateExact.trees_iff	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateExact.size	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateExact.both	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateExact.either	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateForest.manyL	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateForest.manyR	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateForest.complement	Quot.sound, propext
+Xinghan.Joint.GateForest.trees	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateForest.change	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateForest.unchanged	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateForest.ac	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateForest.ad	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateForest.distinct	none
+Xinghan.Joint.GateMark.swap	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateMark.chain	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateMark.split	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateMark.onto	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateMark.read	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateMark.carry	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateMark.same_size	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateMark.opposite	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateMark.any_path	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateTravel.support	Quot.sound, propext
+Xinghan.Joint.GateTravel.adjacent	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateTravel.neighbor	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateTravel.before	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateTravel.reverse	none
+Xinghan.Joint.GateTravel.equiv	none
+Xinghan.Joint.GateTravel.where_eq	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateTravel.value	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateTravel.shift	Classical.choice, Quot.sound, propext
+Xinghan.Joint.GateTravel.kstep	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Gauge.channels	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Gauge.edge_separate	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Gauge.project_bit	Classical.choice, Quot.sound, propext
@@ -1715,6 +1772,14 @@ Xinghan.Joint.GrowRegion.shares	Classical.choice, Quot.sound, propext
 Xinghan.Joint.GrowRegion.transfer	Classical.choice, Quot.sound, propext
 Xinghan.Joint.GrowRegion.whole_family	Classical.choice, Quot.sound, propext
 Xinghan.Joint.GrowRegion.obstruction	Classical.choice, Quot.sound, propext
+Xinghan.Joint.HalfGate.forbid	Classical.choice, Quot.sound, propext
+Xinghan.Joint.HalfGate.reflectL	none
+Xinghan.Joint.HalfGate.meeting	Classical.choice, Quot.sound, propext
+Xinghan.Joint.HalfGate.either	Classical.choice, Quot.sound, propext
+Xinghan.Joint.HalfGate.join	Classical.choice, Quot.sound, propext
+Xinghan.Joint.HalfGate.blocked	Classical.choice, Quot.sound, propext
+Xinghan.Joint.HalfGate.disjoint	Classical.choice, Quot.sound, propext
+Xinghan.Joint.HalfGate.toggle	Classical.choice, Quot.sound, propext
 Xinghan.Joint.HalfWindow.decomposition	Classical.choice, Quot.sound, propext
 Xinghan.Joint.HalfWindow.step	Classical.choice, Quot.sound, propext
 Xinghan.Joint.HalfWindow.adjacent	Classical.choice, Quot.sound, propext
@@ -2436,6 +2501,27 @@ Xinghan.Joint.Repaint.restore	Quot.sound, propext
 Xinghan.Joint.Repaint.steady	none
 Xinghan.Joint.Repaint.complete	propext
 Xinghan.Joint.Repaint.exhaust	Classical.choice, Quot.sound, propext
+Xinghan.Joint.ReturnGate.impossible	Classical.choice, Quot.sound, propext
+Xinghan.Joint.ReturnGate.boundary	Classical.choice, Quot.sound, propext
+Xinghan.Joint.ReturnGate.next	Classical.choice, Quot.sound, propext
+Xinghan.Joint.ReturnGate.zero	propext
+Xinghan.Joint.ReturnGate.ten	propext
+Xinghan.Joint.ReturnGate.reach	Classical.choice, Quot.sound, propext
+Xinghan.Joint.ReturnGate.cases_offset	Classical.choice, Quot.sound, propext
+Xinghan.Joint.ReturnGate.transfer	none
+Xinghan.Joint.ReturnGate.line	Classical.choice, Quot.sound, propext
+Xinghan.Joint.ReturnGate.no_first	Classical.choice, Quot.sound, propext
+Xinghan.Joint.ReturnGate.later	Classical.choice, Quot.sound, propext
+Xinghan.Joint.ReturnGate.no_second	Classical.choice, Quot.sound, propext
+Xinghan.Joint.ReturnGate.both	Classical.choice, Quot.sound, propext
+Xinghan.Joint.ReturnMass.send	Classical.choice, Quot.sound, propext
+Xinghan.Joint.ReturnMass.many	Classical.choice, Quot.sound, propext
+Xinghan.Joint.ReturnMass.single	Classical.choice, Quot.sound, propext
+Xinghan.Joint.ReturnMass.valid	Classical.choice, Quot.sound, propext
+Xinghan.Joint.ReturnMass.script	Classical.choice, Quot.sound, propext
+Xinghan.Joint.ReturnMass.open_ten	Classical.choice, Quot.sound, propext
+Xinghan.Joint.ReturnMass.half	Classical.choice, Quot.sound, propext
+Xinghan.Joint.ReturnMass.pullback	Classical.choice, Quot.sound, propext
 Xinghan.Joint.RimLock.around	Classical.choice, Quot.sound, propext
 Xinghan.Joint.RimLock.shift	Classical.choice, Quot.sound, propext
 Xinghan.Joint.RimLock.change_eq	Classical.choice, Quot.sound, propext

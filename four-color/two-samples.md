@@ -25,4 +25,6 @@
 
 下一步可以从两个方向追问这两份实现。[怎么拼接它们](splice-arrows.md)？[一条双色路是否还有绕道](complement-forest.md)？
 
+[去掉交替点前提](small-mass.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)
