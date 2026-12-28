@@ -745,6 +745,93 @@ Xinghan.Marked.other_end	Classical.choice, Quot.sound, propext
 Xinghan.Marked.probe_front	Classical.choice, Quot.sound, propext
 Xinghan.Marked.boundary_probe	Classical.choice, Quot.sound, propext
 Xinghan.Marked.twin_at	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.price16_0	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.price16_1	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.price16_2	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.price16_3	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.shape16	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.faces16	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.four_on_16	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.price24_0	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.price24_1	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.price24_2	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.price24_3	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.shape24	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.faces24	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.four_on_24	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.start_prices	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.original	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.gap_uses	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.center_uses	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.gap_reads	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.odd_succ	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.center_reads	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.moves	propext
+Xinghan.Marked.Belt.phases	propext
+Xinghan.Marked.Belt.off_base	propext
+Xinghan.Marked.Belt.offset_reads	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.ring_reads	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.size	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.grid_edges	Quot.sound, propext
+Xinghan.Marked.Belt.edgeValue	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.cycle_sum	none
+Xinghan.Marked.Belt.one_color	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.populate	none
+Xinghan.Marked.Belt.belt_zip	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.uses_chart	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.read_chart	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.south_clear	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.north_clear	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.tile_injective	none
+Xinghan.Marked.Belt.phase_separates	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.score_local	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.any_pair	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.lights_up	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.ends	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.on_row	none
+Xinghan.Marked.Belt.in_strip	none
+Xinghan.Marked.Belt.one_of_three	none
+Xinghan.Marked.Belt.retained	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.from_cube	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.sum_ne	none
+Xinghan.Marked.Belt.south_diff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.skip	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.shared_left	none
+Xinghan.Marked.Belt.along_diff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.forward_diff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.all_real_edges	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.at_top	propext
+Xinghan.Marked.Belt.at_next	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.on_patch	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.nook_sep	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.wedge	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.book_min	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.num_ne	Quot.sound, propext
+Xinghan.Marked.Belt.num_bd	propext
+Xinghan.Marked.Belt.word_diff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.four_enough	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.exact_four	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.hit_add	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.hit_nil	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.old_formula	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.new_formula	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.chart_step	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.disks_bd	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.fresh	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.disks_simple	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.widen	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.two_arms	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.band_used	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.grade	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.ray_old	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.ray_new	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.factor_count	Quot.sound, propext
+Xinghan.Marked.Belt.count_pair	Classical.choice, propext
+Xinghan.Marked.Belt.no_mark	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.keeps_v	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.step_count	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.all_counts	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.rows_vs_readings	Classical.choice, Quot.sound, propext
 Xinghan.Marked.bitpool_complete	Quot.sound, propext
 Xinghan.Marked.bitpool_thin	Quot.sound, propext
 Xinghan.Marked.bitpool_size	propext
@@ -797,6 +884,12 @@ Xinghan.Marked.bits_bound	Classical.choice, Quot.sound, propext
 Xinghan.Marked.seven_needed	Classical.choice, Quot.sound, propext
 Xinghan.Marked.six_needed	Classical.choice, Quot.sound, propext
 Xinghan.Marked.three_needed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.cap_too_low	Classical.choice, Quot.sound, propext
+Xinghan.Marked.close_blank	Classical.choice, Quot.sound, propext
+Xinghan.Marked.cups_too_low	Classical.choice, Quot.sound, propext
+Xinghan.Marked.threshold_of_top	Classical.choice, Quot.sound, propext
+Xinghan.Marked.pull_success	Classical.choice, Quot.sound, propext
+Xinghan.Marked.common_expansion	Classical.choice, Quot.sound, propext
 Xinghan.Marked.basis_coordinate	none
 Xinghan.Marked.coord_action	propext
 Xinghan.Marked.circuit_exp	Classical.choice, propext
@@ -826,6 +919,12 @@ Xinghan.Marked.orbit_bound	Classical.choice, Quot.sound, propext
 Xinghan.Marked.sharp_chart	Classical.choice, Quot.sound, propext
 Xinghan.Marked.top_exists	Classical.choice, Quot.sound, propext
 Xinghan.Marked.orbit_present	Classical.choice, Quot.sound, propext
+Xinghan.Marked.pull_plain	Classical.choice, Quot.sound, propext
+Xinghan.Marked.pay_bridge	Classical.choice, Quot.sound, propext
+Xinghan.Marked.restore_twice	Classical.choice, propext
+Xinghan.Marked.step_bounds	Classical.choice, Quot.sound, propext
+Xinghan.Marked.three_step	Classical.choice, Quot.sound, propext
+Xinghan.Marked.lost_one_round	Classical.choice, Quot.sound, propext
 Xinghan.Marked.bit_add	propext
 Xinghan.Marked.square_add	Classical.choice, propext
 Xinghan.Marked.bit_square	Classical.choice, propext
@@ -856,6 +955,14 @@ Xinghan.Marked.raised	Quot.sound, propext
 Xinghan.Marked.uses_raised	Classical.choice, Quot.sound, propext
 Xinghan.Marked.gate_expansion	Classical.choice, Quot.sound, propext
 Xinghan.Marked.closed_coefficient	Classical.choice, Quot.sound, propext
+Xinghan.Marked.alt_at_origin	Classical.choice, Quot.sound, propext
+Xinghan.Marked.zip_two_dots	Classical.choice, Quot.sound, propext
+Xinghan.Marked.alt_zero_on_equal	Classical.choice, Quot.sound, propext
+Xinghan.Marked.alt_sum	Classical.choice, Quot.sound, propext
+Xinghan.Marked.weighted_pair	Classical.choice, Quot.sound, propext
+Xinghan.Marked.linear_invariant	Classical.choice, Quot.sound, propext
+Xinghan.Marked.exactly_delta	Classical.choice, Quot.sound, propext
+Xinghan.Marked.delta_gf4	Classical.choice, propext
 Xinghan.Marked.dodeca_fit	propext
 Xinghan.Marked.dodeca_grade	Classical.choice, propext
 Xinghan.Marked.dodeca_valid	propext
@@ -888,6 +995,14 @@ Xinghan.Marked.dual_frames	Classical.choice, Quot.sound, propext
 Xinghan.Marked.dual_iff	Classical.choice, Quot.sound, propext
 Xinghan.Marked.scene_iff	Classical.choice, Quot.sound, propext
 Xinghan.Marked.four_iff_build	Classical.choice, Quot.sound, propext
+Xinghan.Marked.common_row	Classical.choice, propext
+Xinghan.Marked.dot_exchange	Classical.choice, Quot.sound, propext
+Xinghan.Marked.zip_future	Classical.choice, Quot.sound, propext
+Xinghan.Marked.zip_possible	Classical.choice, Quot.sound, propext
+Xinghan.Marked.future_reflexive	Classical.choice, propext
+Xinghan.Marked.future_symmetric	Classical.choice, propext
+Xinghan.Marked.future_transitive	Classical.choice, propext
+Xinghan.Marked.future_codes	Classical.choice, Quot.sound, propext
 Xinghan.Marked.large_fit	propext
 Xinghan.Marked.large_sweep	Classical.choice, propext
 Xinghan.Marked.large_certificate	Classical.choice, Quot.sound, propext
@@ -974,6 +1089,13 @@ Xinghan.Marked.directions_sound	Classical.choice, Quot.sound, propext
 Xinghan.Marked.bundle_size	Classical.choice, Quot.sound, propext
 Xinghan.Marked.mixed_sound	Classical.choice, Quot.sound, propext
 Xinghan.Marked.mixed_certificate	Classical.choice, Quot.sound, propext
+Xinghan.Marked.sum_zero_same	none
+Xinghan.Marked.difference_read	Classical.choice, Quot.sound, propext
+Xinghan.Marked.same_dots_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.future_of_hidden	Classical.choice, Quot.sound, propext
+Xinghan.Marked.future_now	Classical.choice, Quot.sound, propext
+Xinghan.Marked.future_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.future_countertest	Classical.choice, Quot.sound, propext
 Xinghan.Marked.whole_square	Classical.choice, propext
 Xinghan.Marked.recover_ratio	Classical.choice, propext
 Xinghan.Marked.one_chart	propext
@@ -1005,6 +1127,9 @@ Xinghan.Marked.meet_any	Classical.choice, Quot.sound, propext
 Xinghan.Marked.full_iff	Classical.choice, propext
 Xinghan.Marked.pair_switch	none
 Xinghan.Marked.valid_joint	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.prices_extend	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.succeed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.all_ports	Classical.choice, Quot.sound, propext
 Xinghan.Marked.actual_powers	Classical.choice, Quot.sound, propext
 Xinghan.Marked.actual_cost	Classical.choice, Quot.sound, propext
 Xinghan.Marked.actual_pad	Classical.choice, Quot.sound, propext
@@ -1039,6 +1164,17 @@ Xinghan.Marked.dot_short	Classical.choice, Quot.sound, propext
 Xinghan.Marked.dot_exact	Classical.choice, Quot.sound, propext
 Xinghan.Marked.dot_fill	Classical.choice, Quot.sound, propext
 Xinghan.Marked.fill_inj	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.top	Classical.choice, propext
+Xinghan.Marked.Belt.below	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.cap_contains	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.focus_upto	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.cancel	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.difference	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.common_face	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.four_required	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.fits_four	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.even_triangle	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Belt.separates_all	Classical.choice, Quot.sound, propext
 Xinghan.Marked.sum_zero_iff	none
 Xinghan.Marked.split_iff	none
 Xinghan.Marked.star_unit	Classical.choice, propext
@@ -1096,6 +1232,12 @@ Xinghan.Marked.word_fives	Classical.choice, propext
 Xinghan.Marked.light_count_six	Classical.choice, Quot.sound, propext
 Xinghan.Marked.thirty_minimum	Classical.choice, Quot.sound, propext
 Xinghan.Marked.six_exact	Classical.choice, Quot.sound, propext
+Xinghan.Marked.cap_linear	Classical.choice, Quot.sound, propext
+Xinghan.Marked.cap_scale	Classical.choice, Quot.sound, propext
+Xinghan.Marked.cap_mono	Classical.choice, Quot.sound, propext
+Xinghan.Marked.pay_blank	Classical.choice, Quot.sound, propext
+Xinghan.Marked.cap_drop	Classical.choice, Quot.sound, propext
+Xinghan.Marked.cups_pay	Classical.choice, Quot.sound, propext
 Xinghan.Marked.pentagon_unique	propext
 Xinghan.Marked.pentagon_close	Quot.sound, propext
 Xinghan.Marked.plant_iff	Classical.choice, Quot.sound, propext
@@ -1168,6 +1310,16 @@ Xinghan.Marked.chartPick_iff	Classical.choice, Quot.sound, propext
 Xinghan.Marked.construct_ok	Classical.choice, Quot.sound, propext
 Xinghan.Marked.construct_iff	Classical.choice, Quot.sound, propext
 Xinghan.Marked.four_iff_probe	Classical.choice, Quot.sound, propext
+Xinghan.Marked.three_roll	none
+Xinghan.Marked.twin_relation	Classical.choice, Quot.sound, propext
+Xinghan.Marked.twin_response	Classical.choice, Quot.sound, propext
+Xinghan.Marked.quiet_cost	Classical.choice, Quot.sound, propext
+Xinghan.Marked.port_linear	Classical.choice, Quot.sound, propext
+Xinghan.Marked.port_square	Classical.choice, propext
+Xinghan.Marked.port_quiet	Classical.choice, Quot.sound, propext
+Xinghan.Marked.quiet_square	Classical.choice, Quot.sound, propext
+Xinghan.Marked.hidden_port	Classical.choice, Quot.sound, propext
+Xinghan.Marked.high_port	Classical.choice, Quot.sound, propext
 Xinghan.Marked.nd_image	Quot.sound, propext
 Xinghan.Marked.canon_eq	Classical.choice, Quot.sound, propext
 Xinghan.Marked.dual_edges	Classical.choice, Quot.sound, propext
@@ -1240,6 +1392,24 @@ Xinghan.Marked.read_add	Classical.choice, propext
 Xinghan.Marked.read_shift	Classical.choice, Quot.sound, propext
 Xinghan.Marked.mask_cons	Quot.sound, propext
 Xinghan.Marked.read_separates	Classical.choice, Quot.sound, propext
+Xinghan.Marked.cup_reading	Classical.choice, Quot.sound, propext
+Xinghan.Marked.direct_cups	Classical.choice, Quot.sound, propext
+Xinghan.Marked.dots_append	Classical.choice, propext
+Xinghan.Marked.direct_read	Classical.choice, Quot.sound, propext
+Xinghan.Marked.same_expanded	Classical.choice, Quot.sound, propext
+Xinghan.Marked.transfer_expanded	Classical.choice, Quot.sound, propext
+Xinghan.Marked.anchor_remove	Classical.choice, Quot.sound, propext
+Xinghan.Marked.reserve_rule	Classical.choice, Quot.sound, propext
+Xinghan.Marked.first_three	Classical.choice, Quot.sound, propext
+Xinghan.Marked.prior_degree	Classical.choice, Quot.sound, propext
+Xinghan.Marked.reserve_exact	Classical.choice, Quot.sound, propext
+Xinghan.Marked.unchanged_anchor	Classical.choice, Quot.sound, propext
+Xinghan.Marked.only_three_levels	Classical.choice, Quot.sound, propext
+Xinghan.Marked.largest_row	Classical.choice, Quot.sound, propext
+Xinghan.Marked.cloud_leading	Classical.choice, Quot.sound, propext
+Xinghan.Marked.hidden_pay	Classical.choice, Quot.sound, propext
+Xinghan.Marked.hidden_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.hidden_shrink	Classical.choice, Quot.sound, propext
 Xinghan.Marked.pickQ_ok	propext
 Xinghan.Marked.rise_ok	Classical.choice, Quot.sound, propext
 Xinghan.Marked.disks_nonzero	Classical.choice, Quot.sound, propext
@@ -1302,6 +1472,22 @@ Xinghan.Marked.thirty_distinct	Classical.choice, propext
 Xinghan.Marked.six_sizes	Classical.choice, propext
 Xinghan.Marked.six_not_dark	Classical.choice, propext
 Xinghan.Marked.any_two_edges	Classical.choice, Quot.sound, propext
+Xinghan.Marked.pin16	Classical.choice, propext
+Xinghan.Marked.join16	Classical.choice, propext
+Xinghan.Marked.apart16	Classical.choice, propext
+Xinghan.Marked.after16_rows	propext
+Xinghan.Marked.after16_hidden	Classical.choice, Quot.sound, propext
+Xinghan.Marked.blocked16	Classical.choice, Quot.sound, propext
+Xinghan.Marked.before16_ok	Classical.choice, propext
+Xinghan.Marked.after16_threshold	Classical.choice, Quot.sound, propext
+Xinghan.Marked.span_to_pay	Classical.choice, Quot.sound, propext
+Xinghan.Marked.span_mono	Classical.choice, Quot.sound, propext
+Xinghan.Marked.span_front	Classical.choice, Quot.sound, propext
+Xinghan.Marked.pay_to_span	Classical.choice, Quot.sound, propext
+Xinghan.Marked.response_add	Classical.choice, Quot.sound, propext
+Xinghan.Marked.on_span	Classical.choice, Quot.sound, propext
+Xinghan.Marked.all_future	Classical.choice, Quot.sound, propext
+Xinghan.Marked.quiet_iff	Classical.choice, Quot.sound, propext
 Xinghan.Marked.test_live	Classical.choice, Quot.sound, propext
 Xinghan.Marked.cap_live	propext
 Xinghan.Marked.turn_nz	propext
@@ -1354,6 +1540,26 @@ Xinghan.Marked.defect_twin	Classical.choice, Quot.sound, propext
 Xinghan.Marked.low_clean	Classical.choice, Quot.sound, propext
 Xinghan.Marked.low_thin	Classical.choice, Quot.sound, propext
 Xinghan.Marked.thin_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.field_traces	Classical.choice, propext
+Xinghan.Marked.pure_response	Classical.choice, Quot.sound, propext
+Xinghan.Marked.bit_response	Classical.choice, propext
+Xinghan.Marked.axis_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.code_linear	Classical.choice, Quot.sound, propext
+Xinghan.Marked.read_one_now	Classical.choice, Quot.sound, propext
+Xinghan.Marked.code_complete	Classical.choice, Quot.sound, propext
+Xinghan.Marked.exact_code	Classical.choice, propext
+Xinghan.Marked.three_for_future	Classical.choice, Quot.sound, propext
+Xinghan.Marked.sixteen_crossed	Classical.choice, propext
+Xinghan.Marked.common_transfer	Classical.choice, Quot.sound, propext
+Xinghan.Marked.cross26_edge	Classical.choice, propext
+Xinghan.Marked.dark26_edge	Classical.choice, Quot.sound, propext
+Xinghan.Marked.two_rows26	Classical.choice, Quot.sound, propext
+Xinghan.Marked.four_moments	Classical.choice, propext
+Xinghan.Marked.three_axes	Classical.choice, Quot.sound, propext
+Xinghan.Marked.axes_free	Classical.choice, Quot.sound, propext
+Xinghan.Marked.dark26_vanish	Classical.choice, Quot.sound, propext
+Xinghan.Marked.dark26_future	Classical.choice, Quot.sound, propext
+Xinghan.Marked.light26_edge	Classical.choice, Quot.sound, propext
 Xinghan.Marked.values_parity	Classical.choice, Quot.sound, propext
 Xinghan.Marked.length_ports	Classical.choice, Quot.sound, propext
 Xinghan.Marked.two_bits	none

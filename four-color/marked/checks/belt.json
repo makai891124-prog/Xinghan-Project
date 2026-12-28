@@ -1,0 +1,178 @@
+{
+  "cases": [
+    {
+      "k": 1,
+      "edges": 12,
+      "queries": 36,
+      "choices": [
+        20,
+        10,
+        4,
+        2
+      ],
+      "cells": 18,
+      "checked_marks": 48,
+      "checked_joins": 36
+    },
+    {
+      "k": 2,
+      "edges": 24,
+      "queries": 92,
+      "choices": [
+        50,
+        26,
+        12,
+        4
+      ],
+      "cells": 30,
+      "checked_marks": 96,
+      "checked_joins": 92
+    },
+    {
+      "k": 3,
+      "edges": 36,
+      "queries": 152,
+      "choices": [
+        82,
+        42,
+        20,
+        8
+      ],
+      "cells": 54,
+      "checked_marks": 144,
+      "checked_joins": 152
+    },
+    {
+      "k": 4,
+      "edges": 48,
+      "queries": 212,
+      "choices": [
+        114,
+        58,
+        28,
+        12
+      ],
+      "cells": 102,
+      "checked_marks": 192,
+      "checked_joins": 4
+    },
+    {
+      "k": 5,
+      "edges": 60,
+      "queries": 272,
+      "choices": [
+        146,
+        74,
+        36,
+        16
+      ],
+      "cells": 198,
+      "checked_marks": 240,
+      "checked_joins": 4
+    },
+    {
+      "k": 6,
+      "edges": 72,
+      "queries": 332,
+      "choices": [
+        178,
+        90,
+        44,
+        20
+      ]
+    },
+    {
+      "k": 7,
+      "edges": 84,
+      "queries": 392,
+      "choices": [
+        210,
+        106,
+        52,
+        24
+      ]
+    },
+    {
+      "k": 8,
+      "edges": 96,
+      "queries": 452,
+      "choices": [
+        242,
+        122,
+        60,
+        28
+      ]
+    },
+    {
+      "k": 9,
+      "edges": 108,
+      "queries": 512,
+      "choices": [
+        274,
+        138,
+        68,
+        32
+      ]
+    },
+    {
+      "k": 2026,
+      "edges": 24312,
+      "queries": 121532,
+      "choices": [
+        64818,
+        32410,
+        16204,
+        8100
+      ]
+    }
+  ],
+  "selection": {
+    "k": 2026,
+    "face": 0,
+    "other_faces": [
+      1,
+      4
+    ],
+    "words": [
+      11,
+      15
+    ],
+    "lamp": 2,
+    "seed_rotation": 0,
+    "cube_dots": [
+      0,
+      0,
+      3
+    ],
+    "dots_as_face_pairs": [
+      [
+        8100,
+        8101
+      ],
+      [
+        8100,
+        8101
+      ],
+      [
+        8100,
+        8105
+      ]
+    ],
+    "spoke_period": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "layers": 2025,
+    "vertices_after": 16210,
+    "zips_after": 4055,
+    "disks": 2029,
+    "dots_after": 3
+  },
+  "dots": [
+    24304,
+    24304,
+    24306
+  ]
+}

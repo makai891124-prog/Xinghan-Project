@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 03 · 记录都还在，为什么灯灭了？</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#183637;--mute:#526566;--paper:#fffef9;--line:#c6d1ca;--wire:#81958f;--sea:#126c64;--sea0:#e0efea;--rust:#a04018;--rust0:#f8e6d9;--serif:Georgia,"Songti SC","SimSun",serif;--mono:Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b9c7c2;--paper:#1b2a2b;--line:#405557;--wire:#829995;--sea:#8adbd5;--sea0:#224a47;--rust:#ffb683;--rust0:#482e29}}
+*{box-sizing:border-box}body{font:16px/1.75 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);max-width:1090px;margin:auto;padding:24px 36px 36px;overflow-wrap:anywhere}
+h1,h2,p,figure{margin:0}h1,h2{font-family:var(--serif);line-height:1.45;text-wrap:balance}h1{font-size:clamp(29px,4.2vw,44px);margin-top:22px}h2{font-size:clamp(22px,3vw,30px)}h3{margin:0;font-size:19px}
+header,footer,.row,.choices{display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px}header,footer{justify-content:space-between;color:var(--mute);font-size:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+header b{font:600 15px var(--mono);letter-spacing:.1em;color:var(--sea)}a{color:var(--sea);text-underline-offset:5px}
+.intro{max-width:48em;margin:8px 0 20px}button,select{background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:9px 13px;color:inherit;font:inherit;line-height:1.45;min-height:44px;min-width:0;max-width:100%;cursor:pointer}
+button[aria-pressed=true]{background:var(--sea0);border-color:var(--sea);color:var(--sea);font-weight:650}button:hover{border-color:var(--sea)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:2px}.choices{gap:8px}
+.controls,.two{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:13px 18px}.controls{padding-bottom:14px}
+.stage{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);align-items:center;gap:24px;border-block:1px solid var(--line);padding:18px 0}.stage>div{min-width:0}
+figure{text-align:center}#net{display:block;width:100%;max-width:403px;margin:auto;aspect-ratio:1}
+#net line{stroke-linecap:round;stroke:var(--wire);stroke-width:2.1}
+#net .joint{fill:var(--ink)}
+#net .chosen{stroke-width:6}
+#net .point{stroke-width:2;stroke:var(--paper)}
+#net .a{stroke:var(--sea)}
+#net .b{stroke:var(--rust)}
+#net .label{font:650 19px var(--mono);text-anchor:middle;dominant-baseline:central;fill:var(--paper)}
+#net .idx{font:17px var(--mono);fill:var(--mute);text-anchor:middle;dominant-baseline:central;stroke:var(--bg);stroke-width:4;paint-order:stroke}
+#net .hole{fill:var(--bg)}
+#net .touch{stroke:transparent;stroke-width:25;cursor:pointer}
+#net .touch:hover{stroke:var(--sea);opacity:.2}
+figcaption,.small{font-size:14px;color:var(--mute)}.sea{color:var(--sea)}.rust{color:var(--rust)}.summary{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:13px}
+.k{font:600 13px/1.7 var(--mono);letter-spacing:.09em;color:var(--sea);margin-bottom:7px}.summary strong{font:600 29px/1.3 var(--mono)}
+.explain{margin-top:8px}#strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:13px 0}
+#strip>span{display:grid;gap:2px;text-align:center;font:13px/1.45 var(--mono);padding:3px 0;border-radius:4px;background:var(--paper)}
+#strip .diff{box-shadow:inset 0 0 0 1.5px var(--rust)}#strip i{font:inherit;color:var(--mute)}
+#strip b{display:block;height:8px;width:72%;margin:auto;background:var(--line);border-radius:2px}
+#strip .top{background:var(--sea)}#strip .bot{background:var(--rust)}
+.answer{background:var(--paper);padding:15px 17px;border-radius:7px;line-height:1.7}
+.shortcuts{margin:17px 0;display:flex;flex-wrap:wrap;gap:7px 9px}
+.shortcuts button{font-size:14px}.n{font:17px var(--mono)}section{padding:32px 0}
+section+section{border-top:1px solid var(--line)}section p{margin:8px 0;max-width:49em}
+table{border-collapse:collapse;margin:12px 0;width:100%;font-variant-numeric:tabular-nums;text-align:center}td,th{padding:9px 6px;border-bottom:1px solid var(--line);font-weight:400}th{color:var(--mute);font-size:14px}td:first-child,th:first-child{text-align:left}td:last-child{font-weight:650}
+#transfer{padding:14px 16px;border-inline-start:3px solid var(--sea);margin-top:16px;background:var(--paper)}
+#transfer p{margin:2px 0}footer{border:0;border-top:1px solid var(--line);padding-top:19px}
+@media(max-width:830px){body{padding:18px 20px}.stage{gap:15px}#strip{gap:3px}.choices{gap:6px}button,select{padding:8px 10px}}
+@media(max-width:705px){body{padding:15px 16px}.stage{grid-template-columns:1fr}#net{max-width:352px}.choices{gap:6px}.controls button{font-size:15px}#strip{gap:3px}#strip>span{font-size:12px}header{gap:5px 10px}.row{gap:7px 12px}th,td{padding:8px 4px;font-size:14px}.shortcuts{margin-bottom:4px}.shortcuts button{flex:1 0 120px}section{padding:26px 0}.answer{padding:12px}#net .idx{display:none}#net .label{font-size:21px}.summary strong{font-size:25px}}
+</style></head>
+<body>
+<header><b>星汉　/　观测与四色　03</b><div class="row"><a href="lab.html">01　圆点</a><a href="panel.html">02　半转</a><a href="https://github.com/makai891124-prog/Xinghan-Project/blob/main/four-color/marked/future.md">读推导 ↗</a></div></header>
+<h1><span style="white-space:nowrap">记录都还在，</span><span style="white-space:nowrap">为什么灯灭了？</span></h1>
+<p class="intro">原来的封口要放两颗点。先把第一颗放在不同的边上，看第二颗放在哪里能亮。要在一个面内接入一条新横档，就比较两行亮灯记录。只要有一处不同，那里就是接完以后的一种成功放法。</p>
+<div class="controls">
+<div class="choices" role="group" aria-label="选图"><button id="g24" aria-pressed="true">24 个顶点</button><button id="g16" aria-pressed="false">16 个顶点</button></div>
+<div class="row"><label for="a" class="sea">第一条边</label><select id="a"></select><label for="b" class="rust">同面边</label><select id="b"></select></div>
+</div>
+<div class="stage">
+<figure><svg id="net" role="img" viewBox="-249 -249 498 498" aria-label="原图中拟接入横档的两条边"></svg><figcaption id="pic"></figcaption></figure>
+<div aria-live="polite">
+<div class="k">接入后　/　两件事分开看</div>
+<div class="two summary">
+<div><div class="small">相容记录留下</div><strong id="kept"></strong></div>
+<div><div class="small">成功点位</div><strong id="lit"></strong></div>
+</div>
+<h3 id="call"></h3>
+<div id="strip" role="img"></div>
+<div id="strtext" class="small"></div>
+<p class="explain answer" id="note"></p>
+</div></div>
+<div class="shortcuts"><button id="bad">全留下，灯全灭</button><button id="some">留一部分，灯亮</button><button id="good">全留下，灯也亮</button><button id="none">一份也没留下</button></div>
+<p class="small" id="scope"></p>
+<section>
+<div class="k">换一侧的历史</div>
+<h2>同一张 26 顶点图，第一种路线能被救回吗？</h2>
+<p>固定 24 顶点图的第 2、18 条边，接好横档。两种拆法甲、乙共用前六步。甲与自己配对时，39 个点位全暗。保持一侧为甲，在另一侧改用乙，试试第 22 条边。</p>
+<div class="row"><label for="dot">只移动一颗点</label><select id="dot"></select><button id="reset">回到边 22</button></div>
+<table aria-label="三种封口的点位比较"><thead><tr><th>两侧</th><th>相容记录</th><th>可亮位置</th><th id="target"></th></tr></thead><tbody id="matrix"></tbody></table>
+<div id="comparison" aria-live="polite"></div>
+</section>
+<section>
+<div class="k">把读法带到另一张图</div><h2>16 个顶点，26 个顶点，同一个问题</h2>
+<p>小图先在第 15 条边放一点，大图取甲、乙配对。现在各剩一点。把同一个变量记为 t，把三个颜色写成 1、ω、ω²。挑一种式子，两边列出的所有边都会给出同一个读数。</p>
+<div class="choices" id="symbols" role="group" aria-label="可用的式子"></div>
+<div id="transfer" aria-live="polite"></div>
+<p class="small">共同权函数是 t + ωt³。保留对 1、ω、t 的三个回答就够，依次为 1、1、0。能迁移的是对应式子的最终读数。哪两条边能画在同一个面里，仍需在各自原图上判断。</p>
+</section>
+<footer><span>每个选项都取自实际计算。一般构造仍待证明。</span><a href="https://github.com/makai891124-prog/Xinghan-Project/blob/main/four-color/marked/future.py">复核程序 ↗</a></footer>
+<script type="application/json" id="evidence">{"n16":{"g":[[4,0,8],[8,5,12],[12,9,15],[15,1,4],[0,2,6],[16,7,6],[5,7,10],[19,11,10],[9,11,13],[21,14,13],[1,14,3],[17,2,3],[20,16,18],[22,19,20],[23,21,22],[18,17,23]],"pairs":{"0-1":[0,0],"0-2":[12,18],"0-3":[12,18],"0-4":[12,18],"0-5":[0,0],"0-6":[12,18],"0-7":[12,18],"0-8":[12,18],"1-2":[12,18],"1-3":[12,18],"1-4":[12,18],"1-9":[0,0],"1-13":[12,18],"1-14":[12,18],"1-15":[12,18],"2-3":[12,14],"2-4":[0,0],"2-6":[12,14],"2-16":[12,18],"2-17":[12,18],"2-18":[6,18],"3-4":[12,14],"3-14":[12,14],"3-17":[12,18],"3-21":[12,18],"3-23":[6,18],"4-8":[12,14],"4-12":[0,0],"4-15":[12,14],"5-6":[12,18],"5-7":[12,18],"5-8":[12,18],"5-9":[0,0],"5-10":[12,18],"5-11":[12,18],"5-12":[12,18],"6-7":[12,14],"6-8":[0,0],"6-16":[12,18],"6-17":[12,18],"6-18":[6,18],"7-8":[12,14],"7-10":[12,14],"7-16":[12,18],"7-19":[12,18],"7-20":[6,18],"8-12":[12,14],"8-15":[0,0],"9-10":[12,18],"9-11":[12,18],"9-12":[12,18],"9-13":[12,18],"9-14":[12,18],"9-15":[12,18],"10-11":[12,14],"10-12":[12,14],"10-16":[12,18],"10-19":[12,18],"10-20":[6,18],"11-12":[0,0],"11-13":[12,14],"11-19":[12,18],"11-21":[12,18],"11-22":[6,18],"12-15":[12,14],"13-14":[12,14],"13-15":[0,0],"13-19":[12,18],"13-21":[12,18],"13-22":[6,18],"14-15":[12,14],"14-17":[12,18],"14-21":[12,18],"14-23":[6,18],"16-17":[0,0],"16-18":[12,0],"16-19":[0,0],"16-20":[12,12],"17-18":[12,0],"17-21":[0,0],"17-23":[12,12],"18-20":[12,12],"18-22":[0,0],"18-23":[12,12],"19-20":[12,12],"19-21":[0,0],"19-22":[12,0],"20-22":[12,12],"20-23":[0,0],"21-22":[12,0],"21-23":[12,12],"22-23":[12,12]},"n":12,"pr":[[0,2],[0,3],[0,4],[0,6],[0,7],[0,8],[0,10],[0,11],[0,12],[0,13],[0,14],[0,15],[1,2],[1,3],[1,4],[1,6],[1,7],[1,8],[1,10],[1,11],[1,12],[1,13],[1,14],[1,15],[2,2],[2,4],[2,5],[2,7],[2,9],[2,11],[2,12],[2,14],[2,16],[2,17],[2,18],[2,19],[2,21],[2,22],[3,3],[3,5],[3,6],[3,8],[3,9],[3,10],[3,13],[3,15],[3,16],[3,17],[3,18],[3,19],[3,21],[3,22],[4,4],[4,5],[4,7],[4,9],[4,11],[4,12],[4,14],[4,16],[4,17],[4,18],[4,19],[4,21],[4,22],[5,6],[5,7],[5,8],[5,10],[5,11],[5,12],[5,13],[5,14],[5,15],[6,6],[6,8],[6,9],[6,10],[6,13],[6,15],[6,16],[6,17],[6,18],[6,19],[6,21],[6,22],[7,7],[7,9],[7,11],[7,12],[7,14],[7,16],[7,17],[7,18],[7,19],[7,21],[7,22],[8,8],[8,9],[8,10],[8,13],[8,15],[8,16],[8,17],[8,18],[8,19],[8,21],[8,22],[9,10],[9,11],[9,12],[9,13],[9,14],[9,15],[10,10],[10,13],[10,15],[10,16],[10,17],[10,18],[10,19],[10,21],[10,22],[11,11],[11,12],[11,14],[11,16],[11,17],[11,18],[11,19],[11,21],[11,22],[12,12],[12,14],[12,16],[12,17],[12,18],[12,19],[12,21],[12,22],[13,13],[13,15],[13,16],[13,17],[13,18],[13,19],[13,21],[13,22],[14,14],[14,16],[14,17],[14,18],[14,19],[14,21],[14,22],[15,15],[15,16],[15,17],[15,18],[15,19],[15,21],[15,22]],"reserve":[1,1,2,2,2,1,2,2,2,1,2,2,2,2,2,2,1,1,1,1,0,1,1,0],"default":[16,18]},"n24":{"g":[[4,0,8],[8,5,12],[12,9,15],[15,1,4],[0,2,6],[16,7,6],[5,7,10],[20,11,10],[9,11,13],[23,14,13],[1,14,3],[17,2,3],[16,18,21],[28,22,21],[20,22,24],[31,25,24],[23,25,26],[33,27,26],[17,27,19],[29,18,19],[32,28,30],[34,31,32],[35,33,34],[30,29,35]],"pairs":{"0-1":[0,0],"0-2":[18,14],"0-3":[18,14],"0-4":[18,22],"0-5":[6,26],"0-6":[18,14],"0-7":[12,22],"0-8":[18,22],"1-2":[18,14],"1-3":[18,14],"1-4":[18,22],"1-9":[6,26],"1-13":[18,14],"1-14":[18,14],"1-15":[18,22],"2-3":[18,0],"2-4":[6,26],"2-6":[18,0],"2-16":[12,22],"2-17":[18,14],"2-18":[18,0],"2-19":[0,0],"3-4":[12,26],"3-14":[18,0],"3-17":[18,14],"3-23":[18,14],"3-26":[18,0],"3-27":[0,0],"4-8":[18,0],"4-12":[6,26],"4-15":[18,0],"5-6":[18,22],"5-7":[18,16],"5-8":[18,6],"5-9":[0,0],"5-10":[18,22],"5-11":[18,16],"5-12":[18,24],"6-7":[18,26],"6-8":[6,26],"6-16":[18,22],"6-17":[18,14],"6-18":[0,0],"6-19":[18,0],"7-8":[12,14],"7-10":[18,26],"7-16":[18,16],"7-20":[18,16],"7-21":[0,0],"7-22":[18,26],"8-12":[18,26],"8-15":[0,0],"9-10":[18,22],"9-11":[18,16],"9-12":[18,24],"9-13":[18,22],"9-14":[12,22],"9-15":[18,6],"10-11":[18,26],"10-12":[12,14],"10-16":[18,22],"10-20":[18,22],"10-21":[18,26],"10-22":[0,0],"11-12":[6,26],"11-13":[18,26],"11-20":[18,16],"11-23":[12,22],"11-24":[0,0],"11-25":[18,26],"12-15":[18,26],"13-14":[18,0],"13-15":[6,26],"13-20":[18,22],"13-23":[18,14],"13-24":[18,26],"13-25":[0,0],"14-15":[12,26],"14-17":[18,14],"14-23":[18,14],"14-26":[0,0],"14-27":[18,0],"16-17":[6,26],"16-18":[18,22],"16-19":[12,22],"16-20":[0,0],"16-21":[18,16],"16-22":[18,22],"17-18":[18,14],"17-19":[18,14],"17-23":[0,0],"17-26":[18,14],"17-27":[18,14],"18-19":[18,0],"18-21":[18,26],"18-28":[18,22],"18-29":[18,14],"18-30":[0,0],"19-27":[18,0],"19-29":[18,14],"19-33":[18,14],"19-35":[0,0],"20-21":[18,16],"20-22":[18,22],"20-23":[6,26],"20-24":[18,16],"20-25":[18,22],"21-22":[18,26],"21-28":[18,16],"21-29":[12,22],"21-30":[18,26],"22-24":[18,26],"22-28":[18,22],"22-31":[18,22],"22-32":[18,26],"23-24":[12,22],"23-25":[18,14],"23-26":[18,14],"23-27":[18,14],"24-25":[18,26],"24-28":[18,16],"24-31":[18,16],"24-32":[0,0],"25-26":[18,0],"25-31":[18,22],"25-33":[18,14],"25-34":[0,0],"26-27":[18,0],"26-31":[12,22],"26-33":[18,14],"26-34":[18,0],"27-29":[18,14],"27-33":[18,14],"27-35":[18,0],"28-29":[6,26],"28-30":[18,22],"28-31":[0,0],"28-32":[18,16],"29-30":[18,14],"29-33":[0,0],"29-35":[18,14],"30-32":[18,26],"30-34":[0,0],"30-35":[18,0],"31-32":[18,16],"31-33":[6,26],"31-34":[18,22],"32-34":[18,26],"32-35":[6,26],"33-34":[18,14],"33-35":[18,14],"34-35":[18,0]},"n":18,"pr":[[2,4],[2,5],[2,7],[2,8],[2,9],[2,11],[2,15],[2,16],[2,20],[2,21],[2,24],[2,28],[2,31],[2,32],[3,4],[3,5],[3,7],[3,8],[3,9],[3,11],[3,15],[3,16],[3,20],[3,21],[3,24],[3,28],[3,31],[3,32],[4,5],[4,6],[4,9],[4,10],[4,12],[4,13],[4,14],[4,16],[4,18],[4,19],[4,20],[4,22],[4,25],[4,26],[4,27],[4,28],[4,30],[4,31],[4,34],[4,35],[5,5],[5,6],[5,8],[5,9],[5,10],[5,13],[5,14],[5,15],[5,16],[5,18],[5,19],[5,20],[5,22],[5,25],[5,26],[5,27],[5,28],[5,30],[5,31],[5,34],[5,35],[6,7],[6,8],[6,9],[6,11],[6,15],[6,16],[6,20],[6,21],[6,24],[6,28],[6,31],[6,32],[7,7],[7,10],[7,11],[7,13],[7,14],[7,18],[7,19],[7,21],[7,22],[7,24],[7,25],[7,26],[7,27],[7,30],[7,32],[7,34],[7,35],[8,9],[8,10],[8,12],[8,13],[8,14],[8,16],[8,18],[8,19],[8,20],[8,22],[8,25],[8,26],[8,27],[8,28],[8,30],[8,31],[8,34],[8,35],[9,9],[9,10],[9,13],[9,14],[9,15],[9,16],[9,18],[9,19],[9,20],[9,22],[9,25],[9,26],[9,27],[9,28],[9,30],[9,31],[9,34],[9,35],[10,11],[10,15],[10,16],[10,20],[10,21],[10,24],[10,28],[10,31],[10,32],[11,11],[11,13],[11,14],[11,18],[11,19],[11,21],[11,22],[11,24],[11,25],[11,26],[11,27],[11,30],[11,32],[11,34],[11,35],[12,12],[12,15],[13,15],[13,16],[13,20],[13,21],[13,24],[13,28],[13,31],[13,32],[14,15],[14,16],[14,20],[14,21],[14,24],[14,28],[14,31],[14,32],[15,16],[15,18],[15,19],[15,20],[15,22],[15,25],[15,26],[15,27],[15,28],[15,30],[15,31],[15,34],[15,35],[16,16],[16,18],[16,19],[16,20],[16,22],[16,25],[16,26],[16,27],[16,28],[16,30],[16,31],[16,34],[16,35],[18,20],[18,21],[18,24],[18,28],[18,31],[18,32],[19,20],[19,21],[19,24],[19,28],[19,31],[19,32],[20,20],[20,22],[20,25],[20,26],[20,27],[20,28],[20,30],[20,31],[20,34],[20,35],[21,21],[21,22],[21,24],[21,25],[21,26],[21,27],[21,30],[21,32],[21,34],[21,35],[22,24],[22,28],[22,31],[22,32],[24,24],[24,25],[24,26],[24,27],[24,30],[24,32],[24,34],[24,35],[25,28],[25,31],[25,32],[26,28],[26,31],[26,32],[27,28],[27,31],[27,32],[28,28],[28,30],[28,31],[28,34],[28,35],[30,31],[30,32],[31,31],[31,34],[31,35],[32,32],[32,34],[32,35]],"reserve":[0,0,1,1,1,2,1,2,1,2,1,2,2,1,1,1,2,0,1,1,2,2,1,0,2,1,1,1,2,0,1,2,2,0,1,1],"default":[2,18]},"direct":{"total":18,"points":[]},"mixed":{"total":12,"points":[2,3,4,5,6,8,9,10,13,14,15,16,18,19,20,22,25,26,27,28,30,31,34,35,36,37]},"other":{"total":18,"points":[0,1,3,6,7,8,10,11,12,13,15,17,18,21,22,23,24,25,27,29,30,32,33,34,37,38]},"transfer":[[1,[3,6,8,10,13,15],[5,9,16,20,28,31],1],[2,[0,1,5,9,16,17,19,21],[3,6,8,10,13,15,18,22,25,27,30,34,37],1],[3,[2,4,7,11,12,14],[7,11,12,21,24,32],0],[4,[20,23],[0,1,17,23,29,33,38],0],[6,[18,22],[2,4,14,19,26,35,36],1]]}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),facts=JSON.parse($('evidence').textContent);
+let N=24,G,A,B;
+const key=(a,b)=>Math.min(a,b)+'-'+Math.max(a,b);
+const set=(id,s)=>$(id).textContent=s;
+function item(name,attributes,content){
+ const v=document.createElementNS('http://www.w3.org/2000/svg',name);
+ for(const [k,x] of Object.entries(attributes))v.setAttribute(k,x);
+ if(content!==undefined)v.textContent=content;$('net').append(v);return v
+}
+function draw(){
+ const nodes=[],ends=Array.from({length:N*3/2},()=>[]);
+ const settings=N===24?[[4,65,-135],[8,119,-135],[8,175,-90],[4,308,-45]]:[[4,86,-90],[8,155,-90],[4,305,-45]];
+ for(const [n,r,q] of settings)for(let i=0;i<n;i++){const u=(q+i*360/n)*Math.PI/180;nodes.push([r*Math.cos(u),r*Math.sin(u)])}
+ G.g.forEach((v,i)=>v.forEach(e=>ends[e].push(nodes[i])));
+ $('net').replaceChildren();
+ const lines=ends.map(([[x1,y1],[x2,y2]])=>({x1,y1,x2,y2}));
+ const textPos=lines.map(({x1,y1,x2,y2})=>({x:(x1+x2)/2,y:(y1+y2)/2}));
+ lines.forEach((line,e)=>item('line',{...line,class:e===A?'a chosen':e===B?'b chosen':''}));
+ nodes.forEach(([cx,cy])=>item('circle',{cx,cy,r:4.6,class:'joint'}));
+ textPos.forEach(({x,y},i)=>{if(i!==A&&i!==B)item('text',{x,y,class:'idx'},i)});
+ for(const i of [A,B]){
+  const {x,y}=textPos[i];item('circle',{cx:x,cy:y,r:16.5,class:'point',fill:i===A?'var(--sea)':'var(--rust)'});item('text',{x,y,class:'label'},i)
+ }
+ lines.forEach((line,i)=>{
+  const el=item('line',{...line,class:'touch','data-edge':i});
+  el.onclick=()=>{if(i!==A&&G.pairs[key(i,A)]){choose(A,i)}else if(i!==A)choose(i,A)}
+ })
+ set('pic','插入前 · '+N+' 个顶点，'+lines.length+' 条边。可点选边或使用上方列表。')
+}
+function choose(x,y){
+ A=x;$('a').value=String(A);$('b').replaceChildren();
+ let list=[];
+ for(let j=0;j<N*3/2;j++)if(G.pairs[key(A,j)])list.push(j);
+ list.forEach(k=>$('b').add(new Option(k,k)));B=list.includes(y)?y:list[0];$('b').value=String(B);
+ draw();
+ const [states,success]=G.pairs[key(A,B)];
+ set('kept',states+' / '+G.n);set('lit',success+' / '+(N*3/2+3));
+ const grid=$('strip');grid.replaceChildren();let witness=[];
+ const ok=new Set(G.pr.map(([a,b])=>key(a,b)));
+ for(let i=0;i<N*3/2;i++){
+   const v=document.createElement('span'),label=document.createElement('i'),t=document.createElement('b'),b=document.createElement('b');
+   const a1=ok.has(key(A,i)),b1=ok.has(key(B,i));label.textContent=i;
+   if(a1)t.className='top';if(b1)b.className='bot';
+   if(a1!==b1){witness.push(i);v.className='diff'}
+   v.append(label,t,b);grid.append(v)
+ }
+ set('call',witness.length?'原来两行，有 '+witness.length+' 列不同':'原来两行，逐列相同');
+ set('strtext','每列是第二颗点的位置。上条先点边 '+A+'，下条先点边 '+B+'。有色条表示 1，灰条表示 0，框出的是不同列。');
+ grid.setAttribute('aria-label','接入前的两行不同位置为 '+(witness.join('、')||'无'));
+ let text=success?'把剩下的一点放在原边 '+witness[0]+' 上就能成功。':states?'所有记录都保留了，求值相加时仍然抵消。只延续这份封口、两侧按相同方式继续，无论再加多少圆盘都不能救回原始非零读数。':'没有一份原记录能通过这次接法。这里只排除给定路线。';
+ text+=' 两条边原本最多能各自预留 '+G.reserve[A]+'、'+G.reserve[B]+' 颗点。';set('note',text);
+ set('scope',N===24?'这张图有 152 个同面边对。保留所有记录却全暗的有 18 对，丢掉部分记录仍亮的有 24 对。':'这张图有 92 个同面边对。保留所有记录却全暗的有 4 对，丢掉部分记录仍亮的有 8 对。');
+}
+function setSize(n){
+ N=n;G=facts['n'+n];$('a').replaceChildren();for(let j=0;j<n*3/2;j++)$('a').add(new Option(j,j));
+ for(const k of [16,24])$('g'+k).setAttribute('aria-pressed',String(n===k));
+ choose(...G.default);
+}
+$('g24').onclick=()=>setSize(24);$('g16').onclick=()=>setSize(16);
+$('a').onchange=()=>choose(+$('a').value,B);$('b').onchange=()=>choose(A,+$('b').value);
+$('bad').onclick=()=>choose(...G.default);$('none').onclick=()=>choose(0,1);$('good').onclick=()=>choose(0,2);$('some').onclick=()=>N===16?choose(2,18):choose(0,5);
+setSize(24);
+function pairing(){
+ let e=+$('dot').value,v=[];set('target','边 '+e);$('matrix').replaceChildren();
+ for(const [name,c] of [['甲 · 甲',facts.direct],['甲 · 乙',facts.mixed],['乙 · 乙',facts.other]]){
+  const tr=document.createElement('tr'),r=+c.points.includes(e);v.push(r);
+  for(const s of [name,c.total,c.points.length,r]){const td=document.createElement('td');td.textContent=s;tr.append(td)}
+  tr.lastChild.className=r?'sea':'rust';$('matrix').append(tr)
+ }
+ set('comparison',v[1]?(v[2]?'改一侧就能成功，改两侧也亮。':'只改一侧会亮，改两侧反而又灭了。'):(v[2]?'这里要改动两侧才亮。':'这三个方案在此处都读出 0。'))
+}
+for(let e=0;e<39;e++)$('dot').add(new Option('边 '+e,e));
+$('dot').onchange=pairing;$('reset').onclick=()=>{$('dot').value='22';pairing()};$('reset').click();
+function symbol(i){
+ const [f,l,r,x]=facts.transfer[i];$('transfer').replaceChildren();
+ for(let s of ['小图 · 边 '+l.join('、'),'大图 · 边 '+r.join('、'),'共同读数为 '+x+'。']){const p=document.createElement('p');p.textContent=s;$('transfer').append(p)}
+ Array.from($('symbols').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
+}
+['1','ω','ω²','t','t + ω'].forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>symbol(i);$('symbols').append(b)});symbol(3)
+</script></body></html>
