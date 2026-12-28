@@ -47,4 +47,6 @@
 
 下载[单文件互动图](four-directions.html)后可离线打开。点击三角面、下拉菜单或用键盘在三角面上按空格，都能换掉其中一个选择。页面底部能展开每一帧的原始报告。
 
+[把二十步叠成十层](split-example.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

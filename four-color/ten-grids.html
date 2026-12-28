@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一个点，两轮读数 · 星汉计划</title>
+<style>
+:root{color-scheme:light;--bg:#f5f3eb;--ink:#102c31;--fine:#d6dbd4;--blue:#195264;--red:#9c3620;--mint:#bee4d8;--rose:#f4cabc;--white:#fffef9}*{box-sizing:border-box}body{font:16px/1.68 "Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:var(--bg);margin:0}main{max-width:1180px;margin:auto;padding:24px 26px 44px}header{border-top:3px solid var(--blue);padding:13px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header,small,footer{font-size:.85rem;letter-spacing:.045em;color:#416066}h1,h2,h3,p{margin:0}h1{font:700 clamp(1.8rem,4vw,2.45rem)/1.45 Georgia,"Songti SC",SimSun,serif;letter-spacing:.04em;margin:6px 0}h2{font-size:1.12rem}h3{font-size:1rem}p{margin:.38rem 0 .68rem}a{color:var(--blue);text-underline-offset:4px}nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{margin:14px 0;padding:11px 14px;border-block:1px solid var(--fine);background:#e8ede7}button,select{cursor:pointer;font:inherit;color:inherit;background:var(--white);padding:5px 13px;border:1px solid #adc0bf;border-radius:5px}button:hover,select:hover{background:#e7f4ef}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e6a132;outline-offset:3px}nav .row{gap:5px}.stretch{flex-grow:1}section{display:grid;grid-template-columns:1fr 1.07fr;gap:16px}.paper{padding:17px;min-width:0;background:var(--white);border:1px solid var(--fine);border-radius:7px}#disk{display:block;width:100%;max-height:457px;margin:4px auto}#disk text{font-family:Consolas,monospace;pointer-events:none;text-anchor:middle;dominant-baseline:central;font-weight:bold}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center;font-size:.86rem}.summary b{display:block;font:600 1.5rem/1.3 Consolas,monospace}.summary div{padding:8px;background:#eef0e9}.summary .pos{background:var(--mint)}.summary .neg{background:var(--rose)}#key{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px;font-size:.87rem}#key i{display:inline-block;width:12px;height:12px;margin:0 5px;border-radius:40%}table{width:100%;text-align:center;border-spacing:3px;table-layout:fixed}th{font-weight:400;font-size:.84rem;color:#466362}td{font:600 1rem/1.5 Consolas,monospace;background:#f3f4ee;border-radius:2px;position:relative}td.pick{outline:2px solid #93571d}td.hit{color:#fff;background:var(--blue)}td.half{background:#f5deb6}td button{padding:0;width:100%;border:0;background:none;color:inherit}td button:hover{background:transparent}caption{text-align:left;color:#425e62;font-size:.86rem;margin:8px 0}#face,#edgeview{font-size:.92rem;border-top:1px solid var(--fine);padding-top:8px;margin-top:9px}#focus{border-left:4px solid var(--blue);padding:4px 9px;background:#edf3f1;margin:10px 0}#focus b{color:var(--red)}#at{font:600 1.25rem/1 Consolas,monospace}details{margin:18px 0;padding:14px 16px;background:#fffefb;border-block:1px solid var(--fine)}summary{font-weight:700;cursor:pointer}code{font:600 1rem/1.6 Consolas,monospace;padding:3px 6px;color:var(--blue);background:#e7eeeb;overflow-wrap:anywhere}#exit{margin-bottom:9px}#exit button[aria-pressed=true],button[aria-pressed=true]{background:var(--blue);color:white}
+@media(max-width:880px){section{grid-template-columns:1fr}main{max-width:630px;padding:18px 10px}.paper{padding:12px}#disk{max-height:365px}}@media(max-width:510px){main{padding:10px 6px}.paper{padding:10px 8px}main p{font-size:.92rem}nav{padding:8px;gap:7px}nav .stretch{display:none}button,select{padding:5px 7px}.row{gap:5px}table{border-spacing:2px}td{font-size:.9rem}th{font-size:.77rem}.summary div{padding:7px 2px}details{padding:10px}code{font-size:.92rem}}
+</style>
+<main>
+<header><strong>星汉计划　/　观测与四色　14</strong><span><a href="ten-grids.md">十层表推导</a>　<a href="four-directions.html">四个方向</a>　<a href="README.md">研究首页</a></span></header>
+<h1>同一个点，两轮读数</h1>
+<p>把一条真实的二十步轨道对折。每格同时读取两个相隔十步的时刻。只有两份都读到 D，才在该层留下严格多数记号。下图展示这个规则能看见的分歧，以及一份能跳出这条轨道的选择。</p>
+<nav aria-label="读数控制">
+<div class="row"><label for="base">起读帧</label><select id="base"></select></div><div class="stretch"></div>
+<div class="row"><button id="prev" aria-label="上一层">−</button><label for="layer">层</label><select id="layer"></select><button id="next" aria-label="下一层">+</button></div><div class="stretch"></div>
+<label for="point">顶点</label><select id="point"></select><button id="reset">复位</button>
+</nav>
+<section>
+<div class="paper">
+<div class="row"><h2>01　把分歧放回盘上</h2><div class="stretch"></div><span id="at"></span></div>
+<div id="key"><span><i style="background:#195264"></i>共同 D</span><span><i style="background:#e6aa4c"></i>对半</span><span><i style="background:#b43125;border-radius:0;height:4px"></i>两端都漏记</span></div>
+<svg viewBox="0 0 456 432" role="img" id="disk" aria-label="带顶点编号和局部环绕的五边形三角剖分"></svg>
+<div class="summary" id="summary"></div>
+<p id="edgeview"></p>
+<small>数字是顶点编号。面底色固定整张十层表后计算，粗红边随所选层改变。外圈起点和方向按图中 0 到 4 的次序。</small>
+</div>
+<div class="paper">
+<div class="row"><h2>02　逐点查看十层</h2><div class="stretch"></div><small>格内先后相隔十步</small></div>
+<table id="grid"></table>
+<div id="focus" aria-live="polite"></div>
+<div class="row"><h2>03　核对面环绕</h2><div class="stretch"></div><label for="faceSel">面</label><select id="faceSel"></select></div>
+<div id="face"></div>
+</div>
+</section>
+<details open><summary>04　改变选择，三步补回中心</summary>
+<p>以下固定用第 0 帧的两位颜色，按顶点 0 到 15 排列，每五点换组。0、1、2、3 分别代表 00、01、10、11。沿同色对的实际连通分量交换，留意第一步如何改动第三点。</p>
+<div class="row" id="exit"></div><div id="alt" aria-live="polite"></div>
+</details>
+<details><summary>读数与核对方法</summary>
+<p>每次把重复色记作 A，单独三色在相对坐标中依次读作 B、C、D。字母 A、B、C、D 对应 00、11、01、10。每个记号表示两份都为 D。漏记指直到当前层的连续三个层号中没有记号，层号按十循环。红边的两个端点都漏记。由 D、B、C 的连续传递，这也等价于当前层两份着色在该端点没有共同的 B、C 或 D。</p>
+<p>沿一张面的有向边，先取两点 D 记号集在模五下的平均位置差，取 −2 到 2 的代表。空集按 0 处理。若两端各有两个记号且各自相隔四步或六步，就将差 +2 改为 −3，−2 改为 +3。三个差相加即面环绕。更换起读帧可能改变空集附近的面值。</p>
+<p>页面从固定边表和一份起始着色重做二十次交换。这个图有出口，展示的是轨道如何留下必要现象。<a href="split-example.md">手算与适用范围</a>　<a href="two-defects.md">环绕差证明</a>　<a href="whole-cycle.md">图例来源</a></p>
+</details>
+<footer>马凯提出问题与观测视角，OpenAI Codex 协助推演与实现。所有计算在本地完成。</footer>
+</main><script>
+const edges=[], adj=Array.from({length:16},()=>[]);
+function edge(i,j){edges.push([i,j]);adj[i].push(j);adj[j].push(i)}
+for(let j=0;j<15;j++){
+  const layer=5*Math.floor(j/5);
+  edge(j,layer+(j+1)%5);
+  if(j<10){edge(j,j+5);edge(j,layer+5+(j+4)%5)}
+  else edge(j,15)
+}
+function swap(c,i,b){
+  const a=c[i], seen=new Set([i]);
+  for(const v of seen)for(const u of adj[v])if(c[u]===a||c[u]===b)seen.add(u);
+  return c.map((x,j)=>seen.has(j)?a^b^x:x)
+}
+const cycle=[Array.from('0102323101023231',Number)];
+for(let i=0;i<20;i++){
+  const c=cycle[i], p=(3*i)%5;
+  cycle.push(swap(c,p,c[(p+3)%5]))
+}
+
+const seq=n=>Array.from({length:n},(_,i)=>i);
+const scans=cycle.slice(0,20).map((c,i)=>{let j=i*3%5;return c.map(x=>+(x===c[(j+1)%5]||x===c[(j+4)%5]))})
+const faces=[];
+for(let i=0;i<5;i++){
+  for(let o of [0,5])faces.push([o+i,o+(i+1)%5,o+i+5],[o+i,o+i+5,o+5+(i+4)%5]);
+  faces.push([10+i,10+(i+1)%5,15])
+}
+const mod=(a,d)=>(a%d+d)%d, pop=(t,x)=>scans[mod(t,20)][x]*2+scans[mod(t-1,20)][x];
+const labels=['A','C','D','B'];
+const width=t=>seq(16).map(x=>[pop(t,x),pop(t+10,x)]);
+const high=(k,x)=>seq(10).filter(i=>width(i+k)[x].every(c=>c===2));
+const height=S=>mod(S.reduce((a,b)=>a+b,0)*[0,1,3,2][S.length],5);
+const Long=S=>S.length===2&&[4,6].includes(S[1]-S[0]);
+const turn=(P,Q)=>{let z=mod(height(Q)-height(P)+2,5)-2;return Long(P)&&Long(Q)&&Math.abs(z)===2?z-5*Math.sign(z):z};
+const bothQuiet=(k,x,y)=>seq(10).filter(i=>[x,y].every(j=>width(i+k)[j][0]===0||width(i+k)[j][0]!==width(i+k)[j][1]));
+function frameTen(k){
+ let highSets=seq(16).map(x=>high(k,x)), vals=faces.map(f=>f.reduce((s,x,i)=>s+turn(highSets[x],highSets[f[(i+1)%3]]),0)), edgeQuiet=edges.map(([x,y])=>bothQuiet(k,x,y)), split=seq(10).map(i=>width(k+i).flatMap(([c,d],j)=>c===d?[]:[j]));
+ return {highSets,vals,edgeQuiet,split, charged:vals.flatMap((v,j)=>v?[[j,v,faces[j]]]:[])};
+}
+const el=i=>document.getElementById(i), zNames=seq(16).map(String);
+const spot=seq(16).map(i=>{let r=[197,128,66,0][Math.floor(i/5)],a=(i%5+Math.floor(i/5)/2)*2*Math.PI/5-Math.PI/2;return [228+r*Math.cos(a),225+r*Math.sin(a)].map(x=>+x.toFixed(2))});
+function options(id,n,f){el(id).innerHTML=seq(n).map(i=>'<option value="'+i+'">'+f(i)+'</option>').join('')}
+options('base',20,i=>i);options('layer',10,i=>i);options('point',16,i=>i);
+options('faceSel',25,i=>faces[i].join(' · '));
+function altFrame(a){
+ let g=seq(16).map(x=>pop(0,x)), prior=g;
+ const moves=[[5,2],[0,1],[2,2]];
+ for(let j=0;j<a;j++){prior=g;g=swap(g,...moves[j])}
+ if(!edges.every(([x,y])=>g[x]!==g[y]))throw Error('同色边');
+ let changed=seq(16).filter(i=>prior[i]!==g[i]);
+ el('exit').innerHTML=['起点','交换 1 与 2','顶点 0 改成 1','顶点 2 改成 2'].map((t,i)=>'<button aria-pressed="'+(a===i)+'" onclick="altFrame('+i+')">'+t+'</button>').join('');
+ let note=['起点的五位是 00000，图中 0 至 4 号点合计用满四色。','不动外圈，把五位从 00000 改成 11000。这样打破了沿原轨道保持的同向关系。','0 号点的邻点只用 2 和 3，它可以单独改成 1。整条外圈仍然用满四色。','2 号点的邻点只用 1 和 3。改成 2 后，外圈只用 1、2、3，可把删去的中心补成 0。'][a];
+ el('alt').innerHTML='<code>'+[0,5,10,15].map(j=>g.slice(j,j+5).join('')).join(' · ')+'</code><p>'+note+'</p><small>'+(a?'本步改变的顶点为 '+changed.join('、')+'。':'')+' 已核对 '+edges.length+' 条边，两端始终不同。</small>';
+}
+function render(){
+ const k=+el('base').value,i=+el('layer').value,x=+el('point').value,f=+el('faceSel').value;
+ let {highSets,vals,split,edgeQuiet}=frameTen(k), reading=width(i+k),quiet=edges.filter((s,j)=>edgeQuiet[j].includes(i));
+ const plus=vals.filter(v=>v>0).length,minus=vals.filter(v=>v<0).length;
+ el('summary').innerHTML='<div class="pos"><b>'+plus+'</b>正五面</div><div class="neg"><b>'+minus+'</b>负五面</div><div><b>'+5*(plus-minus)+'</b>合计环绕</div>';
+ let draw=faces.map((t,j)=>'<polygon points="'+t.map(v=>spot[v].join(',')).join(' ')+'" fill="'+(vals[j]>0?'#ade3d3':vals[j]<0?'#f4c4b5':'#eff0ea')+'"><title>面 '+t.join('、')+'　'+vals[j]+'</title></polygon>').join('');
+ function line([u,v],ink,w){return '<line x1="'+spot[u][0]+'" y1="'+spot[u][1]+'" x2="'+spot[v][0]+'" y2="'+spot[v][1]+'" stroke="'+ink+'" stroke-width="'+w+'" stroke-linecap="round"/>'}
+ draw+=edges.map(e=>line(e,'#78998f',1.35)).join('');
+ draw+='<path d="M'+faces[f].map(u=>spot[u].join(',')).join(' L')+' Z" stroke="#132b32" stroke-width="4" fill="none" stroke-dasharray="7 5"/>';
+ draw+=quiet.map(e=>line(e,'#b43125',5)).join('');
+ draw+=reading.map(([c,d],u)=>{
+ let [a,b]=spot[u],hit=c===2&&d===2,pick=u===x;
+ return '<g transform="translate('+a+' '+b+')" onclick="choose('+i+','+u+')" style="cursor:pointer"><title>顶点 '+u+'　'+labels[c]+' 与 '+labels[d]+'</title>'+(pick?'<circle r="18" fill="none" stroke="#872815" stroke-width="3"/>':'')+'<circle r="13" fill="'+(hit?'#195264':c!==d?'#f2bf6d':'#fffefa')+'" stroke="#315761" stroke-width="1.6"/><text y="1" font-size="15" fill="'+(hit?'white':'#102c31')+'">'+u+'</text></g>'}).join('');
+ el('disk').innerHTML=draw;
+ el('at').textContent='帧 '+mod(k+i,20)+' / '+mod(k+i+10,20);
+ el('edgeview').textContent='第 '+i+' 层对半的点为 '+split[i].join('、')+'。两端都漏记的边为 '+quiet.map(e=>e.join('–')).join('、')+'。';
+ let rows=Array.from(new Set([x,...faces[f],15]));
+ let tag=reading[x].map(c=>labels[c]).join(' / '), sites=v=>'{'+highSets[v].join(',')+'}';
+ el('grid').innerHTML='<caption>点击格子选取层号或顶点。深色为共同 D，杏色为两种读数。列为所选点、所选面的顶点和中心 15，重合的列只显示一次。</caption><thead><tr><th>层</th>'+rows.map(r=>'<th>点 '+r+'</th>').join('')+'</tr></thead><tbody>'+seq(10).map(t=>'<tr><th>'+t+'</th>'+rows.map(r=>{let [c,d]=width(k+t)[r],pair=labels[c]+labels[d];return '<td class="'+(c===2&&d===2?'hit':c!==d?'half':'')+(t===i&&r===x?' pick':'')+'"><button onclick="choose('+t+','+r+')" aria-label="层 '+t+' 顶点 '+r+' '+pair+'">'+pair+'</button></td>'}).join('')+'</tr>').join('')+'</tbody>';
+ el('focus').innerHTML='第 '+i+' 层，顶点 '+x+' 读到 <b>'+tag+'</b>。'+(split[i].includes(x)?'各占一半。':'两份一致。')+' 整列的 D 记号为 '+sites(x)+'。';
+ let v=faces[f], delta=v.map((u,j)=>turn(highSets[u],highSets[v[(j+1)%3]]));
+ el('face').innerHTML='虚线面沿 '+v.join(' → ')+' → '+v[0]+' 的三项边权为 <b>'+delta.join('、')+'</b>，相加得 <b>'+vals[f]+'</b>。<br><small>'+v.map(u=>'点 '+u+' '+sites(u)).join('　')+'</small>';
+}
+function choose(i,x){el('point').value=x;el('layer').value=i;render()}
+function reset(){el('base').value=0;el('faceSel').value=8;choose(1,10);altFrame(0)}
+for(let id of ['base','layer','point','faceSel'])el(id).onchange=render;
+el('prev').onclick=()=>choose(mod(+el('layer').value-1,10),+el('point').value);
+el('next').onclick=()=>choose(mod(+el('layer').value+1,10),+el('point').value);
+el('reset').onclick=reset;reset();
+</script></html>

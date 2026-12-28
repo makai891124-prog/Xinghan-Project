@@ -36,4 +36,6 @@ $$
 
 用这组等式再作[有符号的联合观测](odd-signs.md)，就能分离整体朝向和内部相对方向。
 
+[把联合计数沿时间逐点展开](ten-grids.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)
