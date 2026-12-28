@@ -62,4 +62,6 @@ $$
 
 下一步[把所有重填放进同一次分离检验](silent-cut.md)。可以在没有列出任何阻挡路径的情况下，直接指出哪两处接触提出了相反的要求。
 
+[放开第一位的精确判据](change-field.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

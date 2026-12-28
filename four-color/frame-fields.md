@@ -69,4 +69,6 @@ $$
 
 [相邻簇对的开关](relative-fields.md)给出所有同第一位重填的相对表达。也可[在九点图上交换读数](moving-path.html)。
 
+[一位的补全判据](binary-field.md) · [旧流的传递](odd-flow.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

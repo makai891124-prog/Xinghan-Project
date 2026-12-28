@@ -59,6 +59,7 @@ import ThirteenFourSeatsResult
 import FourteenCreaseResult
 import FourteenDirectedResult
 import FourteenExchangeDiskResult
+import FourteenChangeFieldResult
 
 /-!
 星汉计划 · 观测与四色
@@ -228,5 +229,6 @@ FourRoots.table 给出每对 AB、CD 分量的带符号总量。FourRoots.four_r
 Relative.all_choices 与 Repaint.independent、exhaust 把固定第一位的全部重填写成各对相邻簇的独立相对选择。
 SilentCut.criterion 把同块解除 BD 阻挡等价为一条不含冲突的割。
 ExchangeDisk.order_of_choices 在一张九点图上分开每次有路与同一条路始终可用。
+把一位补全化成每面两值与每内簇奇度点为偶数。一般四色等价于加上五圈恰有一个亮点。沿旧着色的边流可检验任意一批翻动。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
