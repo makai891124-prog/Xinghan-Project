@@ -40,6 +40,8 @@ Xinghan Project · Observation and Construction
 
 **方向也藏起来以后**　[一张网和八张表](four-color/marked/frames.html) · [为什么配色也要九问](four-color/marked/frames.md) · [任意长度](four-color/marked/frames-proof.md) · [复核](four-color/marked/frames-checks.md)。原网固定，八种方向全有共同亮点。配一份两面相容的颜色与求整张表，在无错自适应和任意错报上限的预排规则下，最少提问次数相同。
 
+**沿面走四步**　[同一张网换一个已知位置](four-color/marked/shore.html) · [两道十一位题](four-color/marked/shore.md) · [任意多组](four-color/marked/shore-proof.md) · [复算](four-color/marked/shore-checks.md)。在同面观察下，十七段中把一个已知位置从第 17 段换到第 6 段，未知总数仍为十一，容许一次听错时最少自适应问数从十五增至十六。
+
 五个位置上，每一对允许同色的点都能分别找到一份合适的着色。能否找到一份着色，同时兑现两次复用？这次尝试从边界观察出发，用 Lean 4 推出边数界和一般五色定理，证明一般四色与五邻点复用条件等价。**绕开构型分类的四色证明仍未完成。**
 
 **从最初的标价问题重读四色**　[简明导读](four-color/valuation-atlas.md) · [五点互动页](four-color/kernel.html) · [已排除的十二项分支](four-color/twelve-defect.md) · [核计数和四比一](four-color/kernel-field.md) · [能先指出一条边吗](four-color/shared-edge.md) · [互补两侧](four-color/outer-classes.md) · [动手换簇](four-color/paired-rim.html) · [至少三处](four-color/weak-sides.md) · [长奇环](four-color/weak-gap.md) · [升到高维](four-color/higher-view.md) · [两面四方向](four-color/four-directions.html)

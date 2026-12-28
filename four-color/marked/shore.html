@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 10 · 同一张网，换一个已知位置</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#183637;--mute:#536666;--paper:#fffef9;--line:#bdcbc4;--wire:#81958f;--sea:#126c64;--sea0:#dfefea;--rust:#a04018;--rust0:#f8e6d9;--blue:#375587;--blue0:#e2e9fa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b9c7c2;--paper:#1b2a2b;--line:#466060;--wire:#829995;--sea:#8adbd5;--sea0:#224a47;--rust:#ffb683;--rust0:#482e29;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}body{margin:auto;max-width:1010px;padding:33px 32px 75px;background:var(--bg);color:var(--ink);font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+nav,footer,.flex,.examples,.stat{display:flex;align-items:center;gap:9px 16px;flex-wrap:wrap}
+nav,footer{font-size:14px;color:var(--mute);border-bottom:1px solid var(--line);padding:0 0 12px}
+footer{border-block:1px solid var(--line);padding:15px 0;margin-top:32px}
+nav strong{font-family:var(--serif);color:var(--sea);margin-right:auto;letter-spacing:.09em}
+a{color:var(--sea);text-underline-offset:4px}h1,h2,h3{font-family:var(--serif);font-weight:650;line-height:1.4;text-wrap:balance}
+h1{margin:44px 0 12px;letter-spacing:.02em;font-size:clamp(26px,4.35vw,44px)}
+h2{font-size:clamp(22px,3.1vw,29px);margin:42px 0 12px;padding-top:27px;border-top:1px solid var(--line)}
+h2 span{font:19px var(--mono);color:var(--sea);margin-right:.7em}h3{font-size:21px;margin:0 0 15px}
+p{margin:8px 0 18px}header p{max-width:45em}strong{font-weight:650}small,.small{display:block;font-size:14px;line-height:1.72;color:var(--mute)}
+button,select{font:inherit;line-height:1.3;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:7px 12px;cursor:pointer}
+select{font:17px var(--mono);margin-left:6px}button:hover,select:hover{border-color:var(--sea)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.well{border:1px solid var(--line);background:var(--paper);border-radius:15px;padding:23px 25px;margin:16px 0}
+[aria-pressed=true]{border-color:var(--sea);background:var(--sea0);font-weight:600;box-shadow:inset 0 -3px 0 var(--sea)}
+#desc{max-width:39em}nav a{display:block}section{margin-top:14px}
+#board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px 8px;margin:18px auto 16px}
+#board button{position:relative;padding:9px 0;font:600 19px var(--mono);z-index:1}
+#board button::before{position:absolute;right:100%;top:50%;width:9px;height:3px;background:var(--sea)}
+#board button.link::before{content:""}
+#board button small{font:14px/1.55 system-ui}
+#board button[aria-pressed=true] small{color:var(--sea)}
+#board button[aria-pressed=false]{color:var(--mute);border-style:dashed;background:transparent}
+#groups{line-height:1.8;color:var(--sea);font-weight:600}
+.big{font:600 31px/1.3 var(--serif)}.bill{padding-top:16px;border-top:1px solid var(--line);margin-top:10px}
+.bill div{display:flex;align-items:baseline;gap:5px 10px;flex-wrap:wrap}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:22px}
+.split p{margin-bottom:8px}.split h3{font-size:20px}
+#response,#receipt{margin-top:12px}
+#response{border-left:4px solid var(--sea);padding-left:16px}
+#capacity .miss,.oops{color:var(--rust)}
+#capacity .win,.linktext{color:var(--sea)}
+#capacity .bar{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+#capacity .bar b{min-width:4.8em;font-family:var(--mono)}.use{font:600 21px/1.6 var(--mono);color:var(--sea)}
+#diagram{display:block;max-width:355px;width:100%;margin:auto}
+#diagram text{font:600 17px/1 var(--mono);fill:var(--ink);text-anchor:middle}
+#diagram .dot{fill:var(--rust)}#diagram .middle{font:600 20px var(--serif);fill:var(--sea)}
+summary{font-weight:600;cursor:pointer;color:var(--sea);padding:6px 0}
+table{width:100%;font-size:15px;border-collapse:collapse;text-align:left}td,th{padding:8px 6px;border-bottom:1px solid var(--line)}
+label{font-size:16px}#config,#sample{gap:8px;margin:14px 0}#given{font-family:var(--mono)}
+#flip{font:16px system-ui;margin-left:2px}#result{font-size:18px}#reveal{font-family:var(--mono)}
+details{margin:14px 0}strong{color:var(--sea)}
+@media(max-width:760px){body{padding:22px 18px 50px}.well{padding:16px}.split{grid-template-columns:minmax(0,1fr);gap:16px}#diagram{max-width:310px}}
+@media(max-width:560px){body{font-size:16px;padding:20px 12px 48px}.well{padding:14px 12px}#board{display:flex;flex-wrap:wrap;gap:9px 6px}#board button{min-width:44px;flex:1 0 14.6%}#board .break{height:0;flex:0 0 100%;line-height:0}#board button.link::before{display:none}#board button{font-size:17px}table{font-size:14px}td,th{padding:8px 2px}h1{margin-top:30px}}
+@media(min-width:561px){#board .break{display:none}}
+</style></head><body>
+<nav><strong>星汉计划　·　观测 10</strong><a href="frames.html">上一问</a><a href="shore.md">纸笔解说</a><a href="shore-proof.md">证明</a></nav>
+<header>
+<h1>换一个已知位置，就要多问一次？</h1>
+<p id="desc">一张网有 17 段。每段背后藏了一个开关。预先告诉你其中 6 个，只许把两个圆点放在同一个面上。假如最多会听反一次，至少留多少问才稳妥？</p>
+</header>
+<section class="well">
+<div class="flex" id="sample" aria-label="选一道题">
+<button data-set="0">甲　8 和 3</button><button data-set="1">乙　9 和 2</button><button data-set="2">丙　头十段</button>
+</div>
+<p>先在甲、乙之间切换。再点下面的号码，把任意一段改成已知或未知。上排是奇数段，下排是偶数段。</p>
+<div id="board"></div>
+<div class="flex" id="config"><span>同一面上最多走</span><button data-r="2">两步</button><button data-r="4">四步</button></div>
+<small>第四步才能把同一排紧挨的未知开关作比较。中间若有已知段，就从那里断开。手机上同一排可能会折行。</small>
+<p id="groups"></p>
+<div class="flex bill" aria-live="polite" id="price"></div>
+</section>
+<h2><span>01</span>四步是什么样子？</h2>
+<div class="split">
+<div><svg viewBox="0 0 320 305" role="img" id="diagram" aria-label="真实十边面上第 45 号边到第 68 号边相距四步"></svg></div>
+<div>
+<p>画的是整张网中的一个十边面，保留了十条实边的循环次序。沿边框从一个号码移到紧邻的号码，算一步。</p>
+<p>把两点放在 <strong>45、68</strong> 号边，读到 1 表示第 1 和第 3 段的开关相同。走近一点，在另一个六边面上的 <strong>38、40</strong> 号边放点，可以单独读出第 1 段。</p>
+<small>题目用第 2 号方向。第 3、6、7 号也一样。另四个方向里，即使每个面都看了，任何两点同面读数也认不出未知开关。找一个非零位置仍做得到。</small>
+</div></div>
+<h2><span>02</span>为什么不能把一份拆开？</h2>
+<p>沿每串从头走到尾，每个未知位置先问一次。听错会把这串从某一处开始的结果整段翻反。下一次复核只能照看一串。假如它的回答与预想不同，错误已经发生了，剩下几问只要找到错处。</p>
+<p>例如还剩三问，可以分开 8 种结果。其中要留一种给“刚刚这次才听错”，于是最多能照看 7 个旧位置。下面每一份都交给还剩最多未知位置的那一串。</p>
+<div id="capacity" class="split well" aria-live="polite"></div>
+<h2><span>03</span>让一句回答说反</h2>
+<div class="well">
+<div class="flex"><label>哪一问听反了 <select id="flip"></select></label><button id="change">换一串答案</button></div>
+<div id="response" aria-live="polite"></div>
+<details id="log" open><summary>逐问对照</summary>
+<small>表中写出的是观察者实际听到的数。双段比较的 1 表示两段相同。遇到一次矛盾以后，余下的答案都可信。</small>
+<div id="receipt"></div></details>
+</div>
+<p>这给了我们两个不同的目标。只要指一处能亮的同面放法，在无错时先看 4 号边的双点就行。亮就留在那里，暗就换到 22 号边。要把所有未知的开关都认回来，才需要上面那一串询问。</p>
+<small>这两个公式与互动题都针对给定的接合族及规定的观察方式。一次听错是对答协议的假设。它没有给出任意平面三价网的构造，也没有把泡沫读数解释成实物发光。</small>
+<footer><a href="README.md">研究目录</a><a href="shore-checks.md">实边复核</a><a href="shore.py">提问程序</a><a href="../Lean/FifteenPathResult.lean">Lean 结论</a><span>星汉计划　2026</span></footer>
+<script>
+"use strict";
+const get=id=>document.getElementById(id),all=Array.from({length:17},(_,i)=>i+1);
+const samples=[all.filter(i=>(i%2&&i<17)||i<=6),all.filter(i=>i%2||i<=4),all.slice(0,10)];
+let hidden=new Set(samples[0]),radius=4,wrong=5,secret=[0,...[..."00110100101101010"].map(Number)];
+let paths=[],opt=0,groups=[],dealPlan=[],record=null;
+function diagram(){
+ const ring=[39,37,47,45,42,51,65,68,70,50];
+ const xy=(i,r)=>[160+r*Math.cos((i-5)*Math.PI/5+Math.PI/2),152+r*Math.sin((i-5)*Math.PI/5+Math.PI/2)];
+ const path=(x,y,c,w)=>'<line x1="'+x[0]+'" y1="'+x[1]+'" x2="'+y[0]+'" y2="'+y[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+ let g='';
+ ring.forEach((x,i)=>{g+=path(xy(i-.5,110),xy(i+.5,110),i>=3&&i<=7?"var(--sea)":"var(--wire)",i>=3&&i<=7?5:2)});
+ ring.forEach((v,i)=>{
+ const [x,y]=xy(i,133),[a,b]=xy(i-.5,110),[c,d]=xy(i,104.6);
+ g+='<circle cx="'+a+'" cy="'+b+'" r="3.6" fill="var(--ink)"/>';
+ if(i===3||i===7)g+='<circle cx="'+c+'" cy="'+d+'" r="8" class="dot"/>';
+ g+='<text x="'+x+'" y="'+(y+6)+'">'+v+'</text>';
+ });
+ get("diagram").innerHTML=g+'<text x="160" y="144" class="middle">45 到 68</text><text x="160" y="175" class="middle">沿面走 4 步</text>';
+}
+function makepaths(){
+ const rows=[],jump=radius===4?2:18;
+ for(let i of all)if(hidden.has(i)&&!hidden.has(i-jump)){
+  const p=[];for(let k=i;hidden.has(k);k+=jump)p.push(k);rows.push(p);
+ }
+ return rows;
+}
+function distribute(d){
+ const x=paths.map(p=>p.length),a=[];
+ for(let j=d-1;j>=0&&x.some(v=>v>0);j--){
+  let i=x.indexOf(Math.max(...x)),cap=2**j-1,u=Math.min(cap,x[i]);
+  x[i]-=u;a.push({i,cap,u,j});
+ }
+ return {a,miss:x.reduce((u,v)=>u+v,0)};
+}
+function budget(){
+ paths=makepaths();opt=0;
+ while(distribute(opt).miss)opt++;
+ dealPlan=distribute(opt).a;
+ return [hidden.size+opt,2*hidden.size+paths.length];
+}
+function showCapacity(){
+ const field=get("capacity");
+ if(!hidden.size){field.innerHTML="<p>已经知道全部位置，不用再问。</p>";return}
+ field.innerHTML=[opt-1,opt].map(d=>{
+ const {a,miss}=distribute(d);
+ return '<div><h3>再留 '+d+' 问</h3>'+a.map(({i,cap,u})=>
+ '<div class="bar"><b>最多 '+cap+'</b><span>'+(u?'给第 '+(i+1)+' 串，用 '+u:'没有余量')+'</span></div>').join("")+
+ (miss?'<strong class="miss">还差 '+miss+' 个位置</strong>':'<strong class="win">刚好能保证全部认回</strong>')+
+ (!miss&&d>a.length?'<small>余下 '+(d-a.length)+' 问给出现矛盾的分支备用。</small>':'')+'</div>';
+ }).join("");
+}
+const base=i=>36+12*(i-1);
+function experiment(){
+ const heard=[],z={},ask=(kind,i,j=0)=>{
+  const trueBit=j?Number(secret[i]===secret[j]):secret[i],step=heard.length+1;
+  const v=trueBit^Number(step===wrong);
+  heard.push({kind,step,i,j,pair:j?[base(i)+9,base(j)+8]:[base(i)+4,base(i)+2],v,trueBit});
+  return v^Number(!!j);
+ };
+ for(const row of paths){
+  let acc=0;
+  row.forEach((i,k)=>{acc^=k?ask("相邻",row[k-1],i):ask("起点",i);z[i]=acc});
+ }
+ let effect="所有复核都与暂定结果相同。",a=paths.map(()=>0);
+ for(const {i,u} of dealPlan){
+  if(!u)continue;
+  const path=paths[i];let lo=a[i],hi=lo+u,pivot=hi;
+  if(ask("复核",path[hi-1])===z[path[hi-1]]){a[i]=hi;continue}
+  while(lo<hi){
+   const m=Math.floor((lo+hi+1)/2);
+   if(ask("找错",path[m-1])===z[path[m-1]])lo=m;
+   else hi=m-1;
+  }
+  if(lo<pivot){
+   const tail=path.slice(lo);
+   for(const k of tail)z[k]^=1;
+   effect="第 "+(i+1)+" 串从第 "+path[lo]+" 段开始翻反，已改回 "+tail.length+" 处。";
+  }else effect="错在复核本身。最初推出来的开关都对。";
+  break;
+ }
+ return {heard,z,effect};
+}
+function replay(){
+ record=experiment();
+ const {heard,z,effect}=record;
+ const k=all.filter(i=>hidden.has(i)),hit=k.filter(i=>z[i]===secret[i]).length;
+ get("response").innerHTML='<strong id="result">实问 '+heard.length+' 次　找回 '+hit+' / '+k.length+'</strong><div>'+
+ (k.length?effect:"已知全部开关。")+'</div><small>'+(wrong>heard.length?"在指定的错报之前已经停下，没用到那一问。":"")+
+ '依段号顺序，横线代表事先已知的位置。</small><span id="reveal">'+all.map(i=>z[i]??"–").join(" ")+'</span>';
+ get("receipt").innerHTML=!k.length?"":'<table><thead><tr><th>次序</th><th>问哪段</th><th>实边号</th><th>听到</th></tr></thead><tbody>'+
+ heard.map(({kind,step,i,j,pair,v,trueBit})=>'<tr class="'+(v!==trueBit?'oops':'')+'"><td>'+step+'</td><td>'+kind+' '+i+(j?'、'+j:'')+'</td><td>'+pair.join("、")+'</td><td>'+(v!==trueBit?trueBit+'→'+v+' 错':v)+'</td></tr>').join("")+'</tbody></table>';
+}
+function update(){
+ const [a,f]=budget();
+ document.querySelectorAll("[data-set]").forEach(b=>{
+  const s=samples[+b.dataset.set];b.setAttribute("aria-pressed",String(s.length===hidden.size&&s.every(i=>hidden.has(i))));
+ });
+ document.querySelectorAll("[data-r]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.r===radius)));
+ get("board").querySelectorAll("button").forEach(b=>{
+  const i=+b.dataset.i,v=hidden.has(i);
+  b.className=radius===4&&v&&hidden.has(i-2)?"link":"";
+  b.setAttribute("aria-pressed",String(v));
+  b.setAttribute("aria-label","第 "+i+" 段，"+(v?"未知":"已知，值 "+secret[i]));
+  b.innerHTML=i+"<small>"+(v?"未知":"已知")+"</small>";
+ });
+ get("groups").textContent=hidden.size?"剩 "+hidden.size+" 个未知，按开头段号排成 "+paths.length+" 串。各串长度为 "+paths.map(x=>x.length).join("、")+"。":"所有位置都已知。";
+ get("price").innerHTML='<div><small>边听边调整</small><strong class="big">'+a+'</strong> 问</div><div><small>预排好问题</small><b class="big">'+f+'</b> 问</div><small>全程最多听反一次<br>两种都是最坏时所需</small>';
+ showCapacity();
+ wrong=Math.min(wrong,a);
+ get("flip").innerHTML='<option value="0">都听对</option>'+Array.from({length:a},(_,i)=>'<option value="'+(i+1)+'">第 '+(i+1)+' 问</option>').join("");
+ get("flip").value=String(wrong);
+ get("flip").disabled=!hidden.size;
+ replay();
+}
+for(const s of [1,0]){
+ if(!s){const b=document.createElement("span");b.className="break";get("board").append(b)}
+ for(let i of all.filter(x=>x%2===s)){
+  const b=document.createElement("button");b.dataset.i=i;
+  b.onclick=()=>{if(hidden.has(i))hidden.delete(i);else hidden.add(i);update()};
+  get("board").append(b);
+ }
+}
+document.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{hidden=new Set(samples[+b.dataset.set]);radius=4;update()});
+document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{radius=+b.dataset.r;update()});
+get("flip").onchange=e=>{wrong=+e.target.value;replay()};
+get("change").onclick=()=>{secret=secret.map(()=>Math.random()<.5?1:0);update()};
+diagram();update();
+</script></body></html>
