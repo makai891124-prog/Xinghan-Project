@@ -73,4 +73,6 @@ $$
 
 [模四观测保留的另一种面和](face-cuts.md) · [选面实验](two-units.html)
 
+[相邻面交换](face-switch.md) · [同号标记与奇度流](switch-signs.md) · [共同绕行](switch-routes.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)
