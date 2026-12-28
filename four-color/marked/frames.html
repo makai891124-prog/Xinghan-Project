@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 09 · 一张网，八个方向</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#183637;--mute:#536666;--paper:#fffef9;--line:#bdcbc4;--wire:#81958f;--sea:#126c64;--sea0:#dfefea;--rust:#a04018;--rust0:#f8e6d9;--blue:#375587;--blue0:#e2e9fa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b9c7c2;--paper:#1b2a2b;--line:#466060;--wire:#829995;--sea:#8adbd5;--sea0:#224a47;--rust:#ffb683;--rust0:#482e29;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}body{margin:auto;max-width:1010px;padding:33px 32px 75px;background:var(--bg);color:var(--ink);font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+nav,footer,.flex,.examples,.stat{display:flex;align-items:center;gap:9px 16px;flex-wrap:wrap}
+nav,footer{font-size:14px;color:var(--mute);border-bottom:1px solid var(--line);padding:0 0 12px}
+footer{border-block:1px solid var(--line);padding:15px 0;margin-top:32px}
+nav strong{font-family:var(--serif);color:var(--sea);margin-right:auto;letter-spacing:.09em}
+a{color:var(--sea);text-underline-offset:4px}h1,h2,h3{font-family:var(--serif);font-weight:650;line-height:1.4;text-wrap:balance}
+h1{margin:44px 0 12px;letter-spacing:.02em;font-size:clamp(26px,4.35vw,44px)}
+h2{font-size:clamp(22px,3.1vw,29px);margin:42px 0 12px;padding-top:27px;border-top:1px solid var(--line)}
+h2 span{font:19px var(--mono);color:var(--sea);margin-right:.7em}h3{font-size:21px;margin:0 0 15px}
+p{margin:8px 0 18px}header p{max-width:45em}strong{font-weight:650}small,.small{display:block;font-size:14px;line-height:1.72;color:var(--mute)}
+button,select{font:inherit;line-height:1.3;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:7px 12px;cursor:pointer}
+select{font:17px var(--mono);margin-left:6px}button:hover,select:hover{border-color:var(--sea)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.well{border:1px solid var(--line);background:var(--paper);border-radius:15px;padding:23px 25px;margin:16px 0}
+#web{width:100%;display:block;max-width:535px;margin:auto}
+.inspect{display:grid;grid-template-columns:1.08fr 1fr;gap:24px;align-items:center;margin:18px 0}
+#web .strand{stroke-width:3.5}
+#web .halo{stroke:var(--rust0);stroke-width:13}
+#web .node{fill:var(--ink)}
+#web .id{fill:var(--paper)}
+#web .picked{fill:var(--rust)}
+#web .nbr{font:600 16px var(--mono);text-anchor:middle;fill:var(--ink)}
+#web .focus{fill:var(--paper)}
+#web .c1{stroke:var(--sea)}
+#web .c2{stroke:var(--blue);stroke-dasharray:9,3}
+#web .c3{stroke:var(--rust);stroke-dasharray:4,3}
+button[aria-pressed=true]{border-color:var(--sea);background:var(--sea0);font-weight:600}
+#frames{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+#frames button{padding:10px 4px}
+#frames small{font:15px/1.5 var(--mono);color:var(--mute)}
+#frames button strong{font-size:16px}
+#frames .on{color:var(--sea)}
+#frames button[aria-pressed=true] small{color:var(--ink)}
+#frames button[aria-pressed=true]{box-shadow:inset 0 -3px 0 var(--sea)}
+#verdict{font-weight:650;font-size:20px;display:block;margin-bottom:2px}
+#selected{border-left:4px solid var(--rust);padding-left:14px}
+#paint{display:flex;gap:6px 12px;flex-wrap:wrap;margin:16px 0 10px}
+#story{font-size:15px}
+#row{display:flex;gap:8px;flex-wrap:wrap}
+#row button{padding:7px 14px;font:19px var(--mono);min-width:44px}
+#row small{font:14px var(--mono)}
+#shots{display:grid;grid-template-columns:repeat(9,1fr);gap:7px;margin:18px 0}
+#shots>div{background:var(--bg);border-radius:8px;text-align:center;padding:8px 2px 6px;min-width:0}
+#shots>div.head{background:var(--blue0)}
+#shots>div.wrong{background:var(--rust0);color:var(--rust)}
+#shots>div span{display:block;font:15px/1.4 var(--mono)}
+#shots b{font:600 20px/1.5 var(--mono)}
+.call{font-weight:600;color:var(--sea);font-size:19px}
+#reason{margin-bottom:0}
+#offers{border-collapse:collapse;width:100%;table-layout:fixed;font-size:16px}
+th,td{padding:10px 7px;border-bottom:1px solid var(--line);font-weight:400;text-align:center}
+th:first-child,td:first-child{text-align:left;width:32%}
+thead th{font-weight:600}
+.why{padding-top:14px;color:var(--mute);font-size:15px}
+.chooser{display:flex;align-items:center;gap:7px 12px;flex-wrap:wrap}
+#which{font:16px/1.8 var(--mono);color:var(--blue)}
+select{margin-left:5px;min-width:67px}
+#order{font-family:inherit}
+@media(max-width:850px){body{padding:23px 21px 54px}.inspect{grid-template-columns:1fr;gap:20px}#shots{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:580px){body{font-size:16px;padding:17px 13px 46px}.well{padding:14px 12px}h1{margin-top:30px}h2{margin-top:30px;padding-top:22px}
+#shots{grid-template-columns:repeat(4,1fr)}#shots>div span{font-size:14px}#row{gap:5px}
+th,td{font-size:14px;line-height:1.6;padding:9px 2px}nav,footer{gap:6px 10px}#web .nbr{font-size:18px}
+.chooser{gap:8px}button{padding:7px 9px;font-size:16px}#frames{gap:5px}
+#frames button strong,#frames small{font-size:14px}#row button{padding:6px 7px;min-width:40px;flex:1}}
+</style></head>
+<body><nav><strong>星汉计划　/　09</strong><a href="echo.html">已知方向</a><a href="frames.md">手算</a><a href="frames-proof.md">证明</a></nav>
+<header><h1>一张网，八个方向</h1>
+<p>把网平放在桌上，边号留在桌面。一起转动上下两份操作，也可以把它们一起翻面。十六种摆法留下八张不同的两点读数表。有些问题，闭着眼睛也能答。有些问题，先问对三句话会省很多力气。</p></header>
+<main><h2><span>01</span>有一对点，八次都亮吗？</h2>
+<p>选两条边，看看每个方向的回答。两个点也可以放在同一条边。试试“认方向”和“都能亮”，留意两种问题得到的分布。</p>
+<div class="chooser">
+<label>第一条<select id="a"></select></label><label>第二条<select id="b"></select></label>
+<button id="common">都能亮</button><button id="split">认方向</button><button id="blind">都不亮</button></div>
+<div class="inspect"><div>
+<svg id="web" role="img" viewBox="0 0 478 478" aria-label="24 个顶点的核心网"></svg>
+<small>数字是边号，深色圆底标出选中的位置。三种颜色配三种线型，每个顶点应各遇到一种。图画的是接长以前的中心网。</small></div>
+<div><div id="selected" aria-live="polite"><span id="verdict"></span><small id="where"></small></div>
+<div id="frames" role="group" aria-label="选择一种中心方向"></div>
+<small style="margin:10px 0 0">上排是方向号，下面是所选边对的原始回答。点一格，换一份中心历史。</small>
+<div id="paint" role="group" aria-label="这一方向允许的两份配色"></div>
+<p id="story"></p>
+<button id="twins">切到共用这套颜色的另一个方向</button></div></div>
+<p>八张表共有 36 个始终都亮的位置，每个位置是一对边。它们分成四组，每组三条边和另外三条边任选一条配对。没有一对能在同一个面里找到。试把第一条选成 2，第二条换成 22、24、32。</p>
+<h2><span>02</span>连上六段以后</h2>
+<p>中心方向和六个开关都藏了起来。先选一局。点击任一数字翻转它，也可以回到上面切换方向。这里的读图人只听正确回答。</p>
+<div class="well">
+<div class="flex"><strong id="current"></strong><label>问法<select id="order"><option value="a">先认方向</option><option value="p">预排全部</option></select></label></div>
+<p class="small">每个开关上方标着对应的实边号。</p><div id="row" role="group" aria-label="开关"></div>
+<div id="shots"></div>
+<div class="small">每格上面是两条实边，下面是回答。蓝底是先在中心固定问的题。</div>
+<p class="call" id="answer" aria-live="polite"></p><p id="reason"></p>
+</div>
+<h2><span>03</span>要问多少，取决于想交出什么</h2>
+<p>同一张六段网，隐藏方向和每一段的状态。数字是能保证解出的最少问数。只交一份颜色时，还要求这种颜色在上下两份操作里都成立。</p>
+<table id="offers">
+<thead><tr><th>目标</th><th>随回答调整<br>不出错</th><th>预排<br>不出错</th><th>预排<br>最多错一次</th></tr></thead>
+<tbody><tr><td>一处亮点对</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>相容颜色</td><td>9</td><td>20</td><td>44</td></tr>
+<tr><td>两点整表</td><td>9</td><td>20</td><td>44</td></tr></tbody></table>
+<p class="why">这里按预先需要询问的次数计算。已经证明边 2 和 22 始终都亮，直接交出去就是零问。实际试亮一次仍需一次测量。只按静态网任意涂一种合法颜色，属于另一道题。</p>
+<p>拿方向 0 和 3 试试。它们能共用配色 A，却在边 4 各放两个点时给出不同回答。既然颜色能共用，为什么问数还省不掉？<a href="frames.md">从一间只有 256 个空位的房间说起</a>。</p>
+</main><footer><a href="frames-checks.md">原式复核</a><a href="frames.py">任意长度的程序</a><a href="span.html">远处的一段</a><span>离线实验 · 马凯与 OpenAI Codex</span></footer>
+<script id="data" type="application/json">{"charts":["000000000000000000010000011101010011000000000000000000100000111010100110000000000000000100110100001111000000000000000000110110111100101011000000000000001001101000011110000000000000000100110100001111000000000000000110110111100101011000000000000100000111010100110000000000110110111100101011000000000100110100001111000000000001101101111001010110000000010000011101010011000000010000011101010011000001101101111001010110000100110100001111000000110110111100101011001001101000011110000010000011101010011101010000011100000100010010010001010110100001111000100100010011000100000111000000011101010011100010011000101000101101001000101100010110011110000100101100000011101000011101","000000000000000000110100000110100101000000000000000000000101110100011100000000000000000000010111010001110000000000000000110110111100101011000000000000001101101111001010110000000000000110100000110100101000000000000110110111100101011000000000000000101110100011100000000000000010111010001110000000000000010111010001110000000001101101111001010110000000110100000110100101000000110110111100101011000001101101111001010110000110100000110100101000110100000110100101001101000001101001010110100000110100101100000000101000101101000000111000000010111010001110100000011100000110100100110000111010001110101000010110100100110001000010110101000101011110000100101100000011101000011101","011111111000000000000000000000000000001101001010011111010110101110111011001011000000011010110111001101110110100000000011010110111001101110101000000000110101101110011011100011110110011101011010111011101100000000011010110111001101110110000000110101101110011011101000000011010110111001101110011111100000000000000000000101100001111011011101100111001100111101101110110011110000111101101110110011100001111011011101100111100111101101110110011100111101101110110011000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","011011101010001011101011010111110110011100001000111000000000000000000001010000000001001110111101000111101100000100010101110111101000111101100000000010011101111010001111010111111100000000000000000000000101010000010011100111111001011101011000100111001111110010111010000010011100111111001011001110111101011010111110110100000100111001111110010111100010011100111111001011100010011100111111001011101011101111010001111011001110111101000111101101110111101000111101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","000000000000000000100110100001111000000000000000000000100000111010100110000000000000000110110111100101011000000000000000100110100001111000000000000000001101101111001010110000000000000100110100001111000000000000000010000011101010011000000000001101101111001010110000000000010000011101010011000000000010000011101010011000000000100000111010100110000000110110111100101011000000110110111100101011000001001101000011110000000110110111100101011000100110100001111000001001101000011110000010000011101010011101010000011100000100010010010001010110100001111000100100010011000100000111000000011101010011100010011000101000101101001000101100010110011110000100101100000011101000011101","000000000000000000110100000110100101000000000000000001101000001101001010000000000000000110110111100101011000000000000000000010111010001110000000000000000000101110100011100000000000000000010111010001110000000000000000010111010001110000000000001101101111001010110000000000110110111100101011000000000000010111010001110000000001101000001101001010000000110110111100101011000000110100000110100101000001101000001101001010000110110111100101011000110110111100101011001101000001101001010110100000110100101100000000101000101101000000111000000010111010001110100000011100000110100100110000111010001110101000010110100100110001000010110101000101011110000100101100000011101000011101","011111111000000000000000000000000000001101001010011110111011010111101101001011000000011100010111111001011110100000000011100010111111001011101000000000111000101111110010110011110110011011101101011110110100000000011100010111111001011110000000111000101111110010111000000011100010111111001011011111100000000000000000000101100001111110101001111011001100111111010100111101110000111111010100111101100001111110101001111011100111111010100111101100111111010100111101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","011011101010001011011101101011011101011100001000111000000000000000000001010000000001001100111110101101110100000100010101100111110101101110100000000010011001111101011011100111111100000000000000000000000101010000010111010011110110011101011000101110100111101100111010000010111010011110110011001110111011101101011011101100000101110100111101100111100010111010011110110011100010111010011110110011101011001111101011011101001100111110101101110101100111110101101110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"],"paint":[[0,1],[2,3],[2,4],[0,5],[6,5],[7,4],[7,3],[6,1]],"colors":["221311323132231312231322313111223213","221311323132231312311232231312312231","233112133312112222313123121332132213","233112133312112222133313212122331321","223111133123223322131321323112312231","231212313331121223312133121222331321","231212313331121223122313312123123312","223111133123223322311131232322113123"],"probes":[[13,26],[15,34],[18,40],[19,44],[1,44],[18,52],[19,56],[1,56],[18,64],[19,68],[1,68],[18,76],[19,80],[1,80],[18,88],[19,92],[1,92],[18,100],[19,104],[1,104]],"anchors":[19,28,8,8,29,18,8,8],"geometry":[[4,0,8],[8,5,12],[12,9,15],[15,1,4],[0,2,6],[16,7,6],[5,7,10],[20,11,10],[9,11,13],[23,14,13],[1,14,3],[17,2,3],[16,18,21],[28,22,21],[20,22,24],[31,25,24],[23,25,26],[33,27,26],[17,27,19],[29,18,19],[32,28,30],[34,31,32],[35,33,34],[30,29,35]],"faces":[[4,15,12,8],[4,0,2,3,1],[0,8,5,7,6],[5,12,9,11,10],[9,15,1,14,13],[2,6,16,18,19,17],[16,7,10,20,22,21],[20,11,13,23,25,24],[23,14,3,17,27,26],[18,21,28,30,29],[28,22,24,31,32],[31,25,26,33,34],[33,27,19,29,35],[32,34,35,30]]}</script>
+<script>
+"use strict"
+const $=id=>document.getElementById(id),D=JSON.parse($("data").textContent)
+let face=0, color=0, word=[0,0,1,1,0,1]
+const letters="ABCDEFGH", turns=Array.from({length:8},(_,i)=>i)
+const xy=D.geometry.map((_,i)=>{
+ const [p,h,r]=i<4?[i,4,38]:i<12?[i-4,8,86]:i<20?[i-11,8,140]:[i-19,4,225]
+ const a=2*Math.PI*p/h
+ return [239+r*Math.sin(a),239-r*Math.cos(a)]
+})
+const joints=Array.from({length:36},(_,e)=>xy.filter((_,i)=>D.geometry[i].includes(e)))
+function grid(f,a,b){
+ const i=Math.min(a,b), j=Math.max(a,b)
+ return Number(D.charts[f][i*36-i*(i-1)/2+j-i])
+}
+function draw(a,b){
+ const tone=D.colors[color]
+ const wires=[],numbers=[]
+ joints.forEach(([[x,y],[s,t]],i)=>{
+   const u=(x+s)/2,v=(y+t)/2, active=i===a||i===b,
+    shape='<line x1="'+x+'" y1="'+y+'" x2="'+s+'" y2="'+t+'" class="'
+   if(active)wires.push(shape+'halo"/>')
+   wires.push(shape+'strand c'+tone[i]+'"/>')
+   numbers.push('<circle class="'+(active?'picked':'id')+'" cx="'+u+'" cy="'+v+'" r="13"/><text x="'+u+'" y="'+(v+6)+'" class="nbr '+(active?'focus':'')+'">'+i+'</text>')
+ })
+ $("web").innerHTML=wires.join("")+xy.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4.6" class="node"/>').join("")+numbers.join("")
+ $("web").setAttribute("aria-label","配色 "+letters[color]+"，两点在边 "+a+" 和 "+b+"，所选方向读到 "+grid(face,a,b))
+}
+function choose(f){
+ face=f
+ if(!D.paint[face].includes(color))color=D.paint[face][0]
+ update()
+}
+function paint(){
+ D.paint[face].forEach((id,i)=>{
+   const b=$("paint").children[i]
+   b.textContent="配色 "+letters[id]
+   b.setAttribute("aria-pressed",id===color)
+ })
+ const twin=turns.find(k=>k!==face&&D.paint[k].includes(color))
+ $("story").textContent="方向 "+face+" 和 "+twin+" 都能用配色 "+letters[color]+"。给边 4 点两次时，这两个方向分别回答 "+grid(face,4,4)+" 和 "+grid(twin,4,4)+"。"
+ $("twins").onclick=()=>choose(twin)
+}
+function pair(a,b){
+ $("a").value=String(a);$("b").value=String(b);update()
+}
+function read(f,w,a,b){
+ function target(i){
+  if(i<36)return i
+  const u=(i-36)%12,k=Math.floor((i-36)/12)
+  if(u!==4&&u!==8)throw Error("未知地址")
+  return (w[k]^Number(u===8))?8:4
+ }
+ return grid(f,target(a),target(b))
+}
+function quiz(f,w,adaptive){
+ const start=[[0,1],[0,28],[2,19]],log=[]
+ function ask(a,b){
+   const x=read(f,w,a,b)
+   log.push([a,b,x]);return x
+ }
+ if(adaptive){
+   const head=start.map(p=>ask(...p))
+   const found=turns.filter(t=>start.every(([a,b],i)=>grid(t,a,b)===head[i]))
+   if(found.length!==1)throw Error("方向不唯一")
+   const g=found[0],answer=w.map((_,k)=>ask(D.anchors[g],40+k*12))
+   return {g,answer,log}
+ }
+ D.probes.forEach(p=>ask(...p))
+ let possible=[]
+ for(const g of turns){
+   if(log.slice(0,2).some(([a,b,z])=>grid(g,a,b)!==z))continue
+   let guess=[]
+   for(let i=0;i<6;i++){
+     const group=log.slice(2+3*i,5+3*i)
+     const at=[0,1].filter(y=>group.every(([a,b,z])=>read(g,Array(6).fill(y),a,b)===z))
+     if(at.length!==1)break
+     guess.push(at[0])
+   }
+   if(guess.length===6)possible.push({g,answer:guess,log})
+ }
+ if(possible.length!==1)throw Error("预排记录有歧义")
+ return possible[0]
+}
+function calculate(){
+ const flex=$("order").value==="a"
+ $("current").textContent="本局方向 "+face
+ word.forEach((d,i)=>{
+    const x=$("row").children[i]
+    x.innerHTML="<small>"+(40+i*12)+"</small>"+d
+    x.setAttribute("aria-label","第 "+(i+1)+" 段，开关值 "+d)
+    x.setAttribute("aria-pressed",!!d)
+ })
+ const {g,answer,log}=quiz(face,word,flex)
+ $("shots").innerHTML=log.map(([a,b,z],i)=>'<div class="'+(i<(flex?3:2)?"head":"")+'"><span>'+a+'·'+b+'</span><b>'+z+'</b></div>').join("")
+ $("answer").textContent=log.length+" 问认回方向 "+g+"，六段是 "+answer.join("")
+ $("reason").textContent=flex?"前三个回答 "+log.slice(0,3).map(k=>k[2]).join("")+" 锁定方向 "+g+"。用边 "+D.anchors[g]+" 作参照，每段只问一次。":"前两问先分成四组。每段都预留三问，不等前面的答案。合起来能区分全部 512 种情况。"
+}
+function update(){
+ const a=Number($("a").value), b=Number($("b").value)
+ draw(a,b)
+ const replies=turns.map(f=>grid(f,a,b)), lit=replies.reduce((a,b)=>a+b,0)
+ const local=D.faces.some(r=>r.includes(a)&&r.includes(b))
+ $("verdict").textContent="八个方向里，"+(lit===8?"全部都亮":lit===0?"全部都暗":lit+" 个会亮")
+ $("where").textContent="边 "+a+" 和 "+b+"　"+(a===b?"同一条边":local?"同一个面上能找到":"没有共同的面")+"。"
+ turns.forEach(f=>{
+  const b=$("frames").children[f]
+  b.innerHTML="<small>"+f+'</small><strong class="'+(replies[f]?'on':'')+'">'+(replies[f]?"亮 1":"暗 0")+"</strong>"
+  b.setAttribute("aria-pressed",f===face)
+  b.setAttribute("aria-label","方向 "+f+"，回答 "+replies[f])
+ })
+ paint();calculate()
+}
+for(let i=0;i<36;i++)for(const id of ["a","b"])$(id).add(new Option(String(i),String(i)))
+for(const id of ["a","b"])$(id).onchange=update
+turns.forEach(f=>{const b=document.createElement("button");b.onclick=()=>choose(f);$("frames").appendChild(b)})
+for(let i=0;i<2;i++){
+ const b=document.createElement("button")
+ b.onclick=()=>{color=D.paint[face][i];update()}
+ $("paint").appendChild(b)
+}
+word.forEach((_,i)=>{const b=document.createElement("button");b.onclick=()=>{word[i]^=1;calculate()};$("row").appendChild(b)})
+$("common").onclick=()=>pair(2,22)
+$("split").onclick=()=>pair(4,4)
+$("blind").onclick=()=>pair(0,0)
+$("order").onchange=calculate
+pair(2,22)
+</script></body></html>

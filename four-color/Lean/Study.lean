@@ -94,6 +94,7 @@ import FifteenSpanPatch
 import FifteenSpanCover
 import FifteenSpanRank
 import FifteenEchoTrigger
+import FifteenFramePressure
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0

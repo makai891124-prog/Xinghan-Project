@@ -38,6 +38,8 @@ Xinghan Project · Observation and Construction
 
 **听错一次，还能认回整条链吗**　[六段错报实验](four-color/marked/echo.html) · [十问手算](four-color/marked/echo.md) · [证明](four-color/marked/echo-proof.md) · [复核](four-color/marked/echo-checks.md)。同一张网，把中心两面的操作一起转动，两个远处的选择就能互相比较。六段最多听错一次，随回答调整从 13 问降到 10 问，预排从 18 问降到 11 问。两种操作有共同非零标记。
 
+**方向也藏起来以后**　[一张网和八张表](four-color/marked/frames.html) · [为什么配色也要九问](four-color/marked/frames.md) · [任意长度](four-color/marked/frames-proof.md) · [复核](four-color/marked/frames-checks.md)。原网固定，八种方向全有共同亮点。配一份两面相容的颜色与求整张表，在无错自适应和任意错报上限的预排规则下，最少提问次数相同。
+
 五个位置上，每一对允许同色的点都能分别找到一份合适的着色。能否找到一份着色，同时兑现两次复用？这次尝试从边界观察出发，用 Lean 4 推出边数界和一般五色定理，证明一般四色与五邻点复用条件等价。**绕开构型分类的四色证明仍未完成。**
 
 **从最初的标价问题重读四色**　[简明导读](four-color/valuation-atlas.md) · [五点互动页](four-color/kernel.html) · [已排除的十二项分支](four-color/twelve-defect.md) · [核计数和四比一](four-color/kernel-field.md) · [能先指出一条边吗](four-color/shared-edge.md) · [互补两侧](four-color/outer-classes.md) · [动手换簇](four-color/paired-rim.html) · [至少三处](four-color/weak-sides.md) · [长奇环](four-color/weak-gap.md) · [升到高维](four-color/higher-view.md) · [两面四方向](four-color/four-directions.html)
