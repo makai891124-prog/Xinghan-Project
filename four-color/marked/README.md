@@ -25,6 +25,7 @@
 |能把坐标原点移动到一簇变量上吗？|[消元和回填](elimination.md)|同步改变所有受影响的因子。非零时能一步步找回边色，失败时不推论无解|
 |让程序挑选下一步，学出来的办法更好吗？|[两组试验和失败记录](pilot.md)|首组简单几何次序领先。第二组首轮 33/36，另外三张分别补做，合计 76 份证书|
 |能否在抽掉横档前就预告哪条边会成为桥？|[设计](guard-plan.md) · [第一轮和追加结果](guard-results.md)|48 张新图，首轮从 43 张到 46 张。十次操作另有逐边证明|
+|三条边分开看，和一起看结果一样吗？|[实验 05](contact.html) · [五问还是八问](contact.md) · [代数证明](contact-proof.md) · [复算](contact-checks.md)|同一开口合测恰有 11 种类型。预排要八问，自适应只要五问。24 顶点的同一张图上全部出现|
 |一段过去需要记住多少？|[八元数基元左乘](action.md)|固定观察范围后，位置、相对符号、全部带号作用分别恰需 3、6、7 位|
 |实际机器会保留什么？|[离线量子信道模型](hardware/README.md)|三步回返与两比特 Pauli 模型。只含线路与合成对照，不涉及硬件提交|
 
@@ -57,7 +58,7 @@ cd ../marked
 python -B -X utf8 replay.py --full --lean
 ```
 
-主工程 [Study](../Lean/Study.lean) 和[声明索引](../checks/proofs.tsv)中的 `Fifteen` 系列有 95 个模块、915 条定理和辅助引理。工程共 9,533 条，按[公理依赖表](../checks/axioms.tsv)和 `leanchecker --fresh` 复核。另 76 份具体图的 Lean 输入由 [certificates.py](certificates.py) 临时生成，单独核验。[这次对照](guard-results.md)另有 46 份首轮标记、2 份追加标记和 10 份逐边预报。加上旧例共 124 份选点证书，预报单列。可选 `--quantum` 增加 [NumPy 和 Qiskit 的离线测试](hardware/README.md)。
+主工程 [Study](../Lean/Study.lean) 和[声明索引](../checks/proofs.tsv)中的 `Fifteen` 系列有 109 个模块、1036 条定理和辅助引理。工程共 9,654 条，按[公理依赖表](../checks/axioms.tsv)和 `leanchecker --fresh` 复核。另 76 份具体图的 Lean 输入由 [certificates.py](certificates.py) 临时生成，单独核验。[这次对照](guard-results.md)另有 46 份首轮标记、2 份追加标记和 10 份逐边预报。加上旧例共 124 份选点证书，预报单列。另有 [11 种接合类型的共同见证](contact-checks.md)。可选 `--quantum` 增加 [NumPy 和 Qiskit 的离线测试](hardware/README.md)。
 
 [扩张复核](future.py)已包含在上述重放中。也可以单独用 `python -B future.py` 检查。浏览器直接打开 [future.html](future.html)，在同一张图上比较两条边。两行点位读数全同，就能决定这次指定的共同接入会失去原点信号。允许改动单侧历史时需要重新计算。
 

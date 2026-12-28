@@ -34,12 +34,12 @@ def compare(want_proofs):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--full", action="store_true", help="also replay the search studies and pre-move tests")
-    p.add_argument("--lean", action="store_true", help="check all 124 marking and 10 pre-move witnesses after lake build")
+    p.add_argument("--lean", action="store_true", help="check all markings, pre-move forecasts and 11 contact types after lake build")
     p.add_argument("--quantum", action="store_true", help="offline Qiskit and NumPy checks")
     args = p.parse_args()
     if sys.version_info < (3, 10):
         raise SystemExit("need Python 3.10+")
-    for job in ("check_probe", "check_foam", "six", "graft", "action7", "check_moments", "future", "four_lamps", "check_belt"):
+    for job in ("check_probe", "check_foam", "six", "graft", "action7", "check_moments", "future", "four_lamps", "check_belt", "check_contact"):
         run(job+".py")
     if args.quantum:
         for job in ("gf4_channel", "pauli_twin", "basis_action"):
@@ -51,6 +51,8 @@ def main():
         run("challenge.py", "replay")
         run("rescue.py")
         run("guard.py", "replay")
+    report = run("contact_lean.py", *(["--lean"] if args.lean else []))
+    print(report.strip().splitlines()[-1], flush=True)
     compare(args.lean)
     if args.full or args.lean:
         for stage in ("guard_result", "guard_extra", "guard_atlas"):

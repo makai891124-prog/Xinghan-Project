@@ -86,6 +86,8 @@ import FifteenBelt24
 import FifteenBeltTally
 import FifteenGuard
 import FifteenPreflight
+import FifteenContactQuestions
+import FifteenContactIdeal
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
@@ -299,6 +301,9 @@ all_future 与 same_expanded 核对共同扩张的等价。lost_one_round 核对
 code_complete、three_for_future 与 transfer_expanded 核对最小记忆及跨图迁移。
 Belt.rows_vs_readings、Belt.exact_four、Belt.lights_up 与 Belt.belt_zip 核对任意多圈四方带的四次读数、同面插入和整图相容性。
 Forecast.predict、Forecast.tested_ok 与 Forecast.certify 核对面坐标的完整性及逐边预报。
+Contact.vertex_exact、Contact.edge_exact、Contact.need_eleven 与 Contact.need_four 分开接合可辨性与最少编码。
+Contact.fixed_lower、Contact.adaptive_lower 与 Contact.adaptive_upper 核对预排八问和自适应五问。
+Contact.same_space、Contact.all_reached 与 Contact.no_separate_edge 核对四层线性空间及逐边检测的限制。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
