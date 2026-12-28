@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 08 · 听错一次，还能认回整条链吗？</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#183637;--mute:#536666;--paper:#fffef9;--line:#bdcbc4;--wire:#81958f;--sea:#126c64;--sea0:#dfefea;--rust:#a04018;--rust0:#f8e6d9;--blue:#375587;--blue0:#e2e9fa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b9c7c2;--paper:#1b2a2b;--line:#466060;--wire:#829995;--sea:#8adbd5;--sea0:#224a47;--rust:#ffb683;--rust0:#482e29;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}body{margin:auto;max-width:1010px;padding:33px 32px 75px;background:var(--bg);color:var(--ink);font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+nav,footer,.flex,.examples,.stat{display:flex;align-items:center;gap:9px 16px;flex-wrap:wrap}
+nav,footer{font-size:14px;color:var(--mute);border-bottom:1px solid var(--line);padding:0 0 12px}
+footer{border-block:1px solid var(--line);padding:15px 0;margin-top:32px}
+nav strong{font-family:var(--serif);color:var(--sea);margin-right:auto;letter-spacing:.09em}
+a{color:var(--sea);text-underline-offset:4px}h1,h2,h3{font-family:var(--serif);font-weight:650;line-height:1.4;text-wrap:balance}
+h1{margin:44px 0 12px;letter-spacing:.02em;font-size:clamp(26px,4.35vw,44px)}
+h2{font-size:clamp(22px,3.1vw,29px);margin:42px 0 12px;padding-top:27px;border-top:1px solid var(--line)}
+h2 span{font:19px var(--mono);color:var(--sea);margin-right:.7em}h3{font-size:21px;margin:0 0 15px}
+p{margin:8px 0 18px}header p{max-width:45em}strong{font-weight:650}small,.small{display:block;font-size:14px;line-height:1.72;color:var(--mute)}
+button,select{font:inherit;line-height:1.3;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:7px 12px;cursor:pointer}
+select{font:17px var(--mono);margin-left:6px}button:hover,select:hover{border-color:var(--sea)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.well{border:1px solid var(--line);background:var(--paper);border-radius:15px;padding:23px 25px;margin:16px 0}
+#bits{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:6px 0 14px}
+#bits button{font:600 23px/1.55 var(--mono);padding:6px 0}
+#bits button[aria-pressed=true]{color:var(--sea);background:var(--sea0);border-color:var(--sea)}
+#bits small{font:14px/1.5 var(--mono)}
+#bits span{display:block;font:13px/1.6 system-ui}
+.choices button[aria-pressed=true],.go{background:var(--sea);border-color:var(--sea);color:var(--paper)}
+.go:disabled,button:disabled{opacity:.53;cursor:default}
+.boxes{display:grid;grid-template-columns:1fr 1.12fr;gap:16px;margin:20px 0}
+.boxes .well{margin:0;align-self:stretch}
+svg{display:block;margin:auto;width:100%;max-width:322px}
+#diagram line{stroke:var(--wire);stroke-width:1.9}
+#diagram .chord{stroke:var(--blue);stroke-dasharray:6,5;stroke-width:2.2}
+#diagram .read{stroke:var(--sea);stroke-width:3}
+#diagram line.focus{stroke:var(--rust);stroke-width:4;stroke-dasharray:none}
+#diagram circle{fill:var(--paper);stroke:var(--wire);stroke-width:1.5}
+#diagram .hit{fill:var(--rust0);stroke:var(--rust);stroke-width:2.5}
+#diagram text{font:600 17px var(--mono);fill:var(--ink);text-anchor:middle}
+strong.output{color:var(--sea);font:600 24px/1.5 var(--mono);letter-spacing:.1em}
+table{width:100%;font-size:16px;border-collapse:collapse;text-align:center;line-height:1.6}
+th,td{padding:9px 5px;border-bottom:1px solid var(--line)}th{font-weight:550}
+th:first-child,td:first-child{text-align:left}
+.bad td,.bad{color:var(--rust);background:var(--rust0);font-weight:650}
+#limits button{font:600 18px var(--mono);min-width:52px}
+#limits small{display:inline;margin-left:6px}
+#status{border-left:3px solid var(--sea);padding-left:14px}
+#answer{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+#q{font:600 17px/1.7 var(--mono);margin-block:10px}
+#bar,.group{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#bar{justify-content:space-between}
+#watch{font-size:15px;color:var(--mute)}#notice{margin:8px 0 0}
+#log td{font-family:var(--mono)}
+#log .words{font:15px/1.5 system-ui}
+.slab{border-top:1px solid var(--line);margin:15px 0;padding-top:13px}
+#learn{font-size:15px}
+#left{font-size:19px;font-weight:600;color:var(--blue)}
+#sample{font:15px/1.9 var(--mono);display:flex;flex-wrap:wrap;gap:6px 12px}
+#sample span:nth-child(2n){color:var(--blue)}
+label select{font-family:inherit}
+@media(max-width:815px){.boxes{grid-template-columns:1fr}#bits{gap:7px}body{padding:25px 19px 45px}}
+@media(max-width:500px){body{font-size:16px;padding:16px 12px 50px}h1{margin-top:32px}h2{padding-top:18px;margin-top:28px}
+.well{padding:14px 12px;border-radius:10px}#bits{gap:5px}#bits small{font-size:13px}#bits button{font-size:19px}
+table,#log .words{font-size:14px}th,td{padding:8px 2px}#q{font-size:16px}#limits small{display:block;margin:0}nav,footer{gap:6px 12px}
+button,select{font-size:16px;padding:6px 9px}.choices button{padding-inline:7px}#sample{gap:4px 9px}}
+</style></head><body>
+<nav><strong>星汉计划　/　08</strong><a href="span.html">上次的长链</a><a href="echo.md">手算</a><a href="echo-proof.md">证明</a></nav>
+<header>
+<h1>听错一次，还能认回整条链吗？</h1>
+<p>六个开关藏在一张平面网里。你替它们选好状态，再让读图的人隔着纸猜。每次他只能问两处一起会不会亮。你可以在任意一次把回答说反。</p>
+</header>
+<main>
+<h2><span>01</span>先把秘密藏好</h2>
+<p>点开关换数字。上面的小号是第几段，下面是这一段露出来的边号。六个数字一共有 64 种排法。</p>
+<div id="bits" role="group" aria-label="六段开关"></div>
+<div class="flex"><label>说反的时机<select id="flip" aria-label="说反的时机"></select></label><span id="notice" class="small"></span></div>
+<h2><span>02</span>挑一种问法</h2>
+<p>网的样子和开关都保留。把中心两面的操作一起转到另一端，能问的问题就变了。表里是允许听错一次时，最难一局至少要预留的问数。点数字就能试。</p>
+<table id="limits"><thead><tr><th>中心操作</th><th>随回答调整</th><th>提前排好</th></tr></thead>
+<tbody class="choices">
+<tr><th>U　逐个问</th><td><button data-choice="Ua" aria-label="逐个问，随回答调整，最多十三问">13</button></td><td><button data-choice="Uf" aria-label="逐个问，提前排好，十八问">18</button></td></tr>
+<tr><th>P　能比较</th><td><button data-choice="Pa" aria-label="能比较，随回答调整，最多十问">10</button></td><td><button data-choice="Pf" aria-label="能比较，提前排好，十一问">11</button></td></tr></tbody></table>
+<div class="boxes"><div class="well">
+<h3 id="mapTitle">哪些位置正在交谈？</h3>
+<svg id="diagram" viewBox="0 0 268 252" role="img" aria-label="参考点和六段的提问关系"></svg>
+<small id="note"></small></div>
+<div class="well">
+<div id="bar"><strong id="run"></strong><span id="watch"></span></div>
+<p id="q"></p>
+<p id="status"></p>
+<div id="answer" aria-live="polite"></div>
+<div class="slab">
+<div class="group"><button id="back">上一步</button><button class="go" id="next">下一问</button><button id="done">看完</button><button id="first">回开头</button></div>
+<p id="learn"></p>
+<div id="left"></div><div id="sample"></div></div>
+</div></div>
+<h2><span>03</span>逐次核对</h2>
+<p>每问一次就记一行。橘色行里的感叹号标出那次错报。只把“听见”这一列交给读图的人，“实值”留给你核对。</p>
+<table><thead><tr><th>次</th><th>两条实边</th><th>实值</th><th>听见</th><th>剩几种</th></tr></thead><tbody id="log"></tbody></table>
+<h2><span>04</span>为什么换个方向会省事？</h2>
+<p>把两点都放在同一条边上。中心第 4 和第 8 号边，在 U 中都不亮，在 P 中都亮。把两点分开放到这两条边上，两种中心都不亮。每一段恰好能把自己的开关送回这两条边之一。</p>
+<p>所以在 P 下，两段相同就亮，不同就暗。先问前后两段是否相同，像接力一样把答案一路传下去。听错一次，从那里往后就全翻过来。再拿参照点试探几次，就能找回翻转的位置。试着把错报挪到第七问，看看读图的人怎样保留“前六次其实全对”的可能。</p>
+<p>两种中心下，若只想找一处能亮的地方，直接选边 2 和 22 就够了。恢复六段的全部选择，才需要上面的问数。这里的链有 72 个顶点、108 条边。图中只画提问关系，参照点固定为 0，线可以交叉。这组实验只讨论指定接法。</p>
+</main>
+<footer><a href="echo-checks.md">复算方法</a><a href="echo.py">提问程序</a><a href="fault.html">再玩一次猜牌</a><span>单文件离线运行 · 马凯与 OpenAI Codex</span></footer>
+<script id="data" type="application/json">{"core":[0,2,4,8,19,22],"modes":{"U":[[0,0,0,0,1,0],[0,0,0,0,0,1],[0,0,0,0,0,1],[0,0,0,0,1,1],[1,0,0,1,1,0],[0,1,1,1,0,1]],"P":[[0,1,1,1,0,0],[1,1,0,1,1,1],[1,0,1,0,1,1],[1,1,0,1,1,1],[0,1,1,1,0,0],[0,1,1,1,0,0]]},"arms":[[4,8,8,4,4,0,0,4,8,8,0,0],[4,8,8,4,8,0,0,8,4,4,0,0]]}</script>
+<script>
+"use strict"
+const $=s=>document.getElementById(s)
+const data=JSON.parse($("data").textContent), names=["参","1","2","3","4","5","6"]
+const menu=Array.from(document.querySelectorAll("[data-choice]"))
+let word=[0,0,1,1,0,1], technique="Pa", fault=3, cursor=6, trial
+const positions=Array.from({length:7},(_,i)=>[134+103*Math.sin(2*Math.PI*i/7),125-103*Math.cos(2*Math.PI*i/7)])
+const all=Array.from({length:64},(_,i)=>i.toString(2).padStart(6,"0").split("").map(Number))
+const show=k=>k===7?0:k, text=k=>!show(k)?"参照点":"第"+k+"段"
+const pin=k=>show(k)?40+(k-1)*12:4
+function signal(w,b,a,c){
+ const read=e=>data.core.indexOf(e<36?e:data.arms[w[Math.floor((e-36)/12)]][(e-36)%12])
+ return data.modes[b][read(a)][read(c)]
+}
+function experiment(w,method,when){
+ const b=method[0],flex=method[1]==="a",rows=[]
+ function ask(i,j,info){
+  const a=b==="U"?19:pin(i),c=pin(j),trueBit=signal(w,b,a,c)
+  const heard=trueBit^Number(rows.length+1===when)
+  rows.push({i,j,a,c,trueBit,heard,info})
+  return heard^(b==="P"?1:0)
+ }
+ let answer=[]
+ if(!flex){
+  if(b==="U"){
+   for(let i=1;i<=6;i++)for(let t=0;t<3;t++)ask(0,i,"每一段都问三次。三张票里至少有两张正确。")
+  }else{
+   for(let i=0;i<7;i++)ask(i,i+1,"七个位置首尾相接。每一段都和前后两处比一次。")
+   for(let i=0;i<4;i++)ask(i,i+4,"补四条跨圈的连线。任意两份不同的答案至少有三处不同。")
+  }
+ }else if(b==="U"){
+  let e=1
+  for(let i=1;i<=6;i++){
+   const v=[0,0]
+   while(Math.max(...v)<=e)v[ask(0,i,e?"同一个答案出现两次才放心。":"错报已经用完，余下的每段只问一次。")]++
+   const z=Number(v[1]>v[0])
+   answer.push(z)
+   e-=v[1-z]
+  }
+ }else{
+  const z=[0]
+  for(let i=0;i<6;i++){
+   const q=ask(i,i+1,"从参照点开始，亮就照抄，暗就翻转。")
+   z.push(z[i]^q)
+   rows.at(-1).info+=" 暂时抄到 "+z.slice(1).join("")+"。"
+  }
+  let low=0,d=4,p=6
+  while(low<6){
+   const k=Math.min(6,low+(2**(--d))-1)
+   const q=ask(0,k,"暂抄 "+z.slice(1).join("")+"。和参照点比较，核对第 "+k+" 位。")
+   if(q===z[k]){
+    rows.at(-1).info+=" 相符，前 "+k+" 位保留。"
+    low=k
+    continue
+   }
+   rows.at(-1).info+=" 对不上，错报已经发生。还要保留这次才听错的可能。"
+   let a=low,t=k+1
+   while(a+1<t){
+    const mid=Math.floor((a+t)/2)
+    if(ask(0,mid,"剩 "+(t-a)+" 种可能。接下来的回答可信，取中间位置核对。")===z[mid])a=mid
+    else t=mid
+   }
+   p=a===k?6:a
+   break
+  }
+  answer=z.slice(1).map((v,i)=>v^Number(i>=p))
+ }
+ // Independently retain every candidate agreeing with all but at most one
+ // observed reply. This is for the six-bit display and checks the strategies.
+ let possible=all.map(v=>({v,used:0}))
+ for(const q of rows){
+  for(const c of possible)c.used+=Number(signal(c.v,b,q.a,q.c)!==q.heard)
+  possible=possible.filter(c=>c.used<=1)
+  q.left=possible.map(c=>c.v.join(""))
+ }
+ if(possible.length!==1 || (flex&&answer.join("")!==possible[0].v.join("")))throw Error("读数不一致")
+ return {b,flex,rows,answer:possible[0].v.join("")}
+}
+function diagram(){
+ const {b,flex,rows}=trial
+ const current=rows[cursor-1],base=rows.slice(0,flex?cursor:rows.length)
+ const active=new Set([show(current?.i),show(current?.j)])
+ function line(r,k){
+  const [x,y]=positions[show(r.i)],[u,v]=positions[show(r.j)]
+  const cls=r===current?"focus":k>=7&&!flex&&b==="P"?"chord":k<cursor?"read":""
+  return '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" class="'+cls+'"/>'
+ }
+ $("diagram").innerHTML=base.map(line).join("")+(current?line(current,cursor-1):"")+positions.map(([x,y],i)=>
+  '<circle cx="'+x+'" cy="'+y+'" r="18" class="'+(active.has(i)?"hit":"")+'"/><text x="'+x+'" y="'+(y+6)+'">'+names[i]+'</text>').join("")
+ $("diagram").setAttribute("aria-label",current?"本次连接"+text(current.i)+"和"+text(current.j):"尚未发问")
+ $("note").textContent=(b==="U"?"参照点用边 19，读到 1 就代表开关在 1。":"参照点用边 4。读到 1 表示两处数字相同。")+(flex?"逐次画出已问的线。":"细线给出预排次序中的关系。")+(current?"粗橘线是这次所问，重复的问题共用一条线。":"")
+}
+function paint(){
+ const {b,flex,rows,answer}=trial,q=rows[cursor-1],atEnd=cursor===rows.length
+ const budget=Number(menu.find(e=>e.dataset.choice===technique).textContent)
+ $("run").textContent=b+" · "+(flex?"随回答调整":"提前排好")
+ $("watch").textContent="已问 "+cursor+" / 最坏 "+budget
+ $("q").textContent=q?"边 "+q.a+" 和 "+q.c+"　听见 "+q.heard:"从参照点出发"
+ $("notice").textContent=fault===0?"这次都说真话。":fault>rows.length?"这一局会提前结束，轮不到这次。":"第 "+fault+" 问会说反一次。"
+ $("status").textContent=q?q.info:"试着先只看听见的数，猜猜这六段藏了什么。"
+ $("answer").innerHTML=atEnd?'已认回 <strong class="output">'+answer+'</strong>　'+cursor+' 问完成':""
+ $("back").disabled=$("first").disabled=!cursor
+ $("next").disabled=$("done").disabled=atEnd
+ $("learn").textContent=atEnd?"读图的人用完这些回答，只剩一种可能。":"保留和已听见的答案最多差一次的所有排法。"
+ const left=q?q.left:all.map(x=>x.join(""))
+ $("left").textContent="还剩 "+left.length+" 种"+(left.length>8?"，只列前八种":"")
+ $("sample").innerHTML=left.slice(0,8).map(x=>"<span>"+x+"</span>").join("")
+ $("log").innerHTML=rows.slice(0,cursor).map(({i,j,a,c,trueBit,heard,left},k)=>'<tr'+(trueBit===heard?"":' class="bad"')+'><td>'+(k+1)+'</td><td>'+a+' · '+c+'</td><td>'+trueBit+'</td><td>'+heard+(trueBit===heard?"":" !")+'</td><td>'+left.length+'</td></tr>').join("")||'<tr><td colspan="5" class="words">还没提问</td></tr>'
+ diagram()
+}
+function rerun(){
+ for(const e of menu)e.setAttribute("aria-pressed",e.dataset.choice===technique)
+ Array.from($("bits").children).forEach((b,k)=>{
+   b.setAttribute("aria-pressed",!!word[k])
+   b.setAttribute("aria-label","第 "+(k+1)+" 段，边 "+pin(k+1)+"，现在 "+word[k])
+   b.innerHTML="<span>"+(k+1)+"</span>"+word[k]+"<small>"+pin(k+1)+"</small>"
+ })
+ trial=experiment(word,technique,fault)
+ cursor=Math.min(cursor,trial.rows.length)
+ paint()
+}
+for(let i=0;i<=18;i++)$("flip").add(new Option(i===0?"不说反":"第 "+i+" 问",String(i),false,i===fault))
+$("flip").onchange=()=>{fault=Number($("flip").value);rerun()}
+word.forEach((v,i)=>{const b=document.createElement("button");b.onclick=()=>{word[i]^=1;rerun()};$("bits").appendChild(b)})
+for(const e of menu)e.onclick=()=>{technique=e.dataset.choice;rerun()}
+$("back").onclick=()=>{cursor--;paint()}
+$("first").onclick=()=>{cursor=0;paint()}
+$("next").onclick=()=>{cursor++;paint()}
+$("done").onclick=()=>{cursor=trial.rows.length;paint()}
+rerun()
+</script>
+</body></html>

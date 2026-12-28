@@ -1,0 +1,445 @@
+{
+  "rows": [
+    {
+      "mode": "U",
+      "word": "",
+      "pairs": 666,
+      "ones": 236
+    },
+    {
+      "mode": "P",
+      "word": "",
+      "pairs": 666,
+      "ones": 236
+    },
+    {
+      "mode": "U",
+      "word": "0",
+      "pairs": 1176,
+      "ones": 348
+    },
+    {
+      "mode": "P",
+      "word": "0",
+      "pairs": 1176,
+      "ones": 464
+    },
+    {
+      "mode": "U",
+      "word": "1",
+      "pairs": 1176,
+      "ones": 348
+    },
+    {
+      "mode": "P",
+      "word": "1",
+      "pairs": 1176,
+      "ones": 464
+    },
+    {
+      "mode": "U",
+      "word": "00",
+      "pairs": 1830,
+      "ones": 460
+    },
+    {
+      "mode": "P",
+      "word": "00",
+      "pairs": 1830,
+      "ones": 788
+    },
+    {
+      "mode": "U",
+      "word": "01",
+      "pairs": 1830,
+      "ones": 460
+    },
+    {
+      "mode": "P",
+      "word": "01",
+      "pairs": 1830,
+      "ones": 788
+    },
+    {
+      "mode": "U",
+      "word": "10",
+      "pairs": 1830,
+      "ones": 460
+    },
+    {
+      "mode": "P",
+      "word": "10",
+      "pairs": 1830,
+      "ones": 788
+    },
+    {
+      "mode": "U",
+      "word": "11",
+      "pairs": 1830,
+      "ones": 460
+    },
+    {
+      "mode": "P",
+      "word": "11",
+      "pairs": 1830,
+      "ones": 788
+    },
+    {
+      "mode": "U",
+      "word": "000",
+      "pairs": 2628,
+      "ones": 572
+    },
+    {
+      "mode": "P",
+      "word": "000",
+      "pairs": 2628,
+      "ones": 1208
+    },
+    {
+      "mode": "U",
+      "word": "001",
+      "pairs": 2628,
+      "ones": 572
+    },
+    {
+      "mode": "P",
+      "word": "001",
+      "pairs": 2628,
+      "ones": 1208
+    },
+    {
+      "mode": "U",
+      "word": "010",
+      "pairs": 2628,
+      "ones": 572
+    },
+    {
+      "mode": "P",
+      "word": "010",
+      "pairs": 2628,
+      "ones": 1208
+    },
+    {
+      "mode": "U",
+      "word": "011",
+      "pairs": 2628,
+      "ones": 572
+    },
+    {
+      "mode": "P",
+      "word": "011",
+      "pairs": 2628,
+      "ones": 1208
+    },
+    {
+      "mode": "U",
+      "word": "100",
+      "pairs": 2628,
+      "ones": 572
+    },
+    {
+      "mode": "P",
+      "word": "100",
+      "pairs": 2628,
+      "ones": 1208
+    },
+    {
+      "mode": "U",
+      "word": "101",
+      "pairs": 2628,
+      "ones": 572
+    },
+    {
+      "mode": "P",
+      "word": "101",
+      "pairs": 2628,
+      "ones": 1208
+    },
+    {
+      "mode": "U",
+      "word": "110",
+      "pairs": 2628,
+      "ones": 572
+    },
+    {
+      "mode": "P",
+      "word": "110",
+      "pairs": 2628,
+      "ones": 1208
+    },
+    {
+      "mode": "U",
+      "word": "111",
+      "pairs": 2628,
+      "ones": 572
+    },
+    {
+      "mode": "P",
+      "word": "111",
+      "pairs": 2628,
+      "ones": 1208
+    },
+    {
+      "mode": "U",
+      "word": "0000",
+      "pairs": 3570,
+      "ones": 684
+    },
+    {
+      "mode": "P",
+      "word": "0000",
+      "pairs": 3570,
+      "ones": 1724
+    },
+    {
+      "mode": "U",
+      "word": "0001",
+      "pairs": 3570,
+      "ones": 684
+    },
+    {
+      "mode": "P",
+      "word": "0001",
+      "pairs": 3570,
+      "ones": 1724
+    },
+    {
+      "mode": "U",
+      "word": "0010",
+      "pairs": 3570,
+      "ones": 684
+    },
+    {
+      "mode": "P",
+      "word": "0010",
+      "pairs": 3570,
+      "ones": 1724
+    },
+    {
+      "mode": "U",
+      "word": "0011",
+      "pairs": 3570,
+      "ones": 684
+    },
+    {
+      "mode": "P",
+      "word": "0011",
+      "pairs": 3570,
+      "ones": 1724
+    },
+    {
+      "mode": "U",
+      "word": "0100",
+      "pairs": 3570,
+      "ones": 684
+    },
+    {
+      "mode": "P",
+      "word": "0100",
+      "pairs": 3570,
+      "ones": 1724
+    },
+    {
+      "mode": "U",
+      "word": "0101",
+      "pairs": 3570,
+      "ones": 684
+    },
+    {
+      "mode": "P",
+      "word": "0101",
+      "pairs": 3570,
+      "ones": 1724
+    },
+    {
+      "mode": "U",
+      "word": "0110",
+      "pairs": 3570,
+      "ones": 684
+    },
+    {
+      "mode": "P",
+      "word": "0110",
+      "pairs": 3570,
+      "ones": 1724
+    },
+    {
+      "mode": "U",
+      "word": "0111",
+      "pairs": 3570,
+      "ones": 684
+    },
+    {
+      "mode": "P",
+      "word": "0111",
+      "pairs": 3570,
+      "ones": 1724
+    },
+    {
+      "mode": "U",
+      "word": "1000",
+      "pairs": 3570,
+      "ones": 684
+    },
+    {
+      "mode": "P",
+      "word": "1000",
+      "pairs": 3570,
+      "ones": 1724
+    },
+    {
+      "mode": "U",
+      "word": "1001",
+      "pairs": 3570,
+      "ones": 684
+    },
+    {
+      "mode": "P",
+      "word": "1001",
+      "pairs": 3570,
+      "ones": 1724
+    },
+    {
+      "mode": "U",
+      "word": "1010",
+      "pairs": 3570,
+      "ones": 684
+    },
+    {
+      "mode": "P",
+      "word": "1010",
+      "pairs": 3570,
+      "ones": 1724
+    },
+    {
+      "mode": "U",
+      "word": "1011",
+      "pairs": 3570,
+      "ones": 684
+    },
+    {
+      "mode": "P",
+      "word": "1011",
+      "pairs": 3570,
+      "ones": 1724
+    },
+    {
+      "mode": "U",
+      "word": "1100",
+      "pairs": 3570,
+      "ones": 684
+    },
+    {
+      "mode": "P",
+      "word": "1100",
+      "pairs": 3570,
+      "ones": 1724
+    },
+    {
+      "mode": "U",
+      "word": "1101",
+      "pairs": 3570,
+      "ones": 684
+    },
+    {
+      "mode": "P",
+      "word": "1101",
+      "pairs": 3570,
+      "ones": 1724
+    },
+    {
+      "mode": "U",
+      "word": "1110",
+      "pairs": 3570,
+      "ones": 684
+    },
+    {
+      "mode": "P",
+      "word": "1110",
+      "pairs": 3570,
+      "ones": 1724
+    },
+    {
+      "mode": "U",
+      "word": "1111",
+      "pairs": 3570,
+      "ones": 684
+    },
+    {
+      "mode": "P",
+      "word": "1111",
+      "pairs": 3570,
+      "ones": 1724
+    }
+  ],
+  "total": 176964,
+  "frames": [
+    [
+      0,
+      0,
+      16
+    ],
+    [
+      1,
+      2,
+      2
+    ],
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      3,
+      1,
+      1
+    ],
+    [
+      4,
+      1,
+      1
+    ],
+    [
+      8,
+      1,
+      1
+    ],
+    [
+      41,
+      1,
+      1
+    ]
+  ],
+  "tests": {
+    "one": 13248,
+    "batch": 34510,
+    "differences": 342
+  },
+  "large": [
+    [
+      "U",
+      true,
+      2531,
+      4053
+    ],
+    [
+      "U",
+      false,
+      6078,
+      6078
+    ],
+    [
+      "P",
+      true,
+      2037,
+      2037
+    ],
+    [
+      "P",
+      false,
+      3041,
+      3041
+    ]
+  ]
+}

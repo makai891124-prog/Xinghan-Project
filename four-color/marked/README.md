@@ -28,6 +28,7 @@
 |三条边分开看，和一起看结果一样吗？|[实验 05](contact.html) · [五问还是八问](contact.md) · [代数证明](contact-proof.md) · [复算](contact-checks.md)|同一开口合测恰有 11 种类型。预排要八问，自适应只要五问。24 顶点的同一张图上全部出现|
 |如果我听错了一次？|[实验 06](fault.html) · [猜牌](fault.md) · [任意次数的证明](fault-proof.md)|全程最多说反 $e$ 次，随回答调整恰需 $5(e+1)$ 问，预排恰需 $8(2e+1)$ 问。另给两位传话和相关误差的界|
 |远处换了一步，哪里看得见？|[实验 07](span.html) · [一行读数](span.md) · [任意长度](span-proof.md) · [复核](span-checks.md)|长链上共同的非零位置、看不见远处变化的所有单个开口、逐边解码恰需三列和二元秩四|
+|能把两段拿来比较吗？|[实验 08](echo.html) · [手算十问](echo.md) · [证明](echo-proof.md) · [复算](echo-checks.md)|中心操作一次转动，把单坐标询问变成任意两位比较。给出一次错报的自适应最优解和任意错报上限的预排最优解|
 |一段过去需要记住多少？|[八元数基元左乘](action.md)|固定观察范围后，位置、相对符号、全部带号作用分别恰需 3、6、7 位|
 |实际机器会保留什么？|[离线量子信道模型](hardware/README.md)|三步回返与两比特 Pauli 模型。只含线路与合成对照，不涉及硬件提交|
 
@@ -60,7 +61,7 @@ cd ../marked
 python -B -X utf8 replay.py --full --lean
 ```
 
-主工程 [Study](../Lean/Study.lean) 和[声明索引](../checks/proofs.tsv)中的 `Fifteen` 系列有 144 个模块、1254 条定理和辅助引理。工程共 9,872 条，按[公理依赖表](../checks/axioms.tsv)和 `leanchecker --fresh` 复核。另 76 份具体图的 Lean 输入由 [certificates.py](certificates.py) 临时生成，单独核验。[这次对照](guard-results.md)另有 46 份首轮标记、2 份追加标记和 10 份逐边预报。加上旧例共 124 份选点证书，预报单列。另有 [11 种接合类型的共同见证](contact-checks.md)。可选 `--quantum` 增加 [NumPy 和 Qiskit 的离线测试](hardware/README.md)。
+主工程 [Study](../Lean/Study.lean) 和[声明索引](../checks/proofs.tsv)中的 `Fifteen` 系列有 159 个模块、1374 条定理和辅助引理。工程共 9,992 条，按[公理依赖表](../checks/axioms.tsv)和 `leanchecker --fresh` 复核。另 76 份具体图的 Lean 输入由 [certificates.py](certificates.py) 临时生成，单独核验。[这次对照](guard-results.md)另有 46 份首轮标记、2 份追加标记和 10 份逐边预报。加上旧例共 124 份选点证书，预报单列。另有 [11 种接合类型的共同见证](contact-checks.md)。可选 `--quantum` 增加 [NumPy 和 Qiskit 的离线测试](hardware/README.md)。
 
 [扩张复核](future.py)已包含在上述重放中。也可以单独用 `python -B future.py` 检查。浏览器直接打开 [future.html](future.html)，在同一张图上比较两条边。两行点位读数全同，就能决定这次指定的共同接入会失去原点信号。允许改动单侧历史时需要重新计算。
 
