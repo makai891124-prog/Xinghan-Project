@@ -42,4 +42,6 @@ $$
 
 见 [`choice`](Lean/FourteenFanIndexResult.lean#L74)、[`fan`](Lean/FourteenFanIndexResult.lean#L83)、[`scene`](Lean/FourteenFanIndexResult.lean#L88)。前两项允许重合。第三项给出五个时隙上的存在性，未断言挑出的五张面首尾相接。若要把它们拼成一张更大的图，还得约束对边另一侧的第三点。
 
+[把时间缺口还原为三点颜色和共同根](joint-layers.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

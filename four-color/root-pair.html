@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一张图的两个根 · 星汉计划</title>
+<style>
+:root{color-scheme:light;--ink:#122f34;--blue:#005f68;--rust:#a53914;--soft:#506664;--fine:#ced6cd;--paper:#fffef9;--back:#f5f3eb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--back);color:var(--ink);font:16px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:1140px;margin:auto;padding:20px 26px 45px}
+header{font-size:.84rem;letter-spacing:.085em;border-top:3px solid var(--blue);padding:12px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--soft)}
+a{color:var(--blue);text-underline-offset:4px}
+h1,h2,p,figure{margin:0}h1{font:700 clamp(1.8rem,4vw,2.55rem)/1.4 Georgia,"Songti SC",SimSun,serif;letter-spacing:.045em;margin:4px 0 7px}h2{font-size:1.14rem}
+nav{margin:17px 0 10px;padding:12px 16px;background:var(--paper);border:1px solid var(--fine);border-radius:10px}
+.flex,.line,.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.flex,.top{justify-content:space-between}.line>strong{font-size:.92rem}
+button{font:inherit;cursor:pointer;background:transparent;color:inherit;border:1px solid #a6b3ae;border-radius:6px;padding:5px 10px;transition:background-color .12s ease}
+button:hover{background:#e6ede6}button:focus-visible,a:focus-visible{outline:3px solid #c57328;outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button.slim{border:0;text-decoration:underline;text-underline-offset:3px;background:transparent;font-size:.86rem}
+.key{display:flex;align-items:center;flex-wrap:wrap;gap:4px 22px;margin:0 2px 8px;font-size:.88rem;color:var(--soft)}
+.key i{display:inline-block;vertical-align:middle;width:25px;border-top:4px solid var(--blue);margin-right:6px}
+.key i.d{border-top:4px dashed var(--rust)}
+.key i.ring{width:14px;height:14px;border:3px solid #b77b12;border-radius:100%}
+.key i.face{border:1px solid #cb9829;background:#ffe6a3;width:18px;height:13px}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure,section{border:1px solid var(--fine);border-radius:12px;background:var(--paper);padding:14px 18px}
+small,footer{font-size:.83rem;letter-spacing:.03em;color:var(--soft)}
+.top{gap:5px;border-bottom:1px solid var(--fine);padding-bottom:9px}
+.top b{letter-spacing:.12em;font-size:1.12rem}
+figcaption>div+div{margin-top:6px}figcaption{border-top:1px solid var(--fine);padding-top:10px}
+figcaption b{display:inline-block;min-width:60px}figcaption div{font-variant-numeric:tabular-nums}
+.ac{color:var(--blue)}.ad{color:var(--rust)}
+svg{display:block;margin:3px auto;width:100%;height:auto;max-height:422px}
+svg text{font:600 14px/1 "Segoe UI",sans-serif;text-anchor:middle;fill:var(--ink)}
+svg text.seat{font:700 14px Georgia,serif;fill:#596663;letter-spacing:1px}
+svg .actual{fill:#845207!important}
+section{margin-top:16px}section p{margin-top:8px}
+#matrix{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:12px}
+#matrix div{text-align:center;border-radius:6px;padding:7px 3px;background:#f2f1e9}
+#matrix .yes{background:#d2ece3}#matrix b{font-family:Consolas,monospace;letter-spacing:2px}
+#matrix small{display:block;font-size:.8rem}#matrix .yes small{color:#135845}
+footer{padding-top:14px;line-height:1.9}footer a{margin-right:12px}
+@media(max-width:860px){.panels{gap:10px}main{padding:14px 12px 30px}figure,section{padding:12px}.top h2,.top b{font-size:1rem}.top b{letter-spacing:.05em}nav{padding:10px 12px}figcaption{font-size:.9rem}figcaption b{min-width:51px}}
+@media(max-width:720px){.panels{grid-template-columns:minmax(0,1fr)}#matrix{grid-template-columns:repeat(4,minmax(0,1fr))}.line{gap:6px}.key{gap:5px 14px}main{padding:12px 9px 27px}.line>strong{font-size:.86rem}button{padding:5px 8px}svg{max-height:380px}}
+@media(max-width:410px){.line{gap:4px}button{font-size:.9rem;padding:6px 8px}nav,section,figure{padding:10px}nav strong{width:100%}.key{font-size:.8rem;gap:4px 10px}header{letter-spacing:0}p{font-size:.94rem}.top{gap:5px}figcaption{font-size:.85rem}}
+</style>
+</head>
+<body>
+<main>
+<header><span>星汉计划　/　观测与四色　/　14</span><span>三点联合表　·　十六点盘</span></header>
+<h1>同一张图，两条路一起换根</h1>
+<p>保持原图和外圈不动，比较相隔十步的两份着色。看中心 15 和金色三角面的两个邻点，再沿两色路径寻找它们共同抵达的 A。</p>
+<nav class="flex" aria-label="切换图层">
+<div class="line" id="layers"><strong>中间层</strong></div>
+<div class="line" id="modes"><strong>显示</strong></div>
+</nav>
+<div class="key"><span><i></i>AC 路</span><span><i class="d"></i>AD 路</span><span><i class="face"></i>同一张三角面</span><span><i class="ring"></i>共同根</span><span>字母为颜色，数字为固定点号</span></div>
+<div aria-live="polite" aria-atomic="true"><div class="panels" id="views"></div></div>
+<section>
+<div class="flex"><h2 id="stem">三份边际读数</h2><button id="join"></button></div>
+<p id="guide"></p>
+<div id="matrix"></div>
+<p id="detail"></p>
+</section>
+<footer>
+<a href="three-readings.md">三点联合表</a><a href="twin-roots.md">同根定理</a><a href="ten-grids.html">十层总表</a><a href="split-example.md">手算与出口</a>
+<br>每个顶点保持原有编号。更换中间层时，外圈的相对席位和颜色标定一同更新。路径由页面在当份着色上逐边寻找。这个例子有出口，图中现象只用于核对必要条件。<br>马凯提出问题与观测视角，OpenAI Codex 协助推演、形式化与制作。　2026 年 12 月
+</footer>
+</main>
+<script>
+"use strict";
+const edges=[], adj=Array.from({length:16},()=>[]);
+function edge(i,j){edges.push([i,j]);adj[i].push(j);adj[j].push(i)}
+for(let j=0;j<15;j++){
+  const layer=5*Math.floor(j/5);
+  edge(j,layer+(j+1)%5);
+  if(j<10){edge(j,j+5);edge(j,layer+5+(j+4)%5)}
+  else edge(j,15)
+}
+function swap(c,i,b){
+  const a=c[i], seen=new Set([i]);
+  for(const v of seen)for(const u of adj[v])if(c[u]===a||c[u]===b)seen.add(u);
+  return c.map((x,j)=>seen.has(j)?a^b^x:x)
+}
+const cycle=[Array.from('0102323101023231',Number)];
+for(let i=0;i<20;i++){
+  const c=cycle[i], p=(3*i)%5;
+  cycle.push(swap(c,p,c[(p+3)%5]))
+}
+
+const seq=n=>Array.from({length:n},(_,i)=>i);
+const scans=cycle.slice(0,20).map((c,i)=>{let j=i*3%5;return c.map(x=>+(x===c[(j+1)%5]||x===c[(j+4)%5]))})
+
+const mod=(x,d)=>(x%d+d)%d, labels=['A','C','D','B'];
+function route(c,u,t,colors){
+ let seen=new Set([u]),list=[[u]];
+ for(let p of list){let v=p.at(-1);if(v===t)return p;
+   for(let w of adj[v])if(colors.includes(c[w])&&!seen.has(w)){seen.add(w);list.push(p.concat(w))}}
+ return null;
+}
+function read(j,b){
+ const time=2*j+1, t=time+10*b;
+ const c=seq(16).map(x=>labels[2*scans[t][x]+scans[t-1][x]]);
+ const x=15,y=10+j,z=10+(j+1)%5,w=5+(j+1)%5;
+ const seats=seq(5).map(k=>mod(3*time+k,5)),root=c[x]==='C'?2:0;
+ const u=seats[root],v=seats[2-root], left=route(c,y,u,'AC'),right=route(c,z,u,'AD');
+ return {t,c,x,y,z,w,seats,root,u,v,left,right}
+}
+const el=id=>document.getElementById(id);
+const ink={A:"#fffcf0",B:"#e9dff8",C:"#a5e3da",D:"#ffc8af"};
+const polar=(k,r)=>[236+r*Math.cos(k),237+r*Math.sin(k)].map(x=>+x.toFixed(2));
+const angle=i=>(2*i%10+Math.floor(i/5))*Math.PI/5-Math.PI/2;
+const xy=seq(16).map(i=>i===15?[236,237]:polar(angle(i),[190,126,68][Math.floor(i/5)]));
+let choice=0,layer=0,joined=true;
+const filters=['两条路','仅 AC','仅 AD','原图'];
+function tracePath(p,color,dash){
+ const points=p.map(i=>xy[i].join(',')).join(' ');
+ return '<polyline points="'+points+'" fill="none" stroke="#fffef9" stroke-width="11"/>'+
+   '<polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="6" stroke-linejoin="round" '+(dash?'stroke-dasharray="9 4"':'')+'/>';
+}
+function show(a,b){
+ const {x,y,z,c,seats,u,root,left,right}=a;
+ const names=[x,y,z].map(i=>c[i]).join(' · ');
+ const label='第 '+a.t+' 帧，三个点按顺序为 '+names+'，所选 A 根是外圈第 '+root+' 席的 '+u+' 号点。';
+ let pic='<svg role="img" viewBox="0 0 472 443" xmlns="http://www.w3.org/2000/svg" aria-label="'+label+' 显示'+filters[layer]+'"><title>'+label+'</title>';
+ pic+='<polygon points="'+[x,y,z].map(i=>xy[i].join(',')).join(' ')+'" fill="#ffe098"/>';
+ for(let [i,j] of edges)pic+='<line x1="'+xy[i][0]+'" y1="'+xy[i][1]+'" x2="'+xy[j][0]+'" y2="'+xy[j][1]+'" stroke="'+(i<5&&j<5?'#86958e':'#c3cec7')+'" stroke-width="'+(i<5&&j<5?'2.5':'1.6')+'"/>';
+ if(layer===0||layer===1)pic+=tracePath(left,'#005f68',false);
+ if(layer===0||layer===2)pic+=tracePath(right,'#a53914',true);
+ for(let i of seq(5)){
+   let pos=polar(angle(i),222);pic+='<text class="seat'+(i===u?' actual':'')+'" x="'+pos[0]+'" y="'+(pos[1]+5)+'">Y'+seats.indexOf(i)+'</text>'
+ }
+ for(let i of seq(16)){
+   const active=[x,y,z].includes(i);
+   pic+='<g class="vertex" transform="translate('+xy[i].join(' ')+')"><title>点 '+i+' · '+c[i]+(i===u?' · 共同根':'')+'</title>';
+   if(i===u)pic+='<circle r="24" fill="none" stroke="#b77b12" stroke-width="4"/>';
+   pic+='<circle r="'+(active?20:18)+'" fill="'+ink[c[i]]+'" stroke="'+(active?'#624d19':'#345057')+'" stroke-width="'+(active?3:1.7)+'"/><text y="5">'+c[i]+i+'</text></g>'
+ }
+ pic+='</svg>';
+ const print=(type,visible,r)=>'<div class="'+type.toLowerCase()+'"><b>'+type+' 路</b>'+(visible?r.join(' → '):'已隐藏')+'</div>';
+ return '<figure><div class="top"><h2>第 '+a.t+' 帧　<small>实现'+(b?'乙':'甲')+'</small></h2><b>'+names+'</b></div>'+pic+
+  '<figcaption>'+print('AC',layer===0||layer===1,left)+print('AD',layer===0||layer===2,right)+
+  '<div>同抵 <strong>Y'+root+'（'+u+' 号）</strong>，另一处 A 在 '+a.v+' 号。</div></figcaption></figure>'
+}
+function create(id,values,tap){values.forEach((s,i)=>{let b=document.createElement('button');b.type="button";b.textContent=s;b.onclick=()=>{tap(i);refresh()};el(id).append(b)})}
+function press(id,n){Array.from(el(id).querySelectorAll('button')).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))}
+function refresh(){
+ const a=read(choice,0),b=read(choice,1),ids=[a.x,a.y,a.z];
+ press('layers',choice);press('modes',layer);
+ el('views').innerHTML=show(a,0)+show(b,1);
+ el('stem').textContent='按点号 '+ids.join('、')+' 同时读色';
+ el('guide').textContent='只读每个点，两份实现中分别看到 CD、AC、AD 各半。'+(joined?'把同一份实现的三个颜色连起来，只余两种。':'如果先允许独立选择，就会列出八种组合。');
+ el('join').textContent=joined?'拆成三个独立选择':'恢复同一份实现';
+ let mat='';
+ for(let x of 'CD')for(let y of 'AC')for(let z of 'AD'){
+   const s=x+y+z,ok=[a,b].some(f=>ids.map(k=>f.c[k]).join('')===s);
+   const hit=x===y?'前两点同色':x===z?'首尾同色':'对边同色';
+   mat+='<div class="'+(joined&&ok?'yes':'')+'"><b>'+s+'</b><small>'+(joined?(ok?'出现一次':hit):'形式组合')+'</small></div>'
+ }
+ el('matrix').innerHTML=mat;
+ el('detail').textContent=joined?'同一条对边外侧的 '+a.w+' 号点，在两份实现里都是 B。两条路线的共同根随三色循环一起更换。':'将第一个字母与第二、三个字母比较，再比较对边两端。三个点彼此相邻，任意两点同色都不允许。';
+}
+create('layers',[1,3,5,7,9],i=>choice=i);
+create('modes',filters,i=>layer=i);
+el('join').onclick=()=>{joined=!joined;refresh()};
+refresh();
+</script>
+</body>
+</html>
