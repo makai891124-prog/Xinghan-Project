@@ -87,10 +87,10 @@ import FifteenMixed0
 import FifteenMixed2
 import FifteenMixed3
 import FifteenOrigin
+import FifteenPairings
 import FifteenRise
 import FifteenRung
 import FifteenShort
-import FifteenSplice
 
 /-!
 星汉计划 · 观测与四色
@@ -288,6 +288,7 @@ product_zero 区分环带的常数项。closed_coefficient 与 dodeca_certificat
 mixed_certificate 允许成簇平移，recover_ok 逐步回填，cycle_family 给出低价标记的独立偶子图。
 fixed_cycle 检验指定拼接，pulse_minimum 与 dodeca_zip 分别核验六位下界和任意指定双边的端口扩张。
 together_iff、unique_joint 与 joint_euler 核对同一十二面体的两侧交集。joined_sum 证明两种接口保持求和。
+exact_limit 核对固定锚后首个可见点数。panel_threshold、panel_both 与 panel_exclude 核对三十点网上的换向。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

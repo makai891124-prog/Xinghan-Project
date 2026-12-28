@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>同一颗点，为什么亮了？ · 星汉计划</title>
+<style>
+:root{--bg:#f6f3eb;--paper:#fffef9;--ink:#1f2c34;--dim:#536168;--rule:#d0d7d2;--dull:#9ca9ad;--on:#006855;--soft:#e1f1e7;--pop:#ac4016;--cot:#f9ebdf;--dot:#ffd461;--link:#255d86;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+@media(prefers-color-scheme:dark){:root{--bg:#141d20;--paper:#1d282d;--ink:#f6f5ea;--dim:#bac9ca;--rule:#415257;--dull:#697d85;--on:#76e4c0;--soft:#173e39;--pop:#ffad82;--cot:#432b24;--dot:#ffda70;--link:#91c9ee}}
+*{box-sizing:border-box}body{margin:0}main{width:min(1100px,94%);margin:0 auto;padding:32px 0 60px}h1,h2,p,figure{margin:0}h1{font:700 clamp(26px,4vw,42px)/1.4 "Songti SC",STSong,SimSun,serif;margin:13px 0}h2{font-size:19px}p{max-width:52em}b{font-weight:600}a{color:var(--link);text-underline-offset:4px}.eyebrow,small,figcaption{font-size:13px;color:var(--dim)}.eyebrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-bottom:1px solid var(--rule);padding:0 0 11px;letter-spacing:.07em}
+#work{display:grid;gap:22px;grid-template-columns:1.12fr 1fr;align-items:start;margin-top:26px}figure,.control,.field{min-width:0;background:var(--paper);border:1px solid var(--rule);border-radius:18px;padding:clamp(12px,2vw,24px)}.control{display:grid;gap:13px}.paperHead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;justify-content:space-between}.legend{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px 17px;font-size:13px}.lamp{font-weight:600;color:var(--on)}.conf{color:var(--pop)}.selected{display:inline-block;width:11px;height:11px;background:var(--dot);border:1.4px solid #55400e;border-radius:50%}
+svg{width:100%;max-height:470px;display:block;overflow:visible}svg .edge{stroke:var(--dull);stroke-width:2.3;stroke-linecap:round}svg .lit{stroke:var(--on);stroke-width:5}svg .chosen.lit{stroke:var(--on)}svg .blocked{stroke:var(--pop);stroke-width:6;stroke-dasharray:7 6}svg .ring{fill:var(--paper);stroke:var(--ink);stroke-width:2}svg .hit{stroke:transparent;stroke-width:21;cursor:pointer}svg .chosen{stroke:var(--ink);stroke-width:8}svg text{font-size:14px;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none;font-variant-numeric:tabular-nums}svg .tag{fill:var(--paper)}svg .tag,.pin,svg .ring{pointer-events:none}.pin{fill:var(--dot);stroke:#472f0d;stroke-width:2}svg .tip{fill:#362305;font-weight:700}
+button,select{font:inherit;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:9px;min-height:42px;padding:5px 12px;cursor:pointer}button:hover,select:hover{border-color:var(--on)}button[aria-pressed=true]{background:var(--soft);color:var(--on);border-color:var(--on);font-weight:600}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--link);outline-offset:2px}.shifts{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row label{font-size:14px}.row select{flex:1;min-width:85px}.compare{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.compare button{font-size:15px}.numbers{display:flex;justify-content:space-between;gap:9px;align-items:stretch;border-top:1px solid var(--rule);padding-top:11px}.numbers b{display:block;font-size:28px;line-height:1.3;font-variant-numeric:tabular-nums}#val{color:var(--on)}#why{background:var(--soft);padding:12px 15px;border-radius:10px;font-size:15px}.aside{margin-top:4px;font-size:14px;color:var(--dim)}
+.field{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin-top:22px}.field p{margin:11px 0;font-size:15px}
+#mat{display:grid;grid-template-columns:repeat(11,1fr);width:min(390px,100%);margin:auto;gap:3px;padding:4px}#mat span{aspect-ratio:1;border-radius:4px;line-height:1;display:grid;place-items:center;color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}#mat .num{background:var(--bg)}#mat .bright{color:var(--on);background:var(--soft);font-weight:700}#mat .hot{outline:2px solid var(--pop);outline-offset:0}#mat .cross{color:var(--ink);font-weight:600}
+footer{margin-top:23px;color:var(--dim);font-size:14px}figcaption{margin-top:12px}
+@media(max-width:825px){#work{grid-template-columns:1fr;gap:13px}.field{grid-template-columns:1fr;gap:13px}main{max-width:600px;padding-top:16px}svg{max-height:415px}.numbers b{font-size:23px}#work{margin-top:16px}.control{gap:11px}.eyebrow{font-size:12px}.aside{font-size:13px}}
+@media(max-width:480px){main{width:95%}.numbers small{font-size:12px}.compare button{padding:5px 4px}.shifts{gap:5px}svg text{font-size:17px}button{min-height:44px}.field p,#why{font-size:14px}}
+</style>
+<main>
+<div class="eyebrow"><b>星汉计划　/　观测与四色</b><span>第十五次推演　·　实验 02</span></div>
+<h1>同一颗点，为什么亮了？</h1>
+<p>想象桌上的网夹在两张薄膜之间。保持这张网和下面的薄膜不动，试着转动上面那张。选 39 号边试试 <b>原位</b> 和 <b>半转</b>。</p>
+<section id="work" aria-label="三十个顶点的对照">
+<figure>
+<div class="paperHead"><h2>固定的边界</h2><small>30 个顶点 · 45 条边</small></div>
+<svg id="net" viewBox="0 0 460 430" role="img" aria-label="可以点选边线，下方选择框也能选择同一条实边"></svg>
+<div class="legend"><span class="lamp">━ 放一点得 1</span><span><i class="selected"></i> 当前点位</span><span class="conf">┄ 冲突边对</span></div>
+<figcaption>点击一条边，或用“圆点所在边”选择编号。图上只标出部分边号。绿色粗线是本次接法中所有能让单点求值为 1 的位置。</figcaption>
+</figure>
+<div class="control">
+<h2>只改一件事</h2>
+<div class="compare"><button id="orig">原位 · 0 号</button><button id="turn">半转 · 4 号</button></div>
+<div class="row"><label for="edge">圆点所在边</label><select id="edge"></select><button id="reset">回到 39</button></div>
+<small>十种相对摆法 · 编号沿用核验表</small>
+<div class="shifts" id="slots"></div>
+<div aria-live="polite">
+<div class="numbers"><div><small>相容记录</small><b id="states"></b></div><div><small>有效点位</small><b id="active"></b></div><div><small>此点求值</small><b id="val"></b></div></div>
+<p id="why" style="margin-top:13px"></p>
+</div>
+<p class="aside">相容记录按薄片的三种颜色计数。12 份比 6 份多，带点求和却可能完全抵消。这里在模二下算，两个一样的贡献相加是 0。</p>
+</div>
+</section>
+<section class="field">
+<div>
+<h2>如果两侧都能转呢？</h2>
+<p>上侧选行，下侧选列。这次把点钉在下侧薄膜的局部 39 号，它会跟着列移动。表里的 1 表示整份配对的求值为 1。对角线上两侧朝向相同，全是 0。</p>
+<div class="row"><label for="selR">上侧</label><select id="selR"></select><label for="selC">下侧</label><select id="selC"></select></div>
+<p id="matWhy" aria-live="polite"></p>
+<button id="show">在上图查看相对摆法</button>
+</div>
+<div><div id="mat" role="img" aria-label="每行和每列恰有一个 1，依次出现在第 4、7、5、8、0、2、9、1、3、6 列。编号从零开始。"></div><div class="legend"><span class="lamp">1　配对成功</span><span class="conf">方框　当前格</span></div></div>
+</section>
+<footer>这张网有 12 个五边形、5 个六边形。每次转动都保持顶点周围的边序。这是一个具体的非零配对例子，一般四色问题仍需新的论证。 <a href="https://github.com/makai891124-prog/Xinghan-Project/blob/main/four-color/marked/panel.md">看逐步推导</a> · <a href="lab.html">实验 01　六盏灯</a></footer>
+</main>
+<script>
+const d={"g":[[4,0,8],[8,5,12],[12,9,16],[16,13,19],[19,1,4],[0,2,6],[20,7,6],[5,7,10],[24,11,10],[9,11,14],[27,15,14],[13,15,17],[30,18,17],[1,18,3],[21,2,3],[20,22,25],[35,26,25],[24,26,28],[38,29,28],[27,29,31],[40,32,31],[30,32,33],[42,34,33],[21,34,23],[36,22,23],[39,35,37],[41,38,39],[43,40,41],[44,42,43],[37,36,44]],"lit":[2,3,4,6,7,8,9,10,12,13,14,15,18,19,22,23,24,25,26,29,30,31,33,34,37,38,39,40,43,44],"p":[4,7,5,8,0,2,9,1,3,6],"r":[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44],[9,5,11,10,12,13,14,15,16,1,17,18,19,0,3,2,4,6,7,8,27,24,29,28,30,31,32,21,33,34,20,23,22,25,26,40,38,41,42,43,36,44,35,37,39],[35,38,26,28,39,36,25,22,37,42,23,34,44,40,33,32,43,31,29,41,20,24,7,10,21,6,2,30,3,18,27,17,15,14,11,0,5,8,1,4,13,19,9,16,12],[5,0,7,6,8,9,10,11,12,13,14,15,16,1,17,18,19,3,2,4,24,20,26,25,27,28,29,30,31,32,21,33,34,23,22,38,35,39,40,41,42,43,36,44,37],[36,35,22,25,37,42,23,34,44,40,33,32,43,38,31,29,41,28,26,39,21,20,2,6,30,3,18,27,17,15,24,14,11,10,7,1,0,4,13,19,9,16,5,12,8],[1,13,18,17,19,0,3,2,4,5,6,7,8,9,10,11,12,14,15,16,21,30,34,33,20,23,22,24,25,26,27,28,29,31,32,36,42,44,35,37,38,39,40,41,43],[38,40,29,31,41,35,28,26,39,36,25,22,37,42,23,34,44,33,32,43,24,27,11,14,20,10,7,21,6,2,30,3,18,17,15,5,9,12,0,8,1,4,13,19,16],[40,42,32,33,43,38,31,29,41,35,28,26,39,36,25,22,37,23,34,44,27,30,15,17,24,14,11,20,10,7,21,6,2,3,18,9,13,16,5,12,0,8,1,4,19],[42,36,34,23,44,40,33,32,43,38,31,29,41,35,28,26,39,25,22,37,30,21,18,3,27,17,15,24,14,11,20,10,7,6,2,13,1,19,9,16,5,12,0,8,4],[13,9,15,14,16,1,17,18,19,0,3,2,4,5,6,7,8,10,11,12,30,27,32,31,21,33,34,20,23,22,24,25,26,28,29,42,40,43,36,44,35,37,38,39,41]],"m":[[0,9,2,5,4,3,6,7,8,1],[1,0,7,3,6,9,8,4,2,5],[2,7,0,6,3,4,5,9,1,8],[3,5,6,0,2,1,7,8,4,9],[4,6,5,2,0,8,9,1,3,7],[5,1,4,9,8,0,2,6,7,3],[6,8,3,7,1,2,0,5,9,4],[7,4,1,8,9,6,3,0,5,2],[8,2,9,4,5,7,1,3,0,6],[9,3,8,1,7,5,4,2,6,0]],"labels":[2,2,1,10,6,2,3,1,4,4,3,2,6,6,6,4,2,2,8,4,2,11,3,1,1,1,3,2,2,1,10,3,2,8,10,2,2,3,3,1,1,2,2,3,1],"pairs":[[],[5,6],[0,31],[20,26],[],[0,31],[5,6],[5,6],[0,7],[5,6]]};
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
+const options=(e,n)=>{for(let i=0;i<n;i++)$(e).add(new Option(i,i))};
+options('edge',45); options('selR',10); options('selC',10);
+let e=39,k=0;
+const g=$('net'), pts=[], ends=Array.from({length:45},()=>[]), labels=m=>['A','B','C','D'].filter((_,i)=>m>>i&1).join(' + ');
+for (const [n,r,phase] of [[5,54,0],[10,107,0],[10,157,36],[5,222,72]]){
+  for(let i=0;i<n;i++){
+    let a=(phase+i*360/n-198)*Math.PI/180;
+    pts.push([230+r*Math.cos(a),198+r*Math.sin(a)]);
+  }
+}
+d.g.forEach((v,i)=>v.forEach(id=>ends[id].push(pts[i])));
+function draw(tag,attrs,text){
+  const z=document.createElementNS(NS,tag);
+  for(const [name,v] of Object.entries(attrs))z.setAttribute(name,v);
+  if(text!==undefined)z.textContent=text;
+  g.appendChild(z); return z;
+}
+function mid(i){let [[a,b],[c,f]]=ends[i];return {x:(a+c)/2,y:(b+f)/2}}
+function redraw(){
+ const pair=d.pairs[k],hot=k===4?d.lit:[],lit=hot.includes(e);
+ g.replaceChildren();
+ ends.forEach(([[x1,y1],[x2,y2]],i)=>{
+   draw('line',{x1,y1,x2,y2,class:'edge'+(hot.includes(i)?' lit':'')+(i===e?' chosen':'')+(pair.includes(i)?' blocked':'')});
+ });
+ pts.forEach(([cx,cy])=>draw('circle',{cx,cy,r:4.3,class:'ring'}));
+ const ids=new Set([39,35,37,41,43,44,20,30,24,4,16,...pair,e]);
+ for(const i of ids){
+   const {x,y}=mid(i);
+   if(i===e)continue;
+   draw('rect',{x:x-11,y:y-9,width:22,height:18,rx:4,class:'tag'});
+   draw('text',{x,y},i);
+ }
+ const m=mid(e);
+ draw('circle',{cx:m.x,cy:m.y,r:14,class:'pin'}); draw('text',{...m,class:'tip'},e);
+ ends.forEach(([[x1,y1],[x2,y2]],i)=>{
+   const z=draw('line',{x1,y1,x2,y2,class:'hit','data-edge':i});
+   z.addEventListener('click',()=>{e=i;redraw()});
+ });
+ $('edge').value=e;
+ for(const b of $('slots').children)b.setAttribute('aria-pressed',String(+b.textContent===k));
+ $('orig').setAttribute('aria-pressed',String(k===0));$('turn').setAttribute('aria-pressed',String(k===4));
+ $('states').textContent=k===0?'12':k===4?'6':'0';
+ $('active').textContent=hot.length+' / 45'; $('val').textContent=+lit;
+ let note;
+ if(k===0)note='两边都按原位封口。第 '+e+' 条边放一点得到 0。这里有合法记录，但所有 45 个点位的贡献都会相消。试试半转。';
+ else if(k===4)note='半转后，39、35、37 三条边分属三组，各有 15 条。第 '+e+' 条边和 '+(lit?'39 或 37 同组。三种换色配对各留下一份，结果为 1。':'35 同组。交换另外两色给出同一个分式，两份相消，结果为 0。');
+ else{
+   let [a,b]=pair;
+   note='第 '+a+' 和 '+b+' 条边，下侧分别读作 '+labels(d.labels[a])+' 与 '+labels(d.labels[b])+'，必须不同。上侧两条都读作 '+labels(d.labels[d.r[k][a]])+'。同一条边无法两头都满足，换点位也无效。';
+ }
+ $('why').textContent=note;
+}
+function mode(n){k=n;redraw()}
+for(let j=0;j<10;j++){
+ const b=document.createElement('button');b.textContent=j;b.setAttribute('aria-label','相对摆法 '+j);
+ b.addEventListener('click',()=>mode(j));$('slots').appendChild(b);
+}
+$('orig').onclick=()=>mode(0);$('turn').onclick=()=>mode(4);$('reset').onclick=()=>{e=39;redraw()};
+$('edge').onchange=ev=>{e=+ev.target.value;redraw()};
+function matrix(){
+ const row=+$('selR').value,col=+$('selC').value;
+ $('mat').replaceChildren();
+ for(let i=-1;i<10;i++)for(let j=-1;j<10;j++){
+   const cell=document.createElement('span'),label=i===-1||j===-1,one=d.p[i]===j;
+   cell.textContent=label?(i===j?'':Math.max(i,j)):+one;
+   cell.className=(label?'':'num ')+(one?'bright ':'')+(i===row&&j===col?'hot ':'')+(label&&(i===row||j===col)?'cross':'');
+   $('mat').appendChild(cell)
+ }
+ const shift=d.m[row][col];
+ $('matWhy').textContent='圆点现在落在实边 '+d.r[col].indexOf(39)+'。把下侧转回 0 号，上侧就相当于 '+shift+' 号。求值为 '+Number(shift===4)+'。'+(shift===4?'这一列只有这一个位置成功。':'同一列改选第 '+d.p[col]+' 行，就能得到 1。');
+}
+$('selR').onchange=matrix;$('selC').onchange=matrix;$('selR').value='4';
+$('show').onclick=()=>{e=39;mode(d.m[+$('selR').value][+$('selC').value]);$('work').scrollIntoView({block:'start'})};
+matrix();redraw();
+</script>
+</html>
