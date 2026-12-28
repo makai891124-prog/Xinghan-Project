@@ -63,4 +63,6 @@ $$
 
 这个小盘只用于[手算和交互](frame-fields.html)，没有假定它满足项目同表场景的全部条件。它示范了交叠、内点平衡及读数的可逆性。一般存在性没有用这个例子代替证明。
 
+接着读[三阶绕数](winding-field.md)、[允许留空的两簇](blank-faces.md)与[不可绕过的跨根边](root-strip.md)。
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

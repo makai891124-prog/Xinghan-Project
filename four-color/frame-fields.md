@@ -65,4 +65,6 @@ $$
 
 **仍待证明**　一般五轮场景总能找到相邻两零。这里给出可核对的等价、充分条件与必要限制。它们尚未合成不依赖构型分类的一般四色证明。可先打开[七张面的小实验](frame-fields.html)，看一次换零、一次单面破坏、一次整簇修复。
 
+接着读[三阶绕数](winding-field.md)、[允许留空的两簇](blank-faces.md)与[不可绕过的跨根边](root-strip.md)。
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

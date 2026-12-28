@@ -57,6 +57,7 @@ import ThirteenCompletionResult
 import ThirteenOverlapsResult
 import ThirteenFourSeatsResult
 import FourteenCreaseResult
+import FourteenDirectedResult
 
 /-!
 星汉计划 · 观测与四色
@@ -216,5 +217,10 @@ GateClock.single_half 排除两处半数块，FourSeats.four_iff_wide 将一般�
 第十四次从局部标架与面符号出发。SignField.four_iff_sign 把一般目标等价归到两个相邻零点。
 Crease.exact_reading 证明撤去整体正负后，面符号恰好保留所有同色关系。
 Clusters.three 给出三簇判据。TripleField.joint_point 说明没有出口时任取异席三场必有同一内点的四类面。
+Winding.four_iff_winding 与 Cubic.cubic_exit 把相邻两零归到一个标量的三阶表达。
+Pieces.start 和 Pieces.retry 从两份异席读数切出互补面集。Axis.all_linked 给出没有出口时的方向连通性。
+CutPath.integrate 将穿面路径积分回原顶点，Area.exact_net 给出两倍面积为负二的整数等式。
+RootAxis.root_diamond 把交会缩到两个真实根，RootStrip.exact_range 说明每条跨根实边都不可绕开。
+Directed.locked_path 在两个指定根区的跨边上建立一条从第二席到第四席的有向路。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
