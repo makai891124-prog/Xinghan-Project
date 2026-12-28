@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每一回都有路，会是同一条吗？ · 星汉计划</title>
+<style>
+:root{--ink:#142f39;--muted:#506571;--paper:#f6f4ed;--line:#d6dcd6;--orange:#bf4b23;--jade:#007263}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1150px,94%);margin:0 auto;padding:20px 0 38px}
+nav,footer,.legend,.tabs,.mode,.plothead,.readrow,.endnote{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav,footer,.plothead{justify-content:space-between}
+nav{font-size:13px;border-bottom:1px solid #b1c1bb;padding:0 0 12px;letter-spacing:.12em}
+nav b{letter-spacing:.18em} a{color:var(--jade);text-decoration-thickness:1px;text-underline-offset:4px}
+h1,h2,h3,p{margin:0} h1{font:700 clamp(24px,3.1vw,39px)/1.32 "Songti SC",SimSun,serif;margin-top:20px}
+.lead{margin-top:8px;color:var(--muted);font-size:16px}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(350px,1fr);gap:18px;align-items:start;margin-top:19px}
+.plot,aside{min-width:0;background:#fffffc;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.plot{padding:16px 18px}.plothead{margin:0 4px 9px;font-size:14px;color:var(--muted)}
+h2{font-size:19px;letter-spacing:.02em;color:var(--ink)}h3{font-size:16px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:9px;background:#f3f5f1;border:1px solid #d8e0d8;line-height:1.48;padding:.53em .62em;transition:background-color .14s}
+button:focus-visible,svg [role=button]:focus-visible{outline:3px solid #db641b;outline-offset:3px}
+button:hover{background:#e7f0e9}button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.tabs{margin-bottom:10px;gap:6px}
+.tabs button{flex:auto;font-size:15px;font-weight:600}
+#map{display:block;width:100%;max-height:565px;margin:0 auto;overflow:visible}
+svg [role=button]{cursor:pointer}
+.legend{justify-content:center;font-size:13px;color:var(--muted);margin-top:8px}
+.legend .key{display:inline-flex;align-items:center;gap:5px;margin-right:6px}
+.round{border-radius:50%;width:14px;height:14px;display:inline-block}
+.cap{font-size:14px;text-align:center;min-height:24px;color:var(--muted);margin-top:5px}
+aside{padding:20px 21px}.eyebrow{color:var(--jade);font-size:13px;font-weight:700;letter-spacing:.14em}
+.readrow{gap:7px;margin:11px 0 8px;align-items:end}
+.rimword{display:flex;flex-direction:column;align-items:center;font:600 13px/1.42 ui-monospace,Consolas,monospace;gap:4px;color:var(--muted)}
+.rimword strong{display:grid;place-items:center;font:700 17px ui-monospace,Consolas,monospace;width:33px;height:33px;border-radius:6px;color:white}
+#center{font-size:14px;margin-left:auto}
+#read{padding:14px 0 16px}#route{font:700 clamp(20px,2.3vw,27px)/1.3 ui-monospace,Consolas,monospace;letter-spacing:.025em;color:var(--orange);margin:9px 0}
+#note,aside p{font-size:15px;color:#344f5a}
+.mode{gap:5px;border-top:1px solid var(--line);padding-top:15px}
+.mode button{font-size:14px;padding:.42em .64em;flex:auto}
+#details{padding:14px;background:#f0f6f1;border-radius:10px;margin-top:12px;min-height:150px}
+#details p{margin-top:6px;font-size:14px}
+dl{display:grid;grid-template-columns:65px 1fr;font-size:14px;margin:8px 0 0;gap:3px 8px}
+dt{color:var(--muted)}dd{margin:0;font-weight:bold;letter-spacing:.09em;overflow-wrap:anywhere;font-family:ui-monospace,Consolas,monospace}
+.more{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.more div{padding:15px 4px;border-top:1px solid #bac8c2}
+.more p{color:#405763;font-size:15px;margin-top:6px}
+footer{border-top:1px solid #bac8c2;font-size:13px;color:var(--muted);padding:14px 0}
+[hidden]{display:none!important}
+@media(max-width:895px){.layout{grid-template-columns:1fr}.plot{padding:13px}main{width:min(95%,720px)}.more{gap:10px}.more p{font-size:14px}.tabs button{font-size:14px}#center{margin-left:10px}}
+@media(max-width:550px){nav{font-size:12px;letter-spacing:0}.lead{font-size:14px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{padding:8px 4px}.more{grid-template-columns:1fr}.layout{gap:12px}.plothead{font-size:12px}.cap{font-size:13px}aside{padding:15px}.legend{gap:3px}.readrow{gap:5px}.rimword strong{width:30px;height:30px}.plot{padding:11px 9px}h2{font-size:17px}main{padding-top:12px}#center{margin-left:5px}}
+</style>
+<body>
+<main>
+<nav><b>星汉计划　/　观测与四色</b><a href="moving-path.md">九点图的证明 ↗</a></nav>
+<h1>每一回都有路，会是同一条吗？</h1>
+<p class="lead">同一张图，五圈位置不动。交换中间的 V 和 W，再把两份记录叠起来，看看从 Q 到 T 还剩下什么。</p>
+<div class="layout">
+<section class="plot">
+<div class="plothead"><h2>九个点，十一张面</h2><span>待补的中心在五圈外</span></div>
+<div class="tabs" role="group" aria-label="选一份记录">
+<button data-stage="0">初始记录</button><button data-stage="1">交换 V、W</button>
+<button data-stage="2">两次重叠</button><button data-stage="3">另换边界</button>
+</div>
+<svg id="map" viewBox="0 0 685 566" role="group" aria-label="有五个边界点和四个内部点的三角面图"></svg>
+<div class="legend" id="legend"></div>
+<p class="cap" id="hint"></p>
+</section>
+<aside aria-live="polite">
+<div class="eyebrow" id="state"></div>
+<div class="readrow" id="word"></div>
+<div id="read"><h2 id="question"></h2><div id="route"></div><p id="note"></p></div>
+<div class="mode" role="group" aria-label="观察层次" id="modes">
+<button data-mode="0">BD 阻挡路</button><button data-mode="1">有向流</button><button data-mode="2">四根交叠</button>
+</div>
+<div id="details"></div>
+</aside>
+</div>
+<section class="more">
+<div><h3>固定第一位，只有这两种内部填法</h3><p>把 A、D 编在一边，B、C 编在另一边。P、Q、S 迫使 U 取 D。I 和 U 相邻且在同一边，I 只能取 A。于是 V、W 只能在 B、C 之间互换。每次都有路，轮流经过不同的点。</p></div>
+<div><h3>连第一位也放开，原边界仍然受阻</h3><p>五圈若仍为 A B A C D，I、V、W 都与 U 和 T 相邻，不能取 D。如果三点都没有 B，I 就只能为 A，V 只能为 C，W 便无色可用。至少有一点为 B，它会接通 U 和 T。换边界才能看到此图的出口。</p></div>
+</section>
+<footer><span>马凯提出观测问题 · OpenAI Codex 协助推演与实现</span><a href="four-root-current.md">四个根的交叠</a><a href="relative-fields.md">相对开关</a><a href="frame-fields.html">七张面实验</a></footer>
+</main>
+<script>
+"use strict"
+const letter="PQRSTUIVW", names=[...letter], rim="PQRST"
+const faces=["PQU","QRS","QSU","USI","IST","PUV","UWV","UIW","ITW","TVW","TPV"]
+const base="ABACDDABC", orders=[base,base.slice(0,7)+"CB"]
+const cycle=(s,i)=>s[(i+1)%s.length], edges=[], paired=[], third={}
+for(const f of faces)for(let i=0;i<3;i++){
+ const a=f[i],b=cycle(f,i),c=cycle(f,i+1)
+ if(third[a+b]) throw Error("repeat "+a+b)
+ third[a+b]=c;if(third[b+a])paired.push(a+b);else edges.push(a+b)
+}
+const adjacency=x=>edges.filter(e=>e.includes(x)).map(e=>e.replace(x,''))
+const state=row=>{
+ const g=Object.fromEntries(names.map((v,i)=>[v,row[i]]))
+ const comp=(x,L)=>{let s=new Set([x]);for(let v of s)for(let w of adjacency(v))if(L.includes(g[w]))s.add(w);return s}
+ const X=comp("R","AC"),Z=comp("Q","BD"),Y=comp("Q","AB"),D=comp("S","CD"),A=comp("P","AD"),B=comp("Q","BC")
+ const mu=x=>+"BC".includes(g[x]),nu=x=>+"CD".includes(g[x])
+ let arc=[],part=[],boxes=[]
+ for(let [x,y] of paired){
+   let z=third[x+y],w=third[y+x]
+   if(!((X.has(x)&&Z.has(y))||(Z.has(x)&&X.has(y))))continue
+   part.push(x+y)
+   if(X.has(z)&&Z.has(w))[x,y,z,w]=[y,x,w,z]
+   if(Z.has(z)&&X.has(w)){
+     arc.push(x+y)
+     if(Y.has(x)&&D.has(y))boxes.push([x+y,1,z+w])
+     if(Y.has(y)&&D.has(x))boxes.push([x+y,-1,z+w])
+   }
+ }
+ return {g,mu,nu,X,Z,Y,D,A,B,arc,part,boxes}
+}
+const coords={"P":[46,126],"Q":[391,40],"R":[635,173],"S":[557,505],"T":[98,517],"U":[325,180],"I":[368,390],"V":[147,277],"W":[260,322]}
+const palette={A:"#916008",B:"#007067",C:"#b53e59",D:"#554399"}
+const last="CBACAABBC"
+const $=id=>document.getElementById(id)
+let stage=0,mode=0
+const dot=(x,y,r,fill,stroke="none",w=0)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'
+const line=(pair,c,w,dash="",arrow=false)=>{
+ const [[x,y],[u,v]]=[...pair].map(k=>coords[k]), d=Math.hypot(u-x,v-y), t=arrow?35/d:0
+ return '<line x1="'+x+'" y1="'+y+'" x2="'+(u-(u-x)*t)+'" y2="'+(v-(v-y)*t)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'" stroke-linecap="round" '+(arrow?'marker-end="url(#head)"':'')+'/>'
+}
+const title=(x,y,label,size,c)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dy=".34em" fill="'+c+'" font-size="'+size+'" font-family="system-ui, sans-serif" font-weight="700">'+label+'</text>'
+const vertex=(k,g)=>{
+ const [x,y]=coords[k],swap="VW".includes(k),compare=stage===2&&swap,key=stage<2&&swap,tag=compare?"B/C":g[k]
+ let out='<g '+(key?'role="button" tabindex="0" aria-label="顶点 '+k+'，当前为 '+tag+'，交换 V 和 W" data-swap="'+k+'"':'role="img" aria-label="'+k+' 为 '+tag+'"')+'>'
+ if(swap&&stage<2)out+=dot(x,y,34,"#f7ddc9","#bc4d25",1.4)
+ if(stage===2&&"QUT".includes(k))out+=dot(x,y,32,"#172d37")
+ out+=dot(x,y,26,compare?"url(#both)":palette[g[k]],"white",3)
+ out+=title(x,y,k,27,"white")
+ const bx=x+22,by=y+19
+ out+='<rect x="'+(bx-(compare?23:13))+'" y="'+(by-12)+'" width="'+(compare?46:26)+'" height="24" rx="6" fill="#fffffc" stroke="#a9bbb5" stroke-width="1.5"/>'
+ return out+title(bx,by,tag,16,"#132f3a")+'</g>'
+}
+const legs=p=>[...p.slice(1)].map((v,i)=>p[i]+v)
+const chain=p=>[...p].join(" → ")
+const together=(z,start,goal)=>{
+ let w=[start], seen=new Set([start]);for(const k of w){
+ for(const [a,b] of z)if(a===k&&!seen.has(b)){seen.add(b);w.push(b)}}
+ if(!seen.has(goal))throw Error("route")
+ return w.join("")
+}
+const pathBD=g=>{
+ const pred={Q:""},w=["Q"]
+ for(let v of w)for(let x of adjacency(v))if("BD".includes(g[x])&&!(x in pred)){w.push(x);pred[x]=v}
+ if(!("T" in pred))return ""
+ let path="";for(let v="T";v;v=pred[v])path=v+path
+ return path
+}
+function view(){
+ const simple=stage<2,compare=stage===2,item=state(orders[stage===1?1:0])
+ const g=stage===3?Object.fromEntries(names.map((v,i)=>[v,last[i]])):item.g
+ const take=pathBD(g), bd=take&&legs(take),hot="#bc461d",sea="#006d65",grey="#afbfbb",blue="#294e6d"
+ let svg='<defs><linearGradient id="both" x1="0" y1="0" x2="1" y2="0"><stop offset=".5" stop-color="'+palette.B+'"/><stop offset=".5" stop-color="'+palette.C+'"/></linearGradient><marker id="head" orient="auto" markerHeight="18" markerWidth="18" refX="12" refY="8" markerUnits="userSpaceOnUse"><path d="M0,0 L15,8 L0,16 Z" fill="'+sea+'"/></marker></defs>'
+ const border=[...rim].map((v,i)=>v+cycle(rim,i))
+ for(let f of faces){
+ const highlight=mode===2&&simple&&f.includes("S")&&f.includes("Q")
+ svg+='<polygon points="'+[...f].map(v=>coords[v].join(",")).join(" ")+'" fill="'+(highlight?"#f2ded0":f.includes("W")||f.includes("V")?"#edf5f1":"#f8f9f5")+'"/>'
+ }
+ for(let pair of edges)svg+=line(pair,grey,3)
+ for(let pair of border)svg+=line(pair,blue,4.4)
+ const info=(name,txt)=>'<h3>'+name+'</h3><p>'+txt+'</p>'
+ const list=(label,a)=>'<dt>'+label+'</dt><dd>'+[...a].join(" ")+'</dd>'
+ let caption="",note="",route="",details="",question="",legend="",sublabel="",extra=""
+ if(simple){
+   sublabel=stage?"记录乙　/　V、W 已互换":"记录甲　/　初始"
+   if(mode===0){
+    for(let e of bd) svg+=line(e,hot,9)
+    route=chain(take); question="只沿 B、D 两色走"
+    note="U 与 T 都为 D。能在两者之间接力的是 "+take[2]+"，它读到 B。另一个点读到 C，无法参加这条路。"
+    details=info("保留第一位，改变相对方向","V、W 自成一个 BC 簇，接触外层的 AD 簇。交换两点，六张接触面一起反号。Q 到 T 的 BD 路改道，Q 到 S 的 BC 边仍在。")
+    caption="橙色为当前的 BD 路。点 V 或 W 可交换两处读数。"
+   }else if(mode===1){
+    for(let e of item.arc)svg+=line(e,sea,7,"",true)
+    route=chain(together(item.arc,"Q","T"));question="删去两侧同根的折返"
+    note="顺面表看一条跨根边。第三点在 BD 根，反向的第三点在 AC 根，才画出箭头。箭头连出的路和只走 B、D 的路有不同用途。"
+    details=info("同一条边，比较两个真实的面","这里的端口是 Q 和 T。以边 QS 为例，按 QS 读到 U，反向读到 R。U 在 BD 根，R 在 AC 根，故方向为 Q 到 S。")
+    caption="绿箭头只用两侧合计四色各异的内边。"
+   }else{
+    for(const [e,v] of item.boxes)svg+=line(e,v>0?hot:blue,9)
+    const total=item.boxes.reduce((r,b)=>r+b[1],0)
+    question="一对共边面，四个指定根";route=item.boxes[0][0]+"　"+(total>0?"+":"")+total
+    note="Q、S、U、R 分别占据两种分组的四个交集。U、R 在 QS 的两侧。交换 V、W 后，内点归属会变，两组根之间的带符号交叠总量仍为一。"
+    details='<h3>当前的四个根区</h3><dl>'+list("AC · R",item.X)+list("BD · Q",item.Z)+list("AB · Q",item.Y)+list("CD · S",item.D)+'</dl>'
+    caption="浅橙色为共边的两张面。小白签标明每个位置的颜色。"
+   }
+ }else if(compare){
+   sublabel="记录甲 ∩ 记录乙　/　共用的部分"
+   svg+=line("QU",blue,10)
+   for(const e of ["UV","VT"])svg+=line(e,hot,6,"11 9")
+   for(const e of ["UW","WT"])svg+=line(e,sea,6,"11 9")
+   question="只保留两次都可走的部分";route="Q → U　　 T"
+   note="两份记录里都读到 B 或 D 的点只有 Q、U、T。真实边 QU 仍在，UT 从来没有出现过。T 在这个公共范围内孤立。"
+   details=info("同一张图没有强迫同一条路","橙色虚线只供甲使用，绿色虚线只供乙使用。把两条路取并集会得到一张连接图，但并集中同时使用两色虚线的读法没有一份内部实现能见证。")
+   caption="实粗线为两次共用的路段。虚线表示各自独有的路段。"
+ }else{
+   sublabel="另取一份实现　/　允许改变边界"
+   question="中心已经可以补回";route="C B A C A　+ D"
+   note="P 和 S 复用 C，R 和 T 复用 A。五圈只用了三个色名。待补中心只与五圈相邻，可以取 D。"
+   details=info("什么在变，什么保持","所有点和边仍在原位。这次改变了外圈与内部的读数。该例有 QS 这条弦，只用于检验量词。它没有代替任意平面图的存在性证明。")
+   caption="中心与五个圈点相邻，放在图外，读数见边界旁。"
+ }
+ for(const k of names)svg+=vertex(k,g)
+ $("map").innerHTML=svg
+ $("legend").innerHTML=Object.entries(palette).map(([n,c])=>'<span class="key"><i class="round" style="background:'+c+'"></i>'+n+'</span>').join("")+"　圆内为位置 · 白签为颜色"
+ $("state").textContent=sublabel
+ $("word").innerHTML=[...rim].map(k=>'<span class="rimword">'+k+'<strong style="background:'+palette[g[k]]+'">'+g[k]+'</strong></span>').join("")+'<b id="center">中心 '+(stage===3?'可取 D':'无余色')+'</b>'
+ for(const [id,val] of Object.entries({route,question,note,hint:caption}))$(id).textContent=val
+ $("details").innerHTML=details
+ $("modes").hidden=!simple
+ document.querySelectorAll("[data-stage]").forEach(el=>el.setAttribute("aria-pressed",+el.dataset.stage===stage))
+ document.querySelectorAll("[data-mode]").forEach(el=>el.setAttribute("aria-pressed",+el.dataset.mode===mode))
+}
+function next(el){
+ if(!el)return
+ if("stage" in el.dataset){stage=+el.dataset.stage;if(stage>1)mode=0}
+ if("mode" in el.dataset)mode=+el.dataset.mode
+ if("swap" in el.dataset)stage=1-stage
+ view()
+ if("swap" in el.dataset)document.querySelector('[data-swap="'+el.dataset.swap+'"]').focus({preventScroll:true})
+}
+document.addEventListener("click",e=>next(e.target.closest("[data-stage],[data-mode],[data-swap]")))
+document.addEventListener("keydown",e=>{if(e.target.matches("[data-swap]")&&["Enter"," "].includes(e.key)){e.preventDefault();next(e.target)}})
+view()
+</script>
+</body>
+</html>

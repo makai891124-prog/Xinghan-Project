@@ -61,4 +61,6 @@ $$
 
 我们得到的是无出口假设下的空间约束。它与[十二项分量的排除](twelve-defect.md)可以分别检验。还需控制重新选择内部实现时这些根、方向和面怎样一起改变，才能推进一般存在性问题。
 
+接着看[如何消去折返](strip-current.md)与[四个指定根的交叠](four-root-current.md)。
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

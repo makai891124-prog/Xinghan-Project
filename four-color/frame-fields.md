@@ -67,4 +67,6 @@ $$
 
 接着读[三阶绕数](winding-field.md)、[允许留空的两簇](blank-faces.md)与[不可绕过的跨根边](root-strip.md)。
 
+[相邻簇对的开关](relative-fields.md)给出所有同第一位重填的相对表达。也可[在九点图上交换读数](moving-path.html)。
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

@@ -58,6 +58,7 @@ import ThirteenOverlapsResult
 import ThirteenFourSeatsResult
 import FourteenCreaseResult
 import FourteenDirectedResult
+import FourteenExchangeDiskResult
 
 /-!
 星汉计划 · 观测与四色
@@ -222,5 +223,10 @@ Pieces.start 和 Pieces.retry 从两份异席读数切出互补面集。Axis.all
 CutPath.integrate 将穿面路径积分回原顶点，Area.exact_net 给出两倍面积为负二的整数等式。
 RootAxis.root_diamond 把交会缩到两个真实根，RootStrip.exact_range 说明每条跨根实边都不可绕开。
 Directed.locked_path 在两个指定根区的跨边上建立一条从第二席到第四席的有向路。
+StripFlow.through 给出两侧第三点分属不同根区的有向路。PairMeter.joint 在同一条实边上测两对相邻分量。
+FourRoots.table 给出每对 AB、CD 分量的带符号总量。FourRoots.four_roots 找到四个指定根共同见证的一对三角面。
+Relative.all_choices 与 Repaint.independent、exhaust 把固定第一位的全部重填写成各对相邻簇的独立相对选择。
+SilentCut.criterion 把同块解除 BD 阻挡等价为一条不含冲突的割。
+ExchangeDisk.order_of_choices 在一张九点图上分开每次有路与同一条路始终可用。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
