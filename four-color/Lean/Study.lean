@@ -66,6 +66,7 @@ import FourteenNineTrimResult
 import FourteenGapFanResult
 import FourteenThreeScalesResult
 import FourteenFiveMomentResult
+import FourteenTopLayerResult
 
 /-!
 星汉计划 · 观测与四色
@@ -242,5 +243,6 @@ ExchangeDisk.order_of_choices 在一张九点图上分开每次有路与同一�
 三套标记可以同时最少。只准空位报告任意自然数，校准一张三角形后，成败恰由冲突路径判定。另证开口段守恒与奇数轮读法。
 从空位平方和得到逐边整数二次式。固定格点和欧氏尺，精确等长与分层读数的容量取决于允许平面及读数条件。
 按顶点求和留下带符号的邻接核，按边求和留下两份独立标价。删中心后的五个对角系数给出精确复用余量，等于四比一总权的十二倍。
+一批面的核中每一种非零边差都成偶数出现。负项可删去一面而不减核重。五点修正后全表项的每种单删都变轻，直接数四比一则这一项消失。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

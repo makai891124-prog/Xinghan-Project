@@ -58,4 +58,6 @@ $$
 
 **能否仅用同一张平面图上的相交与分离，阻止五种少数点位置下的每一份内部标价都各自遇到奇数见证？** 这是[五点平方](odd-square.md)留下的那一步。
 
+[整张核共同的边](shared-edge.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

@@ -48,4 +48,6 @@
 
 [试试一张有三个三角面的图](kernel.html) · [开始核对推导](signed-kernel.md) · [此前关于计量的另一个实验](same-plane.md)
 
+[切换一个面](triangle-toggle.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)
