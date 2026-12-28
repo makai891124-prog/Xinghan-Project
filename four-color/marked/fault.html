@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 06 · 如果我听错了一次</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#183637;--mute:#526566;--paper:#fffef9;--line:#c6d1ca;--wire:#81958f;--sea:#126c64;--sea0:#e0efea;--rust:#a04018;--rust0:#f8e6d9;--serif:Georgia,"Songti SC","SimSun",serif;--mono:Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b9c7c2;--paper:#1b2a2b;--line:#405557;--wire:#829995;--sea:#8adbd5;--sea0:#224a47;--rust:#ffb683;--rust0:#482e29}}
+*{box-sizing:border-box}body{font:16px/1.7 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);max-width:1090px;margin:auto;padding:24px 36px 36px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+p{margin:.45em 0}a{color:var(--sea);text-underline-offset:3px}
+header,footer,.spread,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
+header,footer{color:var(--mute);font-size:14px;padding:8px 0 15px;border-bottom:1px solid var(--line)}
+header b{color:var(--sea);letter-spacing:.14em}h1,h2{font-family:var(--serif);line-height:1.3;margin:0}
+h1{font-size:clamp(29px,4.6vw,49px);letter-spacing:.03em;margin:25px 0 10px}
+h2{font-size:23px}small,.sub,label,.quiet{font-size:14px;color:var(--mute)}
+code,.code,.num{font:600 1em/1.25 var(--mono);font-variant-numeric:tabular-nums}
+button,select{appearance:auto;background:var(--paper);color:var(--ink);border:1px solid var(--wire);border-radius:6px;min-height:44px;padding:6px 12px;font:inherit}
+button{cursor:pointer;line-height:1.4}button:not(:disabled):hover{box-shadow:inset 0 0 0 2px currentColor}
+button:disabled{cursor:default;opacity:.46}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sea);outline-offset:4px}
+.setup{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;margin:19px 0}
+.setup label{display:grid;gap:2px}.setup select{font-size:16px;min-width:105px}
+#late{margin-left:auto;color:var(--sea);border-color:var(--sea)}
+.board{display:grid;grid-template-columns:1fr 1.14fr;gap:20px;align-items:start}
+.play,.tally{min-width:0;background:var(--paper);padding:22px 24px;border:1px solid var(--line);border-radius:14px}
+.smallcap{font-weight:600;color:var(--sea);font-size:14px}
+#tick{margin:13px 0 19px;display:flex;gap:4px}
+#tick i{height:5px;border-radius:3px;background:var(--line);flex:1}
+#tick .spent{background:var(--sea)}#tick .flip{background:var(--rust)}
+.q{font:700 24px/1.5 var(--serif);margin:6px 0 13px}.q code{font-size:29px;color:var(--sea)}
+#truth{background:var(--sea0);color:var(--sea);border-radius:6px;padding:9px 12px;margin:9px 0;font-size:15px}
+#buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}
+#buttons button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:14px;padding:11px 5px}
+#buttons .ok{background:var(--sea);color:var(--paper);border-color:var(--sea)}
+#buttons .swap{color:var(--rust);border-color:var(--rust)}#buttons code{font-size:23px}
+#explain{font-size:15px;min-height:3.4em}
+.control{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}.control>*{flex:auto}
+.footnote{margin-top:12px;padding-top:13px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+#left{color:var(--sea);font-weight:600;font-size:18px}
+#ledger{margin-top:10px}.line{display:grid;grid-template-columns:1.1fr 1.5fr 2fr 1.25fr;align-items:center;gap:9px;text-align:center;font-size:15px;min-height:31px;border-bottom:1px solid color-mix(in srgb,var(--line) 62%,transparent)}
+.line:last-child{border-bottom:0}.line.head{color:var(--mute);font-size:13px}.line.good .code,.good .stat{color:var(--sea)}.line.out{color:var(--mute)}.line.out .code{text-decoration:line-through}
+.line.only{background:var(--sea0);color:var(--sea);border-radius:4px}
+.dots{display:flex;align-items:center;justify-content:center;gap:6px}.dots i{height:11px;width:11px;border-radius:50%;background:var(--sea0);border:1px solid var(--wire)}
+.dots i.used{background:var(--rust);border-color:var(--rust)}
+.stat{font-size:14px}.out .stat{color:var(--rust)}.cost{font-size:14px;color:var(--rust)}
+#record{margin:14px 0 9px;display:flex;flex-wrap:wrap;gap:7px}
+.turn{display:grid;min-width:60px;padding:7px;background:var(--paper);border-radius:6px;gap:3px;border:1px solid var(--line);text-align:center}
+.turn.wrong{background:var(--rust0);border-color:var(--rust);color:var(--rust)}.turn span{font-size:13px}
+section.notes{margin-top:26px;border-top:1px solid var(--line);padding-top:21px}
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:19px 0}
+h3{font-size:17px;margin:0;color:var(--sea)}.twins p{font-size:15px}
+footer{border-top:1px solid var(--line);border-bottom:0;margin-top:20px;padding-top:18px}
+@media(max-width:850px){body{padding:16px 22px}.board{grid-template-columns:1fr}.tally,.play{padding:17px 19px}.setup{gap:10px}#late{margin-left:0}.twins{gap:16px}.line{min-height:34px}#explain{min-height:0}}
+@media(max-width:560px){body{padding:10px 13px 28px}.twins{grid-template-columns:1fr}.setup{display:grid;grid-template-columns:1fr 1fr;gap:8px}.setup select{min-width:0;width:100%;padding:6px}.setup label:nth-child(2){grid-column:1/-1;grid-row:1}.setup #late{grid-column:1/-1}h2{font-size:21px}.board{gap:14px}.q{font-size:20px}.tally,.play{padding:14px}.line{grid-template-columns:.85fr 1.35fr 1.4fr 1fr;gap:5px}.dots{gap:3px}.dots i{height:9px;width:9px}#buttons code{font-size:20px}header,footer{font-size:13px}}
+</style></head><body>
+<header><b>星汉计划　·　06</b><a href="contact.html">上一页　五问还是八问</a></header>
+<main><h1>如果我听错了一次</h1>
+<p>你拿着一张牌，我来猜。每次我选一个伙伴，问两块接起来有没有办法点亮。你可以故意改掉几位答案。看我能不能只凭收到的消息找回你的牌。</p>
+<div class="setup">
+<label>你手中的牌<select id="label"></select></label>
+<label>每次怎样回答<select id="mode"><option value="1">发一位　0 或 1</option><option value="2">发两位　00 或 11</option></select></label>
+<label>全程能改几位<select id="budget"></select></label>
+<button id="late">试试第九问才改口</button>
+</div>
+<div class="board">
+<article class="play">
+<div class="spread"><span id="round" class="smallcap"></span><span id="remaining" class="smallcap"></span></div>
+<div id="tick" aria-hidden="true"></div>
+<div aria-live="polite" aria-atomic="true"><div class="q" id="question"></div><div id="truth"></div></div>
+<div id="buttons"></div>
+<div id="explain" aria-live="polite"></div>
+<div class="control"><button id="back">退回一问</button><button id="again">重新来过</button></div>
+<div class="footnote" id="limits"></div>
+</article>
+<article class="tally">
+<div class="spread"><h2>我还能相信哪些牌</h2><span id="left" aria-live="polite"></span></div>
+<p class="sub">每个实心点代表一种解释必须付出的一位改动。超过上限，这种解释就出局。</p>
+<div id="ledger" role="table" aria-label="十一种解释的改动数"></div>
+</article></div>
+<section class="notes"><div class="spread"><h2>一起回看</h2><small>逐问显示所选伙伴和实际收到的回答</small></div>
+<div id="record"></div>
+<p class="sub" id="story"></p>
+</section>
+<div class="twins"><article><h3>两种牌怎样撑到第十问？</h3>
+<p>点上方“试试第九问才改口”。前八问都如实答，第九问改一位。<code>2*</code> 和 <code>3</code> 各自只要假定其中一次听错了，就能解释全部经过。最后再问一次 <code>0</code> 才能分开。</p></article>
+<article><h3>两位不一致会发生什么？</h3>
+<p>选“发两位”，把 <code>00</code> 或 <code>11</code> 中的一位改掉。收到 <code>01</code> 或 <code>10</code>，我能确定有一位错了。两种真相都还讲得通。这一问用去了时间，也用去了一次改动。</p></article></div>
+<p class="sub">牌代表同一个三岔口的 11 种接合表现。你选的牌只负责提示真实回答，猜牌程序只接收传来的数字。每次都是从相同的原块重新试接。它说明同一张表上的提问代价，任意平面图的选点问题仍然开放。</p></main>
+<footer><a href="fault.md">初中数学读法</a><a href="fault-proof.md">公式与 Lean 证明</a><a href="README.md">回到目录</a></footer>
+<script type="application/json" id="truth-table">{"names":["N","0","1A","1B","1C","1*","2A","2B","2C","2*","3"],"grid":["00000000000","00000000001","00000001111","00000010111","00000011011","00000011111","00011111111","00101111111","00110111111","00111111111","01111111111"]}</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), {names,grid}=JSON.parse($('truth-table').textContent)
+const answer=(i,q)=>grid[i][names.indexOf(q)],bits=w=>w===1?['0','1']:['00','01','10','11'],diff=(y,b)=>[...y].filter(x=>x!==b).length
+const fresh=(e,stage='s',tail=[])=>({e,stage,tail,n:0,want:stage==='a'||stage==='b'?'1':'0'})
+function query(z){return ({s:'1*',a:'1A',b:'1B'})[z.stage]||z.tail[0]}
+function advance(z,y){
+ let {e,stage,tail,n,want}=z
+ if(want!==y&&n){
+  if(e===0)throw Error('negative budget')
+  return {...z,n:n-1,e:e-1}
+ }
+ if(want!==y&&stage!=='t'){
+  if(stage==='s')return fresh(e,'a')
+  if(stage==='a')return fresh(e,'b')
+  if(e===0)throw Error('impossible triple')
+  return fresh(e-1)
+ }
+ if(n<e)return {...z,n:n+1,want:y}
+ if(stage==='s')return fresh(e,'t',['2A','2B','?'])
+ if(stage==='a')return fresh(e,'t',['1B','1C','0'])
+ if(stage==='b')return advance(fresh(e,'t',['1A','1C','0']),'0')
+ return fresh(e,'t',tail[0]==='2A'?['2B',y==='1'?'2C':'3']:tail.slice(1))
+}
+function start(w,r){return {w,r,lim:5*(Math.floor(r/w)+1)+r%w,z:fresh(Math.floor(r/w)),cost:names.map(()=>0),possible:names.length,steps:0}}
+function receive(p,y){
+ const q=query(p.z)
+ if(!q||p.steps>=p.lim||p.possible<2||!bits(p.w).includes(y))throw Error('invalid transition')
+ const cost=p.cost.map((n,i)=>n+diff(y,answer(i,q))),possible=cost.filter(n=>n<=p.r).length
+ const z=(possible>1&&y[0]===y.at(-1))?advance(p.z,y[0]):p.z
+ return {...p,cost,possible,z,steps:p.steps+1}
+}
+function read(w,r,words){
+ let p=start(w,r),history=[]
+ for(const y of words){
+  const q=query(p.z)
+  p=receive(p,y)
+  history.push({q,y,remaining:p.possible})
+ }
+ return {p,history}
+}
+let tape=[]
+const card=()=>+$('label').value,width=()=>+$('mode').value,allow=()=>+$('budget').value
+names.forEach((v,i)=>$('label').add(new Option(v,i)))
+function populate(w,r){$('budget').replaceChildren();for(let i=0;i<=(w===1?3:5);i++)$('budget').add(new Option(i+' 位',i));$('budget').value=Math.min(w===1?3:5,r)}
+function draw(){
+ const i=card(),w=width(),r=allow(),{p,history}=read(w,r,tape)
+ const left=r-p.cost[i],q=query(p.z),done=p.possible===1,found=p.cost.findIndex(x=>x<=r)
+ if(left<0)throw Error('too many flips')
+ const set=(key,v)=>$(key).textContent=v,write=(key,v)=>$(key).innerHTML=v
+ const errors=history.map(({q,y})=>diff(y,answer(i,q)))
+ set('round',done?'已用 '+p.steps+' 问':'第 '+(p.steps+1)+' 问　/　最多 '+p.lim+' 问')
+ set('remaining','还可改 '+left+' 位')
+ write('tick',Array.from({length:p.lim},(_,k)=>'<i class="'+(k<p.steps?(errors[k]?'flip':'spent'):'')+'"></i>').join(''))
+ set('left','还剩 '+p.possible+' 种')
+ write('question',done?'我认出了 <code>'+names[found]+'</code>':'跟 <code>'+q+'</code> 接，能亮吗？')
+ const expected=done?'':answer(i,q)
+ set('truth',done?'你手中是 '+names[i]+'。全程改了 '+(r-left)+' 位。':'你手中是 '+names[i]+'。真话是“'+(expected==='1'?'能':'不能')+'”，应发 '+expected.repeat(w)+'。')
+ $('buttons').replaceChildren()
+ if(!done){
+  for(const y of bits(w)){
+   let b=document.createElement('button'),n=diff(y,expected)
+   b.dataset.y=y;b.className=n?'swap':'ok';b.disabled=n>left
+   b.innerHTML='<code>'+y+'</code><span>'+(n?'改 '+n+' 位':'如实发')+'</span>'
+   b.onclick=()=>{tape.push(y);draw();const el=$('buttons').querySelector('button.ok');if(el)el.focus({preventScroll:true});else $('again').focus({preventScroll:true})}
+   $('buttons').append(b)
+  }
+ }
+ const last=history.at(-1),prev=history.at(-2)
+ let msg='第一问先看是哪一大组。即使你改口，表上仍会给每一种可能留下机会。'
+ if(done)msg='有 '+(names.length-1)+' 种解释需要改动至少 '+(r+1)+' 位。只剩一种没有超出上限。'
+ else if(last){
+  if(last.y[0]!==last.y.at(-1))msg='刚才两位不同。无论真话是哪一种，都要多算一次改动。同一个问题再来一次。'
+  else if(p.steps===9&&r===1&&w===1&&p.cost[9]===1&&p.cost[10]===1)msg='2* 和 3 都只要假设听错一次。再接一次 0，看谁会超出上限。'
+  else if(prev&&prev.q===last.q&&prev.y!==last.y&&prev.y[0]===prev.y.at(-1))msg='同一问题的两次回答相反，至少有一个错了。这两次可以成对划掉。'
+  else if(last.q===q)msg='这一个回答还不能决定接下来走哪条路。再向同一位伙伴确认一次。'
+  else msg='还有 '+p.possible+' 种解释。根据之前收到的数字，我把下一次试接改成 '+q+'。'
+ }
+ set('explain',msg)
+ set('limits','同样允许改 '+r+' 位，事先写好要问 '+(8*(w===1?2*r+1:r+1))+' 次。随回答调整最多问 '+p.lim+' 次。一问发 '+w+' 位。')
+ $('back').disabled=!p.steps
+ let table='<div class="line head" role="row">'+['牌','已改位数',done?'结论':'这次真话','状态'].map(t=>'<span role="columnheader">'+t+'</span>').join('')+'</div>'
+ for(let j=0;j<names.length;j++){
+  let n=p.cost[j],out=n>r
+  let dots='<span class="dots" role="cell" aria-label="需要改动 '+n+' 位">'+(out?'<span class="cost">'+n+' 位</span>':r?Array.from({length:r},(_,k)=>'<i class="'+(k<n?'used':'')+'"></i>').join(''):'0')+'</span>'
+  table+='<div role="row" class="line '+(out?'out':done?'only':'good')+'"><b role="cell" class="code">'+names[j]+'</b>'+dots+'<span role="cell" class="num">'+(done?(out?'—':'✓'):answer(j,q).repeat(w))+'</span><span role="cell" class="stat">'+(out?'出局':done?'认出':'保留')+'</span></div>'
+ }
+ write('ledger',table)
+ write('record',history.map(({q,y,remaining},k)=>'<div class="turn '+(errors[k]?'wrong':'')+'"><span>第 '+(k+1)+' 问</span><code>'+q+' → '+y+'</code><span>'+(errors[k]?'改 '+errors[k]+' 位':'照实')+'</span><span>剩 '+remaining+' 类</span></div>').join(''))
+ set('story',history.length?'从相同的十一种可能开始。退回一问，改一次回答，看看下一位伙伴会不会变。':'你还没有回答。可以先如实发一位，也可以把第一次改口留到最后。更换上方设置会从头开始。')
+}
+const restart=()=>{tape=[];draw()}
+$('label').onchange=restart;$('budget').onchange=restart;$('mode').onchange=()=>{populate(width(),allow());restart()}
+$('back').onclick=()=>{tape.pop();draw()};$('again').onclick=restart
+$('late').onclick=()=>{$('label').value='9';$('mode').value='1';populate(1,1);tape=[...'111111101'];draw()}
+$('label').value='9';populate(1,1);draw()
+</script></body></html>

@@ -936,6 +936,11 @@ Xinghan.Marked.Contact.vertex_iff	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.edge_iff	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.vertex_flip	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.of_cloud	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.high_one	Classical.choice, propext
+Xinghan.Marked.Contact.Fault.low_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.opposite	Classical.choice, propext
+Xinghan.Marked.Contact.Fault.necessary	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.adaptive_exact	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.ask_works	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.ask_ok	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.slide	propext
@@ -965,11 +970,38 @@ Xinghan.Marked.Contact.bit_ok	Quot.sound, propext
 Xinghan.Marked.Contact.any_ok	Quot.sound, propext
 Xinghan.Marked.Contact.line_ok	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.lookup_ok	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.identical	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.charge	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.one_low	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.one_middle	none
+Xinghan.Marked.Contact.Fault.one_high	none
+Xinghan.Marked.Contact.Fault.ceiling	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.reached	Classical.choice, propext
+Xinghan.Marked.Contact.Fault.twice_dist	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.four_outputs	Classical.choice, propext
+Xinghan.Marked.Contact.Fault.fixed_double	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.costs	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.local_triangle	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.triangle	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.midway	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.apart	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.positive	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.dist_append	Classical.choice, propext
+Xinghan.Marked.Contact.Fault.trim	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.allow_time	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.double_upper	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.double_lower	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.double_exact	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.sizes	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.width_iff	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.edge_sum	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.edge_detector	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.edge_exact	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.nocharge	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.restrict	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.cancel	Classical.choice, propext
+Xinghan.Marked.Contact.Fault.repeat_side	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.start	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.place_in	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.base_iff	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.by_ray	Classical.choice, Quot.sound, propext
@@ -978,6 +1010,9 @@ Xinghan.Marked.Contact.third	none
 Xinghan.Marked.Contact.outside	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.view_incl	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.same_space	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.Tree.misses_le	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.Tree.union	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.Tree.control	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.slice_add	Classical.choice, propext
 Xinghan.Marked.Contact.span_cap	Classical.choice, propext
 Xinghan.Marked.Contact.span_bit	Classical.choice, propext
@@ -988,6 +1023,10 @@ Xinghan.Marked.Contact.lift_eq	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.all_reached	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.top_neutral	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.no_separate_edge	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.sum_le	none
+Xinghan.Marked.Contact.Fault.linear	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.wall	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.beats	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.all_listed	propext
 Xinghan.Marked.Contact.four_listed	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.vertex_tests	Classical.choice, Quot.sound, propext
@@ -1004,6 +1043,18 @@ Xinghan.Marked.Contact.linear_read	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.places	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.all_ok	propext
 Xinghan.Marked.Contact.from_rows	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.Tree.actual	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.Tree.build	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.imitate	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.force_prefix	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.tail	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.packed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.first_needed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.Tree.priced	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.Tree.cost_sum	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.Tree.truthful	Classical.choice, propext
+Xinghan.Marked.Contact.Fault.Tree.time	none
+Xinghan.Marked.Contact.Fault.Tree.guarded	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.must	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.only_one	Classical.choice, propext
 Xinghan.Marked.Contact.only_two	Classical.choice, propext
@@ -1018,6 +1069,30 @@ Xinghan.Marked.Contact.fixed_upper	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.five	Classical.choice, propext
 Xinghan.Marked.Contact.bit_same	none
 Xinghan.Marked.Contact.adaptive_upper	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.plan	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.recover	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.bill	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.cheaper	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.prior	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.locked	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.root	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.simulate	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.copy_length	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.repeated	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.capacity	Classical.choice, propext
+Xinghan.Marked.Contact.Fault.quota	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.needed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.schedule_lower	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.schedule_upper	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.fixed_exact	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.two_budgets	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.half	Classical.choice, propext
+Xinghan.Marked.Contact.Fault.loseA	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.gainA	Classical.choice, propext
+Xinghan.Marked.Contact.Fault.clearLow	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.clearHigh	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.clearA	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Fault.clearB	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.avoid_nonempty	none
 Xinghan.Marked.Contact.mix_iff	none
 Xinghan.Marked.Contact.fit_iff	Classical.choice, Quot.sound, propext
