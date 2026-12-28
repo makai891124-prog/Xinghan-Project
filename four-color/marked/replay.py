@@ -39,7 +39,7 @@ def main():
     args = p.parse_args()
     if sys.version_info < (3, 10):
         raise SystemExit("need Python 3.10+")
-    for job in ("check_probe", "check_foam", "six", "graft", "action7", "check_moments", "future", "four_lamps", "check_belt", "check_contact", "fault"):
+    for job in ("check_probe", "check_foam", "six", "graft", "action7", "check_moments", "future", "four_lamps", "check_belt", "check_contact", "fault", "check_span"):
         run(job+".py")
     if args.quantum:
         for job in ("gf4_channel", "pauli_twin", "basis_action"):

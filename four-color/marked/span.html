@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 07 · 远处换了一步，哪里看得见？</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#183637;--mute:#536666;--paper:#fffef9;--line:#bdcbc4;--wire:#81958f;--sea:#126c64;--sea0:#dfefea;--rust:#a04018;--rust0:#f8e6d9;--blue:#375587;--blue0:#e2e9fa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b9c7c2;--paper:#1b2a2b;--line:#466060;--wire:#829995;--sea:#8adbd5;--sea0:#224a47;--rust:#ffb683;--rust0:#482e29;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}body{margin:auto;max-width:1010px;padding:33px 32px 75px;background:var(--bg);color:var(--ink);font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+nav,footer,.flex,.examples,.stat{display:flex;align-items:center;gap:9px 16px;flex-wrap:wrap}
+nav,footer{font-size:14px;color:var(--mute);border-bottom:1px solid var(--line);padding:0 0 12px}
+footer{border-block:1px solid var(--line);padding:15px 0;margin-top:32px}
+nav strong{font-family:var(--serif);color:var(--sea);margin-right:auto;letter-spacing:.09em}
+a{color:var(--sea);text-underline-offset:4px}h1,h2,h3{font-family:var(--serif);font-weight:650;line-height:1.4;text-wrap:balance}
+h1{margin:44px 0 12px;letter-spacing:.02em;font-size:clamp(26px,4.35vw,44px)}
+h2{font-size:clamp(22px,3.1vw,29px);margin:42px 0 12px;padding-top:27px;border-top:1px solid var(--line)}
+h2 span{font:19px var(--mono);color:var(--sea);margin-right:.7em}h3{font-size:21px;margin:0 0 15px}
+p{margin:8px 0 18px}header p{max-width:45em}strong{font-weight:650}small,.small{display:block;font-size:14px;line-height:1.72;color:var(--mute)}
+button,select{font:inherit;line-height:1.3;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:7px 12px;cursor:pointer}
+select{font:17px var(--mono);margin-left:6px}button:hover,select:hover{border-color:var(--sea)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.well{border:1px solid var(--line);background:var(--paper);border-radius:15px;padding:23px 25px;margin:16px 0}
+.stat{justify-content:space-between;font-size:15px;color:var(--mute)}
+#fixed{color:var(--sea);font-weight:650}
+#bits{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:17px 0 20px}
+#bits button{padding:12px 0 13px;min-width:0;position:relative;font-size:14px}
+#bits b{font:600 27px/1.35 var(--mono);display:block}
+#bits button[aria-pressed=true]{color:var(--sea);background:var(--sea0);border-color:var(--sea)}
+#bits button.pick:after{content:"";position:absolute;bottom:4px;left:32%;right:32%;height:3px;background:var(--rust);border-radius:3px}
+#pair{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-block:1px solid var(--line);padding:11px 0}
+#output{font:600 20px var(--mono);color:var(--sea)}
+#strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:15px 0 10px}
+#strip span{background:var(--bg);padding:6px 0;text-align:center;border-radius:5px;min-width:0;font:14px/1.55 var(--mono)}
+#strip span em{display:block;font:normal 17px/1.4 var(--mono)}
+#strip span.move{background:var(--rust0);color:var(--rust);font-weight:600}
+#strip span.mark{box-shadow:inset 0 0 0 2px currentColor}
+#delta{font-size:16px;margin:9px 0 0}.rust{color:var(--rust)}
+.split{display:grid;grid-template-columns:minmax(220px, .85fr) minmax(270px,1.3fr);gap:34px;align-items:start}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:420px;margin:10px auto 17px}
+#grid button{min-height:68px;font:21px/1.5 var(--mono);padding:0}
+#grid button[aria-pressed=true]{background:var(--sea0);border-color:var(--sea);color:var(--sea);font-weight:bold}
+#grid button i{display:block;font:13px/1.5 system-ui;font-style:normal}
+.examples{gap:8px}.examples button{font-size:15px;padding-inline:10px}.examples button:first-child{background:var(--ink);color:var(--paper)}
+#chosen{font:600 19px var(--mono);letter-spacing:.06em;color:var(--sea)}
+#verdict{font-size:16px;margin:10px 0 16px;line-height:1.7}
+#verdict.bad{color:var(--rust)}
+table{border-collapse:collapse;width:100%;text-align:center;line-height:1.5;margin:10px 0 14px}
+td,th{padding:7px 3px;border-bottom:1px solid var(--line);font:17px var(--mono)}
+th{font:14px system-ui;color:var(--mute)}
+td strong{display:inline-block;min-width:60px;padding:4px 8px;border-radius:6px;font:15px system-ui}
+.c1{background:var(--sea0);color:var(--sea)}.c2{background:var(--rust0);color:var(--rust)}.c3{background:var(--blue0);color:var(--blue)}
+#spot{font-size:15px}#spot select{max-width:100%}
+details{background:transparent;border-block-start:1px solid var(--line);padding-top:11px;margin:20px 0 0}
+summary{cursor:pointer;color:var(--sea);font-size:16px}details p{font-size:16px}
+#count{font-size:18px;margin:18px 0 7px}#count b{color:var(--sea)}
+@media(max-width:740px){body{padding:22px 17px 48px;font-size:16px}h1{margin-top:32px}h2{margin-top:32px}.well{padding:17px}.split{grid-template-columns:1fr;gap:23px}#grid{margin-inline:0}#bits{gap:6px}#bits button{font-size:13px}#strip{grid-template-columns:repeat(6,1fr);gap:6px}#bits b{font-size:22px}}
+@media(max-width:440px){nav strong{width:100%}.well{padding:13px}#bits{grid-template-columns:repeat(3,1fr)}#bits button{font-size:14px;padding:9px 0 12px}#grid button{min-height:60px}#output{font-size:17px}#pair label{font-size:14px}select{margin-left:4px;font-size:16px;padding:7px}h2 span{font-size:16px}.flex{gap:8px 11px}}
+</style></head>
+<body>
+<nav><strong>星汉计划　／　观测与四色　07</strong><a href="fault.html">上一个实验</a><a href="span.md">从头读</a><a href="span-proof.md">数学推导</a><a href="span-checks.md">复核</a></nav>
+<header>
+<h1>远处换了一步，哪里看得见？</h1>
+<p>想象一张用线搭成的网，每个接头都有三条边。我们在网上放两颗点，结果只有亮和暗。把第一颗点固定在一条边上，第二颗依次移到每条边上，就读到一整行。</p>
+</header>
+<noscript>请在浏览器中开启 JavaScript，或阅读上面的文字版。</noscript>
+<main>
+<h2><span>01</span>只换做法，不改图</h2>
+<p>核心接六段，全图 72 个接头、108 条边。每段下面都有两种折法，记成 0 和 1。点一下任意段，看看第 18 号边和远处的哪几条边一起变了。</p>
+<div class="well">
+<div class="stat"><span>下侧折法　<b id="word"></b></span><span id="fixed"></span></div>
+<div id="bits" role="group" aria-label="六段的折法"></div>
+<div id="pair">
+<div class="flex"><label>第一颗<select id="first" aria-label="第一颗点的边"></select></label><label>第二颗<select id="last" aria-label="第二颗点的边"></select></label></div>
+<output id="output" aria-live="polite"></output>
+</div>
+<div id="strip" aria-label="第一颗点与所选段十二条边的读数"></div>
+<small id="caption"></small>
+<p id="delta" aria-live="polite"></p>
+</div>
+<p>试试把两颗点都放到 18 号。想找一处亮点，单靠这一对就够。想知道全部位置的结果，必须保留六段各自的选择。两件事花的力气相差很大。</p>
+<h2><span>02</span>从亮暗读出三种颜色</h2>
+<p>把整列读数一模一样的边归为一类，108 条边只剩九类。每格写一条代表边。从九宫格里选三格，把每条边和这三条代表边配对。能给每个三岔口分出三种颜色吗？</p>
+<div class="well">
+<div class="split">
+<div>
+<h3>选三条固定边</h3>
+<div id="grid" role="group" aria-label="选三类边"></div>
+<div class="examples">
+<button id="one">第一份</button><button id="two">第二份</button><button id="miss">试对角线</button>
+</div>
+<p class="small">按选取顺序读。再点已选格可撤掉它，选第四格会移走最早的一格。格号 2 和边号 4 属于同一类。</p>
+</div>
+<div>
+<div id="chosen"></div>
+<div id="verdict" role="status"></div>
+<label id="spot">查看接头<select id="vertex"></select></label>
+<table><thead><tr><th>边号</th><th>三次读数</th><th>相邻两次之差</th></tr></thead><tbody id="colors"></tbody></table>
+<small id="explain"></small>
+</div>
+</div>
+<details><summary>为什么三条够？两次问答又为什么不够？</summary>
+<p>相同写 0，不同写 1。比如读到 100，前两次不同、后两次相同，就写 10。三位只要不全相同，写出来便是 01、10、11 之一。三岔口每一列都亮零次或两次，所以记下的两位也分别满足这个条件。三条都拿到非零号码，颜色就必然各不相同。</p>
+<p>在这族图中，每条固定边总会使三个特定接头之一全暗。下次只能再答是或否，两种答案分不开三条边。这个限制只针对每条边都用同一套读数规则的做法。</p>
+<p>九宫格的两条坐标来自两份不同的还原结果。只挑三条代表边，整横排或整竖排都行，别的组合都不行。真实的相邻关系仍然是上面那张网的 72 个三岔口。</p>
+</details>
+</div>
+<h2><span>03</span>你到底想知道什么？</h2>
+<p>如果还剩几段的折法不知道，每问一次只能听到一对点的亮暗。有人偶尔会说反。先把所有问题写好，和边听边问，要花的次数一样吗？</p>
+<div class="well">
+<div class="flex"><label>未知段数<select id="unknown"></select></label><label>最多听错<select id="errors"></select> 次</label></div>
+<p id="count" aria-live="polite"></p>
+<small id="why"></small>
+</div>
+<p>这些结论对本实验搭出来的任意长的网成立。固定折法下，泡沫求值为 1 就能证实存在相容边色。我们仍然没有证明，对任意无桥平面三价网都能找到这样的折法。</p>
+</main>
+<footer><span>星汉计划　·　实验 07</span><a href="span.py">读数程序</a><a href="check_span.py">原式复算</a><a href="checks/span.json">核对记录</a><a href="README.md">全部实验</a></footer>
+<script id="data" type="application/json">{"matrix":[[0,0,0,0,1,0,1,1,1],[0,0,0,1,0,1,0,1,1],[0,0,0,1,1,1,1,0,0],[0,1,1,1,0,0,0,1,0],[1,0,1,0,1,0,0,1,0],[0,1,1,0,0,1,0,0,1],[1,0,1,0,0,0,1,0,1],[1,1,0,1,1,0,0,0,0],[1,1,0,0,0,1,1,0,0]],"classes":[0,0,1,2,1,1,2,0,2,1,2,0,0,2,1,2,1,0,3,4,1,5,3,0,5,6,4,6,1,7,3,8,5,0,6,4,0,1,1,0,0,2,2,0,1,1,2,2,0,1,1,0,1,2,2,1,0,0,2,2],"base":[[4,0,8],[8,5,12],[12,9,15],[15,1,4],[0,2,6],[16,7,6],[5,7,10],[20,11,10],[9,11,13],[23,14,13],[1,14,3],[17,2,3],[16,18,21],[28,22,21],[20,22,24],[31,25,24],[23,25,26],[33,27,26],[17,27,19],[29,18,19],[32,28,30],[34,31,32],[35,33,34],[30,29,35]],"block":[[2,0,5],[5,4,8],[8,7,11],[11,10,13],[13,1,2],[6,0,3],[9,4,6],[12,7,9],[14,10,12],[3,1,14]],"reps":[0,2,3,18,19,21,25,29,31]}</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const data=JSON.parse(get("data").textContent);
+const choices=[0,0,0,1,0,0],E=108;
+const cells=[2,29,25,31,0,18,19,21,3];
+const colors=["空","青","橙","蓝"],digits=["00","10","01","11"];
+const graph=data.base.slice(1);
+let chosen=[31,19,2],active=3;
+{
+ let src=[4,0,8];
+ for(let i=0;i<6;i++){
+   const map={2:src[0],5:src[1],0:src[2]};
+   [1,3,4,6,7,8,9,10,11,12,13,14].forEach((e,j)=>map[e]=36+12*i+j);
+   for(let j of [1,2,3,4,5,7,8,9,...(i===5?[6]:[])])
+     graph.push(data.block[j].map(e=>map[e]));
+   src=[map[4],map[6],map[9]];
+ }
+}
+function option(id,key,label){
+ const o=document.createElement("option");o.value=key;o.textContent=label;get(id).appendChild(o);
+}
+function makeButtons(id,items,handler){
+ items.forEach((e,i)=>{
+   const b=document.createElement("button");b.type="button";
+   b.addEventListener("click",()=>handler(e,i));get(id).appendChild(b);
+ });
+}
+function kind(e,w=choices){
+ if(e<36)return data.classes[e];
+ return data.classes[36+12*w[Math.floor((e-36)/12)]+(e-36)%12];
+}
+function J(i,j,w=choices){return data.matrix[kind(i,w)][kind(j,w)]}
+function draw(){
+ get("word").textContent=choices.join("");
+ get("fixed").textContent="18 + 18　"+(J(18,18)?"始终亮":"暗");
+ [...get("bits").children].forEach((b,i)=>{
+   b.setAttribute("aria-pressed",!!choices[i]);
+   b.classList.toggle("pick",active===i);
+   b.innerHTML="第 "+(i+1)+" 段<b>"+choices[i]+"</b>";
+   b.setAttribute("aria-label","切换第 "+(i+1)+" 段，当前为 "+choices[i]);
+ });
+ const a=+get("first").value,b=+get("last").value,F=36+12*active;
+ const old=choices.slice(); old[active]^=1;
+ get("output").textContent="("+a+", "+b+")　"+(J(a,b)?"● 亮":"○ 暗");
+ let html="",changed=0,diff=0,cnt=0;
+ for(let i=0;i<E;i++){
+   cnt+=J(a,i);
+   for(let j=i;j<E;j++)if(J(i,j)!==J(i,j,old))diff++;
+ }
+ for(let i=F;i<F+12;i++){
+   const different=J(a,i)!==J(a,i,old);changed+=different;
+   const sym=J(a,i)?"●":"○";
+   html+='<span class="'+(different?'move ':'')+(i===b?'mark':'')+'">'+i+'<em>'+sym+'</em></span>';
+ }
+ get("strip").innerHTML=html;
+ get("caption").textContent="第 "+(active+1)+" 段共十二条边。● 亮，○ 暗。切换这一段，和 "+a+" 号配对时会变的有 "+changed+" 处，标成橙色。";
+ get("delta").innerHTML='全表有 <b class="rust">'+diff+'</b> 对改变。第 '+a+' 行仍有 <b>'+cnt+'</b> 处亮。读第 18 行的 40、52、64、76、88、100 号位，得到 <b>'+choices.map((_,i)=>J(18,40+12*i)).join("")+'</b>。';
+ paint(true);
+}
+function signature(e){return chosen.map(k=>J(e,k))}
+function shade(e){
+ if(chosen.length!==3)return 0;
+ const [x,y,z]=signature(e);return (x^y)+2*(y^z);
+}
+function valid(s){const a=s.map(shade);return !a.includes(0)&&new Set(a).size===3}
+function paint(locate){
+ const complete=chosen.length===3;
+ [...get("grid").children].forEach((b,i)=>{
+   const q=chosen.indexOf(cells[i]);
+   b.setAttribute("aria-pressed",q>=0);
+   b.innerHTML=cells[i]+"<i>"+(q>=0?"第 "+(q+1)+" 问":"未选")+"</i>";
+ });
+ get("chosen").textContent="["+chosen.concat(Array(3-chosen.length).fill("—")).join(" · ")+"]";
+ const bad=graph.findIndex(t=>!valid(t));
+ let msg="",info="";
+ if(!complete){
+   msg="还差 "+(3-chosen.length)+" 格。";
+   info="表里先显示已选列的亮暗，填满三格后比较相邻两次。";
+ }else if(bad<0){
+   msg="全部 "+graph.length+" 个接头通过，三条边各不相同。";
+   info="不同写 1，相同写 0。10、01、11 对应三色。";
+ }else{
+   const hole=Array.from({length:E},(_,e)=>e).find(e=>!signature(e).some(Boolean));
+   if(hole===undefined)throw Error("unexpected cover");
+   const at=graph.findIndex(t=>t.includes(hole));
+   if(locate)get("vertex").value=at;
+   msg="第 "+hole+" 号边连读三次全暗。请看接头 "+(at+1)+"，另两条边的读数相同。";
+   info="只用相同读数查表，这两条边总会拿到同一种颜色。";
+ }
+ get("verdict").className=complete&&bad>=0?"bad":"";
+ get("verdict").textContent=msg;
+ get("colors").innerHTML=graph[+get("vertex").value].map(e=>{
+   const c=shade(e);
+   return "<tr><td>"+e+"</td><td>"+signature(e).join("").padEnd(3,"·")+'</td><td><strong class="c'+c+'">'+(complete?digits[c]+" "+colors[c]:"—")+"</strong></td></tr>";
+ }).join("");
+ get("explain").textContent=info;
+}
+function budget(){
+ const m=+get("unknown").value,r=+get("errors").value;
+ const f=m*(2*r+1),a=m?m*(r+1)+r:0;
+ get("count").innerHTML="边听边问最坏要 <b>"+a+"</b> 次，预排要 <b>"+f+"</b> 次。";
+ get("why").textContent=!m?"所有段的选择已知，无须再问。":
+  !r?"听得准时，一问知道一段。":"预排时每段问 "+(2*r+1)+" 次。边听边问时，先等某一答案得到 "+(r+1)+" 票，确定这一段以后，可以扣掉已经发现的错报。全程共省 "+(f-a)+" 问。";
+}
+for(let i=0;i<E;i++){option("first",i,i);option("last",i,i)}
+graph.forEach((t,k)=>option("vertex",k,(k+1)+"　"+t.join(" / ")));
+for(let i=0;i<=6;i++)option("unknown",i,i);
+for(let i=0;i<=8;i++)option("errors",i,i);
+get("first").value=18;get("last").value=76;get("vertex").value=18;
+get("unknown").value=6;get("errors").value=1;
+makeButtons("bits",choices,(_,i)=>{
+ active=i;choices[i]^=1;get("first").value=18;get("last").value=40+12*i;draw();
+});
+makeButtons("grid",cells,e=>{
+ const k=chosen.indexOf(e);
+ if(k<0){if(chosen.length===3)chosen.shift();chosen.push(e)}
+ else chosen.splice(k,1);
+ paint(true);
+});
+get("one").onclick=()=>{chosen=[31,19,2];paint(true)};
+get("two").onclick=()=>{chosen=[29,25,2];paint(true)};
+get("miss").onclick=()=>{chosen=[2,0,3];paint(true)};
+get("first").onchange=draw;
+get("last").onchange=()=>{const j=+get("last").value;if(j>=36)active=Math.floor((j-36)/12);draw()};
+get("vertex").onchange=()=>paint(false);
+get("unknown").onchange=get("errors").onchange=budget;
+draw();budget();
+</script></body></html>

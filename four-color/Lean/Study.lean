@@ -89,6 +89,10 @@ import FifteenPreflight
 import FifteenContactQuestions
 import FifteenContactIdeal
 import FifteenContactPairs
+import FifteenSpanFixed
+import FifteenSpanPatch
+import FifteenSpanCover
+import FifteenSpanRank
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
@@ -305,6 +309,9 @@ Forecast.predict、Forecast.tested_ok 与 Forecast.certify 核对面坐标的完
 Contact.vertex_exact、Contact.edge_exact、Contact.need_eleven 与 Contact.need_four 分开接合可辨性与最少编码。
 Contact.fixed_lower、Contact.adaptive_lower 与 Contact.adaptive_upper 核对预排八问和自适应五问。
 Contact.same_space、Contact.all_reached 与 Contact.no_separate_edge 核对四层线性空间及逐边检测的限制。
+Contact.Span 的 invisible_change、certificate、retrieve 分离单处接合、固定非零证书和远距离读数。
+three_sufficient、three_necessary、cover_iff 和 all_rows 验证任意多段上的三列还原边色与二元矩阵四秩。
+exact_time、fixed_time 和 replace_all 分别核对整张表的问数和逐项代点。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

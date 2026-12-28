@@ -1701,6 +1701,149 @@ Xinghan.Marked.response_add	Classical.choice, Quot.sound, propext
 Xinghan.Marked.on_span	Classical.choice, Quot.sound, propext
 Xinghan.Marked.all_future	Classical.choice, Quot.sound, propext
 Xinghan.Marked.quiet_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.rotations	Classical.choice, propext
+Xinghan.Marked.Contact.Span.quotient	Classical.choice, propext
+Xinghan.Marked.Contact.Span.vanish	Classical.choice, propext
+Xinghan.Marked.Contact.Span.blank_at	Classical.choice, propext
+Xinghan.Marked.Contact.Span.small_image	propext
+Xinghan.Marked.Contact.Span.two_steps	Classical.choice, propext
+Xinghan.Marked.Contact.Span.forward	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.initial	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.quiet_core	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.same_face	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.invisible_change	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.cast_live	Classical.choice, propext
+Xinghan.Marked.Contact.Span.full	Quot.sound, propext
+Xinghan.Marked.Contact.Span.formula	Classical.choice, propext
+Xinghan.Marked.Contact.Span.recover_three	Classical.choice, propext
+Xinghan.Marked.Contact.Span.works	Classical.choice, propext
+Xinghan.Marked.Contact.Span.correct3	Classical.choice, propext
+Xinghan.Marked.Contact.Span.simultaneous	Classical.choice, propext
+Xinghan.Marked.Contact.Span.zero_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.exactly_three	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.blank	none
+Xinghan.Marked.Contact.Span.central_slots	Classical.choice, propext
+Xinghan.Marked.Contact.Span.outer_slots	Classical.choice, propext
+Xinghan.Marked.Contact.Span.row_counts	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.sizes	Classical.choice, propext
+Xinghan.Marked.Contact.Span.one_switch	Classical.choice, propext
+Xinghan.Marked.Contact.Span.cross	Classical.choice, propext
+Xinghan.Marked.Contact.Span.missed	none
+Xinghan.Marked.Contact.Span.present	propext
+Xinghan.Marked.Contact.Span.lonely	propext
+Xinghan.Marked.Contact.Span.shape	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.singular	Classical.choice, propext
+Xinghan.Marked.Contact.Span.grid	Classical.choice, propext
+Xinghan.Marked.Contact.Span.zero_iff	Classical.choice, propext
+Xinghan.Marked.Contact.Span.singleton_at	propext
+Xinghan.Marked.Contact.Span.useful	Classical.choice, propext
+Xinghan.Marked.Contact.Span.six_lines	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.exact_tiles	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.each_code	Classical.choice, propext
+Xinghan.Marked.Contact.Span.as_tile	Classical.choice, propext
+Xinghan.Marked.Contact.Span.common_light	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.columns_work	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.core_present	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.missing_row	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.cover_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.gap	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.clash	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.total_distance	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.fixed_bound	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.batch_length	propext
+Xinghan.Marked.Contact.Span.joined	Classical.choice, propext
+Xinghan.Marked.Contact.Span.block_gap	Classical.choice, propext
+Xinghan.Marked.Contact.Span.batches	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.fixed_time	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.read_phase	none
+Xinghan.Marked.Contact.Span.uneven_iff	none
+Xinghan.Marked.Contact.Span.xy_add	none
+Xinghan.Marked.Contact.Span.shade_add	none
+Xinghan.Marked.Contact.Span.read3	propext
+Xinghan.Marked.Contact.Span.fail_two	propext
+Xinghan.Marked.Contact.Span.keep_rotations	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.core_balance	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.inner_balance	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.all_balance	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.tr_bit	Classical.choice, propext
+Xinghan.Marked.Contact.Span.left_add	Classical.choice, propext
+Xinghan.Marked.Contact.Span.all_parity	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.three_sufficient	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.three_necessary	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.table_paint	Classical.choice, propext
+Xinghan.Marked.Contact.Span.changes_with_film	Classical.choice, propext
+Xinghan.Marked.Contact.Span.unlabelled_recovery	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.entry_level	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.entry_value	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.layer	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.neighbors	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.within	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.nearby	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.short_path	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.all_short_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.shrink	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.time_for	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.votes	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.all_votes	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.upper	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.exact_time	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.all_bits	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.transparent	Classical.choice, propext
+Xinghan.Marked.Contact.Span.matching	Classical.choice, propext
+Xinghan.Marked.Contact.Span.changed	Classical.choice, propext
+Xinghan.Marked.Contact.Span.no_dark	Classical.choice, propext
+Xinghan.Marked.Contact.Span.any_length	Classical.choice, propext
+Xinghan.Marked.Contact.Span.avoid_echo	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.local_view	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.same_shadow	Quot.sound, propext
+Xinghan.Marked.Contact.Span.same_kind	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.same_partner	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.meaning	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.symm	Classical.choice, propext
+Xinghan.Marked.Contact.Span.internal	Classical.choice, propext
+Xinghan.Marked.Contact.Span.stable	Classical.choice, propext
+Xinghan.Marked.Contact.Span.certificate	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.retrieve	Classical.choice, propext
+Xinghan.Marked.Contact.Span.recover	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.common_entry	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.invisible	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.same_anywhere	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.on_star	Classical.choice, propext
+Xinghan.Marked.Contact.Span.star_ok	Classical.choice, propext
+Xinghan.Marked.Contact.Span.replace_at	Classical.choice, propext
+Xinghan.Marked.Contact.Span.replace_each	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.replace_all	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.costs	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.empty_cost	propext
+Xinghan.Marked.Contact.Span.add_bill	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.costs_nothing	Classical.choice, propext
+Xinghan.Marked.Contact.Span.at_most_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.payoff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.match_last	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.pressure	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.lower	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.neighboring	propext
+Xinghan.Marked.Contact.Span.follows	propext
+Xinghan.Marked.Contact.Span.test	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Contact.Span.reads	Classical.choice, propext
+Xinghan.Marked.Contact.Span.from_key	Classical.choice, propext
+Xinghan.Marked.Contact.Span.all_keys	Classical.choice, propext
+Xinghan.Marked.Contact.Span.both4	Classical.choice, propext
+Xinghan.Marked.Contact.Span.answer4	Classical.choice, propext
+Xinghan.Marked.Contact.Span.gram	Classical.choice, propext
+Xinghan.Marked.Contact.Span.unique_coeffs	Classical.choice, propext
+Xinghan.Marked.Contact.Span.span4	Classical.choice, propext
+Xinghan.Marked.Contact.Span.form	Classical.choice, propext
+Xinghan.Marked.Contact.Span.all_rows	Classical.choice, propext
+Xinghan.Marked.Contact.Span.independent	Classical.choice, propext
+Xinghan.Marked.Contact.Span.two_terms	Classical.choice, propext
+Xinghan.Marked.Contact.Span.reduction	Classical.choice, propext
+Xinghan.Marked.Contact.Span.pair_read	Classical.choice, propext
+Xinghan.Marked.Contact.Span.symmetric	Classical.choice, propext
+Xinghan.Marked.Contact.Span.constant_pair	Classical.choice, propext
+Xinghan.Marked.Contact.Span.three_arms	propext
+Xinghan.Marked.Contact.Span.common	Classical.choice, propext
+Xinghan.Marked.Contact.Span.switches	Classical.choice, propext
 Xinghan.Marked.test_live	Classical.choice, Quot.sound, propext
 Xinghan.Marked.cap_live	propext
 Xinghan.Marked.turn_nz	propext
