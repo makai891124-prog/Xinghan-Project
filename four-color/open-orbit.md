@@ -36,4 +36,6 @@ $$
 
 [同一对不共边的面](time-volume.md)
 
+[五个第三点](five-phases.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

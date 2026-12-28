@@ -71,6 +71,7 @@ import FourteenMiddleMassResult
 import FourteenWeakBoundaryResult
 import FourteenLongChainResult
 import FourteenClockVolumeResult
+import FourteenRootSignalResult
 
 /-!
 星汉计划 · 观测与四色
@@ -252,5 +253,6 @@ ExchangeDisk.order_of_choices 在一张九点图上分开每次有路与同一�
 逐角接合给出边界等价类和原核的准确计数。两份报告同步翻区，保证至少三个少数位置能让全部三角形同时出现两种读数。长奇环仍需排除。
 在每份固定异同表上证明四项恒等式。把五份报告合成两个坐标，证明不能五步闭合，并把回文面的有向差额精确限制在两坐标都能同号通到外圈之处。
 四维嵌入给出六个同时守恒的面积和一个面偶行列式之和。连续六份报告的四个窗口强制两处不共边的回返，四个方向模二独立。
+五个真实第三点的方向联合反转，奇阶符号和为零。二点相关的绝对值给出接回边界的实现数下界。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

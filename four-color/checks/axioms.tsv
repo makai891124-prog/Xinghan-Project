@@ -1627,6 +1627,19 @@ Xinghan.Joint.JointMark.invariant	Classical.choice, Quot.sound, propext
 Xinghan.Joint.JointMark.thirds	Classical.choice, Quot.sound, propext
 Xinghan.Joint.JointMark.read_eq	Classical.choice, Quot.sound, propext
 Xinghan.Joint.JointMark.same	Classical.choice, Quot.sound, propext
+Xinghan.Joint.JointSign.inverse	Quot.sound, propext
+Xinghan.Joint.JointSign.reflect	Classical.choice, Quot.sound, propext
+Xinghan.Joint.JointSign.minus	Classical.choice, Quot.sound, propext
+Xinghan.Joint.JointSign.vanishes	Classical.choice, Quot.sound, propext
+Xinghan.Joint.JointSign.fair	Classical.choice, Quot.sound, propext
+Xinghan.Joint.JointSign.independent	Classical.choice, Quot.sound, propext
+Xinghan.Joint.JointSign.no_repeat	Classical.choice, Quot.sound, propext
+Xinghan.Joint.JointSign.member	Classical.choice, Quot.sound, propext
+Xinghan.Joint.JointSign.point	Classical.choice, Quot.sound, propext
+Xinghan.Joint.JointSign.expand	Classical.choice, Quot.sound, propext
+Xinghan.Joint.JointSign.turn	Classical.choice, Quot.sound, propext
+Xinghan.Joint.JointSign.odd	Classical.choice, Quot.sound, propext
+Xinghan.Joint.JointSign.signal	Classical.choice, Quot.sound, propext
 Xinghan.Joint.KernelMatrix.criterion	Classical.choice, Quot.sound, propext
 Xinghan.Joint.KernelMatrix.ones_null	Classical.choice, Quot.sound, propext
 Xinghan.Joint.KernelMatrix.key	Classical.choice, Quot.sound, propext
@@ -1944,6 +1957,32 @@ Xinghan.Joint.PartialSum.empty_only	Classical.choice, Quot.sound, propext
 Xinghan.Joint.PartialSum.row	Classical.choice, Quot.sound, propext
 Xinghan.Joint.PartialSum.first_three	Classical.choice, Quot.sound, propext
 Xinghan.Joint.PartialSum.residual	Classical.choice, Quot.sound, propext
+Xinghan.Joint.PhaseMass.twice	Classical.choice, Quot.sound, propext
+Xinghan.Joint.PhaseMass.inside	Classical.choice, Quot.sound, propext
+Xinghan.Joint.PhaseMass.value	Classical.choice, Quot.sound, propext
+Xinghan.Joint.PhaseMass.same	Classical.choice, Quot.sound, propext
+Xinghan.Joint.PhaseMass.mono	propext
+Xinghan.Joint.PhaseMass.up	Classical.choice, Quot.sound, propext
+Xinghan.Joint.PhaseMass.forward	Classical.choice, Quot.sound, propext
+Xinghan.Joint.PhaseMass.half	Classical.choice, Quot.sound, propext
+Xinghan.Joint.PhaseMass.equal	Classical.choice, Quot.sound, propext
+Xinghan.Joint.PhaseSteps.skip_once	Classical.choice, Quot.sound, propext
+Xinghan.Joint.PhaseSteps.skip	Classical.choice, Quot.sound, propext
+Xinghan.Joint.PhaseSteps.phase_again	Classical.choice, Quot.sound, propext
+Xinghan.Joint.PhaseSteps.synchronized	Classical.choice, Quot.sound, propext
+Xinghan.Joint.PhaseSteps.touches	Classical.choice, Quot.sound, propext
+Xinghan.Joint.PhaseSteps.wheel	Classical.choice, Quot.sound, propext
+Xinghan.Joint.PhaseSteps.five_roll	Quot.sound
+Xinghan.Joint.PhaseSteps.five_tick	Quot.sound, propext
+Xinghan.Joint.PhaseSteps.onward	Classical.choice, Quot.sound, propext
+Xinghan.Joint.PhaseSteps.reverse	Classical.choice, Quot.sound, propext
+Xinghan.Joint.PhaseSteps.reflected	Classical.choice, Quot.sound, propext
+Xinghan.Joint.PhaseSteps.unequal	propext
+Xinghan.Joint.PhaseSteps.read	propext
+Xinghan.Joint.PhaseSteps.different	propext
+Xinghan.Joint.PhaseSteps.all_five	Classical.choice, Quot.sound, propext
+Xinghan.Joint.PhaseSteps.edge	propext
+Xinghan.Joint.PhaseSteps.neighbor	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Pieces.joined	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Pieces.piece.opposite	Classical.choice, Quot.sound, propext
 Xinghan.Joint.Pieces.fill	Classical.choice, Quot.sound, propext
@@ -2137,6 +2176,21 @@ Xinghan.Joint.RimParity.defect	Classical.choice, Quot.sound, propext
 Xinghan.Joint.RimParity.one_face	Classical.choice, Quot.sound, propext
 Xinghan.Joint.RimParity.congruent	Classical.choice, Quot.sound, propext
 Xinghan.Joint.RimParity.parity	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RimPhase.next_trace	Quot.sound, propext
+Xinghan.Joint.RimPhase.make	Quot.sound, propext
+Xinghan.Joint.RimPhase.can	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RimPhase.actual	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RimPhase.fringe_roll	none
+Xinghan.Joint.RimPhase.four	propext
+Xinghan.Joint.RimPhase.fifth	propext
+Xinghan.Joint.RimPhase.precise	Quot.sound, propext
+Xinghan.Joint.RimPhase.step	Quot.sound, propext
+Xinghan.Joint.RimPhase.constant	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RimPhase.bound	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RimPhase.free	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RimPhase.iff_rooted	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RimPhase.spokes	none
+Xinghan.Joint.RimPhase.boundary	propext
 Xinghan.Joint.RimRank.cons	propext
 Xinghan.Joint.RimRank.same	Classical.choice, Quot.sound, propext
 Xinghan.Joint.RimRank.toggle	propext
@@ -2153,6 +2207,21 @@ Xinghan.Joint.RimRank.exact	Classical.choice, Quot.sound, propext
 Xinghan.Joint.RimRank.bound	Classical.choice, Quot.sound, propext
 Xinghan.Joint.RimRank.upper	Classical.choice, Quot.sound, propext
 Xinghan.Joint.RimRank.ratio	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RimShell.all	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RimShell.ports	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RimShell.distinct	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RimShell.fixed	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RimShell.exact_toggle	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RimShell.endpoint	propext
+Xinghan.Joint.RimShell.rim	none
+Xinghan.Joint.RimShell.apart	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RimShell.single	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RimShell.back	none
+Xinghan.Joint.RimShell.tight	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RimShell.undo	Quot.sound, propext
+Xinghan.Joint.RimShell.rewire	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RimShell.free	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RimShell.pin	Classical.choice, Quot.sound, propext
 Xinghan.Joint.RimSignal.fifth	Classical.choice, Quot.sound, propext
 Xinghan.Joint.RimSignal.square.scan	Classical.choice, Quot.sound, propext
 Xinghan.Joint.RimSignal.square.lift	Classical.choice, Quot.sound, propext
@@ -2213,6 +2282,14 @@ Xinghan.Joint.RootCurrent.whole	Classical.choice, Quot.sound, propext
 Xinghan.Joint.RootCurrent.regions	Classical.choice, Quot.sound, propext
 Xinghan.Joint.RootCurrent.linked	Classical.choice, Quot.sound, propext
 Xinghan.Joint.RootCurrent.locations	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RootSignal.inside	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RootSignal.cancel	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RootSignal.localize	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RootSignal.bound	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RootSignal.bounds	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RootSignal.observe	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RootSignal.pair	Classical.choice, Quot.sound, propext
+Xinghan.Joint.RootSignal.detected	Classical.choice, Quot.sound, propext
 Xinghan.Joint.RootStrip.axis_two	Classical.choice, Quot.sound, propext
 Xinghan.Joint.RootStrip.walk_const	Classical.choice, Quot.sound, propext
 Xinghan.Joint.RootStrip.levels	Classical.choice, Quot.sound, propext
