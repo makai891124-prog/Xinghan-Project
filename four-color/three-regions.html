@@ -1,0 +1,170 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三次会面 · 星汉计划</title>
+<style>:root{color-scheme:light;--ink:#1c3535;--teal:#005e5d;--faint:#f3f4ed;--paper:#fffefa;--line:#ccd4c9;--rust:#95361e;--soft:#445b58}
+*{box-sizing:border-box}
+body{margin:0;background:var(--faint);color:var(--ink);font:16px/1.58 "Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1200px;margin:auto;padding:22px 30px 36px}
+a{color:var(--teal);text-underline-offset:4px}
+header,.row,.bar,.actions,.tags{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.row,header{justify-content:space-between}
+header{border-top:3px solid var(--ink);padding:10px 0 7px;letter-spacing:.08em;font-size:.86rem}
+h1,h2,p,figure,section{margin:0}
+h1{font:700 clamp(1.68rem,4vw,2.45rem)/1.45 Georgia,"Songti SC",SimSun,serif;margin:4px 0 6px}
+h2{font-size:1.12rem;font-weight:650}
+.intro{max-width:62em;color:var(--soft);margin-bottom:16px}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:16px;min-width:0}
+button,select{font:inherit;font-size:.9rem;padding:6px 11px;border:1px solid #bac9bd;border-radius:6px;background:var(--paper);color:inherit;cursor:pointer}
+button:not(:disabled):hover{border-color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+button:disabled{opacity:.52;cursor:auto}
+:focus-visible{outline:3px solid #166ab8;outline-offset:2px}
+nav,.controls,#steps{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+nav{margin:10px 0 16px}
+svg{display:block;width:100%;max-width:460px;margin:12px auto;border:1px solid #deded2;border-radius:7px}
+.line{stroke:#e2e2d7;stroke-width:1}
+.o{font-weight:700;fill:#78341c;font-size:19px;paint-order:stroke;stroke:white;stroke-width:4}
+.note,small,footer{font-size:.86rem;color:var(--soft)}
+h3{font-size:1rem;margin:10px 0 5px}
+#range{flex:1 0 110px;accent-color:var(--teal);min-width:100px;max-width:100%}
+#deg{font-weight:700;min-width:58px;text-align:right}
+#pos{color:var(--rust)}
+#steps{margin-bottom:9px}
+#steps button{font-size:.85rem;background:#f8f3eb;color:#793718}
+.ok{color:var(--teal)}.no{color:#aa2933}
+#state,#why{font-weight:600;margin:8px 0 4px}
+footer{margin-top:18px;padding:12px 0 0;border-top:1px solid var(--line)}
+details{margin-top:11px;max-width:68em}summary{color:var(--teal);cursor:pointer}details p{margin-top:8px}
+@media(max-width:860px){main{max-width:650px;padding:14px}.panels{grid-template-columns:1fr}}
+@media(max-width:450px){body{font-size:15px}figure{padding:10px}main{padding:11px}button,select{padding:6px 9px}.row{gap:5px}}
+
+.panels{grid-template-columns:1.07fr 1fr}
+#choices{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+#checks{display:grid;gap:7px;margin:14px 0}#checks button{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 12px;text-align:left;}
+#checks button[aria-pressed=true] b{color:white}
+#status{font-size:1.12rem;font-weight:650;margin:14px 0 8px}
+.descr{min-height:88px}
+fieldset{border:0;padding:0;margin:14px 0}legend{padding:0 0 6px;color:var(--soft);font-size:.88rem}
+.n{font-size:17px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.calc{background:#f1f5f1;border-left:4px solid var(--teal);margin:14px 0;padding:12px 14px;border-radius:5px}
+.calc b{display:block;margin-bottom:6px}
+.framemark{font-size:18px;font-weight:700;fill:#774220;paint-order:stroke;stroke:white;stroke-width:4px}
+button#reset{margin-left:auto}svg text{font-family:"Microsoft YaHei",system-ui,sans-serif}
+@media(max-width:860px){.panels{grid-template-columns:1fr}}
+@media(max-width:425px){button#reset{margin:0}#checks button{padding:8px}.descr{min-height:0}}
+</style></head><body><main>
+<header><span>星汉计划　／　原点簇与双控制</span><a href="whole-quadrant.md">回到推导 ↗</a></header>
+<h1>三条边，三次会面</h1>
+<p class="intro">给甲、乙、丙各选一个永久符号。每次只让一对邻区共用坐标，下一次可以任意平移和旋转。看看能否让三次会面都成功。再把需要收进象限的范围缩到共边两侧的小片，比较同一组符号。</p>
+<nav><button id="whole">整块区域</button><button id="near">共边旁的小片</button><button id="cycle">三块一起转 90°</button><button id="reset">复原</button></nav>
+<div class="panels">
+<figure><div class="row"><h2 id="when"></h2><span class="note" id="pos"></span></div>
+<svg id="scene" viewBox="0 0 480 450" role="img"></svg>
+<div class="controls"><button id="next">下一条边 →</button><button id="reverse">交换两侧</button></div>
+<p id="why"></p><p class="note" id="explain"></p></figure>
+<figure><h2>由各区的符号反推可用标架</h2>
+<fieldset><legend>每一区的标签在三次会面中保持一致</legend><div id="choices"></div></fieldset>
+<div id="checks" aria-label="选择一条边"></div>
+<p id="status" aria-live="polite"></p><p id="statement" class="descr"></p>
+<div class="calc"><b id="calc"></b><p class="note" id="sum"></p></div>
+<p class="note">试着换掉任意一个符号。点某一行，去看那一次会面的坐标。交换两侧只改变眼下的读取方向。</p>
+</figure></div>
+<footer>同色会违反相邻异色。对角的两个闭象限仅在原点相交，无法同时收下共边的两个端点。只读离边有一点距离的两片时，原点可以落在共边上。所有几何位置均在同一张图上计算。
+<p><a href="dual-control.html">整块图形如何反过来选择原点</a>　<a href="twelve-frames.md">三个原点和十二架坐标的推导</a>　<a href="triangle-origin.md">三角面上的规则</a></p></footer>
+</main><script>
+'use strict';
+const id=k=>document.getElementById(k);
+const nameAt=['甲','乙','丙'],signs=['＋＋','−＋','−−','＋−'];
+const mask=[[1,1],[-1,1],[-1,-1],[1,-1]],inks=['#f8cc88','#9fd9c7','#b8c7ea','#eeb9aa'];
+const add=([x,y],[u,v])=>[x+u,y+v],mult=(r,[x,y])=>[x*r,y*r],minus=(p,q)=>add(p,mult(-1,q)),J=([x,y])=>[-y,x],dot=([x,y],[a,b])=>a*x+b*y;
+const origin=[0,0],V=[[0,4],[-2*Math.sqrt(3),-2],[2*Math.sqrt(3),-2]];
+const tri=i=>[origin,V[i],V[(i+1)%3]],cent=i=>mult(.413,add(V[i],V[(i+1)%3]));
+const charge=(a,b)=>[0,1,2,-1][(b-a+4)%4];
+let labels=[0,1,2],near=false,edge=2,rev=false;
+function construct(k,flip=false,small=near){
+ const h=(k+1)%3,x=flip?h:k,y=flip?k:h,a=labels[x],b=labels[y],q=charge(a,b);
+ const r=V[h],mid=mult(.5,r),t=mult((flip?1:-1)*.25,r),n=J(t),d=.4;
+ const patch=f=>[[-.78,1.1],[.78,1.1],[.78,2.25],[-.78,2.25]].map(([w,l])=>add(mid,add(mult(w*d,t),mult(f*l*d,n))));
+ const A=small?patch(1):tri(x),B=small?patch(-1):tri(y);
+ const m={k,x,y,a,b,q,r,t,n,A,B,mid,ok:false};
+ if(!q)return {...m,reason:'重复'};
+ if(!small&&q===2)return {...m,reason:'仅交一点'};
+ let o,u,v,j=q===2?0:q;
+ if(small){
+  const rad=(j+1)*Math.PI/4-a*Math.PI/2;
+  o=add(mid,mult(j*d,t));u=add(mult(Math.cos(rad),t),mult(Math.sin(rad),n));v=J(u);
+ }else{
+  let i=mask[a][0]!==mask[b][0]?0:1;
+  let g=mult(mask[a][i],n);
+  u=i?mult(-1,J(g)):g;v=J(u);
+  let l=i?u:v,c=mask[a][1-i],limit=Math.min(...[...A,...B].map(p=>c*dot(l,p)))-.3;
+  o=mult(limit*c,l);
+ }
+ const good=(p,z)=>mask[z][0]*dot(u,minus(p,o))>=-1e-8&&mask[z][1]*dot(v,minus(p,o))>=-1e-8;
+ if(!A.every(p=>good(p,a))||!B.every(p=>good(p,b)))throw Error('未能构成标架');
+ return {...m,o,u,v,j,good,ok:true,reason:small?['左移','居中','右移'][j+1]:'只改一位'}
+}
+const pos=([x,y])=>[240+47*x,219-47*y],xy=p=>pos(p).join(',');
+const line=(a,b,c)=>'<line x1="'+pos(a)[0]+'" y1="'+pos(a)[1]+'" x2="'+pos(b)[0]+'" y2="'+pos(b)[1]+'" '+c+'/>';
+const poly=(C,c)=>'<polygon points="'+C.map(xy).join(' ')+'" '+c+'/>';
+const circle=(p,r,c)=>'<circle cx="'+pos(p)[0]+'" cy="'+pos(p)[1]+'" r="'+r+'" '+c+'/>';
+const txt=(p,v,c='n')=>'<text x="'+pos(p)[0]+'" y="'+(pos(p)[1]+6)+'" text-anchor="middle" class="'+c+'">'+v+'</text>';
+function paint(m){
+ let out='<defs><pattern id="grid" width="23.5" height="23.5" patternUnits="userSpaceOnUse" x="5" y="7.5"><path d="M23.5 0 H0 V23.5" fill="none" stroke="#e3e9df"/></pattern></defs><rect width="480" height="450" fill="url(#grid)"/>';
+ for(let i=0;i<3;i++)out+=poly(tri(i),'fill="'+inks[labels[i]]+'" fill-opacity="'+((i===m.x||i===m.y)&&!near?'.9':'.24')+'" stroke="#718481" stroke-width="1.5"');
+ out+=line(origin,m.r,'stroke="'+(m.ok?'#036b65':'#b22930')+'" stroke-width="6" stroke-linecap="round"');
+ if(near){for(const [C,z] of [[m.A,m.a],[m.B,m.b]])out+=poly(C,'fill="'+inks[z]+'" stroke="#243c3d" stroke-width="1.8"')}
+ if(m.ok){
+  for(const [dir,s] of [[m.u,'x'],[m.v,'y']]){
+   const end=add(m.o,mult(1.42,dir));
+   out+=line(add(m.o,mult(-12,dir)),add(m.o,mult(12,dir)),'stroke="#334946" stroke-width="1.8" stroke-dasharray="6 5"');
+   let side=mult(.095,J(dir)),neck=add(end,mult(-.23,dir));
+   out+=poly([end,add(neck,side),minus(neck,side)],'fill="#243c3d"');
+   let pl=add(end,mult(.25,dir));
+   if(pos(pl)[0]>12&&pos(pl)[0]<467&&pos(pl)[1]>18&&pos(pl)[1]<435)out+=txt(pl,s,'framemark')
+  }
+  out+=circle(m.o,6,'fill="#a62227" stroke="white" stroke-width="2"');
+ }else{
+  for(let p of [origin,m.r])out+=circle(p,6,'fill="white" stroke="#a62227" stroke-width="3"')
+ }
+ for(let i=0;i<3;i++)out+=txt(cent(i),nameAt[i]+' '+signs[labels[i]]);
+ id('scene').innerHTML=out;
+ id('scene').setAttribute('aria-label',nameAt[m.x]+'到'+nameAt[m.y]+'，'+m.reason+'。'+(m.ok?'红点是原点。':'红线是未通过的共边。'));
+}
+const pressed=(k,b)=>id(k).setAttribute('aria-pressed',b);
+function refresh(){
+ let M=[0,1,2].map(k=>construct(k)),m=construct(edge,rev),n=M.filter(x=>x.ok).length;
+ pressed('whole',!near);pressed('near',near);pressed('reverse',rev);
+ M.forEach((z,k)=>{
+  id('s'+k).value=labels[k];
+  let t=id('edge'+k);
+  t.innerHTML='<span>'+nameAt[z.x]+' → '+nameAt[z.y]+'　'+signs[z.a]+' / '+signs[z.b]+'</span><b class="'+(z.ok?'ok':'no')+'">'+(z.ok?'✓ ':'× ')+z.reason+'</b>';
+  t.setAttribute('aria-pressed',edge===k);
+ });
+ id('when').textContent='当前会面　'+nameAt[m.x]+' → '+nameAt[m.y];
+ const desc=m.ok?(near?'原点'+m.reason:'坐标轴贴着共边'):'这次无法放置';
+ id('pos').textContent=desc;
+ id('why').className=m.ok?'ok':'no';
+ id('why').textContent=m.ok?(near?'两小片内部都读到了指定的符号。':'两块三角形分别完整落在指定的闭象限里。'):!m.q?'这两个标签相同，违反相邻异色。':'对角象限只交于一点，红线两端无法一起落入交集。';
+ id('explain').textContent=m.ok?'红点是实际原点，虚线是两根轴，粗线是本次共边。'+(near?'深色小片参加观测，淡色区域保留身份。':'位于轴上的点允许属于任一侧。'):'换一条边、调整任一区域的符号，或者改变观测范围。';
+ id('status').className=n===3?'ok':'no';
+ id('status').textContent=n+' / 3 次会面可行';
+ id('statement').textContent=near?(n===3?'三次都能做到。整块区域记住自己的符号，边旁的两小片在各自的时刻接受检验。':'只要三块两两异号，就能在三个时刻分别构造出要求的坐标。'):'分成「＋＋、−−」和「−＋、＋−」两组。每次成功必须跨组，三次都跨组就无法回到原组。';
+ let q=M.map(z=>z.q),a=q.reduce((v,w)=>v+w,0);
+ id('calc').textContent=near?(n===3?'沿甲乙丙甲走一圈　'+q.map(j=>j<0?'(−1)':j).join(' + ')+' = '+a:'仍有一步没有合法的转移'):'把两种符号分组后　'+[...labels,labels[0]].map(j=>j%2?'异号组':'同号组').join(' → ');
+ id('sum').textContent=near?'左移记 −1，居中记 2，右移记 1。三次都成功时，恰有一次居中，另两次同向，总和被四整除。':'这里只让两区共用一架。三次可以用完全不同的原点和方向，分组仍然限制着选择。';
+ paint(m)
+}
+for(let k=0;k<3;k++){
+ const e=document.createElement('label');
+ e.innerHTML=nameAt[k]+' <select id="s'+k+'">'+signs.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('')+'</select>';
+ id('choices').append(e);id('s'+k).onchange=e=>{labels[k]=+e.target.value;refresh()};
+ const t=document.createElement('button');t.id='edge'+k;t.onclick=()=>{edge=k;rev=false;refresh()};id('checks').append(t);
+}
+id('near').onclick=()=>{near=true;refresh()};id('whole').onclick=()=>{near=false;refresh()};
+id('next').onclick=()=>{edge=(edge+1)%3;rev=false;refresh()};
+id('cycle').onclick=()=>{labels=labels.map(x=>(x+1)%4);refresh()};
+id('reverse').onclick=()=>{rev=!rev;refresh()};
+id('reset').onclick=()=>{labels=[0,1,2];near=rev=false;edge=2;refresh()};
+refresh();
+</script></body></html>

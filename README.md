@@ -20,6 +20,8 @@ Xinghan Project · Observation and Construction
 
 **从最初的标价问题重读四色**　[简明导读](four-color/valuation-atlas.md) · [五点互动页](four-color/kernel.html) · [已排除的十二项分支](four-color/twelve-defect.md) · [核计数和四比一](four-color/kernel-field.md) · [能先指出一条边吗](four-color/shared-edge.md) · [互补两侧](four-color/outer-classes.md) · [动手换簇](four-color/paired-rim.html) · [至少三处](four-color/weak-sides.md) · [长奇环](four-color/weak-gap.md) · [升到高维](four-color/higher-view.md) · [两面四方向](four-color/four-directions.html)
 
+**原点簇与双控制**　[阶段记录与四张互动图](four-color/origin-notes.md) · [图形怎样限定转轴](four-color/common-frame.md) · [由转角回到三角面](four-color/triangle-origin.md)
+
 <details>
 <summary>展开第四至十四次推演与形式化入口</summary>
 
@@ -68,6 +70,10 @@ Xinghan Project · Observation and Construction
 把各层的实现按[两种交界读数](four-color/two-gates.md)组织起来，可得[半数上界](four-color/half-bound.md)和[联合容量](four-color/joined-gates.md)。[读数唯一等价于森林](four-color/small-mass.md)。若恰好占半，[途中交换路径](four-color/time-splice.md)会迫出[任意改道都遵守的标签](four-color/path-label.md)。
 
 按[自由分量](four-color/free-axes.md)数出[二次幂重数](four-color/power-at-gate.md)。两批方向能否[同时使用](four-color/mixed-axes.md)有[接触的充要条件](four-color/contact-test.md)。[逐个分支重新计数](four-color/branch-total.md) · [十五点例子](four-color/contact-example.md) · [联合读数互动表](four-color/contact-grid.html)。
+
+[让原点跳跃、坐标轴旋转](four-color/moving-origin.md)。[图形与标架的双控制](four-color/dual-control.md)给出整簇还原条件。[共边两区](four-color/whole-quadrant.md)在同一标架内受到额外限制。换到[边旁的十二架坐标](four-color/twelve-frames.md)，可以把[高维分区](four-color/frame-product.md)与[沿边回返](four-color/walking-closure.md)化为[每面一次居中、两次同向](four-color/triangle-origin.md)。[哪些积分随原点抵消](four-color/origin-integral.md) · 互动图 [沿边走](four-color/origin-walk.html)、[双控制](four-color/dual-control.html)、[三次会面](four-color/three-regions.html)。
+
+[原点簇与双控制 · 阶段汇总](four-color/origin-notes.md)。[两次共同命中](four-color/joint-hit.md)与[四次计数的容斥](four-color/origin-mass.md)分别给出复原条件。[一条直线的历史上界](four-color/axis-budget.md)可以达到。[同时入象限的次序条件](four-color/common-frame.md)和[转轴受阻的至多四条见证](four-color/direction-cone.md)说明全体图形如何限定视角。一般四色证明仍未完成。
 
 [第十三次推演 · 从十二项的四处余量，到五边界上的两个单位](four-color/two-halvings.md)　[十二项双向非零已排除](four-color/twelve-defect.md)。[四个余位的旧校正项恰为两正两负](four-color/exact-slots.md)，[两行的净量都为零](four-color/local-pair.md)。[原始零项的方向差等于两倍内项](four-color/raw-winding.md)，任意长度下若两向净量均非零，分量内必有两点相隔至少五步。在固定平面五圈、有限支撑和有向三角面条件下，所有同边界实现至多给出两张 AD／BC 分组图时，已推出五邻点双重复用，不限对边表长度。[至少三分之一的起点在前五次检查内有出口](four-color/third.md)。若无双重复用，任意两块合计至多占全部实现的四分之三。恰有三块时，大小只能是 2∶1∶1，[同一自由位同时决定去向和来向](four-color/same-bit.md)。若该位属于 BC，从[两处交点的十时刻记录](four-color/contacts.md)进一步推出[至少十二次接触面](four-color/star-flux.md)。反设取等且邻点沿面连通时，整个控制分量恰是一条边，[每端各有六个不同外邻点，两类路分别必经两端](four-color/fan-order.md)。[控制边两侧的公共邻点分别在正向与倒推一步后换根](four-color/reverse-roots.md)。[两列邻点的六格读数相互矛盾，故此时至少十四次接触面](four-color/fan-contradiction.md)。若该位属于 AD，加入三角形生成闭走条件后，[有另一个自由 BC 分量把它与五圈隔开，且含至少十个不同顶点的简单圈](four-color/ad-wall.md)。上述三角形生成条件下，三块情形都有[一个固定 BC 位在大块每行十步后翻向，全部实现分成等大的四相](four-color/inner-turn.md)。若由 AD 控制，[控制位必须保持原向，每个小块的两接点之间有五道净穿越数相同且为奇数的切口](four-color/ad-return.md)。[十五步出口](four-color/fifteen.md)禁止受阻轨道连续出现分组 P、Q、P、Q，从而在上述三角形生成条件下排除 AD 控制。三块反设只剩 BC 控制，两个小块必须轮流出现。[大块每行的四组双色路恰好用完 2n−5 条跨组边](four-color/cross-forest.md)，单翻后改道必经另一侧。若只交换一条边的 B、C，两端[共首尾的简单外邻点列等长，四套配对逐位同步](four-color/strip-order.md)。仅给一条初色固定、净次数非零的邻边，就能构造两列并推出[两个读数与整数净次数一起反号](four-color/integer-shore.md)。这一约束与总环量 2 结合后[排除整个单边控制分支](four-color/single-edge.md)，控制分量至少有三个点。[多入口的分块整数守恒](four-color/many-entrances.md)给出反号回应点，三个候选中心中至少一个截断其余两个之间的分量内路径。再取[同一张最短面表](four-color/minimal-surface.md)，允许任意割点，每一行的每种分组中，非零回应唯一，净次数严格反号。[沿共边传播证明每张面恰有一个单位](four-color/unit-faces.md)。若 A、D 两类交接点各至多两个，整翻前后与两种分组的[四次配对选中同一张面](four-color/gate-sync.md)。这个条件只需观察一行，即可[确定所有行的搭档](four-color/all-rows.md)。两端可见的跨组实边与相应层的通路均能[放回同一张面表](four-color/visible-paths.md)，临时接根边单列。
 

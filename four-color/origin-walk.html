@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原点沿着边界走 · 星汉计划</title>
+<style>
+:root{color-scheme:light;--ink:#1c3535;--teal:#005e5d;--faint:#f3f4ed;--paper:#fffefa;--line:#ccd4c9;--rust:#95361e;--soft:#445b58}
+*{box-sizing:border-box}
+body{margin:0;background:var(--faint);color:var(--ink);font:16px/1.58 "Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1200px;margin:auto;padding:22px 30px 36px}
+a{color:var(--teal);text-underline-offset:4px}
+header,.row,.bar,.actions,.tags{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.row,header{justify-content:space-between}
+header{border-top:3px solid var(--ink);padding:10px 0 7px;letter-spacing:.08em;font-size:.86rem}
+h1,h2,p,figure,section{margin:0}
+h1{font:700 clamp(1.68rem,4vw,2.45rem)/1.45 Georgia,"Songti SC",SimSun,serif;margin:4px 0 6px}
+h2{font-size:1.12rem;font-weight:650}
+.intro{max-width:62em;color:var(--soft);margin-bottom:16px}
+.panels{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:15px;align-items:stretch}
+figure,section,.clock{border-radius:13px;border:1px solid var(--line);background:var(--paper);padding:18px;min-width:0}
+.ink{color:var(--rust);font-weight:600}
+small,.note,figcaption,footer{font-size:.86rem;color:var(--soft)}
+figcaption{margin-top:9px}
+button{border:1px solid #b5c6bb;border-radius:6px;background:var(--paper);font:inherit;font-size:.9rem;color:var(--ink);padding:6px 11px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #2971bc;outline-offset:2px}
+#map{width:100%;display:block;margin-top:12px;overflow:hidden;border-radius:8px;border:1px solid var(--line);cursor:crosshair}
+svg text{text-anchor:middle;font-weight:700;fill:var(--ink)}
+.tag{font-size:21px;paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.grid{stroke:#162b29;stroke-width:.6px;opacity:.14}
+.axis{stroke:#7b2f1e;stroke-width:1.7;stroke-dasharray:6 4}
+.edge{stroke:var(--ink);stroke-width:2.3}
+.outline{fill:none;stroke:#006d60;stroke-width:5;stroke-linejoin:round}
+.dot{fill:#264441;stroke:white;stroke-width:1.25px}
+.trail{stroke:#943719;stroke-width:4}
+.tags{gap:8px}
+.tags button{padding:4px 10px;font-size:.85rem}
+table{table-layout:fixed;border-spacing:4px;width:calc(100% + 8px);margin:12px -4px 6px;text-align:center;font-size:.91rem}
+td,th{padding:6px 2px;border-radius:5px;background:#f2f2ec;font-weight:500}
+th:first-child{width:12%}
+th:last-child{width:16%}
+.sel th{background:var(--teal);color:white}
+#probeText{color:var(--teal);font-size:.9rem;margin-top:7px}
+.cluster{margin:13px 0;border-left:3px solid var(--rust);padding:6px 12px;background:#fbf3e8}
+.cluster p{font-size:.9rem}
+#locations{color:#75361c;overflow-wrap:anywhere}
+#which{gap:4px}#which button{padding:5px 11px}
+.math{display:grid;grid-template-columns:max-content auto;gap:7px 15px;align-items:baseline;margin:9px 0;font-size:.92rem}
+.math b{color:var(--teal)}
+.clock{margin:14px 0}
+#pick{background:#843d25;color:white;border-color:#843d25}
+#record{position:relative;display:flex;gap:5px;overflow-x:auto;padding:7px 3px;margin:6px 0}
+#record button{flex:1 0 45px;display:grid;place-items:center;gap:3px;line-height:1.3;padding:7px 3px}
+#record small{font-size:.77rem;color:inherit}
+#record b{font-size:1.02rem}
+#record .akin:not([aria-pressed=true]){background:#e1eeea;color:#115250}
+.bar{justify-content:space-between}
+footer{padding:14px 0 4px;border-top:1px solid var(--line)}
+footer p{margin:5px 0;max-width:72em}
+@media(max-width:950px){main{max-width:730px;padding:15px}.panels{grid-template-columns:1fr}figure,section,.clock{padding:14px}.bar{gap:10px}}
+@media(max-width:550px){body{font-size:15px}main{padding:12px}figure,section,.clock{padding:10px}button{padding:7px 9px}td,th{font-size:.84rem;padding:7px 1px}h2{font-size:1.03rem}.tags,.row,.actions{gap:5px}.math{grid-template-columns:1fr;gap:3px}.math b{margin-bottom:4px}#which button{padding:5px 9px}.intro{margin-bottom:12px}.actions{flex:1 0 100%}.actions button{flex:auto}}
+@media(max-width:365px){td,th{font-size:.78rem}.tags button{font-size:.79rem;padding:4px 8px}table{border-spacing:2px}}
+</style></head>
+<body><main>
+<header><span>星汉计划　／　观测与四色</span><a href="moving-origin.md">回到推导 ↗</a></header>
+<h1>原点沿边走，坐标架也能转</h1>
+<p class="intro">四个区域两两共边。每一刻把坐标原点放在一处边界上，给平面上的每个点同时读出横、纵两个符号。先保留全部分布，暂时不给区域指定颜色。</p>
+<div class="panels">
+<figure>
+<div class="row"><h2>同一张地图</h2><div class="tags"><b id="time"></b>　<span class="ink">O = <span id="origin"></span></span></div></div>
+<div class="tags" style="margin-top:8px"><button id="ccw">逆转 45°</button><button id="cw">顺转 45°</button><button id="permutation">与上刻交换</button><small id="angle"></small></div><svg viewBox="0 0 604 460" id="map" role="img"></svg>
+<figcaption>红圈是原点，虚线是坐标轴。深绿轮廓用于下面的闭路读数。点选边上的任一小点，可以直接跳到该处。可在原处转动坐标架，或交换记录的时间次序。</figcaption>
+</figure>
+<section>
+<div class="row"><h2>每一区碰到哪些象限</h2><div class="tags"><button id="metric">显示面积</button><button id="probe">加观察点</button></div></div>
+<table id="reads" aria-label="四个区域在四个象限中的分布"></table>
+<p id="explain" class="note"></p><p id="probeText" hidden></p>
+<div class="cluster"><b id="cluster"></b><p id="locations"></p><small>在 33 处原点、8 种方向中，四行出现与否相同就归在一簇。</small></div>
+<div class="row"><h2>固定此刻原点，绕一圈</h2><div id="which" class="tags"><button data-f="0">甲</button><button data-f="1">乙</button><button data-f="2">丙</button><button data-f="3">丁</button></div></div>
+<div class="math"><span>各边位移之和</span><b id="vec"></b><span>∮ (x − Oₓ) dy</span><b id="parts"></b></div>
+<p class="note">沿所选区域逆时针走，用此刻已转动的坐标计算。第二行逐边相加，保留了有向面积。换原点会改变各项，合计仍然相同。</p>
+</section>
+</div>
+<div class="clock">
+<div class="bar"><div class="actions"><button id="back">上一步</button><button id="play">播放记录</button><button id="next">下一步</button><button id="reset">回到初始圈</button></div>
+<div class="actions"><button id="walk">沿边</button><button id="jump">跳跃</button><button id="pick">随机走一步</button></div></div>
+<div id="record" aria-label="各时刻看到的簇编号"></div>
+<div class="row"><p class="note">上排是时刻，下排是簇编号。浅绿表示与此刻同簇。新走一步从此处改写后续记录。</p><small id="at"></small></div>
+</div>
+<footer>
+<p><strong>试一下第 1、2、3 步。</strong> 三个原点沿丁区的左边移动。打开“显示面积”和“加观察点”，比较整区占据的象限、各部分面积和区内一点的符号。</p>
+<p>每条边四等分。沿边时在相邻刻度中等概率选一个，跳跃时在其余位置中等概率选一个。轴上取等的一侧读作“＋”。四种底色表示相对原点的符号。四区的名字随时间保持不变。</p>
+</footer></main><script>
+const $=id=>document.getElementById(id);
+const V=[[0,12],[-12,-8],[12,-8],[0,4],[-4,-4],[4,-4]];
+const names=['甲','乙','丙','丁'],regions=[[0,1,4,3],[0,3,5,2],[1,2,5,4],[4,5,3]];
+const signs=['＋＋','−＋','−−','＋−'],palette=['#f7c982','#acdbc8','#b8c7e9','#f1baa8'];
+const segs=[[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[0,3],[1,4],[2,5]];
+const anchors=[[-4,1],[4,1],[0,-6],[0,-1]];
+const points=V.slice(), adj=V.map(()=>[]), cuts=[];
+for(let [a,b] of segs){
+  let w=a,ids=[a];
+  for(let t=1;t<=4;t++){
+    let e=t===4?b:points.length;
+    if(t<4){points.push(V[a].map((x,j)=>x+(V[b][j]-x)*t/4)); adj.push([])}
+    adj[w].push(e);adj[e].push(w);w=e;ids.push(e)
+  }
+  cuts.push(ids)
+}
+function quadrants([x,y],[a,b]){return y>=b?(x>=a?0:1):(x>=a?3:2)}
+function cut(P,axis,t,s){
+  let out=[];P.forEach((a,i)=>{
+   let b=P[(i+1)%P.length],l=s*(a[axis]-t),r=s*(b[axis]-t);
+   if(l>=0)out.push(a);
+   if(l*r<0)out.push(a.map((x,j)=>x+(b[j]-x)*l/(l-r)))
+  });
+  return out
+}
+function oriented(P){return P.reduce((sum,[x,y],i)=>{let [u,v]=P[(i+1)%P.length];return sum+(x*v-u*y)/2},0)}
+function area4(P,O){return [[1,1],[-1,1],[-1,-1],[1,-1]].map(([a,b])=>oriented(cut(cut(P,0,O[0],a),1,O[1],b)))}
+function curve(P,O){
+  let integral=0,dx=0,dy=0,k=[];
+  P.forEach(([x,y],i)=>{let [u,v]=P[(i+1)%P.length],step=((x+u)/2-O[0])*(v-y);
+     integral+=step;dx+=u-x;dy+=v-y;k.push(step)
+  });
+  return {dx,dy,integral,k}
+}
+const dirs=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
+const step=i=>Math.floor(i/points.length),site=i=>i%points.length;
+const turn=([x,y],[h,k],t)=>{let [a,b]=dirs[t];return [a*(x-h)+b*(y-k),a*(y-k)-b*(x-h)]};
+const sheet=(O,t)=>{
+  const P=p=>turn(p,O,t),scale=1+t%2;
+  let areas=regions.map(P=>area4(P.map(i=>turn(V[i],O,t)),[0,0]).map(x=>x/scale)), bits=areas.map(row=>row.map(x=>x>1e-8?'1':'0').join(''));
+  return {O,t,areas,bits,key:bits.join(''),probes:anchors.map(p=>quadrants(P(p),[0,0])),corners:V.map(p=>quadrants(P(p),[0,0]))}
+};
+const rows=dirs.flatMap((_,t)=>points.map(p=>sheet(p,t))), classes=[...new Set(rows.map(r=>r.key))];
+function path(sig){
+ const e=[];
+ sig.forEach((k,i)=>{let b=cuts[k];if(i&&e.at(-1)===b.at(-1))b=b.slice().reverse();e.push(...(i?b.slice(1):b))});return e
+}
+const initial=path([3,4,5]);
+let seq=initial.slice(),cursor=2,focus=3,mode='walk',metric=false,playing=null,probes=false;
+const px=x=>302+20*x,py=y=>270-20*y,xy=([x,y])=>px(x)+','+py(y);
+const fmt=x=>Number(x.toFixed(2)).toString(), signed=x=>x<0?'−'+fmt(-x):fmt(x);
+const line=(p,q,attr)=>'<line x1="'+px(p[0])+'" y1="'+py(p[1])+'" x2="'+px(q[0])+'" y2="'+py(q[1])+'" '+attr+'/>';
+const circ=(p,r,attr)=>'<circle cx="'+px(p[0])+'" cy="'+py(p[1])+'" r="'+r+'" '+attr+'/>';
+function graph(){
+ const idx=seq[cursor],{O,probes:now}=rows[idx],x=px(O[0]),y=py(O[1]);
+ let s='<defs><clipPath id="disk"><polygon points="'+V.slice(0,3).map(xy).join(' ')+'"/></clipPath></defs>';
+ const rectRot="rotate("+(-step(idx)*45)+" "+x+" "+y+")";const rectangles=[[x,y-900,900,900],[x-900,y-900,900,900],[x-900,y,900,900],[x,y,900,900]];
+ function tile(a){return '<g transform="'+rectRot+'" opacity="'+a+'">'+rectangles.map(([l,t,w,h],j)=>'<rect x="'+l+'" y="'+t+'" width="'+w+'" height="'+h+'" fill="'+palette[j]+'"/>').join('')+'</g>'}
+ s+=tile(.2)+'<g clip-path="url(#disk)">'+tile(.95)+'</g>';
+ for(let x=-14;x<=14;x+=2)s+=line([x,-9.5],[x,13.5],'class="grid"');
+ for(let y=-8;y<=12;y+=2)s+=line([-15,y],[15,y],'class="grid"');
+ s+='<g transform="'+rectRot+'">'+line([-50,O[1]],[50,O[1]],'class="axis"')+line([O[0],-50],[O[0],50],'class="axis"')+'</g>';
+ s+=segs.map(([a,b])=>line(V[a],V[b],'class="edge"')).join('');
+ s+='<polygon points="'+regions[focus].map(k=>xy(V[k])).join(' ')+'" class="outline"/>';
+ for(let i=1;i<=cursor;i++){
+  let u=site(seq[i-1]),v=site(seq[i]);if(adj[u].includes(v))s+=line(points[u],points[v],'class="trail"');
+ }
+ for(let j=0;j<4;j++){
+  let [a,b]=anchors[j];
+  s+='<g transform="translate('+px(a)+' '+py(b)+')">'+(probes?'<circle r="22" fill="'+palette[now[j]]+'" stroke="#254144" stroke-width="2"/><text y="-1" font-size="16">'+names[j]+'</text><text y="14" font-size="13">'+signs[now[j]]+'</text>':'<text y="7" class="tag">'+names[j]+'</text>')+'</g>'
+ }
+ s+=points.map((p,i)=>circ(p,i<6?5:3,'class="dot"')).join('');
+ s+='<circle cx="'+x+'" cy="'+y+'" r="11" fill="#fffdf7" stroke="#933a21" stroke-width="4"/>'+circ(O,4,'fill="#933a21"');
+ s+='<text x="'+(x+(x>530?-28:28))+'" y="'+(y+(y<49?23:-13))+'" class="tag">O</text>';
+ for(let [a,b] of [[570,23],[32,23],[32,447],[570,447]]){
+ let j=quadrants(turn([(a-302)/20,(270-b)/20],O,step(idx)),[0,0]);
+ s+='<text x="'+a+'" y="'+b+'" font-size="18">'+signs[j]+'</text>'
+}
+ $('map').innerHTML=s;$('map').setAttribute('aria-label','原点位于 '+O.join('、')+'。深绿轮廓为 '+names[focus]+'。各区所占象限见表。')
+}
+const signature=([x,y])=>'('+x+', '+y+')',cl=i=>1+classes.indexOf(rows[i].key);
+const rnd=n=>Math.floor(Math.random()*n);
+function table(){
+ let idx=seq[cursor],r=rows[idx],{O}=r;
+ let m='<thead><tr><th scope="col">区</th>';
+ m+=signs.map((t,j)=>'<th scope="col" style="background:'+palette[j]+'">'+t+'</th>').join('');
+ m+='<th scope="col">合计</th></tr></thead><tbody>';
+ for(let j=0;j<4;j++){
+   let a=r.areas[j],P=regions[j].map(x=>V[x]);m+='<tr class="'+(j===focus?'sel':'')+'"><th scope="row">'+names[j]+'</th>';
+   for(let k=0;k<4;k++)m+='<td style="background:'+(a[k]>1e-8?palette[k]+'aa':'#f4f5f2')+'">'+(a[k]>1e-8?metric?fmt(a[k]):'有':'—')+'</td>';
+   m+='<td>'+ (metric?fmt(oriented(P)):a.filter(x=>x>1e-8).length+' 种')+'</td></tr>'
+ }
+ $('reads').innerHTML=m+'</tbody>';
+ $('explain').textContent=metric?'面积最多显示两位小数，合计用未舍入的读数。':'“有”表示区内有一片正面积落在这个象限。只碰到轴线不计入。';
+ $('probeText').hidden=!probes;$('probeText').textContent=names.map((a,j)=>a+' '+signs[r.probes[j]]).join('　');
+ let h=1+r.t%2;
+ const g=curve(regions[focus].map(k=>turn(V[k],O,r.t)),[0,0]);
+ g.k=g.k.map(x=>x/h);g.integral/=h;
+ $('angle').textContent='方向 '+(45*r.t)+'°';
+ $('permutation').disabled=cursor===0;
+ $('vec').textContent='('+g.dx+', '+g.dy+')';
+ $('parts').textContent=g.k.map((e,j)=>j===0?signed(e):(e>=0?' + ':' − ')+fmt(Math.abs(e))).join('')+' = '+fmt(g.integral);
+ $('origin').textContent=signature(O);$('time').textContent='t = '+cursor;
+ const others=rows.map((q,k)=>q.key===r.key?signature(q.O)+' · '+q.t*45+'°':null).filter(Boolean);
+ $('cluster').textContent='第 '+cl(idx)+' 簇，共 '+others.length+' 个标架';
+ $('locations').textContent=others.slice(0,5).join('　')+(others.length>5?'　…':'');
+ $('at').textContent=(cursor+1)+' / '+seq.length;
+ $('back').disabled=cursor===0;$('next').disabled=cursor===seq.length-1;
+ $('probe').setAttribute('aria-pressed',probes);$('metric').setAttribute('aria-pressed',metric);
+ $('walk').setAttribute('aria-pressed',mode==='walk');$('jump').setAttribute('aria-pressed',mode==='jump');
+ $('play').textContent=playing?'暂停':'播放记录';
+ $('pick').textContent=mode==='walk'?'沿实边随机走一步':'随机跳到另一位置';
+ for(let b of $('which').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.f===focus);
+ let timeline=seq.map((v,k)=>{
+  let label='第 '+k+' 步，原点 '+signature(rows[v].O)+'，方向 '+45*step(v)+' 度，第 '+cl(v)+' 簇';
+  return '<button type="button" data-k="'+k+'" title="'+label+'" aria-label="'+label+'" aria-pressed="'+(cursor===k)+'" class="'+(cl(v)===cl(idx)?'akin':'')+'"><small>'+k+'</small><b>'+cl(v)+'</b></button>'
+ }).join('');
+ let w=$('record'),pos=w.scrollLeft;
+ w.innerHTML=timeline;
+ for(let b of w.children)b.onclick=()=>{stop();cursor=+b.dataset.k;refresh();w.children[cursor].focus({preventScroll:true})}
+ let z=w.children[cursor];
+ w.scrollLeft=z.offsetLeft+z.offsetWidth>pos+w.clientWidth?z.offsetLeft+z.offsetWidth-w.clientWidth+8:z.offsetLeft<pos?Math.max(0,z.offsetLeft-8):pos
+}
+function refresh(){graph();table()}
+function stop(){clearInterval(playing);playing=null}
+function back(){stop();cursor=Math.max(0,cursor-1);refresh()}
+function next(){stop();cursor=Math.min(seq.length-1,cursor+1);refresh()}
+function pick(){
+ stop();const i=site(seq[cursor]),options=mode==='walk'?adj[i]:points.map((_,j)=>j).filter(j=>j!==i);
+ seq=seq.slice(0,cursor+1);seq.push(options[rnd(options.length)]+step(seq[cursor])*points.length);cursor++;refresh()
+}
+$('reset').onclick=()=>{stop();seq=initial.slice();cursor=0;mode='walk';refresh()};
+$('back').onclick=back;$('next').onclick=next;$('pick').onclick=pick;
+$('play').onclick=()=>{
+ if(playing){stop();refresh();return}
+ if(cursor===seq.length-1)cursor=0;
+ playing=setInterval(()=>{cursor++;if(cursor===seq.length-1)stop();refresh()},1100);
+ refresh()
+};
+$('walk').onclick=()=>{mode='walk';refresh()};$('jump').onclick=()=>{mode='jump';refresh()};
+$('probe').onclick=()=>{probes=!probes;refresh()};$('metric').onclick=()=>{metric=!metric;refresh()};
+for(let b of $('which').querySelectorAll('button'))b.onclick=()=>{focus=+b.dataset.f;refresh()};
+$('record').addEventListener('keydown',e=>{
+ if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
+ e.preventDefault();e.key==='ArrowRight'?next():back();$('record').children[cursor].focus({preventScroll:true})
+});
+$('map').addEventListener('click',e=>{
+ let p=$('map').createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+ const {x,y}=p.matrixTransform($('map').getScreenCTM().inverse());
+ const d=points.map(([u,v])=>(x-px(u))**2+(y-py(v))**2);
+ let j=d.indexOf(Math.min(...d));if(d[j]>500)return;
+ stop();seq=seq.slice(0,cursor+1);seq.push(j+step(seq[cursor])*points.length);cursor++;refresh()
+});
+function rotateAt(delta){
+ stop();let j=seq[cursor];
+ seq=seq.slice(0,cursor+1);seq.push(site(j)+points.length*((step(j)+delta+8)%8));cursor++;refresh()
+}
+$('cw').onclick=()=>rotateAt(-1);$('ccw').onclick=()=>rotateAt(1);
+$('permutation').onclick=()=>{
+ if(!cursor)return;stop();
+ [seq[cursor-1],seq[cursor]]=[seq[cursor],seq[cursor-1]];
+ refresh()
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();refresh()}});
+refresh();
+
+</script></body></html>

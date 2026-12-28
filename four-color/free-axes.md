@@ -32,4 +32,6 @@ $$
 
 [带上十步回返再看指数](power-at-gate.md) · [两批方向能否同用](mixed-axes.md)
 
+[标架的双控制](dual-control.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

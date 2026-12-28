@@ -41,4 +41,6 @@ $$
 
 这一步解决的是“给定三份，补出第四份”。若改了第一批方向以后，第二批的分量重新接通或者分裂，可能出现从未列在原表里的选项。接下来要把[新产生的分支](branch-total.md)也数进去。
 
+[共边两侧的坐标](moving-origin.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)
