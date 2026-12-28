@@ -107,6 +107,12 @@ python -X utf8 arithmetic/r27swap.py
 
 新辑从[低次插值](arithmetic/interpolation.md)出发，研究[奇偶判定](arithmetic/r27red.md)、[平行四边形的局部合流](arithmetic/r27hard.md)和[算术张量几何](arithmetic/r26atg.md)，另附[偶数中心带归约](arithmetic/even-band/README.md)及[第 28 轮阶段性引理](arithmetic/r28.md)。**窗口筛权的全权统一下界与平行四边形的逆向蕴含仍未解决。** 原九册共 279 页，新辑 250 页，共 34 份中文报告、529 页。原始文稿另计。
 
+## 归约与构造附录 · [伽罗瓦扭转不对称与四比特奇偶菱形](reductions/2026/README.md)
+
+围绕两项开放形式化任务，收录已通过 Lean 4.36.0 校验的条件归约 `BlockRebuildTheoryFixed → ¬ BlockInitialTheoryFixed`（定位 `scriptBopIntegralAt` 与 `guardFixed` 的共轭位换轴错位），以及中心 $N=16814$ 前 166 个素数下的 $\mathbb{F}_2$ 四维零空间、三色对称菱形分解、Hall 容量二分与 `L1` 求解管线。两项原题均未宣称无条件解决或已获平台验收。
+
+[伽罗瓦扭转条件归约（Lean 4 + 代数复算）](reductions/2026/bsd_galois_twist/README.md) · [四比特奇偶菱形与构造管线](reductions/2026/triangle_f2_diamonds/README.md) · [统一复算脚本](reductions/2026/check.py)
+
 ## 九册报告
 
 九册共 279 页。点击标题打开 PDF。各册保留当时的 LaTeX 源文件、Lean 4 工程、证明索引和复核材料，能够独立阅读。

@@ -1,0 +1,2 @@
+import Conjectures.Bsd.ShaOpsP643RebuildTheory.ImpliesNotInitialFixed
+#print axioms Conjectures.Bsd.ShaOpsP643RebuildTheory.blockRebuildTheoryFixed_imp_not_blockInitialTheoryFixed
