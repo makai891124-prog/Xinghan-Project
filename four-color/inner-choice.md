@@ -30,4 +30,6 @@
 
 [删心盘入口](Lean/ThirteenCompletionScene.lean#L45)上的总结果是 [`real`](Lean/FourteenInsideSplitResult.lean#L65)、[`required`](Lean/FourteenInsideSplitResult.lean#L56)、[`exit`](Lean/FourteenInsideSplitResult.lean#L72)。这些限制仍不足以排除所有无出口假设，一般四色证明未完成。
 
+[精确等分能否一致选择](equal-events.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)
