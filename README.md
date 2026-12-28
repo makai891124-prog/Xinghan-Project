@@ -28,6 +28,8 @@ Xinghan Project · Observation and Construction
 
 **四方带的同面插入**　[四盏灯的实验](four-color/marked/belt.html) · [从头读](four-color/marked/belt.md) · [任意圈数的证明](four-color/marked/belt-proof.md)。先准备四套放点读数，就能应对这种网的任意一次同面横档插入。两圈起四位最少。四位能编十六个号码，和四色定理的四种颜色含义不同。
 
+**在旧图上预报一步**　[先固定设计](four-color/marked/guard-plan.md) · [48 张图与逐边证明](four-color/marked/guard-results.md)。只加一次面相邻检查，首轮成功从 43 张到 46 张。另两张的追加尝试单独报告。
+
 五个位置上，每一对允许同色的点都能分别找到一份合适的着色。能否找到一份着色，同时兑现两次复用？这次尝试从边界观察出发，用 Lean 4 推出边数界和一般五色定理，证明一般四色与五邻点复用条件等价。**绕开构型分类的四色证明仍未完成。**
 
 **从最初的标价问题重读四色**　[简明导读](four-color/valuation-atlas.md) · [五点互动页](four-color/kernel.html) · [已排除的十二项分支](four-color/twelve-defect.md) · [核计数和四比一](four-color/kernel-field.md) · [能先指出一条边吗](four-color/shared-edge.md) · [互补两侧](four-color/outer-classes.md) · [动手换簇](four-color/paired-rim.html) · [至少三处](four-color/weak-sides.md) · [长奇环](four-color/weak-gap.md) · [升到高维](four-color/higher-view.md) · [两面四方向](four-color/four-directions.html)

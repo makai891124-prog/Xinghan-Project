@@ -33,8 +33,8 @@ def compare(want_proofs):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--full", action="store_true", help="also replay the two search studies")
-    p.add_argument("--lean", action="store_true", help="check all 76 witnesses after lake build")
+    p.add_argument("--full", action="store_true", help="also replay the search studies and pre-move tests")
+    p.add_argument("--lean", action="store_true", help="check all 124 marking and 10 pre-move witnesses after lake build")
     p.add_argument("--quantum", action="store_true", help="offline Qiskit and NumPy checks")
     args = p.parse_args()
     if sys.version_info < (3, 10):
@@ -50,7 +50,12 @@ def main():
         run("directions.py", "--replay")
         run("challenge.py", "replay")
         run("rescue.py")
+        run("guard.py", "replay")
     compare(args.lean)
+    if args.full or args.lean:
+        for stage in ("guard_result", "guard_extra", "guard_atlas"):
+            output = run(stage+".py", *(["--lean"] if args.lean else []))
+            print(output.strip().splitlines()[-1])
     print("PASS requested replay")
 
 if __name__ == "__main__":

@@ -1096,6 +1096,16 @@ Xinghan.Marked.future_of_hidden	Classical.choice, Quot.sound, propext
 Xinghan.Marked.future_now	Classical.choice, Quot.sound, propext
 Xinghan.Marked.future_iff	Classical.choice, Quot.sound, propext
 Xinghan.Marked.future_countertest	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Forecast.paired_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Forecast.transfer	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Forecast.before	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Forecast.read	none
+Xinghan.Marked.Forecast.lit_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Forecast.pair_ext	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Forecast.opposite	none
+Xinghan.Marked.Forecast.tied_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Forecast.predict	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Forecast.all_clear	Classical.choice, Quot.sound, propext
 Xinghan.Marked.whole_square	Classical.choice, propext
 Xinghan.Marked.recover_ratio	Classical.choice, propext
 Xinghan.Marked.one_chart	propext
@@ -1334,6 +1344,13 @@ Xinghan.Marked.along_key	Classical.choice, Quot.sound, propext
 Xinghan.Marked.around_vertex	Classical.choice, Quot.sound, propext
 Xinghan.Marked.dual_bridgeless	Classical.choice, Quot.sound, propext
 Xinghan.Marked.web_checks	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Forecast.integrate	Quot.sound, propext
+Xinghan.Marked.Forecast.triangle_ok	propext
+Xinghan.Marked.Forecast.sound_of_test	Quot.sound, propext
+Xinghan.Marked.Forecast.spread_ok	propext
+Xinghan.Marked.Forecast.tested_ok	Quot.sound, propext
+Xinghan.Marked.Forecast.bridgeless	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Forecast.certify	Classical.choice, Quot.sound, propext
 Xinghan.Marked.min_bill_exists	Classical.choice, Quot.sound, propext
 Xinghan.Marked.bill_raise	Classical.choice, Quot.sound, propext
 Xinghan.Marked.pulse_finds	Classical.choice, Quot.sound, propext

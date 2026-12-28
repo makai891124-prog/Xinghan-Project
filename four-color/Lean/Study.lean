@@ -84,6 +84,8 @@ import FourteenDirectionConeTest
 import FifteenBelt16
 import FifteenBelt24
 import FifteenBeltTally
+import FifteenGuard
+import FifteenPreflight
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
@@ -296,6 +298,7 @@ exact_limit 核对固定锚后首个可见点数。panel_threshold、panel_both 
 all_future 与 same_expanded 核对共同扩张的等价。lost_one_round 核对不丢记录时的三步差。
 code_complete、three_for_future 与 transfer_expanded 核对最小记忆及跨图迁移。
 Belt.rows_vs_readings、Belt.exact_four、Belt.lights_up 与 Belt.belt_zip 核对任意多圈四方带的四次读数、同面插入和整图相容性。
+Forecast.predict、Forecast.tested_ok 与 Forecast.certify 核对面坐标的完整性及逐边预报。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
