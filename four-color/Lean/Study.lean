@@ -64,6 +64,7 @@ import FourteenPortReachResult
 import FourteenTracePriceResult
 import FourteenNineTrimResult
 import FourteenGapFanResult
+import FourteenThreeScalesResult
 
 /-!
 星汉计划 · 观测与四色
@@ -238,5 +239,6 @@ ExchangeDisk.order_of_choices 在一张九点图上分开每次有路与同一�
 精确刻画相邻面的交换，分别保持两类同号邻接数，并给出所有重填共有的绕行。
 标记与首位可以逐点逐边精确还原，校准两点后唯一。可只沿异号面连通，按同号面簇检查整数差，删标记时保住原先所有双输入搭配。
 三套标记可以同时最少。只准空位报告任意自然数，校准一张三角形后，成败恰由冲突路径判定。另证开口段守恒与奇数轮读法。
+从空位平方和得到逐边整数二次式。固定格点和欧氏尺，精确等长与分层读数的容量取决于允许平面及读数条件。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一张平面，三种读法 · 星汉计划</title>
+<style>
+:root{--ink:#132e3c;--sub:#48616b;--bg:#f6f4ed;--line:#ccd8d4;--cold:#006f64;--warm:#af3d1a;--thin:#f2f6f1}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1140px,94%);margin:auto;padding:17px 0 30px}
+h1,h2,p,h3{margin:0}
+h1{font:700 clamp(25px,3.1vw,38px)/1.4 SimSun,serif;margin:18px 0 6px}
+h2{font-size:18px}h3{font-size:16px}
+nav,footer,.bar,.top,.legend,.chooser,#numbers{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+nav,footer,.top{justify-content:space-between}
+nav,footer{font-size:13px;letter-spacing:.07em;padding:0 0 11px;border-bottom:1px solid #b1c4bd}
+a{color:var(--cold);text-underline-offset:4px}
+.lead,.muted{color:var(--sub)}
+.bar{margin:14px 0 16px}
+button,input{font:inherit;border-radius:8px;border:1px solid var(--line);background:#fff;color:inherit;line-height:1.48;padding:7px 13px}
+button{cursor:pointer} button:hover{border-color:var(--cold)}
+button[aria-pressed="true"]{color:#fff;background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid #cf7127;outline-offset:3px}
+.row{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(360px,1fr);align-items:start;gap:15px}
+.card,aside{background:#fffffc;border:1px solid var(--line);border-radius:16px;padding:16px 19px;min-width:0}
+.top{font-size:13px;color:var(--sub)}.top h2{color:var(--ink)}
+#map{display:block;width:100%;max-height:392px;overflow:hidden}
+.face{cursor:pointer}.face:hover .tab{stroke:var(--cold);stroke-width:3}
+#map text{font-family:system-ui,"Microsoft YaHei",sans-serif;pointer-events:none}
+.legend{font-size:13px;color:var(--sub);justify-content:center}
+.legend i{display:inline-block;vertical-align:middle;width:23px;border-top:3px solid var(--cold);margin:0 3px 2px 0}
+.legend .orange{border-color:var(--warm)}
+.legend .dark{border-color:var(--ink);border-top-width:1.7px}
+
+.panel{margin-top:16px} .panel b{font-size:14px}
+.seg{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:7px 0 13px}
+.seg button{font-size:14px}.seg strong{min-width:5em}
+.note{padding:10px 14px;background:#edf4f0;border-radius:8px;font-size:14px;overflow-wrap:anywhere}
+.mini{font-size:13px;color:var(--sub)}
+#edgeList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:9px 0 15px}
+#edgeList button{text-align:left;font-size:16px;font-weight:600;padding:6px 10px}
+#edgeList small{display:block;font-size:13px;color:var(--cold)}
+#edgeList .no small{color:var(--warm)}#edgeList [aria-pressed="true"] small{color:#fff}
+#projections{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:9px 0 0}
+#projections span{padding:3px 8px;font-size:14px;border:1px solid #e2e8e6;border-radius:6px}
+#caption,#report{font-size:14px;margin:10px 0}
+#target,#power{font-size:29px;font-weight:660;color:var(--cold);line-height:1.3}
+.legend{justify-content:center;font-size:13px;color:var(--sub)}
+.legend i{display:inline-block;vertical-align:middle;width:18px;margin:0 4px;border-top:3px solid var(--cold)}
+.legend .no{border-top:2px dashed #9d8d79}.legend .here{border-color:#ba522b}
+.bar{gap:11px 24px;margin:6px 0}.bar>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.range{display:grid;grid-template-columns:18px 1fr;gap:6px 14px;align-items:center;margin:12px 0}
+.range p,.range output{grid-column:2;font-size:14px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.range span{font-weight:650}
+input[type=range]{appearance:auto;accent-color:var(--cold);width:100%;padding:0;cursor:pointer}
+code{font-size:14px}
+footer{border:0;margin-top:22px;letter-spacing:0}
+#layers{position:relative}
+#layers button[aria-pressed="true"]{background:var(--cold)}
+#layers button:disabled{cursor:default;opacity:.84}
+#result{line-height:1.8}
+.levels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:850px){.row,.levels{grid-template-columns:1fr}.card,aside{padding:13px}#map{max-height:370px}.levels{gap:4px}}
+@media(max-width:480px){button,.lead,.seg,.seg button{font-size:14px}button{padding:7px 8px}.card,aside{padding:12px}.top{gap:3px}#edgeList button{font-size:14px;padding:5px 6px}.seg strong{width:100%}#projections span{font-size:13px}.bar{margin:14px 0}.mini{font-size:13px}#result{padding:10px}}
+</style>
+<body><main>
+<nav><b>星汉计划　／　观测与四色</b><a href="same-plane.md">读推演</a></nav>
+<h1>一张平面能给出几个名字？</h1>
+<p class="lead">始终用三维欧氏距离。先选点能放在哪里，再选保留哪部分读数。图中六条线各代表一对点，选一对就能查看计算。</p>
+<div class="bar">
+<div><b>位置</b><button data-plane="0">水平面</button><button data-plane="1">斜平面</button><button data-plane="2">空间</button></div>
+<div><b>读数</b><button data-mode="0">平方长恰为 2</button><button data-mode="1">除以 4 余 2</button></div>
+</div>
+<div class="row">
+<section class="card">
+<div class="top"><h2 id="shape"></h2><span id="captionTop"></span></div>
+<svg id="map" role="img" viewBox="0 0 550 378" aria-label="四个格点之间的欧氏距离"></svg>
+<div class="legend"><span><i></i>可用边</span><span><i class="no"></i>不满足</span><span><i class="here"></i>选中</span></div>
+<div id="projections"></div>
+</section>
+<aside>
+<div class="top"><h2>图上六对</h2><span id="passed"></span></div>
+<div id="edgeList"></div>
+<p class="note" id="formula" aria-live="polite"></p>
+<p id="caption"></p>
+<div class="top"><b>满足本规则的所有图，恰好是</b></div>
+<div id="target"></div>
+<p id="report"></p>
+<p class="mini">精确等长允许有理坐标。余数读法取整数坐标。原图不相邻的顶点可以落在同一处。图中的四个点都取整数坐标。</p>
+</aside></div>
+<section class="card panel">
+<div class="top"><h2>再开放几层，会怎样增长？</h2><a href="scale-powers.md">看分层证明</a></div>
+<p class="muted" style="margin:5px 0 8px">下面单独做一次试验。点放在同一个指定平面里。长度平方记作 D。点亮允许区分的层，再拖动两条滑杆。</p>
+<div class="seg"><strong>位置和读数</strong><button data-family="0">水平 · 二进制</button><button data-family="1">斜面 · 二进制</button><button data-family="2">斜面 · 三进制</button></div>
+<div class="levels">
+<div>
+<div class="seg" id="layers"><strong>允许的层</strong><button data-level="0">第 0 层</button><button data-level="1">第 1 层</button><button data-level="2">第 2 层</button><button data-level="3">第 3 层</button></div>
+<p id="power"></p><p id="rule" class="mini"></p>
+</div>
+<div class="range"><span>X</span><input type="range" aria-label="第一个名字" id="x" min="0" value="0" max="15"><output id="u" for="x"></output>
+<span>Y</span><input type="range" aria-label="第二个名字" id="y" min="0" value="4" max="15"><output id="v" for="y"></output></div>
+</div>
+<p id="result" class="note" aria-live="polite"></p>
+<p class="mini" style="margin-top:9px">每个可选的数字都对应一处实际坐标。任取两个不同的数字，所得到的边都会通过。数字的按位写法从低层向高层读，圆点表示跳过该层。层数与空间维数是两件事。</p>
+</section>
+<footer><span>图上的示例用于核对量词。一般平面图能否总选到单层表示仍待证明。</span><a href="rational-points.md">等长与有理坐标</a><a href="three-layers.md">三进制读法</a><a href="Lean/FourteenSectionPlaneResult.lean">Lean 4</a></footer>
+</main>
+<script>
+"use strict"
+let plane=1,mode=0,selected=2,family=1
+let mask=[true,true,false,false]
+const $=id=>document.getElementById(id)
+const names="ABCD",links=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]]
+const uv=[[0,0],[1,0],[0,1],[1,1]]
+const point=([a,b],s)=>[a,b,s===0?0:s===1?-a-b:-(a^b)]
+const pretty=p=>"("+p.join(", ")+")"
+const delta=(a,b)=>b.map((x,i)=>x-a[i])
+const norm=(a,b)=>delta(a,b).reduce((s,x)=>s+x*x,0)
+function press(k,v){for(let b of document.querySelectorAll("[data-"+k+"]"))b.setAttribute("aria-pressed",String(+b.dataset[k]===v))}
+function project(p){
+ if(plane===2)return [[275,38],[474,327],[76,327],[277,215]][p[0]+2*p[1]]
+ if(plane===1)return [275+177*(p[0]+p[1]-1),189-102*(p[0]-p[1])]
+ return [275+213*(p[0]-.5),189-213*(p[1]-.5)]
+}
+function plot(){
+ press("plane",plane);press("mode",mode)
+ const p=uv.map(v=>point(v,plane)),pos=p.map(project)
+ const d=links.map(([a,b])=>norm(p[a],p[b]))
+ const ok=d.map(z=>mode?z%4===2:z===2)
+ $("shape").textContent=["z = 0","x + y + z = 0","四面体的四个顶点"][plane]
+ $("captionTop").textContent=plane===2?"投影示意，按坐标测量":"平面内等比例绘制"
+ $("passed").textContent=ok.filter(Boolean).length+" / 6 可用"
+ $("projections").innerHTML=p.map((a,i)=>"<span><b>"+names[i]+"</b>　"+pretty(a)+"</span>").join("")
+ let svg=""
+ function line(a,b,color,w,dash=""){
+   return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+color+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'
+ }
+ if(plane!==2){
+  for(let j=-1;j<=2;j++)for(let k of [0,1]){
+    let u=[-1,j],v=[2,j]
+    if(k){u.reverse();v.reverse()}
+    svg+=line(project(u),project(v),"#dfebe4",1.7)
+  }
+  svg+='<polygon points="'+[0,1,3,2].map(i=>pos[i].join(",")).join(" ")+'" fill="#e6f1ee" opacity=".78"/>'
+ }else{
+  svg+='<polygon points="'+[0,1,2].map(i=>pos[i].join(",")).join(" ")+'" fill="#e6f1ee" opacity=".62"/>'
+ }
+ for(let k of [...links.keys(),selected]){
+   let [a,b]=links[k],sel=k===selected
+   svg+=line(pos[a],pos[b],sel?"#ba522b":ok[k]?"#007568":"#968c7b",sel?5:ok[k]?3:2,ok[k]?"":"9 6")
+ }
+ let [a,b]=links[selected]
+ let x=.64*pos[a][0]+.36*pos[b][0],y=.64*pos[a][1]+.36*pos[b][1]
+ svg+='<g transform="translate('+x+' '+y+')"><rect x="-36" y="-15" width="72" height="30" rx="6" fill="#fff6e7" stroke="#b8572e"/><text y="6" font-size="17" font-weight="650" fill="#913917" text-anchor="middle">ℓ² = '+d[selected]+'</text></g>'
+ for(let [i,a] of pos.entries())svg+='<g class="site" transform="translate('+a[0]+' '+a[1]+')"><circle r="21" stroke="white" stroke-width="2" fill="#142f39"/><text y="7" fill="white" font-size="20" text-anchor="middle" font-weight="600">'+names[i]+'</text></g>'
+ $("map").innerHTML=svg
+ for(let [i,node] of document.querySelectorAll("[data-edge]").entries()){
+   node.className=ok[i]?"":"no"
+   node.innerHTML=links[i].map(x=>names[x]).join("")+"　"+d[i]+"<small>"+(ok[i]?"通过":"不满足")+"</small>"
+ }
+ press("edge",selected)
+ let z=d[selected],name=names[a]+names[b]
+ $("formula").textContent=name+"　坐标差 "+pretty(delta(p[a],p[b]))+"。平方和为 "+z+(mode?"，除以 4 余 "+z%4+"。":"。")+(ok[selected]?"这对可以相邻。":"这对不能相邻。")
+ $("caption").textContent=plane===1?(mode?"AD 的平方长是 6。它和 2 在这次读数下相同，六条线全部可用。":"AD 的平方长是 6。少这一条，ABC 和 BCD 仍各自形成等边三角形。"):plane===0?"正方形的两条对角线都通过了检验。四条边的平方长都是 1，不能用。":"四个位置彼此的平方长都是 2。图像投到屏幕上后，不宜用屏幕上的线长判断。"
+ $("target").textContent=["可二色的图",mode?"可四色的图":"可三色的图","可四色的图"][plane]
+ $("report").textContent=plane===0?"法向量是 (0, 0, 1)。若平方长除以 4 余 2，前两坐标的奇偶都得改变，只取其一即可。":plane===1?(mode?"法向量是 (1, 1, 1)。可用的三种非零奇偶差全部落在这张平面里。":"在整数格上，投影到 x − y 再除以 3 取余就足够。有共同分母时还要先找对层。"):"任取两个坐标，在共同层各取一位，就能分开每一条边的端点。"
+}
+function make(z,base){
+ let ds=mask.map(on=>{if(!on)return null;let d=z%base;z=Math.floor(z/base);return d})
+ let a=0,b=0
+ for(let d of ds.slice().reverse()){
+   let u=d??0
+   if(base===3){[a,b]=[u+3*b,a];continue}
+   a=u%2+2*a
+   b=(base===2?u:Math.floor(u/2))+2*b
+ }
+ let p=base===2?[a,b,0]:base===4?[a,b,-a-b]:[a+b,b-a,-2*b]
+ return {ds,p}
+}
+function level(d,base){
+ if(!d)return null
+ let n=0,t=d,unit=base===3?3:4
+ while(t%unit===0){t/=unit;n++}
+ return {n,t,unit,valid:base===3?t%3!==0:t%4===2}
+}
+function lower(){
+ press("family",family)
+ let base=[2,4,3][family],n=mask.filter(Boolean).length,size=base**n
+ for(let b of document.querySelectorAll("[data-level]")){
+   let v=mask[b.dataset.level]
+   b.setAttribute("aria-pressed",String(v))
+   b.disabled=v&&n===1
+ }
+ $("power").textContent=base+" 的 "+n+" 次方　"+size+" 个名字"
+ $("rule").textContent=base===3?"第 k 层要求 D 恰好含 k 个因子 3。":"第 k 层要求 D 除以 4 的 k 次方后为整数，再除以 4 余 2。"
+ const arranged=(id,out)=>{
+   let e=$(id)
+   e.max=size-1
+   let r=make(+e.value,base)
+   $(out).textContent="名字 "+e.value+"　"+r.ds.map(z=>z===null?"·":z).join("  ")+"　"+pretty(r.p)
+   return r
+ }
+ const x=arranged("x","u"),y=arranged("y","v")
+ let d=norm(x.p,y.p),h=level(d,base),i=x.ds.findIndex((a,k)=>a!==y.ds[k])
+ $("result").textContent=h?"从低往高，两个名字最先在第 "+i+" 层不同。平方长 D = "+d+" = "+h.unit+"^"+h.n+" × "+h.t+"。"+(base===3?h.t+" 不被 3 整除。":h.t+" 除以 4 余 2。")+"这条边在第 "+h.n+" 层被分开。":"这两个名字相同，坐标重合，没有能把它们分开的层。"
+}
+$("edgeList").innerHTML=links.map((_,i)=>'<button data-edge="'+i+'"></button>').join("")
+document.addEventListener("click",e=>{
+ let btn=e.target.closest("button")
+ if(!btn||btn.disabled)return
+ let d=btn.dataset
+ if("mode" in d)mode=+d.mode
+ if("plane" in d)plane=+d.plane
+ if("edge" in d)selected=+d.edge
+ if("family" in d)family=+d.family
+ if("level" in d)mask[d.level]=!mask[d.level]
+ plot();lower()
+})
+for(let id of ["x","y"])$(id).addEventListener("input",lower)
+plot()
+lower()
+</script>
+</body></html>

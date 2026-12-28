@@ -79,4 +79,6 @@ $$
 
 [拿走三点，只留下一个空位](empty-place.md)
 
+[平面与格点的亲手比较](planes.html)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

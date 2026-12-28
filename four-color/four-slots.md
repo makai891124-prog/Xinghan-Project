@@ -44,4 +44,6 @@ $$
 
 这给出两个都已核验的等价目标。其一是存在一种接法保住四簇，见 [`four_iff_free`](Lean/FourteenWiringResult.lean#L56)。其二是全直连成功，或存在一种接法让空位至少分三簇且都避开本页顶点，见 [`four_iff_gaps`](Lean/FourteenReadingResult.lean#L51)。**平面性保证这种选择总能成功**这一步仍然空缺。
 
+[从两项消去到平方和](moments.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)
