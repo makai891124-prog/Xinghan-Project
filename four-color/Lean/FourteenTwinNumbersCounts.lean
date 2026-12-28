@@ -1,0 +1,151 @@
+import FourteenCrossBalanceResult
+
+/-! 只数图内赋值。把图外的读数统一置零不改变任何三角形，外圈整幅反向也不改变实现数。 -/
+
+namespace Xinghan.Joint.TwinNumbers
+
+open Classical
+open Xinghan.Reduction
+open Xinghan.Boundary (Color Proper Colorable)
+open Xinghan.Kempe (Walk Adj)
+open Xinghan.Ten (Face Edge sides border)
+open Xinghan.Shadow (Seat)
+open Xinghan.Flux (Surface)
+open Xinghan.Joint.Stream
+
+variable {V : Type} {G H : Graph V} {v x y z a b c d e u w i j : V} {s l : List V}
+  {fs ts : List (Face V)} {D E : List (Edge V)} {Y : Seat → V}
+  {W U : V → V → Int} {k : Int}
+
+open Relative (one)
+open Xinghan.Fixed (switchCube raiseBit cube_off cube_matches)
+open Xinghan.SignCube (sum_add sum_swap sum_scale sum_zero)
+
+variable {X Y' : Type} {xs : List X} {f g : X → Int} {p q t : V → Bool}
+
+open SignedSum
+
+open AdjacencySum (simple link)
+variable {r : V → Bool} {f₀ g₀ : V → Int}
+
+open IndependentFields (shift translate member)
+open KernelThreads (tied)
+open Probes (character)
+open PairReading (read)
+variable {t₀ : V → Bool} {χ : (V → Bool) → Int}
+
+open Alternating (form realizes)
+variable {f₁ : Face V} {D' : List (Edge V)}
+
+open FacePair (flip)
+open AdjacencySum (presents)
+open TriangleMass (number)
+
+open TriangleRatio (free)
+open FaceExpansion (weight signed partition)
+variable {f₂ : Face V}
+
+open IndependentFields (completions)
+open FiveMoment (level minority)
+open FiveProbes (five)
+open Xinghan.Shadow (next)
+variable {F₁ : (V → Bool) → Int}
+
+open Xinghan.Fixed (pos)
+open Xinghan.Shadow (atSeat)
+open TriangleRatio (fixedEdge)
+open MarkedFaces (fixedPairs edgeSum)
+variable {us vs : List (Face V)} {i₁ i₂ i₃ : Seat}
+
+
+open DiskDual (diff)
+open CornerSum (Weave along)
+open KernelThreads (family weave fields corner pattern)
+variable {I R : Type} {χ₁ : R → Int} {π : R → Bool}
+  {φ : I → V → Bool} {ψ : I → V → V → Int}
+  {C₀ : Weave R V fs D} {ρ τ : Seat → Bool}
+
+open OuterKernel (trace)
+variable {P₀ Q₀ : V → V → V → Prop}
+
+open CornerPath (Slot joined value classes)
+open CornerPath.Slot (first last)
+variable {i₀ j₀ k₀ : Slot V} {A₀ B₀ : Slot V → Bool} {os : List (Slot V)}
+
+variable {M N : Weave Bool V fs D} {V₀ : Type} {v₀ : V₀} {j₁ : Seat}
+
+open AngleField (represents readAs sameOn)
+open SingleSeat (plain constantWeight)
+variable {Λ : Type} {K : List Λ} {a₁ b₁ : Λ} {κ μ : Λ → Bool} {δ : Bool}
+
+open AngleCount (Tag labels coarser realizesAll totalClasses)
+open CornerPath (surface)
+variable {α β : Tag V}
+
+open InnerCount (loops)
+open MarkedFaces (localWeight mass block)
+variable {ts₀ : List (Face V)}
+
+open MixedFaces (mixed varies retained amount)
+variable {C : Weave Λ V fs D}
+
+open Xinghan.Fixed (Wheel Good)
+open Chambers (tri)
+variable {i₁' i₂' i₃' : Seat}
+variable {P₁ : V → Prop} {ε : Bool} {α₁ β₁ : V → Color}
+
+open AgreeSwitch (admissible part region flipAt)
+variable {I₁ : Seat → V}
+
+open WeakBoundary (pairAt)
+open Xinghan.Fixed (cube_nodup)
+variable {ω : (V → Bool) × (V → Bool)} {R₀ : V → Bool}
+  {α₂ β₂ : Bool}
+
+open TwinField (patch total bucket turn accepts)
+variable {p₁ q₁ : Seat → Bool}
+
+theorem inside (n : Supports (cut G v) l) (w : Wheel G v Y) (i : Seat) :
+    Y i ∈ l := (n.2 _ _ (w.edge i)).1
+
+theorem localize (n : Supports G l) (i : ∀ j, Y j ∈ l) (e : ∀ x ∈ l, p x = q x) :
+    accepts G Y ρ p ↔ accepts G Y ρ q := by
+  have u : trace Y p = trace Y q := funext fun j => e (Y j) (i j)
+  have f : admissible G p ↔ admissible G q := by
+    unfold admissible
+    refine forall_congr' fun x => forall_congr' fun y => forall_congr' fun z => ?_
+    apply forall_congr'
+    intro h
+    rw [e _ (n.2 x y h.1).1,e _ (n.2 x y h.1).2,e _ (n.2 y z h.2.1).2]
+  simp only [accepts,u,f]
+
+theorem nonneg (G : Graph V) (l : List V) (Y : Seat → V) (ρ : Seat → Bool) :
+    0 ≤ total G l Y ρ := nn fun _ _ => marked _
+
+theorem present (n : Supports (cut G v) l) (w : Wheel G v Y) :
+    0 < total (cut G v) l Y ρ ↔ ∃ p, accepts (cut G v) Y ρ p := by
+  unfold TwinField.total
+  rw [positive (fun _ _ => marked _)]
+  simp only [yes]
+  refine ⟨fun ⟨p,_,k⟩ => ⟨p,k⟩,?_⟩
+  rintro ⟨p,k⟩
+  obtain ⟨q,m,e⟩ := cube_matches l p
+  exact ⟨q,m,(localize n (inside n w) e).mpr k⟩
+
+theorem invert (p : V → Bool) (G : Graph V) :
+    admissible G (fun x => !p x) ↔ admissible G p := by
+  simp [admissible]
+
+theorem equal (n : Supports (cut G v) l) (w : Wheel G v Y) (ρ : Seat → Bool) :
+    total (cut G v) l Y (fun i => !ρ i) = total (cut G v) l Y ρ := by
+  obtain ⟨u,m,e⟩ := cube_matches l (fun _ => true)
+  unfold TwinField.total
+  rw [← translate n.1 m]
+  refine change fun p _ => ?_
+  have k : ∀ x ∈ l, shift u p x = !p x := fun x h => by simp [shift,e x h]
+  rw [localize n (inside n w) k]
+  have g : trace Y (fun x => !p x) = (fun i => !ρ i) ↔ trace Y p = ρ := by
+    simp [funext_iff,trace]
+  simp only [accepts,g,invert]
+
+end Xinghan.Joint.TwinNumbers

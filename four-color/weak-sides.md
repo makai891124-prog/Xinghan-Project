@@ -43,4 +43,6 @@ Lean 见 [`adjacent`](Lean/FourteenWeakBoundaryResult.lean#L103)、[`three`](Lea
 
 余下的一问是能否找出一份报告，在所有同号边上再一致地写出交替的第二位。[一圈五个点](weak-gap.md)解释了为什么这一问有独立内容。若想从另一头看同一问题，[只跟着三角形上的角走](angle-paths.md)可以精确数清原来的容斥式每一项。
 
+[同一对怎样继续走](open-orbit.md) · [多种选择怎样计数](two-reports.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)

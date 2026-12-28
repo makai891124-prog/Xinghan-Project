@@ -69,6 +69,7 @@ import FourteenFiveMomentResult
 import FourteenTopLayerResult
 import FourteenMiddleMassResult
 import FourteenWeakBoundaryResult
+import FourteenLongChainResult
 
 /-!
 星汉计划 · 观测与四色
@@ -248,5 +249,6 @@ ExchangeDisk.order_of_choices 在一张九点图上分开每次有路与同一�
 一批面的核中每一种非零边差都成偶数出现。负项可删去一面而不减核重。五点修正后全表项的每种单删都变轻，直接数四比一则这一项消失。
 同一张归约盘上，边界每簇可独立赋值。互补两侧共享五处全同的核向量，相对自由位数之和为零、二或四。中间层有精确的非严格下界，严格性与一般四色等价。
 逐角接合给出边界等价类和原核的准确计数。两份报告同步翻区，保证至少三个少数位置能让全部三角形同时出现两种读数。长奇环仍需排除。
+在每份固定异同表上证明四项恒等式。把五份报告合成两个坐标，证明不能五步闭合，并把回文面的有向差额精确限制在两坐标都能同号通到外圈之处。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
