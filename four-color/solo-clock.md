@@ -60,4 +60,6 @@ $$
 
 第一条同层边翻向，后两条沿时间传递保持方向。每组三步推进两层，五组恰好回到最初的节点。总共十五个互异节点、五次翻向，构成负闭路。见 [`trip`](Lean/FourteenSoloClockTrip.lean#L85)、[`distinct`](Lean/FourteenSoloClockCircle.lean#L82)、[`realize`](Lean/FourteenSoloClockCircle.lean#L100)。这个反向构造只需十层计数条件和该点的交替分布。
 
+[周围的邻点](nearby-splits.md)
+
 [声明索引](checks/proofs.tsv) · [公理依赖](checks/axioms.tsv) · [验证方法](README.md)
