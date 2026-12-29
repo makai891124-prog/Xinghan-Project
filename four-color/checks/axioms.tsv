@@ -929,6 +929,141 @@ Xinghan.Marked.restore_twice	Classical.choice, propext
 Xinghan.Marked.step_bounds	Classical.choice, Quot.sound, propext
 Xinghan.Marked.three_step	Classical.choice, Quot.sound, propext
 Xinghan.Marked.lost_one_round	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.sum_alt	none
+Xinghan.Marked.Compass.centered	Quot.sound, propext
+Xinghan.Marked.Compass.plane_shift	Quot.sound, propext
+Xinghan.Marked.Compass.area_sum	Quot.sound, propext
+Xinghan.Marked.Compass.translate_count	propext
+Xinghan.Marked.Compass.fits_tours	Quot.sound, propext
+Xinghan.Marked.Compass.projected	Quot.sound, propext
+Xinghan.Marked.Compass.sample0_ok	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.sample1_ok	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.sample2_ok	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.sample3_ok	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.sample4_ok	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.sample5_ok	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.sample6_ok	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.sample7_ok	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.save_raw	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.cycle_match	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.cycle_least	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.independent	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.compare	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.add_back	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.gap	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.vary	propext
+Xinghan.Marked.Compass.two_futures	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.one_future	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.ambiguous	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.clash	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.realize_ok	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.full_range	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.select_alt	Quot.sound, propext
+Xinghan.Marked.Compass.select_triple	propext
+Xinghan.Marked.Compass.select_all	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.has_mark	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.delta_alt	propext
+Xinghan.Marked.Compass.signed_diff	none
+Xinghan.Marked.Compass.frame_link	none
+Xinghan.Marked.Compass.fits_on	none
+Xinghan.Marked.Compass.restricted	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.simultaneous	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.combine	propext
+Xinghan.Marked.Compass.short	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.direct	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.reach_id	Quot.sound, propext
+Xinghan.Marked.Compass.root_exists	none
+Xinghan.Marked.Compass.reading_route	Classical.choice
+Xinghan.Marked.Compass.coherent	Classical.choice
+Xinghan.Marked.Compass.common_root	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.global_choice	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.feasible	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.read_history	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.hol_add	Quot.sound, propext
+Xinghan.Marked.Compass.int_history	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.expand_ok	Quot.sound, propext
+Xinghan.Marked.Compass.low_add	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.low_sub	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.low_mul	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.determinant	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.product_int	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.shoelace	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.two	propext
+Xinghan.Marked.Compass.restore	propext
+Xinghan.Marked.Compass.quiet	propext
+Xinghan.Marked.Compass.two_actual	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.encode_xor	none
+Xinghan.Marked.Compass.arrow_mul	none
+Xinghan.Marked.Compass.coordinate	none
+Xinghan.Marked.Compass.spin_xor	none
+Xinghan.Marked.Compass.spin_inj	none
+Xinghan.Marked.Compass.spin_int	none
+Xinghan.Marked.Compass.frame_alt	propext
+Xinghan.Marked.Compass.fixed	propext
+Xinghan.Marked.Compass.origin	Quot.sound
+Xinghan.Marked.Compass.turn_alt	Quot.sound, propext
+Xinghan.Marked.Compass.center_zero	none
+Xinghan.Marked.Compass.frame_test	Quot.sound, propext
+Xinghan.Marked.Compass.aligned_symm	propext
+Xinghan.Marked.Compass.aligned_turn	Quot.sound
+Xinghan.Marked.Compass.turn_twice	Quot.sound, propext
+Xinghan.Marked.Compass.panel_data	Quot.sound, propext
+Xinghan.Marked.Compass.model_size	none
+Xinghan.Marked.Compass.each_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.keep_loop	Quot.sound, propext
+Xinghan.Marked.Compass.lose_entry	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.red_light	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.green_light	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.fa	Quot.sound, propext
+Xinghan.Marked.Compass.fb	Quot.sound, propext
+Xinghan.Marked.Compass.model_alt	propext
+Xinghan.Marked.Compass.show_all	Quot.sound, propext
+Xinghan.Marked.Compass.left_model	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.right_model	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.in_loop	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.opposite	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.distinct_tours	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.distinct_frames	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.fundamental	propext
+Xinghan.Marked.Compass.one_bit	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.loop_data	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.across	none
+Xinghan.Marked.Compass.Route.thenGo	none
+Xinghan.Marked.Compass.Route.back	none
+Xinghan.Marked.Compass.forced	propext
+Xinghan.Marked.Compass.consistent	propext
+Xinghan.Marked.Compass.unique	propext
+Xinghan.Marked.Compass.correct_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.minimum_area	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.minimum_lights	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.local_origin	propext
+Xinghan.Marked.Compass.unit_triangle	none
+Xinghan.Marked.Compass.project_step	propext
+Xinghan.Marked.Compass.project_first	propext
+Xinghan.Marked.Compass.repeated	propext
+Xinghan.Marked.Compass.common_laps	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.cannot_share	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.same_site	propext
+Xinghan.Marked.Compass.unwound	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.test_iff	Quot.sound, propext
+Xinghan.Marked.Compass.approved	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.refuse	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.fork	none
+Xinghan.Marked.Compass.too_soon	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.cannot_win	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.no_decision	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.all_steps	Quot.sound
+Xinghan.Marked.Compass.all_tours	Quot.sound, propext
+Xinghan.Marked.Compass.tiny	none
+Xinghan.Marked.Compass.tri_in	none
+Xinghan.Marked.Compass.enough	Quot.sound, propext
+Xinghan.Marked.Compass.all_iff	Quot.sound, propext
+Xinghan.Marked.Compass.move_det	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.end_shift	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.closed_shift	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.extract	none
+Xinghan.Marked.Compass.binary_det	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Compass.read_sum	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.below	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.lower	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Contact.floorTest	Classical.choice, propext
@@ -1278,6 +1413,31 @@ Xinghan.Marked.Cut.unchanged_sum	none
 Xinghan.Marked.Cut.triangular	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Cut.one_too_short	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Cut.true_length	Classical.choice, Quot.sound, propext
+DASFoundations.Dist.flip_involutive	none
+DASFoundations.Dist.flip_ne_self	none
+DASFoundations.Dist.xor_lo_left	none
+DASFoundations.Dist.xor_lo_right	none
+DASFoundations.Dist.xor_self	none
+DASFoundations.Dist.xor_comm	none
+DASFoundations.Dist.xor_assoc	none
+DASFoundations.Dist.toSign_xor	none
+DASFoundations.Dist.toSign_sq	none
+DAS.TCOP.Governance.poisoned_candidate_exact_zero_delta	Classical.choice, Quot.sound, propext
+DASMobius.sign_mul_assoc	none
+DASMobius.sign_mul_comm	none
+DASMobius.sign_mul_self	none
+DASMobius.sign_pos_mul	none
+DASMobius.sign_mul_pos	none
+DASMobius.sign_mul_toInt	none
+DASMobius.signProd_mul	none
+DASMobius.signProd_telescope	propext
+DASMobius.signProd_all_pos	propext
+DASMobius.signProd_congr	none
+DASMobius.w1_gauge_invariant	propext
+DASMobius.mobius_section_iff_trivial_holonomy	Classical.choice, Quot.sound, propext
+DASMobius.signProd_add	propext
+DASMobius.doubleCover_trivializes	Classical.choice, Quot.sound, propext
+DASMobius.doubleCover_has_global_section	Classical.choice, Quot.sound, propext
 Xinghan.Marked.alt_at_origin	Classical.choice, Quot.sound, propext
 Xinghan.Marked.zip_two_dots	Classical.choice, Quot.sound, propext
 Xinghan.Marked.alt_zero_on_equal	Classical.choice, Quot.sound, propext

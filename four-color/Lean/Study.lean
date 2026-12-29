@@ -108,6 +108,7 @@ import FifteenTwigDart
 import FifteenPivotGraph
 import FifteenWideDark
 import FifteenExchangeSignal
+import FifteenCompassPlanes
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
@@ -336,6 +337,9 @@ Twig.tree_exists、Twig.possible、Twig.criterion 和 Twig.expanded_live 核对�
 Pivot.exact_rank、Pivot.control_no、Pivot.control_yes、Pivot.test_iff 和 Pivot.graph_setup 核对留空表与二元消元。
 Exchange.forecast、Exchange.shortest 核对一次换位的预报和任意二元交替表的最短分解。
 Exchange.Sixteen 的 no_order、shared 与 indistinguishable 核对同图异序、共同亮点与不可预报的一格。
+Compass 的 enough、feasible、common_laps 与 same_site 识别标定等价、相容性和多轮共用约束。
+Compass 的 full_range、two_actual、cannot_win 与 no_decision 在同一张网的固定三处检验问数。
+Compass 的 approved、closed_shift 与 minimum_area 核对验收条件、平移与整坐标面积方案。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
