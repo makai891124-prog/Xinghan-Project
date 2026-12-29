@@ -1894,6 +1894,123 @@ Xinghan.Marked.actual_read	Classical.choice, Quot.sound, propext
 Xinghan.Marked.unique_joint	Classical.choice, Quot.sound, propext
 Xinghan.Marked.four_balance	Classical.choice, propext
 Xinghan.Marked.joint_euler	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.on_board	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Fee.lift_hidden	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.placed_ne	none
+Xinghan.Marked.Listen.Hear.Fee.produce_link	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.produce_cluster	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.three_values	none
+Xinghan.Marked.Listen.Hear.Fee.two_values	none
+Xinghan.Marked.Listen.Hear.Fee.not_three	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.charge	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Fee.zero_cost	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.one_cost	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.two_cost	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.flank	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.center_pair	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.packed_outside	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.packet	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.swap_adj	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.two_finish	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.three_accounts	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.residual	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.lower_dots	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.both_minimal	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.group	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Fee.test_pick	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Fee.sum_three	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Fee.len_three	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.paid_three	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.run	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Fee.narrow	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.price_zero	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.price_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.price_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.zero_finish	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.one_finish	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.pair_bound	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.pair_min	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.pair_near	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.triple_prod	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.band	none
+Xinghan.Marked.Listen.Hear.Fee.repeated	none
+Xinghan.Marked.Listen.Hear.Fee.tri_min	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.tri_near	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.trivial_test	propext
+Xinghan.Marked.Listen.Hear.Fee.dark_next	propext
+Xinghan.Marked.Listen.Hear.Fee.locked_next	propext
+Xinghan.Marked.Listen.Hear.Fee.sides	propext
+Xinghan.Marked.Listen.Hear.Fee.paired_outside	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.room	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.less	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Fee.retreat	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.eight	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.step	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Fee.bounds	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.shrink	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.prune	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.true_bill	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.true_limit	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.from_inputs	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.length_witness	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.dot_witness	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.optimum_real	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.inner_roles	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.one_cheap	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.stays	none
+Xinghan.Marked.Listen.Hear.Fee.both_cheap	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.weighted	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.scarce	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.branch_use	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Fee.costly_sub	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Fee.binary	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.scaled	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.one_layer	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.two_layer	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.zero_layer	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.layer	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Fee.population	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.onward	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Fee.two_eq	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Fee.close_pair	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Fee.length_cases	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.unit_indicator	propext
+Xinghan.Marked.Listen.Hear.Fee.at_least_three	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.four_tickets	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.pair_ticket	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.pack_ticket	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.pair_limit	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.pack_limit	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.rotate_flip	none
+Xinghan.Marked.Listen.Hear.Fee.other_two	none
+Xinghan.Marked.Listen.Hear.Fee.left_over	none
+Xinghan.Marked.Listen.Hear.Fee.toggle	propext
+Xinghan.Marked.Listen.Hear.Fee.same_test	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.xor_row	propext
+Xinghan.Marked.Listen.Hear.Fee.by_xor	none
+Xinghan.Marked.Listen.Hear.Fee.turn1	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.turn2	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.turn_all	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.three_count	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.triangle	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.three_near	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.reciprocal	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Fee.linked	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Fee.first_charge	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.second_charge	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.smaller	propext
+Xinghan.Marked.Listen.Hear.Fee.bonus	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Fee.shift	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.split_weight	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.discount	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.quiet	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.stripe	propext
+Xinghan.Marked.Listen.Hear.Fee.copied	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.same_zero	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.single_edge	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Fee.agree	none
+Xinghan.Marked.Listen.Hear.Fee.adjacent_core	none
+Xinghan.Marked.Listen.Hear.Fee.no_loop	propext
 Xinghan.Marked.center_symm	none
 Xinghan.Marked.center_put	propext
 Xinghan.Marked.perm_step	none

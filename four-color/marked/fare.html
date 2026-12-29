@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 · 一盏灯分不开的三个人</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+header,nav,.row,.bar,.note,.status{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;color:var(--mute);font-size:14px}
+nav{gap:18px}h1{font:700 clamp(29px,4vw,44px)/1.3 var(--serif);margin:28px 0 10px}
+h2{font:700 22px/1.5 var(--serif);margin:0 0 8px}
+.lead{max-width:53em}button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 12px;min-height:44px;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea0);border-color:var(--sea);box-shadow:inset 0 -3px var(--sea)}
+.bar{margin:20px 0 15px}.bar>span{font-size:14px;color:var(--mute);margin-right:6px}
+.work{display:grid;grid-template-columns:minmax(300px,.98fr) minmax(368px,1.2fr);gap:23px;align-items:start}
+.chart,.choices{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.mute,small{font-size:14px;color:var(--mute)}
+svg{width:min(100%,375px);display:block;margin:3px auto 8px}svg text{font:600 15px var(--mono);text-anchor:middle;fill:var(--ink)}
+.aa{color:var(--sea)}.bb{color:var(--rust)}
+.status{padding:8px 0;border-top:1px solid var(--line);gap:6px 12px;font-size:15px}.status strong{min-width:1em}
+
+
+.work{grid-template-columns:minmax(340px,1.3fr) minmax(290px,1fr)}
+#groups{display:grid;margin-top:10px}
+.block{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;display:grid;grid-template-columns:1.05fr 1fr;align-items:baseline;text-align:left;font-size:15px;gap:6px;padding:10px}
+.block:hover{background:var(--sea0)}
+.block[aria-pressed=true]{box-shadow:inset 4px 0 var(--sea)}
+.bits{font:600 16px var(--mono);letter-spacing:1.4px}
+#probes{display:grid;gap:6px;grid-template-columns:repeat(6,1fr);margin:10px 0}
+#probes button{min-width:0;padding:5px}
+#four{width:100%;margin-bottom:7px}
+#probeName{font-weight:600;color:var(--rust)}
+#answers{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.card{display:flex;flex-direction:column;align-items:center;flex-grow:1;background:var(--sea0);padding:6px 11px;border-radius:8px}
+.card.hot{color:var(--rust);background:var(--rust0)}
+.card strong{font-size:22px;line-height:1.35}
+svg{max-width:262px}
+#detail{margin-bottom:5px}#summary{font-size:15px;margin-bottom:10px;color:var(--blue)}
+aside{max-width:54em;margin-block:22px}aside p{margin-bottom:11px}
+footer{border-top:1px solid var(--line);padding-top:17px}
+@media(max-width:860px){body{padding:17px}.work{gap:13px}.bits{font-size:15px;letter-spacing:.5px}}
+@media(max-width:745px){.work{grid-template-columns:1fr}svg{max-width:240px}.block{padding:9px}.chart,.choices{padding:14px}}
+@media(max-width:400px){body{padding:12px}.block{font-size:14px;padding:8px;gap:4px}.bits{letter-spacing:0;font-size:14px}.chart,.choices{padding:12px}#probes{gap:4px}}
+</style></head><body>
+<header><span>星汉计划　/　十六个位置</span><nav><a href="hear.html">第 86 号</a><a href="fare.md">手算</a><a href="fare-proof.md">证明</a></nav></header>
+<main><h1>十二盏灯都分不开的三个人</h1>
+<p class="lead">把一种记忆想成一个人。前八问都灭了，第 2 组只剩 14 人。每人在每条边上单独加一点，有 12 个答案。点选一排同答的人，试着把他们分开。</p>
+<div class="bar"><span>换掉第 2 组已经问过的两条边。每次都从新副本开始。</span>
+<label>第一条　<select id="left"></select></label><label>第二条　<select id="right"></select></label>
+<button id="reset">复原 0 和 8</button></div>
+<div class="work">
+<section class="choices"><h2 id="title"></h2><p id="summary"></p>
+<p class="mute">左列从 0 号边读到 11 号边。1 是亮，0 是灭。右列是答案完全一致的记忆编号。</p>
+<div id="groups" role="group" aria-label="单点题的全部答卷"></div></section>
+<section class="chart"><h2 id="detail">加一点试试</h2><div id="probes" role="group" aria-label="选一条边只加一点"></div>
+<button id="four">试加四点　0、0、1、3</button>
+<div aria-live="polite"><p id="probeName"></p><div id="answers"></div><p id="explain"></p></div>
+<svg id="cube" viewBox="0 0 334 330" role="img" aria-label="立方体上的新增点"></svg></section></div>
+<aside><h2>为什么有些题非得贵三点</h2>
+<p>这一组的旧点总数除以三余二。新点总数必须除以三余一，灯才可能亮。所有只加一点的题都分不出他们。两点和三点会让大家一起灭。只好至少加四点。</p>
+<p>一次贵题仍然只有两种答案。三个人里至少两个人又同答，他们还得再交一次贵题的钱。这样的三人组有两组，所以至少有四个人会走上花费很高的路线。</p>
+<p>若四问中有两次至少四点，另两次至少一点，就要花十点。若只给九点，走这些路线的人得提前停，或者遇到只会给同一答案的无用题。每个人就占去至少两份四问的空间。十四人里至少四人各多占一份，需要十八份。可四个亮灭答案最多只有十六份。</p>
+<p class="mute">上段对应默认两条边。若换别的组合留下超过 16 人，剩余四问即使不限点数也无法认全。两次都问同一条边也可试。这里保留了前面其他两组都已排除的前提。</p></aside>
+</main><footer><nav><a href="fare-proof.md">对所有树的证明</a><a href="fare.py">按真边重算</a><a href="hear.md">从头跟算</a><a href="listen.html">固定提问</a></nav></footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),seq=n=>Array.from({length:n},(_,i)=>i)
+const edges=[[0,1],[0,3],[0,4],[1,2],[2,3],[1,5],[2,6],[3,7],[4,5],[5,6],[6,7],[4,7]]
+const coords=[[24,22],[310,22],[310,308],[24,308],[113,111],[221,111],[221,219],[113,219]]
+const P=[0,1,2]
+const mod=x=>(x%3+3)%3,sum=a=>a.reduce((s,t)=>s+t,0),key=d=>d.join('')
+const tern=(i,n)=>seq(n).map(k=>Math.floor(i/3**k)%3)
+const cubes=[]
+function extend(c,at){
+  if(c.length===12){cubes.push(c);return}
+  const [a,b]=edges[c.length]
+  for(const x of P){
+    if((at[a]|at[b])&(1<<x))continue
+    at[a]|=1<<x;at[b]|=1<<x
+    extend([...c,x],at)
+    at[a]^=1<<x;at[b]^=1<<x
+  }
+}
+extend([],Array(8).fill(0))
+function root(i,j,k){return cubes.find(c=>key(c.slice(0,3))==='012'&&c[3]===i&&c[4]===j&&c[8]===k).slice(3)}
+const roots=[root(1,0,0),root(2,0,0),root(1,2,0),root(1,0,1)]
+function state(d){return [sum(d),...roots.map(c=>sum(d.map((v,i)=>v*c[i])))].map(mod)}
+function rank(x){return sum(x.map((v,i)=>v*3**i))}
+function write(n){
+  const [r,h,a,b,c]=tern(n,5),g=a-h,y=h+a,v=g-b,t=c-h,s=r-y-v-t
+  return [-s-g,v,g-s,0,y,t,0,0,0].map(mod)
+}
+function ask(d,p){
+  const a=p.map((v,j)=>v+(j<3?0:d[j-3]))
+  let r=0
+  for(const c of cubes)r^=1+mod(sum(a.map((v,j)=>v*c[j])))
+  if(r!==0&&r!==1)throw Error('closed value')
+  return r
+}
+function graphic(a){
+  const svg=$('cube')
+  let s=''
+  for(const [i,[u,v]] of edges.entries()){
+    const [x,y]=coords[u],[X,Y]=coords[v],dx=X-x,dy=Y-y,r=Math.hypot(dx,dy)
+    const cx=(x+X)/2,cy=(y+Y)/2
+    const live=a[i]>0
+    const tone=live?'rust':i<3?'blue':'wire'
+    s+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="var(--'+tone+')" stroke-width="'+(live?4:2.4)+'" '+(i<3?'stroke-dasharray="5 4"':'')+'/>'
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="13" fill="var(--'+(live?'rust0':'paper')+')" stroke="var(--'+tone+')"/><text x="'+cx+'" y="'+(cy+5)+'">'+i+'</text>'
+    for(let j=0;j<a[i];j++){
+      const px=cx+dx/r*(23+13*j),py=cy+dy/r*(23+13*j)
+      s+='<path d="M-5 0H5M0 -5V5" transform="translate('+px+' '+py+')" stroke="var(--rust)" stroke-width="3.5"/>'
+    }
+  }
+  svg.innerHTML=s+coords.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="6" fill="var(--'+(i?'ink':'blue')+')"/>').join('')
+}
+const moves=(a,start)=>a.flatMap((v,i)=>v?[String(start+i)+' 号'+(v===2?'两点':'一点')]:[]).join('，')||'无'
+
+
+const entries=seq(81).map(j=>2+3*j)
+const marks=seq(12).map(i=>seq(12).map(j=>+(i===j)))
+marks.push([2,1,0,1,0,0,0,0,0,0,0,0])
+const answers=Object.fromEntries(entries.map(i=>[i,marks.map(p=>ask(write(i),p))]))
+function collect(a,b){
+ const M=new Map
+ for(const i of entries){
+  const v=answers[i]
+  if(v[a]||v[b])continue
+  const w=key(v.slice(0,12))
+  if(!M.has(w))M.set(w,[])
+  M.get(w).push(i)
+ }
+ return Array.from(M).sort((a,b)=>b[1].length-a[1].length||a[1][0]-b[1][0])
+}
+let groups=[],chosen=0,probe=3
+function show(){
+ const ids=groups[chosen][1],values=ids.map(i=>answers[i][probe])
+ for(const [i,b] of [...$('groups').children].entries())b.setAttribute('aria-pressed',i===chosen)
+ for(const [i,b] of [...$('probes').children,$('four')].entries())b.setAttribute('aria-pressed',i===probe)
+ $('detail').textContent='看第 '+ids.join('、')+' 号'
+ $('probeName').textContent='新增　'+moves(marks[probe],0)
+ $('answers').replaceChildren()
+ for(let j=0;j<ids.length;j++){
+  const span=document.createElement('span'),v=values[j]
+  span.className=v?'card hot':'card'
+  span.innerHTML=ids[j]+' 号<strong>'+(v?'亮':'灭')+'</strong>'
+  $('answers').append(span)
+ }
+ const n=sum(values)
+ $('explain').textContent=ids.length===1?'只剩一个人。':(n===0||n===ids.length)?(probe===12?'这道四点题仍然分不开。':'这一次同答。换另一条边仍然同答。'):n+' 人亮，'+(ids.length-n)+' 人灭。'+(ids.length>2?'至少两个人还要再分。':'这两人分开了。')
+ graphic(marks[probe])
+}
+function fill(){
+ groups=collect(+$('left').value,+$('right').value)
+ const left=groups.flatMap(g=>g[1]).length
+ chosen=0
+ $('title').textContent=left+' 人，只有 '+groups.length+' 种答卷'
+ $('summary').textContent=left>16?'四问至多分出 16 种。已经不够了。':'十四人里有两组三人。只靠一点，组内永远分不开。'
+ $('groups').replaceChildren()
+ groups.forEach(([w,arr],i)=>{
+  const b=document.createElement('button');b.className='block'
+  b.innerHTML='<span class="bits">'+w+'</span><span>'+arr.join('、')+'</span>'
+  b.onclick=()=>{chosen=i;show()}
+  $('groups').append(b)
+ })
+ show()
+}
+for(const i of seq(12)){
+ for(const id of ['left','right'])$(id).add(new Option(i+' 号',String(i)))
+ const b=document.createElement('button');b.textContent=i;b.onclick=()=>{probe=i;show()}
+ $('probes').append(b)
+}
+$('left').onchange=$('right').onchange=fill
+$('four').onclick=()=>{probe=12;show()}
+function reset(){probe=3;$('left').value='0';$('right').value='8';fill()}
+$('reset').onclick=reset;reset()
+</script></body></html>
