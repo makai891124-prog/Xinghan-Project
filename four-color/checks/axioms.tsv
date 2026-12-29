@@ -730,6 +730,10 @@ Xinghan.Marked.left_exact	propext
 Xinghan.Marked.order_matters	none
 Xinghan.Marked.run_exact	propext
 Xinghan.Marked.code_append	propext
+Xinghan.Marked.AtEdge.marked_value	Classical.choice, propext
+Xinghan.Marked.AtEdge.none	propext
+Xinghan.Marked.AtEdge.as_gate	Classical.choice, Quot.sound, propext
+Xinghan.Marked.AtEdge.sound	Classical.choice, Quot.sound, propext
 Xinghan.Marked.different_lamp	Classical.choice, Quot.sound, propext
 Xinghan.Marked.code_distinct	Classical.choice, Quot.sound, propext
 Xinghan.Marked.realize_port	Classical.choice, Quot.sound, propext

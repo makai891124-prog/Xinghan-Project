@@ -731,6 +731,10 @@ import Study
 #print axioms Xinghan.Marked.order_matters
 #print axioms Xinghan.Marked.run_exact
 #print axioms Xinghan.Marked.code_append
+#print axioms Xinghan.Marked.AtEdge.marked_value
+#print axioms Xinghan.Marked.AtEdge.none
+#print axioms Xinghan.Marked.AtEdge.as_gate
+#print axioms Xinghan.Marked.AtEdge.sound
 #print axioms Xinghan.Marked.different_lamp
 #print axioms Xinghan.Marked.code_distinct
 #print axioms Xinghan.Marked.realize_port

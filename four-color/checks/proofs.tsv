@@ -730,6 +730,10 @@ FifteenAction.lean	148	Xinghan.Marked.left_exact
 FifteenAction.lean	153	Xinghan.Marked.order_matters
 FifteenAction.lean	165	Xinghan.Marked.run_exact
 FifteenAction.lean	171	Xinghan.Marked.code_append
+FifteenAtEdge.lean	16	Xinghan.Marked.AtEdge.marked_value
+FifteenAtEdge.lean	24	Xinghan.Marked.AtEdge.none
+FifteenAtEdge.lean	32	Xinghan.Marked.AtEdge.as_gate
+FifteenAtEdge.lean	38	Xinghan.Marked.AtEdge.sound
 FifteenAtlas.lean	15	Xinghan.Marked.different_lamp
 FifteenAtlas.lean	25	Xinghan.Marked.code_distinct
 FifteenAtlas.lean	40	Xinghan.Marked.realize_port

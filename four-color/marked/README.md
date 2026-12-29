@@ -36,6 +36,7 @@
 |两个六次幂为什么读数不同？|[手算](residue.md) · [秩公式](residue-proof.md) · [复核](residue-checks.md)|从两份操作记录直接恢复全部次数，不预先指定任何边的颜色|
 |把颜色暂时合成黑白，会看见什么？|[边 39](sector.md) · [球面和奇偶](sector-proof.md) · [按接缝复核](sector-checks.md)|双色连通分量、无须选定蓝黄分法的奇偶要求、实际点表按列筛选|
 |为什么可以反着选？|[实验 13 与 14](flat.html) · [手算](flat.md) · [证明](flat-proof.md) · [核验](flat-checks.md)|每一角的奇偶、八组立方体与真实图上的同步偶圈。另有[锁定测试](cuts-plan.md)|
+|先分开两张照片，还是先照顾每个球面？|[同批 96 张图](cuts-results.md) · [事前方案](cuts-plan.md)|首轮有 6 张只被其中一条解出。首轮 162 份和追加 3 份实边点表逐一复核|
 |一段过去需要记住多少？|[八元数基元左乘](action.md)|固定观察范围后，位置、相对符号、全部带号作用分别恰需 3、6、7 位|
 |实际机器会保留什么？|[离线量子信道模型](hardware/README.md)|三步回返与两比特 Pauli 模型。只含线路与合成对照，不涉及硬件提交|
 
@@ -68,7 +69,7 @@ cd ../marked
 python -B -X utf8 replay.py --full --lean
 ```
 
-主工程 [Study](../Lean/Study.lean) 和[声明索引](../checks/proofs.tsv)中的 `Fifteen` 系列有 250 个模块、1953 条定理和辅助引理。工程共 10,571 条，按[公理依赖表](../checks/axioms.tsv)和 `leanchecker --fresh` 复核。另 76 份具体图的 Lean 输入由 [certificates.py](certificates.py) 临时生成，单独核验。[这次对照](guard-results.md)另有 46 份首轮标记、2 份追加标记和 10 份逐边预报。加上旧例共 124 份选点证书，预报单列。另有 [11 种接合类型的共同见证](contact-checks.md)。可选 `--quantum` 增加 [NumPy 和 Qiskit 的离线测试](hardware/README.md)。
+主工程 [Study](../Lean/Study.lean) 和[声明索引](../checks/proofs.tsv)中的 `Fifteen` 系列有 251 个模块、1957 条定理和辅助引理。工程共 10,575 条，按[公理依赖表](../checks/axioms.tsv)和 `leanchecker --fresh` 复核。另 76 份具体图的 Lean 输入由 [certificates.py](certificates.py) 临时生成，单独核验。[这次对照](guard-results.md)另有 46 份首轮标记、2 份追加标记和 10 份逐边预报。加上旧例共 124 份选点证书，预报单列。另有[新对照](cuts-results.md)的 162 份首轮和 3 份追加实边点表。另有 [11 种接合类型的共同见证](contact-checks.md)。可选 `--quantum` 增加 [NumPy 和 Qiskit 的离线测试](hardware/README.md)。
 
 [扩张复核](future.py)已包含在上述重放中。也可以单独用 `python -B future.py` 检查。浏览器直接打开 [future.html](future.html)，在同一张图上比较两条边。两行点位读数全同，就能决定这次指定的共同接入会失去原点信号。允许改动单侧历史时需要重新计算。
 

@@ -51,11 +51,12 @@ def main():
         run("challenge.py", "replay")
         run("rescue.py")
         run("guard.py", "replay")
+        run("cut_study.py", "replay")
     report = run("contact_lean.py", *(["--lean"] if args.lean else []))
     print(report.strip().splitlines()[-1], flush=True)
     compare(args.lean)
     if args.full or args.lean:
-        for stage in ("guard_result", "guard_extra", "guard_atlas"):
+        for stage in ("guard_result", "guard_extra", "guard_atlas", "cut_certificates"):
             output = run(stage+".py", *(["--lean"] if args.lean else []))
             print(output.strip().splitlines()[-1])
     print("PASS requested replay")
