@@ -2172,6 +2172,113 @@ Xinghan.Marked.chartPick_iff	Classical.choice, Quot.sound, propext
 Xinghan.Marked.construct_ok	Classical.choice, Quot.sound, propext
 Xinghan.Marked.construct_iff	Classical.choice, Quot.sound, propext
 Xinghan.Marked.four_iff_probe	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.gate_perm	Classical.choice, propext
+Xinghan.Marked.Pivot.row_perm	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.row_used	propext
+Xinghan.Marked.Pivot.add_pivot	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.push_row	none
+Xinghan.Marked.Pivot.cancel_sub	propext
+Xinghan.Marked.Pivot.mix_rows	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.bit_append	propext
+Xinghan.Marked.Pivot.bit_erase	propext
+Xinghan.Marked.Pivot.bit_cancel	propext
+Xinghan.Marked.Pivot.regroup	Quot.sound, propext
+Xinghan.Marked.Pivot.outside	propext
+Xinghan.Marked.Pivot.outside_all	Quot.sound, propext
+Xinghan.Marked.Pivot.shed_signal	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.within_iff	Classical.choice, propext
+Xinghan.Marked.Pivot.valid_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.control_out	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.control_no	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.control_yes	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.control_sound	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.certified	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.test_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.fixed_cert	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.good_extend	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.fill_correct	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.edges_clean	Quot.sound, propext
+Xinghan.Marked.Pivot.hits_append	propext
+Xinghan.Marked.Pivot.hits_absent	propext
+Xinghan.Marked.Pivot.all_rays	propext
+Xinghan.Marked.Pivot.other_rays	Quot.sound, propext
+Xinghan.Marked.Pivot.graph_hits	Quot.sound, propext
+Xinghan.Marked.Pivot.on_graph	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.graph_setup	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.hits_left	propext
+Xinghan.Marked.Pivot.others	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.after_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.joined_bound	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.after_three	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.join_used	propext
+Xinghan.Marked.Pivot.join_clean	propext
+Xinghan.Marked.Pivot.flip_len	propext
+Xinghan.Marked.Pivot.flip_back	Quot.sound, propext
+Xinghan.Marked.Pivot.image	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.reduce_onto	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.expand_onto	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.one_dark	Classical.choice, propext
+Xinghan.Marked.Pivot.one_empty	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.one_left	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.binary_correct	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.no_rows	none
+Xinghan.Marked.Pivot.spent	propext
+Xinghan.Marked.Pivot.required	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.binary_congr	propext
+Xinghan.Marked.Pivot.no_hits	propext
+Xinghan.Marked.Pivot.use_parts	propext
+Xinghan.Marked.Pivot.clean_parts	propext
+Xinghan.Marked.Pivot.single	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.sweep_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.transfer	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.onto_perm	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.signal_append	propext
+Xinghan.Marked.Pivot.split_target	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.signal_len	propext
+Xinghan.Marked.Pivot.signal_split	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.accepts_iff	Quot.sound, propext
+Xinghan.Marked.Pivot.solve_correct	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.checked_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.checked_none	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.checked_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.run_reduced	Classical.choice, propext
+Xinghan.Marked.Pivot.reduced	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.necessary	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.sufficient	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.exact_rank	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.choose_sound	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.choose_complete	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.choose_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.nodup_cancel	propext
+Xinghan.Marked.Pivot.isolate_left	propext
+Xinghan.Marked.Pivot.isolate_right	propext
+Xinghan.Marked.Pivot.split_used	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.split_clean	propext
+Xinghan.Marked.Pivot.split_read	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.mix_used	Quot.sound, propext
+Xinghan.Marked.Pivot.mix_clean	Quot.sound, propext
+Xinghan.Marked.Pivot.mix_remove	Classical.choice, propext
+Xinghan.Marked.Pivot.aggregate_zero	none
+Xinghan.Marked.Pivot.raised_ge	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.above	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.wire_square	Classical.choice, propext
+Xinghan.Marked.Pivot.square_raise	Classical.choice, propext
+Xinghan.Marked.Pivot.sum_dark	Classical.choice, propext
+Xinghan.Marked.Pivot.twice_used	propext
+Xinghan.Marked.Pivot.square_dark	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.shed_keeps	propext
+Xinghan.Marked.Pivot.shed_used	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.shed_clean	Quot.sound, propext
+Xinghan.Marked.Pivot.sum_skip	propext
+Xinghan.Marked.Pivot.skip_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.shed_degree	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.sweep_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.scarce	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.no_square	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.take_square	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.ready_safe	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.sweep_dynamic	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Pivot.sweep_correct	Classical.choice, Quot.sound, propext
 Xinghan.Marked.three_roll	none
 Xinghan.Marked.twin_relation	Classical.choice, Quot.sound, propext
 Xinghan.Marked.twin_response	Classical.choice, Quot.sound, propext

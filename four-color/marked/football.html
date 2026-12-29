@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 17 · 足球上的三个入口</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:28px 32px 64px;background:var(--bg);color:var(--ink);font:16px/1.77 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+nav,footer,.row{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav,footer{justify-content:space-between;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line);padding:0 0 12px}
+footer{margin-top:30px;border-top:1px solid var(--line);padding:12px 0;border-bottom:0}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}h1,h2{font-family:var(--serif);letter-spacing:-.03em}
+h1{font-size:clamp(30px,5vw,48px);text-wrap:balance;line-height:1.32;margin:22px 0 12px}h2{font-size:clamp(22px,3vw,28px);line-height:1.4}
+h3{font-size:17px}.note,small{color:var(--mute);font-size:14px}p{max-width:46em;text-wrap:pretty}
+button,select{min-height:44px;font:inherit;font-weight:550;padding:8px 13px;border:1px solid var(--wire);border-radius:7px;line-height:1.4;background:var(--paper);color:var(--ink);cursor:pointer}
+button:hover:enabled,select:hover{border-color:var(--sea);color:var(--sea);background:var(--sea0)}
+button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{padding-top:4px}
+.lead{color:var(--mute);max-width:54em}
+#desk{display:grid;grid-template-columns:minmax(0,53fr) minmax(0,47fr);margin:22px auto;border-block:1px solid var(--line)}
+.play{min-width:0;display:flex;flex-direction:column;padding:18px 22px 16px 0;justify-content:center;position:relative}
+.play svg{width:100%;display:block;aspect-ratio:1.1;touch-action:none;cursor:grab;user-select:none;overflow:visible}
+.play svg:active{cursor:grabbing}
+.play svg text{pointer-events:none;fill:var(--ink);font-weight:690;text-anchor:middle;dominant-baseline:central;font-family:var(--mono)}
+.play svg polygon{cursor:pointer;stroke-linejoin:round}
+.play svg polygon:hover{filter:brightness(.95)}
+.tools{border-left:1px solid var(--line);padding:24px 0 24px 30px;display:flex;flex-direction:column;justify-content:center;gap:16px;min-width:0}
+button[aria-pressed=true]{background:var(--sea0);border-color:var(--sea);color:var(--sea)}
+#jump button{min-width:80px;flex:1}#jump{gap:7px}
+label{display:flex;align-items:center;gap:7px}
+select{max-width:100%}input{accent-color:var(--sea);width:18px;height:18px}
+.tally{display:flex;align-items:center;gap:20px;line-height:1.45}
+#bit{display:flex;justify-content:center;align-items:center;flex:0 0 90px;min-height:90px;border-radius:50%;background:var(--sea0);color:var(--sea);font:62px/1 var(--serif)}
+#bit[data-zero=true]{background:var(--rust0);color:var(--rust)}
+#outcome{font-size:19px;font-weight:640}
+#tag{letter-spacing:.08em;font-size:13px;color:var(--mute);font-weight:600}
+.subline{padding-top:12px;border-top:1px solid var(--line)}
+#ids{font-family:var(--mono);color:var(--sea);font-size:16px;line-height:1.8;word-spacing:4px}
+.legend,.swatch{display:flex;align-items:center;gap:8px}
+.legend{justify-content:center;gap:10px 17px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.swatch>i{width:14px;height:14px;background:var(--sea0);border:1.5px solid var(--sea)}
+.swatch>i.home{background:var(--rust0);border-color:var(--rust)}
+.swatch>i.bead{background:var(--rust);border:0;border-radius:50%;width:11px;height:11px}
+#turn{justify-content:center;margin-top:13px;gap:7px}
+#walk{padding:18px 0 10px}
+#rescue{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 20px;background:var(--paper);border-left:4px solid var(--sea)}
+#rescue p{max-width:39em}#retry:enabled{color:var(--sea);background:var(--sea0);border-color:var(--sea)}
+#lanes{margin:18px 0 10px;display:grid;gap:6px}
+.pathrow{display:grid;grid-template-columns:64px repeat(9,minmax(0,1fr)) 90px;align-items:center;position:relative;text-align:center;font-weight:550;color:var(--mute);min-height:44px;font-variant-numeric:tabular-nums}
+.pathrow button{border:0;border-radius:0;padding:3px;min-height:44px;font-family:var(--mono);background:none}
+.pathrow button.chosen{background:var(--rust0);color:var(--rust);font-weight:800}
+.pathrow .node{position:relative;isolation:isolate;font:16px/42px var(--mono)}
+.node::before{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:var(--line);z-index:-1}
+.node.mark::before{height:3px;background:var(--sea)}
+.node.mark.start::before{left:50%}.node.mark.stop::before{right:50%}
+.node span{display:inline-block;padding:0 5px;background:var(--bg);color:var(--wire)}
+.node.mark span{color:var(--sea);font-weight:650}
+.node.on span{color:var(--rust);font-weight:800;background:var(--rust0)}
+.pathrow strong{font-size:14px;text-align:right}
+.hit{color:var(--sea)}
+#why{max-width:58em;line-height:1.85}
+details{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;min-height:44px;line-height:44px;font-weight:620;color:var(--sea)}
+details p{margin-bottom:10px}
+@media(max-width:800px){body{padding:20px 18px 38px}.tools{padding:18px 0 18px 20px;gap:12px}.play{padding-right:12px}.tally{gap:14px}#bit{flex-basis:72px;min-height:72px;font-size:50px}}
+@media(max-width:680px){#desk{grid-template-columns:1fr}.play{padding:14px 0;margin:auto;width:min(100%,450px)}.tools{border-left:0;border-top:1px solid var(--line);padding-left:0}.pathrow{grid-template-columns:50px repeat(9,minmax(0,1fr)) 52px;font-size:14px}.pathrow .node{font-size:14px}.node span{padding:0 2px}.pathrow strong{font-size:13px}#jump button{min-width:68px}h1{font-size:31px}#turn button{font-size:14px;padding-inline:10px}}
+@media(max-width:425px){body{padding:16px 12px 32px}.pathrow{grid-template-columns:42px repeat(9,minmax(0,1fr)) 44px}.pathrow button{padding:0;font-size:14px}.node span{padding:0 1px}.row{gap:8px}select{padding-inline:9px}.pathrow strong{font-size:12px}}
+</style>
+</head><body>
+<nav><span>星汉计划　/　实验 17</span><div class="row"><a href="twig.md">读手算</a><a href="twig-proof.md">看证明</a><a href="README.md">路线图</a></div></nav>
+<main>
+<h1><span style="white-space:nowrap">足球上的一点，</span><span style="white-space:nowrap">挪给谁？</span></h1>
+<p class="lead">这颗球的 20 块六边形各代表一张圆盘。先把 9 号上的一点分别挪给它的三个邻居。点数不变，三次的读数会一样吗？</p>
+<section id="desk" aria-label="在同一颗足球上移动一个点">
+ <div class="play">
+  <div class="legend"><span class="swatch"><i class="home"></i>收口 9</span><span class="swatch"><i></i>树上九盘</span><span class="swatch"><i class="bead"></i>圆点</span></div>
+  <svg id="ball" viewBox="-250 -225 500 450" role="img" aria-label="可转动的截角二十面体。也可用右侧或下方的选择框选取圆盘。"></svg>
+  <div class="row" id="turn"><button id="center">转回 9 号</button><button id="see">看落点</button><label><input id="guide" type="checkbox" checked>三处入口</label></div>
+ </div>
+ <div class="tools">
+  <div><div id="tag">先从 9 号出发</div><h2>谁在三条路上？</h2></div>
+  <div class="row" id="jump"><button data-t="2">给 2 号</button><button data-t="8">给 8 号</button><button data-t="10">给 10 号</button></div>
+  <div aria-live="polite" aria-atomic="true" class="tally"><span id="bit"></span><div><div class="note" id="move"></div><div id="outcome"></div><div id="explain"></div></div></div>
+  <div class="subline"><h3>再自由挪一次</h3><p class="note">每次从原方案挪一个点。拖动球看背面，轻点六边形选落点，也可直接选号。</p></div>
+  <div class="row"><label>从<select id="from" aria-label="移出圆盘"></select></label><label>到<select id="to" aria-label="移入圆盘"></select></label><button id="origin">回原位</button></div>
+  <div><p class="note">10 个点靠近的实边　·　同一边可有两点</p><p id="ids"></p><p id="hint" class="note" role="status"></p></div>
+ </div>
+</section>
+<section id="rescue"><div><h3>空盘不动，还能救吗？</h3><p id="state" aria-live="polite"></p></div>
+ <div class="row"><button id="example">试 4 号给 2 号</button><button id="retry">重分一点和两点</button></div></section>
+<section id="walk">
+<h2>把九张圆盘摊成一条路</h2>
+<p class="note">选下面的圆盘号，把 9 号上的点挪给它。三行分别连接两个入口，端点也算经过。</p>
+<div id="lanes"></div><p id="why"></p>
+</section>
+<details><summary>取法数是怎么算的？</summary>
+<p>30 条横档各挑一端，在那一盘写一次字母。加上圆点后，每盘都要凑够两次。页面对当前点位直接数出符合条件的取法总数。两份相同的贡献相加归零，所以只看奇偶。</p>
+<p>原方案有三种取法。把点从 9 号送到树里时，树和收口合计仍需要同样多的字母。通向外面的边都要指向树。收口现在要从三个入口里收到两支箭头，余下的一支从收口发出。树里只有新落点能发出两支箭头，它必须处在这两个入口的连线上。反过来，沿这条路从落点向两边发送，路外各点向路靠拢，恰有一种安排。换一对入口就换一条路。</p>
+<p>挪动别的盘时，三路解释未必适用。此时页面直接数取法。原位置之外共有 163 个允许的有向挪法，限定单盘至多两点，重复点不区分先后。这里只研究这一份固定的球面拆装。48 次直接亮，38 次需要重新分配，其余 77 次没有保留空盘的解。<a href="pivot.md">消元判别</a>能在不列举其余点表的情况下，回答哪些地方还救得回来。</p>
+</details>
+</main>
+<footer><span>60 个角　·　90 条实边　·　20 张圆盘</span><div class="row"><a href="twig-checks.md">怎样核验</a><a href="checks/twig.json">逐边记录</a></div></footer>
+<script>
+"use strict";
+const by=id=>document.getElementById(id), seq=n=>Array.from({length:n},(_,i)=>i);
+const original=[0,0,0,0,1,0,1,1,0,1,0,0,0,1,1,1,0,0,1,2];
+const tree=[0,1,2,3,11,10,17,16,8], ends=[2,8,10], pairs=[[2,8],[2,10],[8,10]];
+const runs=pairs.map(([a,b])=>{
+ const [i,j]=[tree.indexOf(a),tree.indexOf(b)].sort((x,y)=>x-y);
+ return tree.slice(i,j+1)
+});
+const vec=(a,b,k=1)=>a.map((v,i)=>v+k*b[i]), scale=(a,k)=>a.map(v=>v*k);
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), unit=a=>scale(a,1/Math.hypot(...a));
+const cross=([a,b,c],[d,e,f])=>[b*f-c*e,c*d-a*f,a*e-b*d];
+const center=ps=>scale(ps.reduce((a,b)=>vec(a,b)),1/ps.length);
+const ico=seq(10).map(i=>{const t=(i+(i>=5?.5:0))*2*Math.PI/5;
+ return [2*Math.cos(t),2*Math.sin(t),i<5?1:-1].map(v=>v/Math.sqrt(5))});
+ico.push([0,0,1],[0,0,-1]);
+const triangles=seq(5).map(i=>[10,i,(i+1)%5]);
+for(let a=0;a<5;a++){
+ const b=(a+1)%5;triangles.push([b,a,a+5],[a+5,b+5,b])
+}
+triangles.push(...seq(5).map(i=>[11,5+(i+1)%5,5+i]));
+const arcs=triangles.flatMap(([a,b,c])=>[[a,b],[b,c],[c,a]]).sort(([a,b],[c,d])=>a-c||b-d);
+const at=(a,b)=>unit(vec(scale(ico[a],2),ico[b]));
+const arcNum=(a,b)=>30+arcs.findIndex(([x,y])=>x===a&&y===b);
+const net=triangles.map(([a,b,c],i)=>{
+ const points=[at(a,b),at(b,a),at(b,c),at(c,b),at(c,a),at(a,c)];
+ return {i,points,n:unit(center(points)),at:center(points),arc:arcNum(b,c)}
+});
+const caps=ico.map((n,i)=>{
+ const points=arcs.filter(([a,b])=>a===i).map(([a,b])=>at(a,b));
+ const f=unit(cross(n,[1,0,0])),g=cross(n,f),angle=p=>Math.atan2(dot(g,p),dot(f,p));
+ return {i:-1,points:points.sort((a,b)=>angle(a)-angle(b)),at:center(points),n}
+});
+const links=[], near=seq(20).map(()=>[]);
+triangles.forEach((t,i)=>triangles.forEach((u,j)=>{
+ if(i<j&&t.filter(x=>u.includes(x)).length===2){links.push([i,j]);near[i].push(j);near[j].push(i)}
+}));
+const ports=ends.map(i=>[i,...net[9].points.filter(a=>net[i].points.some(b=>dot(a,b)>1-1e-9))]);
+function count(dots){
+ const want=dots.map(d=>2-d);
+ function dfs(edges,need){
+  if(!edges.length)return Number(need.every(n=>n===0));
+  const f=Array(20).fill(0);for(const [a,b] of edges){f[a]++;f[b]++}
+  if(f.some((n,i)=>need[i]<0||need[i]>n))return 0;
+  const v=f.findIndex((n,i)=>n&&(need[i]===n||need[i]===0));
+  const k=v===-1?0:edges.findIndex(e=>e.includes(v)), [a,b]=edges[k];
+  const rest=edges.slice();rest.splice(k,1);
+  const take=i=>{const n=need.slice();n[i]--;return dfs(rest,n)};
+  if(v===-1)return take(a)+take(b);
+  return take(need[v]===0?a+b-v:v)
+ }
+ return dfs(links,want)
+}
+let src=9,dst=9,marks=original.slice(),basis,lastHits=[];
+function aim(i){
+ const z=net[i].n, y=[0,0,1];
+ const x=unit(cross(Math.abs(dot(y,z))>.96?[0,1,0]:y,z));
+ basis=[x,cross(z,x),z]
+}
+function spin(dx,dy){
+ const turn=(a,b,t)=>{
+  const [u,v]=[basis[a],basis[b]];
+  basis[a]=vec(scale(u,Math.cos(t)),v,Math.sin(t));basis[b]=vec(scale(v,Math.cos(t)),u,-Math.sin(t))
+ };
+ turn(0,2,dx);turn(1,2,-dy)
+}
+const project=p=>[dot(basis[0],p)*212,-dot(basis[1],p)*212];
+const path=pts=>pts.map(p=>project(p).join(",")).join(" ");
+function paint(){
+ const front=[...caps,...net].map(f=>({...f,z:dot(f.n,basis[2])})).filter(f=>f.z>.00001);
+ const picture=[],numbers=[],dots=[];lastHits=[];
+ const highlighted=src!==dst;
+ const opacity=(n,p)=>'color-mix(in srgb, var(--'+n+') '+p+'%, var(--paper))';
+ const title=by("ball");
+ for(const f of front.sort((a,b)=>a.z-b.z)){
+  const i=f.i, cap=i<0;
+  const tone=cap?'ink':i===9?'rust':tree.includes(i)?'sea':'wire';
+  const color=opacity(tone,Math.round(cap ? 75-13*f.z : (tree.includes(i)||i===9?34:13)-10*f.z));
+  picture.push('<polygon points="'+path(f.points)+'" fill="'+color+'" stroke="var(--ink)" stroke-width="1.6"/>');
+  if(cap)continue;
+  lastHits.push({i,points:f.points.map(project)});
+  if(i===dst&&highlighted){
+   const inner=f.points.map(p=>vec(scale(p,.88),f.at,.12));
+   picture.push('<polygon points="'+path(inner)+'" fill="none" stroke="var(--blue)" stroke-width="4" style="pointer-events:none"/>')
+  }
+  if(f.z>.26){
+   const [x,y]=project(f.at);
+   numbers.push('<text x="'+x+'" y="'+y+'" font-size="'+(f.z>.52?22:17)+'">'+i+'</text>')
+  }
+  const a=project(f.points[2]),b=project(f.points[3]),m=project(f.at);
+  if(marks[i]){
+   const mid=vec(scale(a,.5),b,.5),edge=vec(a,b,-1);
+   const along=Math.hypot(...edge)>19?unit(edge):unit([-m[1],m[0]]);
+   const base=vec(scale(mid,.80),m,.20);
+   for(let j=0;j<marks[i];j++){
+    const [x,y]=vec(base,along,marks[i]===1?0:(j-.5)*16);
+    dots.push('<circle cx="'+x+'" cy="'+y+'" r="7.6" fill="var(--rust)" stroke="var(--paper)" stroke-width="2.3"/>')
+   }
+  }
+ }
+ if(by("guide").checked&&front.some(f=>f.i===9))for(const [i,u,v] of ports){
+  picture.push('<polyline points="'+path([u,v])+'" stroke="var(--rust)" stroke-linecap="round" stroke-width="5" fill="none"/>')
+ }
+ title.innerHTML=picture.concat(numbers,dots).join("");
+}
+const option=i=>new Option(i+" 号",i);
+original.forEach((n,i)=>{if(n)by("from").add(option(i));by("to").add(option(i))});
+by("lanes").innerHTML='<div class="pathrow"><span>盘号</span>'+tree.map(i=>'<button data-i="'+i+'" aria-label="把 9 号上的点送到 '+i+' 号">'+i+'</button>').join("")+'<span></span></div>'+
+ runs.map((run,k)=>'<div class="pathrow" id="p'+k+'"><span>'+pairs[k].join("–")+'</span>'+tree.map(i=>{
+  const cl=(run.includes(i)?" mark":"")+(i===run[0]?" start":"")+(i===run.at(-1)?" stop":"");
+  return '<div class="node'+cl+'"><span>'+ (run.includes(i)?i:"·")+'</span></div>'
+ }).join("")+'<strong></strong></div>').join("");
+function complete(d){
+ let rows=links.map(([i,j])=>(1<<i)|(1<<j)),result=d.map(x=>x?2:0);
+ const split=i=>[rows.filter(a=>a>>i&1).map(a=>a^(1<<i)),rows.filter(a=>!(a>>i&1))];
+ for(let i=0;i<d.length;i++)if(!d[i]){
+  const [a,b]=split(i);
+  if(a.length>3)throw Error("outside");
+  if(a.length<2)return null;
+  rows=a.length===2?b:[a[0]^a[1]^a[2],...b]
+ }
+ for(let i=0;i<d.length;i++)if(d[i]){
+  const [a,b]=split(i);
+  if(a.length){rows=a.slice(1).map(t=>t^a[0]).concat(b);result[i]=1}
+ }
+ return rows.length?null:result
+}
+function pick(a,b,view,repair=false){
+ src=a;dst=b;
+ marks=original.slice();marks[a]--;marks[b]++;
+ const rescue=complete(marks), before=marks;
+ if(repair&&rescue)marks=rescue;
+ by("from").value=a;by("to").value=b;
+ [...by("to").options].forEach((o,k)=>o.disabled=k!==a&&original[k]===2);
+ const n=count(marks), bit=n%2;
+ by("ids").textContent=net.flatMap(({i,arc})=>Array(marks[i]).fill(arc)).sort((a,b)=>a-b).join(" ");
+ by("retry").disabled=Boolean(bit||!rescue);
+ by("state").textContent=repair?"保留全部空盘，重新分配成功。再选一个落点可做下一次独立实验。":
+  bit?"这份点表已经亮了。可以试一份有解却放错点的例子。":
+  rescue?"这次没亮。空盘可以保留，只需调整其余圆盘的一点和两点。":
+  "保留这些空盘没有解。至少要改变一张盘的空与非空。";
+ by("bit").textContent=bit;by("bit").dataset.zero=String(!bit);
+ by("bit").setAttribute("aria-label","泡沫读数 "+bit);
+ by("move").textContent=a===b?"原方案 · 10 点":a+" 号 → "+b+" 号 · 10 点";
+ by("outcome").textContent=n+" 种取法，读数 "+bit;
+ by("explain").textContent=bit?"两两消去，剩一份。":n?"两两消去，一份不剩。":"这些点位没法让每盘凑够两次。";
+ by("hint").textContent=a===b?"原方案中，58 号边旁有两点。":"从实边 "+net[a].arc+" 移到实边 "+net[b].arc+"。";
+ document.querySelectorAll("[data-t]").forEach(btn=>btn.setAttribute("aria-pressed",String(src===9&&dst===+btn.dataset.t)));
+ document.querySelectorAll("[data-i]").forEach(btn=>btn.classList.toggle("chosen",src===9&&dst===+btn.dataset.i));
+ runs.forEach((run,k)=>{
+  const row=by("p"+k), hit=src===9&&run.includes(dst);
+  row.querySelectorAll(".node").forEach((d,j)=>d.classList.toggle("on",hit&&tree[j]===dst));
+  row.querySelector("strong").textContent=a!==9||b===9?"":hit?"经过":"没过";
+  row.querySelector("strong").className=hit?"hit":"";
+ });
+ by("why").textContent=a===b?"收口 9 号只需要再收到一支箭头。它可以从 2、8、10 号里的任意一处收到，所以恰好三种。":
+  a!==9?"这次换了出发圆盘。上面按全图 30 条横档重新计数。点一下这里的盘号，可以重新从 9 号出发。":
+  tree.includes(b)?"移走一点后，9 号需要收到两支箭头。它们要从两个不同的入口送来。连接入口的路必须经过 "+b+" 号。符合条件的有 "+n+" 条，所以读数是 "+bit+"。":
+  "新落点已经在树和收口之外。十张盘现在还差二十次字母，却只有十九条线能给它们，凑不够。";
+ if(repair){
+  const moved=before.flatMap((v,i)=>v!==marks[i]?[i+" 号从 "+v+" 改成 "+marks[i]]:[]);
+  by("hint").textContent=moved.join("，")+"。";
+  by("why").textContent="这次保留空盘，重新安排其余圆盘的点数。三条路只解释从原方案的 9 号出发的一次移动。";
+  by("move").textContent="空盘不变 · 已重分 10 点"
+ }
+ if(view!==undefined)aim(view);paint()
+}
+by("from").onchange=e=>{const i=+e.target.value;pick(i,i,i)};
+by("to").onchange=e=>pick(src,+e.target.value,+e.target.value);
+by("example").onclick=()=>pick(4,2,2);
+by("retry").onclick=()=>pick(src,dst,undefined,true);
+by("origin").onclick=()=>pick(9,9,9);
+by("center").onclick=()=>{aim(9);paint()};
+by("see").onclick=()=>{aim(dst);paint()};
+by("guide").onchange=paint;
+document.querySelectorAll("[data-t]").forEach(btn=>btn.onclick=()=>pick(9,+btn.dataset.t,9));
+document.querySelectorAll("[data-i]").forEach(btn=>btn.onclick=()=>pick(9,+btn.dataset.i,+btn.dataset.i));
+const ball=by("ball");let drag=null;
+ball.onpointerdown=e=>{
+ if(drag||e.button!==0)return;
+ ball.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,id:e.pointerId,dist:0}
+};
+ball.onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ drag.dist+=Math.hypot(dx,dy);drag.x=e.clientX;drag.y=e.clientY;
+ if(drag.dist>4){const scale=2.7/ball.clientWidth;spin(dx*scale,dy*scale);paint()}
+};
+function inside(q,p){
+ const signs=p.map(([x,y],k)=>{
+  const [a,b]=p[(k+1)%p.length];return (a-x)*(q[1]-y)-(b-y)*(q[0]-x)
+ });
+ return signs.every(v=>v>=0)||signs.every(v=>v<=0)
+}
+ball.onpointerup=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const tap=drag.dist<=4;drag=null;
+ if(!tap)return;
+ const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(ball.getScreenCTM().inverse());
+ const hit=lastHits.find(f=>inside([point.x,point.y],f.points));
+ if(!hit){by("hint").textContent="五边形没有盘号，请选一块六边形。";return}
+ if(original[hit.i]===2&&src!==hit.i){by("hint").textContent="19 号已有两点，请换一张盘。";return}
+ pick(src,hit.i)
+};
+ball.onlostpointercapture=ball.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null};
+pick(9,9,9);
+</script></body></html>

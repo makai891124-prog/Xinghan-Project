@@ -105,6 +105,7 @@ import FifteenAtEdge
 import FifteenWheelPhysical
 import FifteenCutBoth
 import FifteenTwigDart
+import FifteenPivotGraph
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
@@ -330,6 +331,7 @@ Wheel.all_sizes、Wheel.complete 与 Wheel.formula 核对任意长棱柱的真�
 Cut.key_complete、Cut.fixed_width、Cut.three_bits 与 Cut.nine_bits 区分确定的片段、已知点数和形式异或。
 Cut.real_quota、Cut.real_swap 与 Cut.real_both 把列内换位、整列调序及其组合的充要条件接到实边图上。
 Twig.tree_exists、Twig.possible、Twig.criterion 和 Twig.expanded_live 核对最大度三的简单圆盘图、选点和三价端口。
+Pivot.exact_rank、Pivot.control_no、Pivot.control_yes、Pivot.test_iff 和 Pivot.graph_setup 核对留空表与二元消元。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

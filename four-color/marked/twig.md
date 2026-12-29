@@ -1,6 +1,6 @@
 # 足球上，十个点放在哪里？
 
-[路线图](README.md) · [从圆盘到泡沫](foam.md) · [完整证明](twig-proof.md) · [程序](twig.py) · [逐边记录](checks/twig.json) · [核验](twig-checks.md)
+[实验 17](football.html) · [空盘不动的补救](pivot.md) · [路线图](README.md) · [从圆盘到泡沫](foam.md) · [完整证明](twig-proof.md) · [程序](twig.py) · [逐边记录](checks/twig.json) · [核验](twig-checks.md)
 
 **先拿一张没有涂过色的足球图。** 它有 12 个五边形和 20 个六边形。把一个六边形当作一张圆盘。每两块相邻六边形只在中间共享一条边，叫横档。在每个角上，另两条边各贴着其中一个圆盘。
 
