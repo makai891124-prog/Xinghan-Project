@@ -1516,6 +1516,104 @@ Xinghan.Marked.weighted_pair	Classical.choice, Quot.sound, propext
 Xinghan.Marked.linear_invariant	Classical.choice, Quot.sound, propext
 Xinghan.Marked.exactly_delta	Classical.choice, Quot.sound, propext
 Xinghan.Marked.delta_gf4	Classical.choice, propext
+Xinghan.Marked.Diamond.visible	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.real	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.take_sign	none
+Xinghan.Marked.Diamond.back_partial	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.complete	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.unique_code	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.mem_inside	propext
+Xinghan.Marked.Diamond.mem_bulk	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.mem_ports	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.roster_mem	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.bulk_nd	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.ports_nd	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.roster_nd	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.lengths	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.size	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.same_charge	none
+Xinghan.Marked.Diamond.single_change	propext
+Xinghan.Marked.Diamond.checks	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.valid	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.recover	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.fill	none
+Xinghan.Marked.Diamond.back	none
+Xinghan.Marked.Diamond.partial_empty	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.at_block	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.clean_code	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.rounding	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.lower_block	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.lower_bulk	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.lower	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.turn_eq	propext
+Xinghan.Marked.Diamond.face	propext
+Xinghan.Marked.Diamond.both	Classical.choice, propext
+Xinghan.Marked.Diamond.pair_value	Classical.choice, propext
+Xinghan.Marked.Diamond.succeeds	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.uniform	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.blocked	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.match_all	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.pinned	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.pinned_off	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.count_tile	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.roster_step	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.imbalance	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.twice	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.paired	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.all_names	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.corners	propext
+Xinghan.Marked.Diamond.no_loop	propext
+Xinghan.Marked.Diamond.cycles	Classical.choice, propext
+Xinghan.Marked.Diamond.bridgeless	Classical.choice, propext
+Xinghan.Marked.Diamond.signal	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.mass_perm	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.turns	propext
+Xinghan.Marked.Diamond.criterion	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.detects	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.thin	Classical.choice, propext
+Xinghan.Marked.Diamond.clean	Classical.choice, propext
+Xinghan.Marked.Diamond.strip_eq	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.roster_mass	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.paid	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.reaches	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.cheapest	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.exact_minimum	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.unique	Quot.sound, propext
+Xinghan.Marked.Diamond.fit_mix	propext
+Xinghan.Marked.Diamond.zero_fit	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.split	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.port_value	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.test_append	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.unaffected	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.unchanged	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.replace	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.fold	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.on_ports	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.mix_cons	Quot.sound, propext
+Xinghan.Marked.Diamond.mix_back	Quot.sound, propext
+Xinghan.Marked.Diamond.part_nil	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.part_cons	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.read_step	Classical.choice, propext
+Xinghan.Marked.Diamond.decompose	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.nested	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.pull	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.spike_hit	none
+Xinghan.Marked.Diamond.spike_case	Quot.sound, propext
+Xinghan.Marked.Diamond.spike_put	propext
+Xinghan.Marked.Diamond.hit_weight	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.match_piece	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.other_piece	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.three_columns	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.pure	Classical.choice, propext
+Xinghan.Marked.Diamond.piece_read	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Diamond.inside_nodup	propext
+Xinghan.Marked.Diamond.outside	propext
+Xinghan.Marked.Diamond.other_tile	propext
+Xinghan.Marked.Diamond.sign_cases	none
+Xinghan.Marked.Diamond.third	none
+Xinghan.Marked.Diamond.two_ports	none
+Xinghan.Marked.Diamond.fit_values	Quot.sound, propext
+Xinghan.Marked.Diamond.proper_tile	Quot.sound, propext
 Xinghan.Marked.dodeca_fit	propext
 Xinghan.Marked.dodeca_grade	Classical.choice, propext
 Xinghan.Marked.dodeca_valid	propext

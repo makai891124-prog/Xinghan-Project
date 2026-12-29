@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 · 每一段都得有声音</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+nav,footer,.row{display:flex;gap:7px 14px;align-items:center;flex-wrap:wrap}
+nav,footer{justify-content:space-between;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line);padding:0 0 10px}
+footer{border:0;border-top:1px solid var(--line);padding:14px 0;margin-top:32px}
+header{max-width:800px;margin:25px 0 21px}
+h1,h2{font-family:var(--serif);letter-spacing:-.02em}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.3;margin-bottom:11px}
+h2{font-size:23px;line-height:1.4}
+button,select,input{font:inherit;line-height:1.3;color:inherit;min-width:0;max-width:100%;border-radius:8px;background:var(--paper);border:1px solid var(--line);padding:8px 12px;min-height:44px}
+button:hover{border-color:var(--sea)}
+button:active{transform:translateY(1px)}
+.main{background:var(--sea);border-color:var(--sea);color:var(--paper)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:13px 0 16px;border-top:1px solid var(--line)}
+.bar label{display:flex;align-items:center;gap:8px}
+#blocks{display:flex;flex-wrap:wrap;gap:5px}
+#blocks button{padding:5px 10px;font-size:15px}
+#blocks button[aria-pressed=true]{box-shadow:inset 0 -4px var(--ink);font-weight:bold}
+.good{color:var(--sea)}
+.bad{color:var(--rust)}
+#blocks button.bad{background:var(--rust0)}
+#blocks button.good{background:var(--sea0)}
+.panel{display:grid;grid-template-columns:1.05fr 1fr;background:var(--paper);border:1px solid var(--line);border-radius:15px}
+.panel>section{min-width:0;padding:23px}
+.panel>section+section{border-left:1px solid var(--line)}
+.note,small{font-size:14px;color:var(--mute)}
+#field{position:relative;height:264px;max-width:530px;margin:8px auto 1px}
+svg{height:100%;width:100%;position:absolute;inset:0;color:var(--wire)}
+#field button{position:absolute;transform:translate(-50%,-50%);font:600 17px var(--mono);padding:8px 7px;min-width:52px;border-color:currentColor}
+#field .pos{color:var(--sea)}#field .neg{color:var(--blue)}
+#field button.pos.on{background:var(--sea0)}#field button.neg.on{background:var(--blue0)}
+#field .neutral.on{background:var(--bg);border-bottom-width:3px}
+#exit{position:absolute;top:50%;right:0;transform:translateY(-50%);font:16px var(--mono);background:var(--paper);padding:5px 0 5px 6px}
+#hint{margin:10px 0}
+#criteria{display:grid;gap:13px;margin:15px 0 19px}
+.formula{font:18px/1.7 var(--mono)}
+#out{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;line-height:1.4;margin-bottom:8px}
+#lamp{font:bold 28px var(--serif)}
+#rule{padding-top:9px;border-top:1px solid var(--line)}
+#result .row{gap:7px}
+#indexer{display:grid;grid-template-columns:1.05fr 1fr;gap:23px 46px;padding:22px 24px 0}
+#ticket{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+#pick{flex:1 1 160px;font-family:var(--mono)}
+#ticket label{width:100%}
+#word{font:16px/1.7 var(--mono)}
+#machine p,#indexer h2{margin-bottom:9px}
+#msg{color:var(--rust)}
+@media(max-width:840px){.panel,#indexer{grid-template-columns:1fr}.panel>section+section{border:0;border-top:1px solid var(--line)}body{padding:17px 20px 25px}#indexer{padding-inline:7px}.panel>section{padding:17px}header{margin:18px 0}}
+@media(max-width:470px){body{padding:12px}.panel>section{padding:14px 11px}#field button{font-size:15px;min-width:46px;padding:6px 4px}#field{height:224px}#exit{font-size:14px}.formula{font-size:16px}#ticket button{flex-grow:1}#blocks button{padding:5px 8px}}
+</style>
+</head>
+<body>
+<nav><span>星汉计划　/　四元素域 · 菱形环</span><a href="branch.html">回到立方体的切口 ↗</a></nav>
+<header>
+<h1>总点数刚好，为什么还会灭？</h1>
+<p>把几个菱形串成一个圈。先按一下“让这段相消”，看全图除以 3 的余数变了没有。再把这一段修好，单独改一次接线。哪一条要求被打破了？</p>
+</header>
+<div class="bar">
+<label>菱形数 <select id="length"></select></label>
+<div id="blocks" role="group" aria-label="选择要修改的一段，段号后为方向余数"></div>
+<button id="low">放到最少</button>
+</div>
+<div class="panel">
+<section>
+<div class="row"><h2 id="focus"></h2><span class="note">每按一次，多一点。两点后归零。</span></div>
+<div id="field">
+<svg viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true">
+<path d="M5 125H87M313 125H394M200 20V230" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<path d="M87 125L200 20M200 230L313 125" stroke="var(--sea)" stroke-width="3" vector-effect="non-scaling-stroke"/>
+<path d="M87 125L200 230M200 20L313 125" stroke="var(--blue)" stroke-dasharray="7 4" stroke-width="3" vector-effect="non-scaling-stroke"/>
+<path d="M87 125h.1M200 20h.1M200 230h.1M313 125h.1" stroke="var(--ink)" stroke-width="12" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+</svg>
+<button class="pos" style="left:34%;top:26%"></button>
+<button class="neg" style="left:34%;top:74%"></button>
+<button class="neg" style="left:66%;top:26%"></button>
+<button class="pos" style="left:66%;top:74%"></button>
+<button class="neutral" style="left:50%;top:50%"></button>
+<button class="neutral" style="left:10%;top:50%"></button>
+<span id="exit"></span>
+</div>
+<p id="wire" class="note"></p>
+<p id="hint">实线斜边 A、D 记正，虚线 B、C 记负。中线 Z 和接线 P 只计入总数。</p>
+</section>
+<section id="result">
+<div id="read" aria-live="polite">
+<div id="out"><strong id="lamp"></strong><span id="cost"></span></div>
+<div id="criteria">
+<div><strong id="part"></strong><div class="formula" id="eq"></div><div class="note" id="test"></div></div>
+<div id="rule"><strong id="total"></strong><div class="formula" id="mod"></div><div class="note" id="reason"></div></div>
+</div>
+</div>
+<div class="row"><button id="local"></button><button id="global"></button></div>
+<p class="note" id="ops"></p>
+</section>
+</div>
+<div id="indexer">
+<section>
+<h2>每份亮表都有自己的号码</h2>
+<p id="choices"></p>
+<form id="ticket">
+<label for="pick">从 0 开始，可输入任意有效号码</label>
+<input id="pick" inputmode="numeric" autocomplete="off" maxlength="32">
+<button type="submit">去这份</button><button id="next" class="main" type="button">下一份</button>
+</form>
+<p id="msg" role="alert"></p>
+</section>
+<section id="machine">
+<h2>现在这份</h2>
+<p id="serial"></p>
+<p id="word"></p>
+<p class="note">每段一组六位，顺序为 A B C D Z 和右侧接线。段号从大到小，最后一根接回开头。亮表先记每段的方向，再记 B、C、D、Z 和除 P₀ 外的接线。其余位置都能算回来。</p>
+</section>
+</div>
+<footer><span>只讨论形变后的恒等回返读数。图的形状限定为菱形环。</span><span><a href="diamond.md">手算</a>　<a href="diamond-proof.md">证明</a>　<a href="diamond-checks.md">复算</a></span></footer>
+<script>
+"use strict"
+const $=x=>document.getElementById(x),btn=[...document.querySelectorAll('#field button')]
+const seq=n=>Array.from({length:n},(_,i)=>i),trit=n=>(n%3+3)%3,sum=v=>v.reduce((a,b)=>a+b,0)
+let m=2,i=0,d=[]
+function edge(j){let a=6*(m-1-j);return [a,a+1,a+2,a+3,a+4,(a+6*m-1)%(6*m)]}
+function readAt(j,w=d){return edge(j).map(e=>w[e])}
+function sign(j,w=d){let [a,b,c,t]=readAt(j,w);return trit(a-b-c+t)}
+function bright(w=d){return sum(w)%3===0&&seq(m).every(j=>sign(j,w))}
+function size(){return 486n**BigInt(m)/3n}
+function address(w=d){
+ if(!bright(w))return null
+ let k=0n
+ for(let j of seq(m)) k=2n*k+BigInt(sign(j,w)-1)
+ for(let j of seq(m))for(let x of readAt(j,w).slice(1,5)) k=3n*k+BigInt(x)
+ for(let j=1;j<m;j++)k=3n*k+BigInt(readAt(j,w)[5])
+ return k
+}
+function wordAt(k){
+ let row=Array(6*m).fill(0)
+ function take(b){const r=Number(k%b);k/=b;return r}
+ for(let j=m-1;j>0;j--)row[edge(j)[5]]=take(3n)
+ for(let j=m-1;j>=0;j--)for(let b=4;b>=1;b--)row[edge(j)[b]]=take(3n)
+ for(let j=m-1;j>=0;j--){
+  const [,b,c,t]=readAt(j,row)
+  row[edge(j)[0]]=trit(take(2n)+1+b+c-t)
+ }
+ row[edge(0)[5]]=trit(-sum(row))
+ return row
+}
+function minimum(){
+ d=Array(6*m).fill(0)
+ for(let j of seq(m))d[edge(j)[0]]=1
+ for(let e of edge(0).slice(4,4+trit(-m)))d[e]=1
+ show()
+}
+function set(id,txt){$(id).textContent=txt}
+function verdict(id,ok,txt){set(id,txt);$(id).className=ok?'good':'bad'}
+function show(){
+ const v=readAt(i),[a,b,c,t]=v,h=a-b-c+t,total=sum(d),r=total%3,min=m+trit(-m),off=seq(m).filter(j=>!sign(j)),index=address()
+ const linked=(i+m-1)%m
+ btn.forEach((el,b)=>{
+  let a='ABCDZP'[b]
+  el.textContent=a+' '+v[b];el.classList.toggle('on',v[b]>0)
+  el.setAttribute('aria-label','第 '+i+' 段的 '+a+' 边，现有 '+v[b]+' 点，再放一点')
+ })
+ set('exit','P '+readAt(linked)[5])
+ set('focus','第 '+i+' 段')
+ set('wire',m===1?'两端是同一条绕回的接线。改左边，右边跟着变。':'右边接入第 '+linked+' 段，去那一段改 P。共用一根线，总数只算一次。')
+ ;[...$('blocks').children].forEach((b,j)=>{
+  b.setAttribute('aria-pressed',j===i?'true':'false')
+  b.className=sign(j)?'good':'bad'
+  b.textContent=j+' 段 · '+sign(j)
+ })
+ verdict('lamp',index!==null,index!==null?'亮 · 1':'灭 · 0')
+ set('cost','共 '+total+' 点，能亮至少要 '+min+' 点')
+ verdict('part',!off.length,off.length?'① 第 '+off.join('、')+' 段正反相消':'① 每段的方向余数都非零')
+ set('eq',a+' − '+b+' − '+c+' + '+t+' = '+h+'，余 '+sign(i))
+ set('test','第 '+i+' 段按 3 分组。'+(h<0?'负数可以加几个 3 再取余。':'余数是 1 或 2 就过关。'))
+ verdict('total',!r,r?'② 全图还差 '+(3-r)+' 点才能分成三点一组':'② 全图点数正好分成三点一组')
+ set('mod',total+' = 3 × '+Math.floor(total/3)+' + '+r)
+ set('reason','两关同时通过才亮。菱形越多，最低点数也会逐级升高。')
+ set('local',sign(i)?'让这段相消':'修好这一段')
+ set('global',r?'补齐全图余数':'只改全图余数')
+ set('ops','左键成对改 A 和 Z，保持总余数。右键只动第 '+i+' 段的 P。')
+ set('choices',m+' 段有 '+m+' 个二选一、'+(5*m-1)+' 个三选一，共 '+size().toLocaleString('zh-CN')+' 份亮表。')
+ set('serial',index===null?'这一份不会亮，没有号码。按“下一份”从第 0 份开始。':'编号 '+index.toString()+(total===min?'，已达最低点数。':'。'))
+ set('word',seq(m).map(j=>d.slice(6*j,6*j+6).join('')).join('  '))
+ $('pick').value=index===null?'':index.toString()
+ set('msg','')
+}
+function setup(n){
+ m=n;i=0;$('length').value=m;$('blocks').replaceChildren()
+ for(let j of seq(m)){
+  let el=document.createElement('button')
+  el.onclick=()=>{i=j;show()}
+  $('blocks').append(el)
+ }
+ minimum()
+}
+btn.forEach((el,b)=>{el.onclick=()=>{let e=edge(i)[b];d[e]=trit(d[e]+1);show()}})
+$('low').onclick=minimum
+$('local').onclick=()=>{let e=edge(i),x=sign(i)?-sign(i):1;d[e[0]]=trit(d[e[0]]+x);d[e[4]]=trit(d[e[4]]-x);show()}
+$('global').onclick=()=>{let p=edge(i)[5];d[p]=trit(d[p]+(trit(-sum(d))||1));show()}
+$('next').onclick=()=>{d=wordAt(((address()??-1n)+1n)%size());show()}
+$('ticket').onsubmit=e=>{
+ e.preventDefault()
+ const v=$('pick').value.trim()
+ if(!/^\d+$/.test(v)||BigInt(v)>=size()){set('msg','请输入 0 至 '+(size()-1n)+' 之间的整数。');return}
+ d=wordAt(BigInt(v));show()
+}
+for(let n=1;n<=8;n++)$('length').add(new Option(n,n))
+$('length').onchange=()=>setup(Number($('length').value))
+setup(2)
+</script>
+</body>
+</html>
