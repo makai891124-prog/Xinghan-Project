@@ -68,6 +68,7 @@ def main():
     print(run("check_trade.py", *(["--full"] if args.full else []), *(["--lean"] if args.lean else [])).strip().splitlines()[-1])
     print(run("check_faces.py", *(["--lean"] if args.lean else [])).strip().splitlines()[-1])
     print(run("check_floor.py", *(["--lean"] if args.lean else [])).strip().splitlines()[-1])
+    print(run("check_aim.py", *(["--lean"] if args.lean else [])).strip().splitlines()[-1])
     report = run("contact_lean.py", *(["--lean"] if args.lean else []))
     print(report.strip().splitlines()[-1], flush=True)
     compare(args.lean)

@@ -4597,6 +4597,51 @@ Xinghan.Marked.lock_odd	Classical.choice, Quot.sound, propext
 Xinghan.Marked.choose_anchor	Classical.choice, Quot.sound, propext
 Xinghan.Marked.chart_iff	Classical.choice, Quot.sound, propext
 Xinghan.Marked.all_chart_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.bulk	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.combined	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.regions	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.one_check	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Task.represents	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Task.transfer	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.lower	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.higher	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.test	propext
+Xinghan.Marked.Listen.Hear.Task.says	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.exclusive	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Task.certified	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.works_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.match_edge	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.told	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.light_budget	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.ceiling	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.same_path	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.same_answers	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.impossible_raw	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.no_change	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Task.ends	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.impossible_outer	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.impossible_single	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.length_bill	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Task.track_one	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.same_log	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Task.fixed_steps	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Task.fixed_one	none
+Xinghan.Marked.Listen.Hear.Task.points	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.uses	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.lit	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.faithful	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.cannot_share	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.all_budgets	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.change	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Task.bottom	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.top_fee	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.window	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.budget_test	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.hidden	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Task.task_mismatch	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.enough	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.word_bound	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Task.answer_budget	Classical.choice, Quot.sound, propext
 Xinghan.Marked.probe_links	Classical.choice, Quot.sound, propext
 Xinghan.Marked.hit_link	Classical.choice, Quot.sound, propext
 Xinghan.Marked.defect_twin	Classical.choice, Quot.sound, propext

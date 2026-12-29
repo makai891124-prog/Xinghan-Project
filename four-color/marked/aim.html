@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 · 我们听到同一道题了吗？</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+header,nav,.row,.bar,.note,.status{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;color:var(--mute);font-size:14px}
+nav{gap:18px}h1{font:700 clamp(29px,4vw,44px)/1.3 var(--serif);margin:28px 0 10px}
+h2{font:700 22px/1.5 var(--serif);margin:0 0 8px}
+.lead{max-width:53em}button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 12px;min-height:44px;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea0);border-color:var(--sea);box-shadow:inset 0 -3px var(--sea)}
+.bar{margin:20px 0 15px}.bar>span{font-size:14px;color:var(--mute);margin-right:6px}
+.work{display:grid;grid-template-columns:minmax(300px,.98fr) minmax(368px,1.2fr);gap:23px;align-items:start}
+.chart,.choices{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.mute,small{font-size:14px;color:var(--mute)}
+svg{width:min(100%,375px);display:block;margin:3px auto 8px}svg text{font:600 15px var(--mono);text-anchor:middle;fill:var(--ink)}
+.aa{color:var(--sea)}.bb{color:var(--rust)}
+.status{padding:8px 0;border-top:1px solid var(--line);gap:6px 12px;font-size:15px}.status strong{min-width:1em}
+
+main{padding-top:12px}
+.bar{gap:10px}.bar label{display:flex;align-items:center;gap:9px}
+.work{grid-template-columns:minmax(340px,1.35fr) minmax(280px,1fr)}
+.pick{display:flex;align-items:center;gap:9px;border-top:1px solid var(--line);padding:9px 7px;cursor:pointer;font-size:15px;line-height:1.45;min-height:46px}
+.pick:has(:checked){background:var(--sea0)}input{accent-color:var(--sea);margin:0 1px;width:18px;height:18px;flex:none}
+.pick b,.num{font:600 16px var(--mono);color:var(--sea)}
+.commands{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0 5px}
+.commands button,.bar button{font-size:14px}
+.stack{display:grid;gap:15px}
+.headline{font:700 23px/1.45 var(--serif);margin-bottom:12px}
+.read{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(0,1fr);gap:5px 10px;padding:9px 0;border-top:1px solid var(--line);align-items:center}
+.read span{font-size:15px;font-weight:600}.read small{font-size:13px}
+.hint{padding:14px 15px;border-left:4px solid var(--sea);background:var(--sea0);border-radius:2px 9px 9px 2px;font-size:15px}
+.help{font-size:15px;margin-top:10px}.aside{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+summary{cursor:pointer;color:var(--sea);min-height:44px;line-height:1.6;font-weight:650}
+.stamps{display:grid;grid-template-columns:repeat(6,minmax(32px,1fr));gap:5px;margin:9px 0}
+.stamps button{font:600 15px var(--mono);padding:3px;min-height:46px}
+code{font-family:var(--mono);letter-spacing:.08em}.two{display:grid;gap:2px;font-size:15px}.two b{color:var(--rust)}
+@media(max-width:810px){.work{grid-template-columns:1fr}.choices{padding:14px}.bar{gap:8px}body{padding:18px}.bar label{width:auto}.pick{padding:8px 4px}}
+@media(max-width:420px){body{padding:13px 12px 36px}.choices,.chart{padding:12px}.stamps{grid-template-columns:repeat(4,1fr)}.bar label{gap:5px}select{padding:5px 7px}.pick{font-size:14px;gap:7px}h1{font-size:27px}.commands{gap:5px}.commands button{padding:6px 9px}nav{gap:14px}.read{gap:5px}.read span{font-size:14px}}
+</style>
+</head>
+<body>
+<header><b>星汉计划　·　同一张立方体</b><nav><a href="floor.html">两种预算</a><a href="faces.html">六个面</a><a href="aim.md">手算</a></nav></header>
+<main>
+<h1>我们听到同一道题了吗？</h1>
+<p class="lead">九条内边藏着旧点。每问一次，拿张新的副本，添几个点，听到一声“亮”或“灭”。你说“帮我认出来”。我听成两种意思，眼前都能办到。换一下上限，区别就出来了。</p>
+<div class="bar">
+<label>最多问 <select id="num" aria-label="提问次数"></select> 次</label>
+<label>共添 <select id="cost" aria-label="新增点数"></select> 点</label>
+<button id="split">试 13 问 23 点</button><button id="test">试 12 问 23 点</button><button id="start">回到开头</button>
+</div>
+<div class="work">
+<section class="choices"><h2>你想让我做到哪一步？</h2>
+<p class="mute">勾出你觉得还可能的意思。问数和点数都要对每张纸够用。</p>
+<div class="commands"><button id="stop">见亮就停</button><button id="max">三种认回</button><button id="all">全选</button></div>
+<div id="menu"></div>
+<p class="help mute">每种记忆把未来怎么问都给出相同答案的旧表放在一起。第 2 组指旧点总数除以 3 余 2。</p>
+</section>
+<div class="stack">
+<section class="chart" aria-live="polite" aria-atomic="true">
+<h2 id="title"></h2>
+<div class="read"><small>题</small><small id="now"></small><small>对照 · 12 问 23 点</small></div>
+<div id="result"></div>
+<p class="help" id="ask"></p>
+</section>
+<div class="hint"><b>为什么是这对数？</b><p id="why"></p></div>
+<section class="chart"><h2>见亮就停，会漏听什么？</h2>
+<p>两份记忆都在 1 号边亮过。要恢复整张答卷，试试再点一条边。</p>
+<div class="stamps" id="wires"></div>
+<p class="two" id="proof" aria-live="polite"></p>
+</section>
+</div>
+</div>
+<div class="aside">
+<details><summary>怎样读这四种结果</summary>
+<p>“办得到”代表至少有一套方法能保证成功。“缺问数”代表加再多点也得多问。“缺点数”代表保持问数、只加点就能办到。“有盲区”代表需要换观察方法或修改目标，加再多问再多点也分不开。这里只讨论八个明确写出的任务。</p></details>
+<details><summary>这对数能替我们选出正确意思吗？</summary>
+<p>不能。对照能指出两种理解的预算后果不同。它需要你先把备选任务列出来。若两个备选在所有预算下都给出同一个结论，也要核对真正想交付的东西。比如 8 号与 17 号在 1 号边上都亮，在 0 号边的回答不同。</p></details>
+<nav><a href="aim-proof.md">为什么恰有 217 对</a><a href="aim.py">核算程序</a><a href="../Lean/FifteenTaskScope.lean">Lean 证明</a><a href="listen.html">两种记忆</a></nav>
+</div>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),seq=n=>Array.from({length:n},(_,i)=>i)
+const edges=[[0,1],[0,3],[0,4],[1,2],[2,3],[1,5],[2,6],[3,7],[4,5],[5,6],[6,7],[4,7]]
+const coords=[[24,22],[310,22],[310,308],[24,308],[113,111],[221,111],[221,219],[113,219]]
+const P=[0,1,2]
+const mod=x=>(x%3+3)%3,sum=a=>a.reduce((s,t)=>s+t,0),key=d=>d.join('')
+const tern=(i,n)=>seq(n).map(k=>Math.floor(i/3**k)%3)
+const cubes=[]
+function extend(c,at){
+  if(c.length===12){cubes.push(c);return}
+  const [a,b]=edges[c.length]
+  for(const x of P){
+    if((at[a]|at[b])&(1<<x))continue
+    at[a]|=1<<x;at[b]|=1<<x
+    extend([...c,x],at)
+    at[a]^=1<<x;at[b]^=1<<x
+  }
+}
+extend([],Array(8).fill(0))
+function root(i,j,k){return cubes.find(c=>key(c.slice(0,3))==='012'&&c[3]===i&&c[4]===j&&c[8]===k).slice(3)}
+const roots=[root(1,0,0),root(2,0,0),root(1,2,0),root(1,0,1)]
+function state(d){return [sum(d),...roots.map(c=>sum(d.map((v,i)=>v*c[i])))].map(mod)}
+function rank(x){return sum(x.map((v,i)=>v*3**i))}
+function write(n){
+  const [r,h,a,b,c]=tern(n,5),g=a-h,y=h+a,v=g-b,t=c-h,s=r-y-v-t
+  return [-s-g,v,g-s,0,y,t,0,0,0].map(mod)
+}
+function ask(d,p){
+  const a=p.map((v,j)=>v+(j<3?0:d[j-3]))
+  let r=0
+  for(const c of cubes)r^=1+mod(sum(a.map((v,j)=>v*c[j])))
+  if(r!==0&&r!==1)throw Error('closed value')
+  return r
+}
+const labels=[
+ '认出 243 种记忆中的哪一种，听完才选下一问',
+ '认出同样的 243 种，开始前就把题目全部印好',
+ '第 2 组，每次添一点，亲眼见到一次亮',
+ '第 2 组，每次添一点，推回十二条边的单点答案',
+ '第 2 组，每次添一点，既要见亮也要推回十二个答案',
+ '连原来的九个点数都认出来，区分 19,683 张纸',
+ '只许改三条外线，认全 243 种记忆',
+ '第 2 组，每次添一点，认清组内的 81 种记忆'
+]
+const names='ABCDEFGH',rulings=['办得到','缺问数','缺点数','有盲区']
+const reasons=['听完再选时，12 问配 24 点，或 13 问配 23 点。','把整套题先写死，要 24 问 54 点。','五问五点恰够，看到亮可以早停。','五问五点恰够，早停可能错过仍不确定的答案。','五问五点也能同时完成。','空白纸和在 3、4、6 号各添一点的纸，未来每一步都同答。','130 号和 232 号在全部 27 种外线试验中同答。','92 号和 122 号在十二条边上的单点回答相同。']
+function verdict(i,n,m){
+ if(i>=5)return 3
+ const need=[12,24,5,5,5][i]
+ const price=[n===12?24:23,54,5,5,5][i]
+ return n<need?1:m<price?2:0
+}
+function setup(id,max){
+ $(id).innerHTML=seq(max+1).map(i=>'<option>'+i+'</option>').join('')
+ $(id).onchange=render
+}
+setup('num',40);setup('cost',85)
+$('menu').innerHTML=labels.map((t,i)=>'<label class="pick"><input type="checkbox" id="g'+i+'"><b>'+names[i]+'</b><span>'+t+'</span></label>').join('')
+function pick(list){
+ for(const i of seq(8))$('g'+i).checked=list.includes(i)
+ render()
+}
+function limits(n,m){$('num').value=n;$('cost').value=m;render()}
+$('menu').onchange=render
+$('start').onclick=()=>{pick([0,1]);limits(26,60);show(1)}
+$('stop').onclick=()=>{pick([2,3,4]);show(0)}
+$('max').onclick=()=>pick([0,5,6])
+$('all').onclick=()=>pick(seq(8))
+$('test').onclick=()=>limits(12,23)
+$('split').onclick=()=>limits(13,23)
+function render(){
+ const l=seq(8).filter(i=>$('g'+i).checked),n=+$('num').value,m=+$('cost').value
+ const current=i=>verdict(i,n,m),trial=i=>verdict(i,12,23)
+ const readable=r=>'<span class="'+(r?'bb':'aa')+'">'+rulings[r]+'</span>'
+ $('now').textContent='当前 · '+n+' 问 '+m+' 点'
+ $('result').innerHTML=l.map(i=>'<div class="read"><b class="num">'+names[i]+'</b>'+readable(current(i))+readable(trial(i))+'</div>').join('')
+ const diff=f=>l.find(i=>f(i)!==f(l[0]))
+ const d=diff(current),t=diff(trial),pair=i=>names[l[0]]+' 和 '+names[i]
+ const all=new Set(seq(8).map(current)).size===4
+ $('title').textContent=l.length===0?'还没有指定任务':l.length===1?'只看 '+names[l[0]]:d!==undefined?'现在就能看出区别':t!==undefined?'这次同答，换一次就不同':'所有预算都同答'
+ $('ask').textContent=!l.length?'请至少选一个目标。':l.length===1?reasons[l[0]]:d!==undefined?pair(d)+' 的预算结果不同。'+reasons[l[0]]+reasons[d]:t!==undefined?pair(t)+' 在对照列分开了。'+reasons[l[0]]+reasons[t]:l[0]<5?'对应预算相同，但见亮一次与还原整张答卷是两件事。试试下面的两份记忆。':'各有一对分不开的旧表，核对有没有改动范围的限制。'+l.map(i=>reasons[i]).join('')
+ $('why').textContent='对照列里，八道题合起来刚好有四种结果。'+(all?'现在的预算也有这个性质。':'现在的预算不能同时分开四种结果。')+'符合条件的整数预算一共 217 对。两题在对照列相同，就在所有预算下同答。'
+}
+$('wires').innerHTML=seq(12).map(i=>'<button id="w'+i+'" aria-label="试第 '+i+' 号边">'+i+'</button>').join('')
+function show(e){
+ const p=seq(12).map(i=>+(i===e))
+ const outs=[8,17].map(i=>ask(write(i),p))
+ for(const i of seq(12))$('w'+i).setAttribute('aria-pressed',e===i)
+ $('proof').innerHTML='<span>添在 '+e+' 号边。8 号记忆'+(outs[0]?'亮':'灭')+'，17 号'+(outs[1]?'亮':'灭')+'。</span><b>'+(outs[0]===outs[1]?'这一步分不开。试试 0 号。':'分开了。见亮一次还不足以交出整张答卷。')+'</b>'
+ return outs
+}
+for(const i of seq(12))$('w'+i).onclick=()=>show(i)
+$('start').click()
+</script>
+</body>
+</html>
