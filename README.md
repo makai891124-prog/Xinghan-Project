@@ -76,6 +76,8 @@ Xinghan Project · Observation and Construction
 
 **能回头时要多记住多少？**　[给过去加存档](four-color/marked/recall.html) · [两本日记](four-color/marked/recall.md) · [推导与 Lean](four-color/marked/recall-proof.md) · [复核](four-color/marked/recall-checks.md)。同一张纬线图先定总层数，再问一盏复原灯能分开几种过去。五列走完 20 步，余 5 步分 9 类，余 6 步分 10 类。任意未来下，存档间隔给出最少记忆量，查明完全未知的过去最坏要 19 问。
 
+**被跳过的那一步**　[替记录员接着走](four-color/marked/selector.html) · [先读六步](four-color/marked/selector.md) · [判据与证明](four-color/marked/selector-proof.md) · [复核](four-color/marked/selector-checks.md)。在同一张纬线图上，只改一处，二值筛选记录对所有共同未来都相同，复原灯仍能分开。精确求出第一处可能混淆、最早相反灯号与逐步补记的最少位数。
+
 五个位置上，每一对允许同色的点都能分别找到一份合适的着色。能否找到一份着色，同时兑现两次复用？这次尝试从边界观察出发，用 Lean 4 推出边数界和一般五色定理，证明一般四色与五邻点复用条件等价。**绕开构型分类的四色证明仍未完成。**
 
 **从最初的标价问题重读四色**　[简明导读](four-color/valuation-atlas.md) · [五点互动页](four-color/kernel.html) · [已排除的十二项分支](four-color/twelve-defect.md) · [核计数和四比一](four-color/kernel-field.md) · [能先指出一条边吗](four-color/shared-edge.md) · [互补两侧](four-color/outer-classes.md) · [动手换簇](four-color/paired-rim.html) · [至少三处](four-color/weak-sides.md) · [长奇环](four-color/weak-gap.md) · [升到高维](four-color/higher-view.md) · [两面四方向](four-color/four-directions.html)

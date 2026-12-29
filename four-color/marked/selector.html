@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 25 · 被跳过的那一步</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+nav,footer,.row{display:flex;gap:7px 14px;align-items:center;flex-wrap:wrap}
+nav,footer{justify-content:space-between;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line);padding:0 0 10px}
+footer{border:0;border-top:1px solid var(--line);padding:14px 0;margin-top:32px}
+header{max-width:800px;margin:25px 0 21px}
+h1,h2{font-family:var(--serif);letter-spacing:-.02em}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.3;margin-bottom:11px}
+h2{font-size:23px}h3{font-weight:650;font-size:17px}
+button{border:1px solid var(--line);color:var(--ink);background:var(--paper);font:inherit;border-radius:9px;padding:6px 13px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--sea)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+button[aria-pressed="true"],button.solid{color:var(--paper);background:var(--sea);border-color:var(--sea)}
+
+h2{line-height:1.43;margin-bottom:10px}
+section,details{border:1px solid var(--line);border-radius:15px;padding:20px;background:var(--paper);min-width:0}
+.small,small{color:var(--mute);font-size:14px}
+.strong{color:var(--sea);font-weight:650}
+button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+button:disabled{opacity:.54;cursor:default}
+main{display:grid;grid-template-columns:1.22fr 1fr;gap:18px}
+.wide{grid-column:1/-1}
+.row{gap:9px;margin:12px 0}
+.note,.ok,.bad{background:var(--sea0);color:var(--sea);padding:11px 15px;border-radius:10px}
+.bad{background:var(--rust0);color:var(--rust)}
+summary{cursor:pointer;font-weight:650;line-height:2}
+details p{margin-top:10px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+svg{max-width:100%;display:block;margin:0 auto;overflow:visible;font-family:system-ui,"Microsoft YaHei",sans-serif}
+svg text{fill:var(--ink)}
+@media(max-width:850px){body{max-width:670px;padding:18px 22px 34px}main{grid-template-columns:1fr}}
+@media(max-width:510px){body{padding:15px 12px 30px;font-size:15px}header{margin:22px 0 16px}section,details{padding:14px}main{gap:13px}button{padding:6px 10px}}
+
+h3{margin:14px 0 5px}.tape{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:13px}
+.tile{min-width:26px;text-align:center;border-radius:4px;background:var(--bg);line-height:1.9;font-family:var(--mono);display:inline-block;padding:1px 4px}
+.tile.current{outline:2px solid var(--blue)}
+.tile.fade{color:var(--mute)}
+.tile.mark{color:var(--rust);font-weight:700;background:var(--rust0)}
+.signal{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.signal b{font-weight:700;display:inline-block;background:var(--bg);padding:3px 12px;border-radius:14px}
+.signal b.lit{background:var(--sea);color:var(--paper)}
+table{width:100%;border-collapse:collapse;margin:8px 0 15px;text-align:center;table-layout:fixed}
+th,td{border-bottom:1px solid var(--line);padding:7px 2px}
+th{font-weight:600}th:first-child{text-align:left;width:44%}
+td.accent{background:var(--rust0);color:var(--rust);font-weight:650}
+input[type=range]{width:100%;height:34px;accent-color:var(--sea)}
+fieldset{border:none;padding:0;margin:0;min-width:0}
+main{grid-template-columns:1fr 1fr}
+.route{background:var(--bg);padding:10px 13px;border-radius:9px;margin-top:14px}
+.under{padding-top:12px;border-top:1px solid var(--line);margin-top:16px}
+#more{min-height:42px}
+@media(max-width:850px){main{grid-template-columns:1fr}}
+</style>
+</head><body>
+<nav><a href="recall.html">← 一盏复原灯</a><span>星汉计划　/　动手试验 25</span><a href="selector.md">读故事</a></nav>
+<header><h1>两个人走出了同一份记录</h1>
+<p>两个人都在五列图上走，0 是直走，1 是斜走。记录员留意转折，平常的步子可能只留一个空格 ·。你能只靠这份记录，判断他们最后有没有回到原列和原朝向吗？</p></header>
+<main>
+<section class="wide">
+<div class="row" role="group" aria-label="选择例子"><button id="short">四步，状态先分开</button><button id="lamp">六步，灯也分开</button><button id="forever">二十步后随你走</button></div>
+<p id="story"></p>
+<div class="row" id="more"><button id="zero">接直步 0</button><button id="one">接斜步 1</button><button id="reveal">接上能分开的后续</button><button id="undo">退一步</button><button id="reset">清空后续</button></div>
+<div class="note" id="summary" aria-live="polite"></div>
+</section>
+<section>
+<h2>一　两份原路，一种读法</h2>
+<p class="small">暖色表示不同的格子。方框指向下方选中的一步。每条路和记录都从左向右读，自动折行。</p>
+<h3>甲的脚步</h3><div id="a" class="tape"></div>
+<div class="signal"><span id="stateA"></span><b id="lampA"></b></div>
+<h3>乙的脚步</h3><div id="b" class="tape"></div>
+<div class="signal"><span id="stateB"></span><b id="lampB"></b></div>
+<h3 class="under">记录员发出的消息</h3>
+<div class="small">甲</div><div id="pa" class="tape"></div>
+<div class="small">乙</div><div id="pb" class="tape"></div>
+<p id="why" class="small"></p>
+</section>
+<section>
+<h2>二　把自己放在接收者的位置</h2>
+<label for="cursor">只看第 <b id="at"></b> 步要不要补记</label>
+<input id="cursor" type="range" min="1" max="6" step="1" value="4">
+<p class="small">假设之前都还原对了。分别试一下两种可能的脚步，比较两份预报。</p>
+<table>
+<thead><tr><th scope="col">此步</th><th scope="col">甲</th><th scope="col">乙</th></tr></thead>
+<tbody id="reading"></tbody>
+</table>
+<p class="note" id="explain" aria-live="polite"></p>
+<h3>补记串</h3>
+<p>甲　<span class="mono" id="sa"></span></p>
+<p>乙　<span class="mono" id="sb"></span></p>
+<p class="small" id="decode"></p>
+</section>
+<details class="wide"><summary>怎样决定露出哪个数字？</summary>
+<p>看最近最多 16 步，包括当前步。第一次和重复走法的变化记为 0，换了走法记为 1。比本次变化严格小的有几个，就给本次排第几加一。名次超过窗口长度的一半时露出数字，否则只记 ·。</p>
+<p>两种预报都空时，接收者还不知道是哪一步，要从补记串读一个数字。否则能从收到的符号推出唯一答案，哪怕收到的是 ·。这里每步都要立即恢复，不能等未来提示，也没有额外的长度标记。</p>
+<p>灯和列号用于核对。记录员只发送筛选后的消息，接收者也只有这些消息及补记串。观察灯与观察消息是两种不同的权限。</p>
+</details>
+</main>
+<footer><a href="selector.md">先读六步</a><a href="selector-proof.md">证明与一般公式</a><a href="selector-checks.md">复核记录</a></footer>
+<script>
+'use strict'
+
+const $=id=>document.getElementById(id)
+const data={
+  short:['0100','0101','第 4 步，甲重复直走，乙换成斜走。两盏灯都灭。共同接上一段后续，有时能从新消息中猜出分歧，有时仍然看不出。'],
+  lamp:['101111','101011','第 4 步两人走法不同。最后两步完全相同，记录员没能分出区别。第 6 步，甲亮、乙灭。'],
+  forever:['0100'+'0'.repeat(16),'0101'+'0'.repeat(16),'第 4 步只改一次，接下来的 16 步都直走。此后不论接上什么共同的后续，记录员都会给出一模一样的输出。试着让灯暴露差别。']
+}
+const mod=(a,m)=>(a%m+m)%m
+const tag=(past,b)=>{
+  const w=past+b
+  let smaller=0
+  const last=w.length-1, start=Math.max(0,w.length-16)
+  const change=i=>i===0?0:Number(w[i]!==w[i-1])
+  for(let i=start;i<=last;i++)smaller+=Number(change(i)<change(last))
+  const rank=1+smaller
+  return [2*rank>last-start+1?b:'·',rank]
+}
+function trace(w){
+  let m=0,out='',side='',rows=[]
+  for(let i=0;i<w.length;i++){
+    const a=tag(w.slice(0,i),'0'),b=tag(w.slice(0,i),'1'),extra=a[0]===b[0]
+    const t=w[i]==='0'?a:b
+    rows.push({a:a[0],b:b[0],tag:t[0],rank:t[1],bit:extra?w[i]:'无',extra})
+    out+=t[0];if(extra)side+=w[i]
+    m+=Number(w[i])
+  }
+  const x=mod(-m,5),y=mod(2*m-w.length,4)
+  return {w,m,x,y,out,side,rows,lit:!x&&!y,goal:'1'.repeat(x)+'0'.repeat((x+y)%4)}
+}
+function restore(t,s){
+  let w='',i=0
+  for(const x of t){
+    const a=tag(w,'0')[0],b=tag(w,'1')[0]
+    w+=a===b?s[i++]:x===a?'0':'1'
+  }
+  return w
+}
+let nameNow='lamp',tail='',A,B
+function tape(id,w,t,index){
+  $(id).textContent=''
+  for(let i=0;i<w.length;i++){
+    const u=document.createElement('span')
+    u.className='tile'+(t[i]!==w[i]?' mark':w[i]==='·'?' fade':'')+(index===i?' current':'')
+    u.textContent=w[i]
+    $(id).append(u)
+  }
+  $(id).setAttribute('aria-label',w.split('').map(x=>x==='·'?'空':x).join('，'))
+}
+function info(label,d){
+  $('state'+label).textContent='终点在第 '+d.x+' 列，箭头 '+['↑','←','↓','→'][d.y]
+  const k=$('lamp'+label);k.textContent=d.lit?'● 亮':'○ 灭';k.className=d.lit?'lit':''
+}
+function draw(){
+  const [a,b,story]=data[nameNow]
+  A=trace(a+tail);B=trace(b+tail)
+  for(const k in data)$(k).setAttribute('aria-pressed',String(k===nameNow))
+  $('story').textContent=story
+  $('cursor').max=A.w.length
+  const i=Number($('cursor').value)-1
+  $('at').textContent=i+1
+  $('undo').disabled=$('reset').disabled=!tail
+  $('zero').disabled=$('one').disabled=tail.length>=80
+  $('reveal').disabled=A.lit!==B.lit||tail.length>74
+  const same=A.out===B.out,different=A.lit!==B.lit
+  const phrase=same?'整条筛选记录相同':'整条筛选记录已经分开'
+  $('summary').textContent='五列，'+(A.w.length+1)+' 层，'+10*(A.w.length+1)+' 个三角面。'+phrase+'，两盏终点灯'+(different?'一亮一灭。':A.lit?'都亮。':'都灭。')+(tail.length>=80?' 已到页面演示上限。':'')
+  $('summary').className=same&&different?'bad':'note'
+  tape('a',A.w,B.w,i);tape('b',B.w,A.w,i)
+  tape('pa',A.out,B.out,i);tape('pb',B.out,A.out,i)
+  info('A',A);info('B',B)
+  $('why').textContent='列从 0 开始。· 只保留了这个位置。两条路各走了 '+A.w.length+' 步。每追加一步，选一张多一层的图，甲乙始终共用同一张图。'
+  const t=A.rows[i],s=B.rows[i]
+  $('reading').innerHTML=[['a','假如直走，发'],['b','假如斜走，发'],['rank','实际名次'],['tag','实际收到'],['bit','要读的补记']].map(([k,l])=>
+    '<tr><th scope="row">'+l+'</th>'+[t,s].map(z=>'<td class="'+(k==='bit'&&z.extra?'accent':'')+'">'+z[k]+'</td>').join('')+'</tr>').join('')
+  const report=z=>z.extra?'两种走法都发空格，要读一位。':'预报不同，只靠公开消息就够。'
+  $('explain').textContent=(s.extra===t.extra?'两边的判断一样。'+report(t):'甲'+report(t)+' 乙'+report(s))
+  $('sa').textContent=A.side||'空串';$('sb').textContent=B.side||'空串'
+  const ok=[A,B].every(x=>restore(x.out,x.side)===x.w)
+  $('decode').textContent=ok?'逐步解码通过。甲补记 '+A.side.length+' 位，乙补记 '+B.side.length+' 位。':'解码失败。'
+}
+function select(k){nameNow=k;tail='';$('cursor').value=4;draw()}
+function more(s){tail+=s;$('cursor').max=data[nameNow][0].length+tail.length;$('cursor').value=$('cursor').max;draw()}
+for(const k in data)$(k).onclick=()=>select(k)
+$('cursor').oninput=draw
+$('zero').onclick=()=>more('0')
+$('one').onclick=()=>more('1')
+$('undo').onclick=()=>{tail=tail.slice(0,-1);draw()}
+$('reset').onclick=()=>select(nameNow)
+$('reveal').onclick=()=>more(A.goal.length<=B.goal.length?A.goal:B.goal)
+select('lamp')
+</script>
+</body></html>

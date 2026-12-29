@@ -3264,6 +3264,79 @@ Xinghan.Marked.Sector.offsets	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Sector.orient_flip	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Sector.odd_abs	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Sector.first_signed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.upper	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.attains	propext
+Xinghan.Marked.Selector.hidden	propext
+Xinghan.Marked.Selector.equiv_all	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.single	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.double_record	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.distinguish	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.stretch	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.sharp	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.exact_lamp	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.jump_len	none
+Xinghan.Marked.Selector.record_len	none
+Xinghan.Marked.Selector.prefix_stable	none
+Xinghan.Marked.Selector.rank_exact	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.pos	Quot.sound, propext
+Xinghan.Marked.Selector.real	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.same_globe	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.wider	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.cover	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.repeat_same	propext
+Xinghan.Marked.Selector.obscure	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.works	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.need_both	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.best_step	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.optimal_bits	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.face_pair	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.lost_five	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.still_hidden	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.same_tag	none
+Xinghan.Marked.Selector.lower	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.lamp	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.history_local	none
+Xinghan.Marked.Selector.past_local	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.remains	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.trim	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.lows_change	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.loss_persists	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.under_forever	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.split_now	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.required	propext
+Xinghan.Marked.Selector.one_more	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.bare	propext
+Xinghan.Marked.Selector.channel	propext
+Xinghan.Marked.Selector.predicted	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.consume	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.recovers	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.same_early	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.short_record	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.five_words	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.seven_words	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.three_words	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.sl_eq	propext
+Xinghan.Marked.Selector.flat	none
+Xinghan.Marked.Selector.straight_rank	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.flat_zero	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.clean	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.threshold	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.completely_off	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.first_loss	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.always	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.lift_failure	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.first_zero	Quot.sound, propext
+Xinghan.Marked.Selector.reliable	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.faithful	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.quiet	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.zig_len	none
+Xinghan.Marked.Selector.zig_jumps	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.low_early	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.low_late	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.breaks_early	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.breaks_late	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Selector.opening	Classical.choice, Quot.sound, propext
 Xinghan.Marked.fixed_port	Classical.choice, Quot.sound, propext
 Xinghan.Marked.fixed_cycle	Classical.choice, Quot.sound, propext
 Xinghan.Marked.infeasible_suffix	Classical.choice, Quot.sound, propext

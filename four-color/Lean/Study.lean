@@ -110,7 +110,7 @@ import FifteenWideDark
 import FifteenExchangeSignal
 import FifteenCompassPlanes
 import FifteenOriginMark
-import FifteenRecallDepth
+import FifteenSelectorLamps
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
@@ -350,6 +350,8 @@ Latitude.exact、together 连接从北到南的积分与同一圈的传播。Nee
 Recall 的 unlimited、known、memory、archive 分别证明无时钟、已知时长、盲退、指定存档点所需状态数。
 Recall.exact_time、exact_count 与 scan_on_graph 区分两个候选的最短期限和查明任意过去的最少问数。
 Recall.chart、local_memory、exact_room 核对固定同一张图上的完整标记、有限可见的最少名字与剩余层数门槛。
+Selector.threshold、under_forever 与 same_globe 验证二值筛选何时足够、何时所有未来都无法补回遗失的区别。
+Selector.recovers、optimal_bits 与 exact_lamp 核对逐步补记的代价和最早可能相反的亮灯时刻。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
