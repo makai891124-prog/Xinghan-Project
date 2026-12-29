@@ -2225,6 +2225,119 @@ Xinghan.Marked.Flat.cross	propext
 Xinghan.Marked.Flat.further	none
 Xinghan.Marked.Flat.continue_on	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Flat.eight_star	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.pack_big	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Floor.pack_le	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Floor.pack_price	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.carry	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Floor.leaf	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.first_four	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.crowded	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.spare	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.fourth	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.sides_ne	none
+Xinghan.Marked.Listen.Hear.Floor.sym_meet	none
+Xinghan.Marked.Listen.Hear.Floor.save_one	none
+Xinghan.Marked.Listen.Hear.Floor.first_free	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.if_shared	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.grow	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.base_people	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.strict	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.needs	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.needs_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.next_people	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.side_one	propext
+Xinghan.Marked.Listen.Hear.Floor.separate	none
+Xinghan.Marked.Listen.Hear.Floor.any_group	none
+Xinghan.Marked.Listen.Hear.Floor.within_three	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.drop_zero	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.tied_triple	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Floor.no_spare	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.ninth	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.bigger	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Floor.no_even	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.dot_mix	propext
+Xinghan.Marked.Listen.Hear.Floor.one_mixed	propext
+Xinghan.Marked.Listen.Hear.Floor.one_across	none
+Xinghan.Marked.Listen.Hear.Floor.dot_cards	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.duo_mix	propext
+Xinghan.Marked.Listen.Hear.Floor.duo_cards	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.spread	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.twin_duo	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.finish	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.minus	propext
+Xinghan.Marked.Listen.Hear.Floor.forget_zero	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.off_dot	propext
+Xinghan.Marked.Listen.Hear.Floor.still_dot	propext
+Xinghan.Marked.Listen.Hear.Floor.adjacent_free	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.away	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.opposite_free	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.holes	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.third_axis	none
+Xinghan.Marked.Listen.Hear.Floor.granted	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.three_cost	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.price_start	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.price_limit	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.free_does	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.cons_left	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.cons_inside	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Floor.add_left	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.first_card	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.small_card	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.second_card	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.one_needed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.one_tall	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.fixed_island	propext
+Xinghan.Marked.Listen.Hear.Floor.island_dot	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.islands	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.double_ask	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.last_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.last_three	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.too_fast	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.many_six	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.same_side	none
+Xinghan.Marked.Listen.Hear.Floor.two_large	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.rush	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.no_odd	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.use_sub	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Floor.chain	none
+Xinghan.Marked.Listen.Hear.Floor.narrowing	propext
+Xinghan.Marked.Listen.Hear.Floor.follow	propext
+Xinghan.Marked.Listen.Hear.Floor.follows	propext
+Xinghan.Marked.Listen.Hear.Floor.elsewhere	propext
+Xinghan.Marked.Listen.Hear.Floor.still	none
+Xinghan.Marked.Listen.Hear.Floor.sub_sum	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.avoid	propext
+Xinghan.Marked.Listen.Hear.Floor.under	propext
+Xinghan.Marked.Listen.Hear.Floor.pay_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.skip	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.true_worst	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.trade_ok	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.low_ok	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.area	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.relax	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Floor.frontier	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.some_input	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.obstruction	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.left_in	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.only_b	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.behind	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.price_field	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.add_single	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.different_mix	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.unlike	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.form	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.route	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.at_least	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.six_people	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.sixth	propext
+Xinghan.Marked.Listen.Hear.Floor.after_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.one_left	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.many	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.two_sixes	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.anchor	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.holes_on_four	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.one_join	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.triple_ask	Classical.choice, Quot.sound, propext
 Xinghan.Marked.collapse_sum	Classical.choice, Quot.sound, propext
 Xinghan.Marked.frame_drop	Classical.choice, Quot.sound, propext
 Xinghan.Marked.directions_sound	Classical.choice, Quot.sound, propext
