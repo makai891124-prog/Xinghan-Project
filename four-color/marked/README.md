@@ -43,6 +43,7 @@
 |指定哪些盘留空，能补救吗？|[实验 17](football.html) · [满行秩](pivot.md) · [证明](pivot-proof.md) · [复核](pivot-checks.md)|动态三行条件下的双向判别，先空盘，再用二元消元选点|
 |中途再决定有用吗？|[事前计划](disk-plan.md) · [384 张输入](checks/disk-plan.json) · [计算协议](disk_trial.py) · [冻结模型](checks/disk-model.json)|从 DAS 的 timing51 移入两段决策树。训练、同规模留出和放大留出按地图分开|
 |一时意见相同，下一步也相同吗？|[事前计划](disk-plan.md) · [第 181 张图与结果](disk-results.md)|384 张图的训练和留出。中途反馈未超过固定组合。规则停下时仍有 99 种补法|
+|一张盘碰很多行怎么办？|[实验 18](wide.html) · [圈四行](wide.md) · [证明](wide-proof.md) · [复核](wide-checks.md)|在相加为零的行中只碰一张待空盘即可。多个这样的操作可以交错|
 |一段过去需要记住多少？|[八元数基元左乘](action.md)|固定观察范围后，位置、相对符号、全部带号作用分别恰需 3、6、7 位|
 |实际机器会保留什么？|[离线量子信道模型](hardware/README.md)|三步回返与两比特 Pauli 模型。只含线路与合成对照，不涉及硬件提交|
 
@@ -75,7 +76,7 @@ cd ../marked
 python -B -X utf8 replay.py --full --lean
 ```
 
-主工程 [Study](../Lean/Study.lean) 和[声明索引](../checks/proofs.tsv)中的 `Fifteen` 系列有 314 个模块、2381 条定理和辅助引理。工程共 10,999 条，按[公理依赖表](../checks/axioms.tsv)和 `leanchecker --fresh` 复核。[65 份留空判别输入](pivot-checks.md)涉及同一批旧题的重新选点与一张足球。另 76 份具体图的 Lean 输入由 [certificates.py](certificates.py) 临时生成，单独核验。[这次对照](guard-results.md)另有 46 份首轮标记、2 份追加标记和 10 份逐边预报。加上旧例共 124 份选点证书，预报单列。另有[新对照](cuts-results.md)的 162 份首轮和 3 份追加实边点表。另有 [11 种接合类型的共同见证](contact-checks.md)。可选 `--quantum` 增加 [NumPy 和 Qiskit 的离线测试](hardware/README.md)。
+主工程 [Study](../Lean/Study.lean) 和[声明索引](../checks/proofs.tsv)中的 `Fifteen` 系列有 326 个模块、2450 条定理和辅助引理。工程共 11,068 条，按[公理依赖表](../checks/axioms.tsv)和 `leanchecker --fresh` 复核。[新的 14 份正反核验](wide-checks.md)与[调度比较中去重的 1,095 份](disk-results.md)单独计。[65 份留空判别输入](pivot-checks.md)涉及同一批旧题的重新选点与一张足球。另 76 份具体图的 Lean 输入由 [certificates.py](certificates.py) 临时生成，单独核验。[这次对照](guard-results.md)另有 46 份首轮标记、2 份追加标记和 10 份逐边预报。加上旧例共 124 份选点证书，预报单列。另有[新对照](cuts-results.md)的 162 份首轮和 3 份追加实边点表。另有 [11 种接合类型的共同见证](contact-checks.md)。可选 `--quantum` 增加 [NumPy 和 Qiskit 的离线测试](hardware/README.md)。
 
 [扩张复核](future.py)已包含在上述重放中。也可以单独用 `python -B future.py` 检查。浏览器直接打开 [future.html](future.html)，在同一张图上比较两条边。两行点位读数全同，就能决定这次指定的共同接入会失去原点信号。允许改动单侧历史时需要重新计算。
 

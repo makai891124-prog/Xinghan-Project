@@ -64,6 +64,8 @@ Xinghan Project · Observation and Construction
 
 **两次失手，原来是同一张图**　[事前计划](four-color/marked/disk-plan.md) · [对照与纸笔例子](four-color/marked/disk-results.md) · [单独重放](four-color/marked/disk_verify.py)。用 DAS 的两段决策树选择留空的圆盘。较大的 96 张新图中，固定组合 90 张换四次名字都能通过，其中只有一张四次交出同一份实物点表。
 
+**再空一张，能走通吗**　[实验 18](four-color/marked/wide.html) · [九行纸笔题](four-color/marked/wide.md) · [等式](four-color/marked/wide-proof.md) · [复核](four-color/marked/wide-checks.md)。一组相加为零的行若只碰一张待空盘，就能消去它，无论它总共碰多少行。多步可以交错。第 181 张图上再空一张有三种成功、五种不可能，各有 Lean 核验。
+
 五个位置上，每一对允许同色的点都能分别找到一份合适的着色。能否找到一份着色，同时兑现两次复用？这次尝试从边界观察出发，用 Lean 4 推出边数界和一般五色定理，证明一般四色与五邻点复用条件等价。**绕开构型分类的四色证明仍未完成。**
 
 **从最初的标价问题重读四色**　[简明导读](four-color/valuation-atlas.md) · [五点互动页](four-color/kernel.html) · [已排除的十二项分支](four-color/twelve-defect.md) · [核计数和四比一](four-color/kernel-field.md) · [能先指出一条边吗](four-color/shared-edge.md) · [互补两侧](four-color/outer-classes.md) · [动手换簇](four-color/paired-rim.html) · [至少三处](four-color/weak-sides.md) · [长奇环](four-color/weak-gap.md) · [升到高维](four-color/higher-view.md) · [两面四方向](four-color/four-directions.html)

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 18 · 再空一张，能走通吗？</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+nav,footer,.row{display:flex;gap:7px 14px;align-items:center;flex-wrap:wrap}
+nav,footer{justify-content:space-between;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line);padding:0 0 10px}
+footer{border:0;border-top:1px solid var(--line);padding:14px 0;margin-top:32px}
+header{max-width:800px;margin:25px 0 21px}
+h1,h2{font-family:var(--serif);letter-spacing:-.02em}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.3;margin-bottom:11px}
+h2{font-size:23px}h3{font-weight:650;font-size:17px}
+button{border:1px solid var(--line);color:var(--ink);background:var(--paper);font:inherit;border-radius:9px;padding:6px 13px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--sea)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+button[aria-pressed="true"],button.solid{color:var(--paper);background:var(--sea);border-color:var(--sea)}
+#choice{display:grid;grid-template-columns:repeat(8,1fr);gap:9px;margin:9px 0 19px}
+#choice button{font:600 20px/1.28 var(--mono);min-height:57px}
+#choice button[aria-pressed="true"]:after{content:" 空";font:13px system-ui}
+main{display:grid;grid-template-columns:1fr 1.05fr;gap:18px;align-items:start}
+main>section{padding:19px 22px 21px;min-width:0;border-radius:16px;background:var(--paper);border:1px solid var(--line)}
+.small,small{color:var(--mute);font-size:14px}
+table{width:100%;border-collapse:separate;border-spacing:0 3px;table-layout:fixed;font-size:15px;font-family:var(--mono)}
+caption{font-size:14px;font-family:system-ui;color:var(--mute);text-align:left;padding:4px 0 10px}
+tr{height:31px}thead tr{height:24px}
+th,td{padding:0;text-align:center}th{font-weight:500;color:var(--mute)}td{color:var(--line)}
+td.set{color:var(--ink)}
+td.here,th.here{background:var(--blue0);color:var(--blue);font-weight:700}
+tr.pick td,tr.pick th{background:var(--sea0);color:var(--sea)}
+tr.pick td:not(.set){color:var(--wire)}
+tr.pick td.here.set{background:var(--sea);color:var(--paper)}
+tr.pick th{border-left:4px solid var(--sea);border-radius:7px 0 0 7px}
+tr.pick td:last-child{border-radius:0 7px 7px 0}
+tfoot{font-weight:650}
+tfoot th{font:13px system-ui}tfoot td{color:var(--sea)}
+.kicker{font-size:13px;color:var(--mute);letter-spacing:.09em}
+#status{font-size:26px;line-height:1.35;margin:4px 0 8px}
+#n{color:var(--sea);font:600 36px/1.2 var(--serif)}
+.bad #status,.bad #n{color:var(--rust)}
+.good #status{color:var(--sea)}
+.count{background:var(--sea0);padding:14px 16px;margin:16px 0 14px;border-radius:9px;display:flex;align-items:center;gap:14px}
+.bad .count{background:var(--rust0)}
+.count p{font-size:15px}.count span:last-child{display:block;color:var(--mute);font-size:13px}
+#explain{min-height:85px}
+b{font-weight:650}
+#formula{font:14px/1.8 var(--mono);border-top:1px solid var(--line);padding-top:11px;margin-top:11px}
+#route{font-size:15px;color:var(--blue);margin-top:8px}
+.lab{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.lab p{margin-top:7px}
+.lab[hidden],.miss[hidden]{display:none}
+#targets{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:14px 0}
+#targets button{line-height:1.3;padding:6px 3px;display:grid;justify-items:center;gap:2px}
+#targets b{font:600 23px/1.3 var(--mono)}
+#targets span{font-size:13px}
+#targets .tied{border-bottom:4px double var(--rust)}
+#targets button[aria-pressed="true"].tied{border-bottom-color:var(--paper)}
+#code{font-family:var(--mono);font-weight:bold;letter-spacing:.11em}
+#report{margin-top:15px;background:var(--paper);padding:16px;border-left:4px solid var(--sea);min-height:76px}
+#report.fail{border-color:var(--rust)}
+details{margin-top:18px;padding:12px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;min-height:36px;padding:7px 0}
+details p+p{margin-top:11px}
+@media(max-width:805px){body{padding:18px 23px 38px}main{grid-template-columns:1fr}#choice{grid-template-columns:repeat(4,1fr)}#choice button{min-height:47px}#explain{min-height:0}}
+@media(max-width:490px){body{padding:14px 14px 32px;font-size:15px}main{gap:12px}main>section{padding:15px 13px}#choice{gap:7px;margin-bottom:12px}#targets{grid-template-columns:repeat(4,1fr)}table{font-size:14px}h2{font-size:21px}#status{font-size:23px}header{margin:19px 0 16px}button{padding:7px}tr{height:29px}}
+</style>
+</head>
+<body>
+<nav><span>星汉计划　／　实验 18</span><span><a href="disk-results.md">第 181 张图</a>　<a href="wide.md">纸笔读本</a></span></nav>
+<header><h1>再空一张，能走通吗？</h1>
+<p>一张有 112 个顶点的网拆成了 21 张盘。已经挑出十三张留空，剩八张盘、七个点。挑一张继续留空，其他七张各放一点。<b>要让每张盘最终凑齐两次。</b></p></header>
+<h3>挑一张盘留空</h3>
+<div id="choice" role="group" aria-label="选择最后一张空盘"></div>
+<main>
+<section>
+<h2>每行恰好选一张盘</h2>
+<table id="grid"><caption>列名是盘号。一个实心圆表示这一行能选这张盘。方框标出要选两次的盘。</caption><thead></thead><tbody></tbody><tfoot></tfoot></table>
+<p class="small">左侧带竖线的是我们圈起的四行。最下面数的是它们在每一列的圆点，总是偶数。这个关系让我们能少算两行。</p>
+</section>
+<section id="reason">
+<div aria-live="polite">
+<div class="kicker" id="kicker"></div>
+<h2 id="status"></h2>
+<p id="explain"></p>
+<div class="count"><b id="n"></b><p><b id="parity"></b><span>直接逐行选取，独立核对</span></p></div>
+</div>
+<h3>怎样提前知道结果？</h3>
+<p id="shortcut"></p>
+<p id="formula"></p>
+<p id="route"></p>
+</section>
+</main>
+<section class="lab" id="lab">
+<h2>七个开关，能点出每一种灯光吗？</h2>
+<p>上面剩下的七行各是一盏灯。开一个盘号的开关，就把所有还写着它的灯翻转一次。<b>同一张盘只能用同一个开关。</b> 按下面的灯改变目标，看能不能同时做到。</p>
+<div id="targets" role="group" aria-label="七盏灯的目标"></div>
+<div class="row"><button class="solid" id="ask">帮我找开关</button><button id="challenge">换一个目标</button><span id="code"></span></div>
+<div id="report" aria-live="polite"></div>
+</section>
+<details>
+<summary>为什么只关心奇数和偶数？</summary>
+<p>盘上原有的点数加上它被选中的次数，各自要等于二。一张空盘要被选两次，其他盘各选一次。所有取法最后要在四元素域里相加。这个数系有个特点，同一个数加自己得零。若恰好两份相同贡献，它们就互相抵消。</p>
+<p>七行中的每一行都要选一个不同的字母。这些选法的奇偶等于七行七列的 0、1 表在模二下的行列式。它等于 1，恰好说明七个开关能独立控制所有灯。这里用二元消元直接判断，另把原来九行逐行选一遍核对奇偶。两个数法不必给出同样的整数。</p>
+</details>
+<details>
+<summary>为什么会在这张图上停下来？</summary>
+<p>旧规则只处理碰两行或三行的空盘。这里的八个候选，各自出现一次，或者至少四次。把第 2、3、5、8 行相加时，每个字母都出现偶数次。于是可以用其中三行写出第四行。这次的补救只许再留空一张。若允许多空几张、别的盘放两点，余下的答案会更多。</p>
+<p>这张图来自已经计分的调度实验。这里单独复查走到第十三步之后的选择。八个分岔逐一交给 Lean 检查。本例没有覆盖任意平面网。</p>
+</details>
+<footer><a href="football.html">← 上一题　足球上的三个入口</a><a href="wide-proof.md">读消元等式与适用范围 →</a></footer>
+<noscript>本题需要在浏览器中允许本地脚本。<a href="wide.md">阅读无脚本版本</a></noscript>
+<script>
+'use strict'
+const names=[6,7,10,11,12,14,17,19], raw=[[6,7,10,11,14,17],[7,14],[7,10],[6,7],[6,7,11],[6,7,10,11],[10,12],[6,7,10,11,14],[14,19]]
+const relation=[1,2,4,7],$=s=>document.getElementById(s)
+const bit=i=>1<<names.indexOf(i)
+const bits=a=>a.reduce((m,i)=>m^bit(i),0)
+const list=(m,a=names)=>a.filter((_,i)=>(m>>i)&1)
+const text=(id,s)=>{$(id).textContent=s}
+const pad=n=>n.toString(2).padStart(7,'0').split('').reverse().join('')
+const labels=a=>a.join('、')||'无'
+const parity=m=>{let v=0;for(;m;m&=m-1)v^=1;return v}
+const masks=raw.map(bits)
+function count(x){
+ let n=0
+ function rec(i,used,twice){
+  if(i===9){if(used===255&&twice)n++;return}
+  for(const a of raw[i]){
+   if(!(used&bit(a)))rec(i+1,used|bit(a),twice)
+   else if(a===x&&!twice)rec(i+1,used,true)
+  }
+ }
+ rec(0,0,false)
+ return n
+}
+function reduce(x){
+ const hits=relation.filter(i=>raw[i].includes(x))
+ if(!hits.length)return null
+ const q=masks[hits[1]]
+ const pairs=hits.slice(2).map(i=>masks[i]^q)
+ const extra=relation.filter(i=>!hits.includes(i)).map(i=>masks[i])
+ const rest=masks.filter((r,i)=>!relation.includes(i)).map(r=>r&~bit(x))
+ return [...pairs,...extra,...rest]
+}
+function solve(rows,pattern){
+ const table=[]
+ let rank=0
+ for(let i=0;i<rows.length;i++){
+  let r=rows[i],a=1<<i
+  while(r){
+   const j=31-Math.clz32(r)
+   if(!table[j]){table[j]=[r,a];rank++;break}
+   r^=table[j][0];a^=table[j][1]
+  }
+  if(!r&&parity(a&pattern))return {block:a}
+ }
+ let on=0
+ for(let j=0;j<8;j++)if(table[j]){
+  const [r,a]=table[j]
+  if(parity(a&pattern)^parity(r&on))on|=1<<j
+ }
+ return {on,rank}
+}
+let x=7,rows=[],goal=1
+function setGoal(v){
+ goal=v
+ for(let i=0;i<7;i++){
+  const b=$('targets').children[i],h=(v>>i)&1
+  b.setAttribute('aria-pressed',!!h);b.querySelector('b').textContent=h
+  b.classList.remove('tied')
+ }
+ text('code',pad(v));text('report','按“帮我找开关”核对。这七盏灯按上面简表的行序排列。');$('report').className=''
+}
+function ask(){
+ const a=solve(rows,goal)
+ if(a.block){
+  const r=list(a.block,[1,2,3,4,5,6,7])
+  text('report','这个目标达不到。第 '+labels(r)+' 盏灯合在一起，每个开关都会翻动偶数盏。目标却要求其中亮奇数盏。')
+  for(const j of r)$('targets').children[j-1].classList.add('tied')
+  $('report').className='fail'
+ }else{
+  const n=list(a.on)
+  text('report',(n.length?'打开 '+labels(n)+' 号，其余关闭。':'全部关闭。')+'逐行算得 '+rows.map(r=>parity(a.on&r)).join('')+'，与目标相同。')
+  $('report').className=''
+ }
+}
+function draw(){
+ for(const b of $('choice').children)b.setAttribute('aria-pressed',String(x)===b.dataset.x)
+ const col=i=>i===x?'here':''
+ const cell=(i,j)=>'<td aria-label="'+(raw[i].includes(j)?'可选':'不可选')+'" class="'+col(j)+(raw[i].includes(j)?' set':'')+'">'+(raw[i].includes(j)?(j===x?'▣':'●'):'·')+'</td>'
+ $('grid').tHead.innerHTML='<tr><th scope="col">行</th>'+names.map(j=>'<th scope="col" class="'+col(j)+'">'+j+'</th>').join('')+'</tr>'
+ $('grid').tBodies[0].innerHTML=raw.map((a,i)=>'<tr class="'+(relation.includes(i)?'pick':'')+'"><th scope="row">'+(i+1)+'</th>'+names.map(j=>cell(i,j)).join('')+'</tr>').join('')
+ const counts=names.map(j=>relation.filter(i=>raw[i].includes(j)).length)
+ $('grid').tFoot.innerHTML='<tr><th scope="row">圈内</th>'+names.map((j,i)=>'<td class="'+col(j)+'">'+counts[i]+'</td>').join('')+'</tr>'
+ const n=count(x),hit=relation.filter(i=>raw[i].includes(x)),total=raw.filter(a=>a.includes(x)).length
+ rows=reduce(x)
+ const rank=rows?solve(rows,0).rank:0
+ if((rank===7)!==!!(n%2))throw Error('two calculations disagree')
+ $('reason').className=n%2?'good':'bad'
+ text('kicker',x+' 号留空　／　九行里出现 '+total+' 次')
+ text('status',n%2?'读数为 1，可以补上':'读数为 0，这个选项不通')
+ text('explain',!hit.length?x+' 号只出现在一行。它需要被选两次，另外七张盘又都必须被选一次。第一条就做不到。':x+' 号在圈里出现 '+hit.length+' 次。固定这张盘留空，其他七张各放一点。下面的总数统计每行恰选一个、最终满足所有点数要求的取法。')
+ text('n',n);text('parity',n===0?'没有取法':n%2?'种取法，两两抵消后剩一种':'种取法，正好两两抵消')
+ $('lab').hidden=!rows
+ if(!rows){
+  text('shortcut','还有一种看法。圈中没有 '+x+' 号，圈中的所有盘早已各放一点。四行相加为零，这个关系独自挡住了整张表。')
+  text('formula','第 2 行 ⊕ 第 3 行 ⊕ 第 5 行 ⊕ 第 8 行 = 0')
+  text('route','换到 7 号，看看出现七次是否足够。')
+  return
+ }
+ text('shortcut','划掉圈中第 '+(hit[0]+1)+' 和第 '+(hit[1]+1)+' 行。'+(hit.length>2?'另两条圈内含 '+x+' 的行，各与原第 '+(hit[1]+1)+' 行配对，把重复字母去掉。':'圈内其余行照抄。')+'圈外只擦掉 '+x+' 号。')
+ text('formula','七行简表　'+rows.map((r,j)=>'⑴⑵⑶⑷⑸⑹⑺'[j]+' '+(list(r).join('+')||'空行')).join('　'))
+ text('route',rank===7?'秩为七。所有 128 种灯光都能点出。':'秩为六。只能点出 64 种灯光。')
+ let g=1
+ if(rank<7)while(g<128&&!solve(rows,g).block)g++
+ setGoal(g);ask()
+}
+for(const j of names){
+ const b=document.createElement('button');b.textContent=j;b.dataset.x=j;b.setAttribute('aria-label',j+' 号留空');b.onclick=()=>{x=j;draw()};$('choice').append(b)
+}
+for(let i=0;i<7;i++){
+ const b=document.createElement('button')
+ b.innerHTML='<span>灯 '+(i+1)+'</span><b>0</b>'
+ b.onclick=()=>setGoal(goal^(1<<i));$('targets').append(b)
+}
+$('ask').onclick=ask
+$('challenge').onclick=()=>setGoal((goal+37)%128)
+draw()
+</script>
+</body>
+</html>

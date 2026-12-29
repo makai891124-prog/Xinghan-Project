@@ -106,6 +106,7 @@ import FifteenWheelPhysical
 import FifteenCutBoth
 import FifteenTwigDart
 import FifteenPivotGraph
+import FifteenWideDark
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
