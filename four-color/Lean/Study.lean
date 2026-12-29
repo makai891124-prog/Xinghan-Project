@@ -130,6 +130,7 @@ import FifteenPriorDual
 import FifteenCensusTwins
 import FifteenWindowAnswer
 import FifteenTurnConstraint
+import FifteenPortsRun
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
@@ -399,6 +400,10 @@ Census.Turn.fixed_loss、minimax、real_lower 与 real_upper 给出一人换卷�
 Census.Turn.necessary_form 证明在五问清单中达到最优反过来迫使前四问等同于同一坐标架族。least_orientations 与 odd_eighteen 检验镜像奇偶。
 Census.Turn.number、frame_limit、one_extra 和 blind_if 核对观察剩下的全部余数解释，以及代价最优带来的永久盲区。
 Census.Turn.dual_control 和 universal 同时实现两种保证，前者给出禁用镜像时的精确最小轮数，后者的下界对任意有效五问清单都成立。
+Ports.exact_two 与 minimum 给出非空连通三价网在三值线性观测中的最少转向数。两岸图为 n/2，其余为 n/2−1。
+Ports.tune_all、trial_back、dual_control 和 cover_iff 将所有未选位置的限制放回同一张图，精确说明剩下的覆盖问题。
+Ports.two_budgets 与 binary_budget 给出标记点数上界。两岸图无条件成功，一般图仍须证明至少一组符号不被覆盖。
+Ports.selection_ok、play_eq、query_match 和 run_eq 核对缓存与按需读取。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

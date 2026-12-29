@@ -3989,6 +3989,167 @@ Xinghan.Marked.along_key	Classical.choice, Quot.sound, propext
 Xinghan.Marked.around_vertex	Classical.choice, Quot.sound, propext
 Xinghan.Marked.dual_bridgeless	Classical.choice, Quot.sound, propext
 Xinghan.Marked.web_checks	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.same_delta	none
+Xinghan.Marked.Ports.total_diff	none
+Xinghan.Marked.Ports.zero_angle	propext
+Xinghan.Marked.Ports.door_ok	Quot.sound, propext
+Xinghan.Marked.Ports.ports_ok	Quot.sound, propext
+Xinghan.Marked.Ports.recovers	none
+Xinghan.Marked.Ports.local_const	propext
+Xinghan.Marked.Ports.ports_separate	Quot.sound, propext
+Xinghan.Marked.Ports.by_vertex	propext
+Xinghan.Marked.Ports.small_nd	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.column_sum	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.banks	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.pad_ok	Quot.sound, propext
+Xinghan.Marked.Ports.pad_has	none
+Xinghan.Marked.Ports.pad_zero	none
+Xinghan.Marked.Ports.port_price	none
+Xinghan.Marked.Ports.pad_price	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.separating_more	none
+Xinghan.Marked.Ports.draw_rule	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.half_price	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.dark_result	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.fetchVal_ok	none
+Xinghan.Marked.Ports.get_ok	Quot.sound
+Xinghan.Marked.Ports.cache_id	Quot.sound
+Xinghan.Marked.Ports.start_eq	Quot.sound
+Xinghan.Marked.Ports.elect_eq	Quot.sound, propext
+Xinghan.Marked.Ports.selection_ok	Quot.sound, propext
+Xinghan.Marked.Ports.zero_form	none
+Xinghan.Marked.Ports.build_off	propext
+Xinghan.Marked.Ports.build_on	propext
+Xinghan.Marked.Ports.initial	Quot.sound, propext
+Xinghan.Marked.Ports.forward	propext
+Xinghan.Marked.Ports.trial_back	Quot.sound, propext
+Xinghan.Marked.Ports.leftovers	Quot.sound, propext
+Xinghan.Marked.Ports.dual_control	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.cover_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.triples	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.twice	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.count_small	Quot.sound, propext
+Xinghan.Marked.Ports.only_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.shift_cut	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.touch	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.find_star	propext
+Xinghan.Marked.Ports.lump_cons	propext
+Xinghan.Marked.Ports.lin_plus	none
+Xinghan.Marked.Ports.lin_minus	none
+Xinghan.Marked.Ports.dep_step	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.elected	propext
+Xinghan.Marked.Ports.track_all	Quot.sound, propext
+Xinghan.Marked.Ports.elect_free	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.quiet_lump	propext
+Xinghan.Marked.Ports.save_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.all_back	Quot.sound, propext
+Xinghan.Marked.Ports.at_least	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.needed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.all_needed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.exact_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.minimum	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.high_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.two_budgets	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.binary_budget	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.signal_split	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.read_both	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.open_leaf	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.exists_mark	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.bound	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.opens	Classical.choice, propext
+Xinghan.Marked.Ports.closes	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.offset_rule	Quot.sound, propext
+Xinghan.Marked.Ports.all_edges	Quot.sound, propext
+Xinghan.Marked.Ports.along_law	Quot.sound, propext
+Xinghan.Marked.Ports.along_ok	propext
+Xinghan.Marked.Ports.along_weight	none
+Xinghan.Marked.Ports.eq_angle	Classical.choice, propext
+Xinghan.Marked.Ports.tune_here	none
+Xinghan.Marked.Ports.tune_keeps	none
+Xinghan.Marked.Ports.fit_guide	Quot.sound, propext
+Xinghan.Marked.Ports.tune_all	Quot.sound, propext
+Xinghan.Marked.Ports.splitter	none
+Xinghan.Marked.Ports.nonconstant	none
+Xinghan.Marked.Ports.Pair.resolve	Classical.choice, propext
+Xinghan.Marked.Ports.mod_price	propext
+Xinghan.Marked.Ports.good_start	Quot.sound, propext
+Xinghan.Marked.Ports.seen	propext
+Xinghan.Marked.Ports.all_seen	Quot.sound, propext
+Xinghan.Marked.Ports.apart	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.hold_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.width	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.listens_separate	Quot.sound, propext
+Xinghan.Marked.Ports.tap_eq	Quot.sound, propext
+Xinghan.Marked.Ports.flat_match	Quot.sound, propext
+Xinghan.Marked.Ports.roll_match	Quot.sound, propext
+Xinghan.Marked.Ports.query_match	Quot.sound, propext
+Xinghan.Marked.Ports.look_match	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.quick_match	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.set_one	none
+Xinghan.Marked.Ports.empty_basis	Quot.sound, propext
+Xinghan.Marked.Ports.code_eq	Quot.sound, propext
+Xinghan.Marked.Ports.insert_form	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.linear_total	none
+Xinghan.Marked.Ports.linear_turn	none
+Xinghan.Marked.Ports.support_three	Quot.sound, propext
+Xinghan.Marked.Ports.in_names	propext
+Xinghan.Marked.Ports.star_on	propext
+Xinghan.Marked.Ports.star_off	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.once	none
+Xinghan.Marked.Ports.one_on	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.three_on	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.three_sum	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.isolated_value	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.scale_add	none
+Xinghan.Marked.Ports.squash_zero	none
+Xinghan.Marked.Ports.squash_fixed	Quot.sound, propext
+Xinghan.Marked.Ports.move_form	none
+Xinghan.Marked.Ports.move_support	none
+Xinghan.Marked.Ports.squash_pool	Quot.sound, propext
+Xinghan.Marked.Ports.no_pivot	Quot.sound, propext
+Xinghan.Marked.Ports.found	propext
+Xinghan.Marked.Ports.step_pool	Quot.sound, propext
+Xinghan.Marked.Ports.reduce_pool	Quot.sound, propext
+Xinghan.Marked.Ports.local_totals	Quot.sound, propext
+Xinghan.Marked.Ports.quiet	none
+Xinghan.Marked.Ports.listed	Quot.sound, propext
+Xinghan.Marked.Ports.code_word	Quot.sound, propext
+Xinghan.Marked.Ports.unload	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.min_size	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.diff_silent	none
+Xinghan.Marked.Ports.fit_eq	Quot.sound, propext
+Xinghan.Marked.Ports.play_eq	Quot.sound, propext
+Xinghan.Marked.Ports.run_eq	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.run_test	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.run_budget	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.check_eq	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.long	Classical.choice, propext
+Xinghan.Marked.Ports.gets	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.marked	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.unit	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.colorable	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.sufficient	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.solves	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.as_hit	propext
+Xinghan.Marked.Ports.each_unique	Quot.sound, propext
+Xinghan.Marked.Ports.banks_loopless	Quot.sound, propext
+Xinghan.Marked.Ports.owns	propext
+Xinghan.Marked.Ports.takes	Quot.sound, propext
+Xinghan.Marked.Ports.banks_sides	Quot.sound, propext
+Xinghan.Marked.Ports.bank_success	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.extra	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.split_width	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.room	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.word_length	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.word_size	Quot.sound, propext
+Xinghan.Marked.Ports.word_unique	Quot.sound, propext
+Xinghan.Marked.Ports.row_length	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.row_covers	Quot.sound, propext
+Xinghan.Marked.Ports.dimensions	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.peel_relation	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.free_or_rival	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.single_total	propext
+Xinghan.Marked.Ports.grow	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Ports.tree_rows	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Forecast.integrate	Quot.sound, propext
 Xinghan.Marked.Forecast.triangle_ok	propext
 Xinghan.Marked.Forecast.sound_of_test	Quot.sound, propext

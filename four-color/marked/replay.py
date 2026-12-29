@@ -74,6 +74,7 @@ def main():
     print(run("check_census.py", *(["--lean"] if args.lean else [])).strip().splitlines()[-1])
     print(run("check_window.py", *(["--lean"] if args.lean else [])).strip().splitlines()[-1])
     print(run("check_turn.py", *(["--lean"] if args.lean else [])).strip().splitlines()[-1])
+    print(run("check_ports.py", *(["--lean"] if args.lean else [])).strip().splitlines()[-1])
     report = run("contact_lean.py", *(["--lean"] if args.lean else []))
     print(report.strip().splitlines()[-1], flush=True)
     compare(args.lean)

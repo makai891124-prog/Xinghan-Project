@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 · 看几处就够了？</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+header,nav,.row,.bar,.note,.status{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;color:var(--mute);font-size:14px}
+nav{gap:18px}h1{font:700 clamp(29px,4vw,44px)/1.3 var(--serif);margin:28px 0 10px}
+h2{font:700 22px/1.5 var(--serif);margin:0 0 8px}
+.lead{max-width:53em}button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 12px;min-height:44px;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea0);border-color:var(--sea);box-shadow:inset 0 -3px var(--sea)}
+.bar{margin:20px 0 15px}.bar>span{font-size:14px;color:var(--mute);margin-right:6px}
+.work{display:grid;grid-template-columns:minmax(300px,.98fr) minmax(368px,1.2fr);gap:23px;align-items:start}
+.chart,.choices{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.mute,small{font-size:14px;color:var(--mute)}
+svg{width:min(100%,375px);display:block;margin:3px auto 8px}svg text{font:600 15px var(--mono);text-anchor:middle;fill:var(--ink)}
+.aa{color:var(--sea)}.bb{color:var(--rust)}
+.status{padding:8px 0;border-top:1px solid var(--line);gap:6px 12px;font-size:15px}.status strong{min-width:1em}
+
+
+h1{letter-spacing:.02em}.bar select{min-width:160px;max-width:100%}.bar .rule{color:var(--ink)}
+.choices{padding:21px}.switcher{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.switcher button{flex:1;white-space:nowrap}.pk{padding:13px 15px;margin:14px 0;border-radius:10px;background:var(--sea0);color:var(--sea)}
+.pk.no{background:var(--rust0);color:var(--rust)}.pk strong{font-size:19px}.pk p{margin-top:3px;font-size:15px}
+.chart h2{font:600 15px/1.7 system-ui}.chart svg{max-width:390px;overflow:visible;margin:0 auto}
+svg text{font-size:16px}svg .node text{font-weight:700;fill:var(--bg)}svg .outer text{fill:var(--ink)}
+.turns button,.ports button{font:600 17px/1.6 var(--mono);min-width:68px}
+.legend{display:flex;align-items:center;justify-content:center;gap:5px 15px;flex-wrap:wrap;padding-bottom:10px}
+.sw{width:24px;display:inline-block;vertical-align:middle;height:0;border-top:4px solid var(--blue);margin-right:6px}
+.l2{border-color:var(--rust);border-top-style:dashed}.l3{border-color:var(--sea);border-top-style:dotted}
+small{display:block;line-height:1.55}details{margin-top:19px;padding:12px 0 6px;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;color:var(--sea)}.caps{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--mute);margin:17px 0 7px;font-size:14px}
+#switches{margin:12px 0 0}#track{display:flex;gap:2px;flex-wrap:wrap;margin:6px 0 4px}
+#track i{display:block;min-width:8px;max-width:26px;flex:1;height:11px;background:var(--line);border-radius:2px}
+#track .on{background:var(--sea)}#track .here{box-shadow:0 0 0 2px var(--ink);transform:scaleY(1.36)}
+#track.dense{display:grid;grid-template-columns:repeat(32,1fr);width:100%;gap:2px}#track.dense i{min-width:1px;height:6px;max-width:none}
+#track.dense .here{transform:none}.explain{margin-top:25px;max-width:58em}table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 5px}#tour{color:var(--mute);margin-top:6px}
+th{font-weight:500}.last{margin-top:22px}.choices h2{font-size:21px}.chart .mute{line-height:1.6}
+.key{color:var(--sea);font:700 15px/1.5 var(--mono)}#attn,#scope{margin-top:7px}
+@media(max-width:817px){.work{grid-template-columns:1fr}.chart{display:grid;justify-items:stretch}.chart svg{max-width:332px}}
+@media(max-width:520px){body{padding:14px 14px 34px;font-size:15px}.chart,.choices{padding:14px}.bar{gap:8px}.work{gap:13px}h1{margin-top:21px}nav{gap:12px}.choices h2{font-size:19px}button{padding:6px 10px}.ports button{min-width:57px}.legend{font-size:14px}.switcher{gap:5px}.switcher button{padding:6px;font-size:15px}th,td{font-size:13px;padding:6px 3px}.chart svg{max-height:312px}.bar select{min-width:104px}.caps{gap:1px}}
+</style>
+</head>
+<body>
+<header><span>星汉计划　/　四色 · 实验簿</span><nav><a href="README.md">目录</a><a href="ports.md">从手算开始</a><a href="ports-proof.md">核对证明</a></nav></header>
+<main>
+<h1>看几处就够了？</h1>
+<p class="lead">给每条边写一个数，0、1、2 任选一个。每个路口三条边的和都要是 3 的倍数。三种数各用一次就过关，可是三个数全相同也能凑够。只调几个路口，能让整张图都过关吗？</p>
+<div class="bar"><label for="net">换张图</label><select id="net"></select>
+<button id="compare">对照彼得森图</button><span class="rule" id="width"></span></div>
+<div class="work">
+<section class="chart">
+<h2 id="graphTitle"></h2>
+<svg id="figure" viewBox="0 0 400 400" role="img" aria-label="顶点和相邻边"></svg>
+<div class="legend" id="legend"></div>
+<div class="status" id="status"></div>
+<p class="mute" id="note"></p>
+</section>
+<section class="choices">
+<div class="switcher"><button id="turnMode" aria-pressed="true">一　拨转向</button><button id="lampMode" aria-pressed="false">二　放圆点</button></div>
+<h2 id="heading"></h2><p id="cue"></p>
+<div id="switches" class="row turns"></div>
+<div id="box" class="pk" aria-live="polite"><strong id="answer"></strong><p id="why"></p></div>
+<div class="row"><button id="next"></button><button id="valid"></button></div>
+<div class="caps"><span id="ratio"></span><span id="pos"></span></div>
+<div aria-hidden="true" id="track"></div>
+<small id="attn"></small>
+<details><summary>逐个路口验算</summary><p class="mute" id="tour"></p>
+<table><thead><tr><th>路口</th><th>三条边号</th><th id="valTitle">三个数</th><th id="valAct">转向</th></tr></thead><tbody id="rows"></tbody></table></details>
+</section>
+</div>
+<section class="explain"><h2>把两个问题分开问</h2>
+<p>拨转向时，机器按图挑出一组路口。你填正负号，机器替你补齐边值，让每个路口都满足求和条件。其余路口一起检查有没有三条边同号。每个过关选项代表三种只差整体加一的着色。</p>
+<p id="scope">放圆点时，程序只拿图和点表做投影。换一个正负号不会改变这些灯。两项实验只保证一件事相同，有一组过关的转向，当且仅当至少一份清单能亮。每盏灯对应一份放点清单，多份清单可能落在同一份点表上。</p>
+<p class="last"><strong>值得比较的一对图</strong>　五棱柱和彼得森图各有 10 个路口，都只需选 4 处。前者留下 10 种，后者没有。彼得森图不平面。要把结论推到全部无桥平面图，还需要用到平面性。</p>
+<p class="last mute">这里的灯读的是圆环带乘积在 E₃ = 1、E₁ = E₂ = 0 下的有限域值。原点处的常数项另见<a href="signals.md">封口说明</a>。配图只表示接线，线穿过线时没有字母就不相接。所有计算留在此页。</p></section>
+</main>
+<script id="examples" type="application/json">{"theta":{"stars":[[0,1,2],[0,1,2]],"pairs":[[0,1],[0,1],[0,1]],"n":2,"k":1,"selected":[0],"knobs":[[2,1,0]],"plan":[[0,2],[0,1]],"cost":3,"word":[0,1],"leaf":2,"dots":[2,1,0],"spent":3,"light":1,"candidates":4,"support":2,"lights":"0110"},"tetrahedron":{"stars":[[0,1,2],[0,3,4],[1,3,5],[2,4,5]],"pairs":[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],"n":4,"k":1,"selected":[0],"knobs":[[0,2,1,1,2,0]],"plan":[[0,2],[0,1]],"cost":3,"word":[0,1],"leaf":2,"dots":[2,1,0,0,0,0],"spent":3,"light":1,"candidates":4,"support":2,"lights":"0110"},"triangle_prism":{"stars":[[0,2,3],[0,1,4],[1,2,5],[3,6,8],[4,6,7],[5,7,8]],"pairs":[[0,1],[1,2],[0,2],[0,3],[1,4],[2,5],[3,4],[4,5],[3,5]],"n":6,"k":2,"selected":[1,0],"knobs":[[0,2,0,0,1,1,0,2,0],[1,1,0,2,1,2,1,1,0]],"plan":[[1,1],[1,1],[0,1]],"cost":3,"word":[0,0,1],"leaf":2,"dots":[2,0,1,0,0,0,0,0,0],"spent":3,"light":1,"candidates":8,"support":6,"lights":"01101011"},"cube":{"stars":[[0,3,4],[0,1,5],[1,2,6],[2,3,7],[4,8,11],[5,8,9],[6,9,10],[7,10,11]],"pairs":[[0,1],[1,2],[2,3],[0,3],[0,4],[1,5],[2,6],[3,7],[4,5],[5,6],[6,7],[4,7]],"n":8,"k":4,"selected":[4,2,1,0],"knobs":[[2,2,2,2,2,2,2,2,1,0,1,0],[0,0,2,0,0,0,1,1,0,0,2,0],[0,2,2,0,0,1,2,1,0,2,2,0],[2,2,2,1,0,2,2,0,0,1,0,0]],"plan":[[4,2],[4,1],[2,1],[1,1],[0,1]],"cost":6,"word":[0,0,0,0,1],"leaf":2,"dots":[1,1,0,1,0,0,0,0,0,0,0,0],"spent":3,"light":1,"candidates":32,"support":40,"lights":"01011111000111010100001001011111"},"pentagon_prism":{"stars":[[0,4,5],[0,1,6],[1,2,7],[2,3,8],[3,4,9],[5,10,14],[6,10,11],[7,11,12],[8,12,13],[9,13,14]],"pairs":[[0,1],[1,2],[2,3],[3,4],[0,4],[0,5],[1,6],[2,7],[3,8],[4,9],[5,6],[6,7],[7,8],[8,9],[5,9]],"n":10,"k":4,"selected":[3,2,1,0],"knobs":[[0,0,0,2,0,0,0,0,1,1,0,0,0,2,0],[0,0,2,2,0,0,0,1,2,1,0,0,2,2,0],[0,2,2,2,0,0,1,2,2,1,0,2,2,2,0],[1,1,1,1,0,2,1,1,1,2,1,1,1,1,0]],"plan":[[3,2],[3,1],[2,1],[1,1],[0,1]],"cost":6,"word":[0,0,0,0,0],"leaf":1,"dots":[2,1,0,0,0,0,0,0,0,0,0,0,0,0,0],"spent":3,"light":1,"candidates":32,"support":30,"lights":"10111000100010000011000010111000"},"K33_nonplanar":{"stars":[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8]],"pairs":[[0,3],[0,4],[0,5],[1,3],[1,4],[1,5],[2,3],[2,4],[2,5]],"n":6,"k":3,"selected":[3,1,0],"knobs":[[2,2,2,1,1,1,0,0,0],[1,1,1,1,0,2,1,2,0],[1,0,2,1,1,1,1,2,0]],"plan":[[3,1],[1,1],[0,1]],"cost":3,"word":[0,0,1],"leaf":2,"dots":[1,1,0,1,0,0,0,0,0],"spent":3,"light":1,"candidates":8,"support":12,"lights":"01110111"},"Petersen_nonplanar":{"stars":[[0,4,5],[0,1,6],[1,2,7],[2,3,8],[3,4,9],[5,10,13],[6,11,14],[7,10,12],[8,11,13],[9,12,14]],"pairs":[[0,1],[1,2],[2,3],[3,4],[0,4],[0,5],[1,6],[2,7],[3,8],[4,9],[5,7],[6,8],[7,9],[5,8],[6,9]],"n":10,"k":4,"selected":[3,2,1,0],"knobs":[[0,0,0,2,0,0,0,0,1,1,1,0,2,2,0],[2,2,1,1,2,2,2,0,1,0,0,1,0,1,0],[2,1,1,1,2,2,0,1,1,0,2,0,0,2,0],[1,1,1,1,0,2,1,1,1,2,1,2,1,0,0]],"plan":[[3,2],[3,1],[2,1],[1,1],[0,1]],"cost":6,"word":[1,1,1,1,1],"leaf":32,"dots":[0,1,1,0,1,0,0,0,0,0,0,0,0,0,0],"spent":3,"light":0,"candidates":32,"support":0,"lights":"00000000000000000000000000000000"},"bridge":{"stars":[[0,1,5],[2,3,6],[0,2,4],[1,3,4],[5,6,14],[7,8,12],[9,10,13],[7,9,11],[8,10,11],[12,13,14]],"pairs":[[0,2],[0,3],[1,2],[1,3],[2,3],[0,4],[1,4],[5,7],[5,8],[6,7],[6,8],[7,8],[5,9],[6,9],[4,9]],"n":10,"k":4,"selected":[7,5,2,0],"knobs":[[0,0,0,0,0,0,0,2,2,1,1,0,2,1,0],[0,0,0,0,0,0,0,0,2,0,1,0,1,2,0],[2,2,1,1,0,2,1,0,0,0,0,0,0,0,0],[0,2,0,1,0,1,2,0,0,0,0,0,0,0,0]],"plan":[[7,2],[7,1],[5,1],[2,1],[0,1]],"cost":6,"word":[1,1,1,1,1],"leaf":32,"dots":[0,1,1,0,0,0,0,0,1,0,0,0,0,0,0],"spent":3,"light":0,"candidates":32,"support":0,"lights":"00000000000000000000000000000000"},"loops":{"stars":[[0,0,2],[1,1,2]],"pairs":[[0,0],[1,1],[0,1]],"n":2,"k":0,"selected":[],"knobs":[],"plan":[],"cost":0,"word":[],"leaf":1,"dots":[0,0,0],"spent":0,"light":0,"candidates":1,"support":0,"lights":"0"},"dodecahedron":{"stars":[[0,9,10],[0,1,11],[1,2,12],[2,3,13],[3,4,14],[4,5,15],[5,6,16],[6,7,17],[7,8,18],[8,9,19],[10,20,28],[11,21,29],[12,20,22],[13,21,23],[14,22,24],[15,23,25],[16,24,26],[17,25,27],[18,26,28],[19,27,29]],"pairs":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[0,9],[0,10],[1,11],[2,12],[3,13],[4,14],[5,15],[6,16],[7,17],[8,18],[9,19],[10,12],[11,13],[12,14],[13,15],[14,16],[15,17],[16,18],[17,19],[10,18],[11,19]],"n":20,"k":9,"selected":[8,7,6,5,4,3,2,1,0],"knobs":[[2,2,2,2,2,2,2,2,1,2,2,2,2,2,2,2,2,2,0,0,1,1,0,0,1,1,0,0,0,0],[0,0,0,0,0,0,0,2,2,0,0,0,0,0,0,0,0,1,2,1,1,0,2,0,1,0,2,2,2,0],[1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,2,0,0,2,0,2,2,0,0,2,1,1,2,0],[0,0,0,0,0,2,2,2,2,0,0,0,0,0,0,1,2,2,2,1,0,0,0,0,0,2,1,2,0,0],[2,2,2,2,1,1,1,1,1,2,2,2,2,2,0,1,1,1,1,0,1,1,0,0,0,2,2,0,0,0],[0,0,0,2,2,2,2,2,2,0,0,0,0,1,2,2,2,2,2,1,1,0,2,2,2,2,2,2,2,0],[1,1,0,0,0,0,0,0,0,1,1,1,2,0,0,0,0,0,0,2,0,2,1,1,2,2,1,1,2,0],[0,2,2,2,2,2,2,2,2,0,0,1,2,2,2,2,2,2,2,1,0,2,1,2,0,2,1,2,0,0],[2,2,2,2,2,2,2,2,2,1,0,2,2,2,2,2,2,2,2,0,0,1,1,0,0,1,1,0,0,0]],"plan":[[8,1],[7,1],[6,1],[5,1],[4,1],[3,1],[2,1],[1,1],[0,1]],"cost":9,"word":[0,0,0,0,0,0,0,0,0],"leaf":1,"dots":[2,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"spent":9,"light":1,"candidates":512,"support":9180,"lights":"10100100011000000111111100100101111001000110111110000000011111000011011100000110011001100101011101000100011011100000111100100010110101101001010110101111110100001011010011001110010101001101010010001100010111001000110000001101010001101001110001001111110111100001010011110011010101110000110110110001010111110101010100110000110110110011110010010101110111010001110100010011010110010111110110011110111100111010111111111000111010011011111110111010111011111001111000111100011010111000011110011001011000111010011000011000"}}</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),book=JSON.parse($('examples').textContent)
+const labels={cube:'立方体',pentagon_prism:'五棱柱',Petersen_nonplanar:'彼得森图',triangle_prism:'三棱柱',tetrahedron:'四面体',theta:'三条平行边',dodecahedron:'十二面体',K33_nonplanar:'完全二分图 K₃,₃',bridge:'带桥的图',loops:'带自环的图'}
+for(const [id,t] of Object.entries(labels))$('net').add(new Option(t,id))
+let key,r,mode=0,ix=[0,0],pool=[]
+const letter=i=>String.fromCharCode(65+i),bits=(i,n)=>Array.from({length:n},(_,j)=>i>>(n-j-1)&1)
+function probe(i){
+ const b=bits(i,r.k),edge=r.pairs.map((_,e)=>r.knobs.reduce((s,w,j)=>s+w[e]*(b[j]?2:1),0)%3)
+ const turns=r.stars.map(([a,c])=>(edge[a]-edge[c]+3)%3)
+ const fail=turns.flatMap((v,i)=>v?[]:[i])
+ return {b,edge,turns,fail,ok:!fail.length}
+}
+function lamps(i){
+ const b=bits(i,r.plan.length),edge=r.pairs.map(()=>0)
+ r.plan.forEach(([v,k],j)=>{const x=r.stars[v][b[j]];edge[x]=(edge[x]+k)%3})
+ return {b,edge,ok:r.lights[i]==='1'}
+}
+function locate(){
+ const ring=(n,t,o=0)=>Array.from({length:n},(_,i)=>[200+t*Math.cos((i+o)*2*Math.PI/n-Math.PI/2),200+t*Math.sin((i+o)*2*Math.PI/n-Math.PI/2)])
+ if(key==='cube')return ring(4,216,.5).concat(ring(4,94,.5))
+ if(key==='dodecahedron')return ring(10,1).map(([x,y],i)=>[200+(x-200)*(i%2?128:106),200+(y-200)*(i%2?128:106)]).concat(ring(10,1).map(([x,y],i)=>[200+(x-200)*(i%2?176:52),200+(y-200)*(i%2?176:52)]))
+ if(key==='theta')return [[47,200],[353,200]]
+ if(key==='loops')return [[123,200],[277,200]]
+ if(key==='tetrahedron')return ring(3,185).map(([x,y])=>[x,45+y*.95]).concat([[200,226]])
+ if(key==='K33_nonplanar')return [[64,53],[64,211],[64,348],[336,50],[336,167],[336,343]]
+ if(key==='bridge')return [[50,100],[50,300],[112,200],[24,200],[166,200],[350,100],[350,300],[288,200],[376,200],[234,200]]
+ const n=r.n/2
+ return ring(n,n===3?182:175).concat(ring(n,n===3?74:84)).map(([x,y])=>[x,y+(n===3?44:10)])
+}
+function paint(p){
+ const pos=locate(),colors=['blue','rust','sea'],dash=['','14 7','2 8'],radius=r.n>12?13:17
+ let svg='',dots=''
+ r.pairs.forEach(([i,j],e)=>{
+   const [x,y]=pos[i],[u,v]=pos[j],val=p.edge[e]
+   let d='M'+x+' '+y+' L'+u+' '+v,dx=(x+u)/2,dy=(y+v)/2
+   if(key==='theta'){const oy=260*(e-1);d='M47 200 Q200 '+(200+oy)+' 353 200';dy=200+oy/2}
+   if(i===j){const k=i?1:-1;d='M'+x+' '+y+' c'+(k*127)+' -165 '+(k*127)+' 165 0 0';dx=x+95*k}
+   if(key==='K33_nonplanar'){const t=.23+.26*(i%3);dx=x+(u-x)*t;dy=y+(v-y)*t}
+   const w=mode?(val?5:2.8):(r.n>12?4:5)
+   svg+='<path d="'+d+'" stroke="var(--'+(mode?(val?'sea':'wire'):colors[val])+')" stroke-width="'+w+'" stroke-dasharray="'+(mode?'':dash[val])+'" stroke-linecap="round" fill="none"><title>边 '+e+' · '+letter(i)+' 与 '+letter(j)+' · '+(mode?val+' 点':'数 '+val)+'</title></path>'
+   if(mode&&val){
+    const k=Math.atan2(v-y,u-x)
+    for(let s=0;s<val;s++){const t=val===1?0:(s?6:-6)
+      dots+='<circle cx="'+(dx+Math.cos(k)*t)+'" cy="'+(dy+Math.sin(k)*t)+'" r="5.9" fill="var(--rust)" stroke="var(--paper)" stroke-width="1.8"/>'}
+   }
+ })
+ pos.forEach(([x,y],i)=>{
+  const bad=!mode&&!p.turns[i],a=r.selected.includes(i)
+  dots+='<g class="'+(a||bad?'node':'outer')+'" transform="translate('+x+' '+y+')">'
+  const color=bad?'rust':a?'ink':'paper'
+  if(bad)dots+='<rect x="-'+radius+'" y="-'+radius+'" width="'+2*radius+'" height="'+2*radius+'" rx="3" fill="var(--rust)"/>'
+  else dots+='<circle r="'+radius+'" fill="var(--'+color+')" stroke="var(--ink)" stroke-width="2"/>'
+  dots+='<text y="5.3">'+letter(i)+'</text></g>'
+ })
+ $('figure').innerHTML=svg+dots
+ $('figure').setAttribute('aria-label',labels[key]+'。'+$('answer').textContent+'。可展开下方的路口表核对各边。')
+}
+function update(){
+ const i=ix[mode],list=mode?[...r.lights].map(x=>x==='1'):pool.map(z=>z.ok),p=mode?lamps(i):pool[i],ok=p.ok
+ const total=list.length,count=list.filter(Boolean).length,price=p.edge.reduce((a,b)=>a+b,0)
+ $('turnMode').setAttribute('aria-pressed',!mode);$('lampMode').setAttribute('aria-pressed',!!mode)
+ $('box').className=ok?'pk':'pk no'
+ $('graphTitle').textContent=labels[key]+'　·　'+r.n+' 个路口，'+r.pairs.length+' 条边'
+ $('width').textContent=(2*r.k===r.n?'能分两组，每条边各用一次':'无法分成两组各用每条边一次')+'　·　选 '+r.k+' 处'
+ $('legend').innerHTML=mode?'● 放一个点　 ●● 放两个点':'<span><i class="sw"></i>0</span><span><i class="sw l2"></i>1</span><span><i class="sw l3"></i>2</span>'
+ $('status').innerHTML=mode?'<span>点数上限 <strong>'+r.cost+'</strong></span><span>本次合并后 <strong>'+price+'</strong></span>':'<span>可拨 <strong>'+r.k+'</strong> 处</span><span>其余 <strong>'+(r.n-r.k)+'</strong> 处共同检查</span>'
+ $('note').textContent=(r.k?'实心圆是入选路口。':'没有独立转向。')+(mode?'放点只看接线。边号从 0 开始，详见路口表。':'方块表示三条边都写了同一个数。')+(key==='K33_nonplanar'||key==='Petersen_nonplanar'?' 这张图不平面。':'')
+ $('heading').textContent=mode?'每一项都选一条边':'让三个数彼此不同'
+ $('cue').textContent=mode?(r.plan.length?'按按钮换到同一路口的另一条边。按钮显示当前的边号。三个点落在同一条边上就一起消去。':'没有入选路口，只做不放点的实验。'):(r.k?'按一个字母翻转正负号。正号表示前两条边相减，除以 3 余 1，负号余 2。看哪些地方会跟着变。':'这里连第一个正负号都无法自由选择。')
+ let switches=$('switches')
+ switches.className='row '+(mode?'ports':'turns')
+ if(switches.childElementCount!==p.b.length||switches.dataset.mode!==String(mode)){
+   switches.dataset.mode=mode;switches.replaceChildren()
+   p.b.forEach((_,j)=>{let b=document.createElement('button');switches.append(b);b.onclick=()=>{ix[mode]^=1<<(p.b.length-j-1);update()}})
+ }
+ p.b.forEach((z,j)=>{
+   const b=switches.children[j],s=mode?r.plan[j][0]:r.selected[j],t=letter(s)
+   b.textContent=mode?t+' · '+r.stars[s][z]+(r.plan[j][1]===2?' ×2':''):t+' '+(z?'−':'＋')
+   b.setAttribute('aria-label',mode?'在 '+t+' 的边 '+r.stars[s][z]+' 放 '+r.plan[j][1]+' 点，按下换边':'翻转 '+t+'，当前是'+(z?'负':'正')+'号')
+   b.setAttribute('aria-pressed',!!z)
+ })
+ $('answer').textContent=mode?(ok?'这份放法能亮　Z = 1':'这份放法熄灭　Z = 0'):(ok?'全部过关':'卡在 '+p.fail.map(letter).join('、'))
+ $('why').textContent=mode?(ok?'已经有一份非零读数。搜索圆点时没有用到你拨的正负号。':count?'一盏灯熄灭不够下结论。还有别的放法能亮。':'这张图的全部候选都已核对，全部熄灭。'):(ok?'每个路口的三条边上都能找到 0、1、2。整张图一起加一仍然过关。':'例如 '+letter(p.fail[0])+' 处三条边全是 '+p.edge[r.stars[p.fail[0]][0]]+'。和是 3 的倍数，仍然没过关。')
+ $('ratio').textContent=(mode?'亮灯清单 ':'过关选择 ')+count+' / '+total
+ $('pos').textContent='当前第 '+(i+1)+' 份'
+ $('track').className=total>32?'dense':''
+ $('track').innerHTML=list.map((v,j)=>'<i class="'+(v?'on ':'')+(i===j?'here':'')+'"></i>').join('')
+ $('next').textContent=mode?'下一份放法':'下一组正负号'
+ $('next').disabled=total===1
+ $('valid').textContent=mode?'看程序选的那份':'找一组过关的'
+ $('valid').disabled=!count
+ $('attn').textContent='绿色表示'+(mode?'能亮。程序从左往右试，'+(count?'第 '+r.leaf+' 份就停下。':'试完也没有亮灯。'):'过关。每份对应一组正负号。')+'外框标出当前项。'
+ $('valTitle').textContent=mode?'点数':'三个数';$('valAct').textContent=mode?'点数和':'转向'
+ $('tour').textContent=mode?'每条边在两个端点各显示一次。总点数按边只算一次。':'三个数按左侧的边号排列。看前两条边的差即可读出转向。'
+ $('rows').innerHTML=r.stars.map((z,j)=>'<tr><td>'+letter(j)+(r.selected.includes(j)?' ◉':'')+'</td><td>'+z.join(' ')+'</td><td>'+z.map(e=>p.edge[e]).join(' ')+'</td><td>'+(mode?z.reduce((a,e)=>a+p.edge[e],0):['停','＋','−'][p.turns[j]])+'</td></tr>').join('')
+ $('compare').textContent=key==='Petersen_nonplanar'?'对照五棱柱':'对照彼得森图'
+ paint(p)
+}
+function setNet(t){
+ key=t;$('net').value=t;r=book[t];ix=[0,0]
+ pool=Array.from({length:1<<r.k},(_,i)=>probe(i));update()
+}
+$('net').onchange=e=>setNet(e.target.value)
+$('compare').onclick=()=>setNet(key==='Petersen_nonplanar'?'pentagon_prism':'Petersen_nonplanar')
+$('turnMode').onclick=()=>{mode=0;update()}
+$('lampMode').onclick=()=>{mode=1;update()}
+$('next').onclick=()=>{ix[mode]=(ix[mode]+1)%(mode?r.lights.length:pool.length);update()}
+$('valid').onclick=()=>{if(mode)ix[1]=r.leaf-1;else ix[0]=pool.findIndex(x=>x.ok);update()}
+setNet('cube')
+</script>
+</body>
+</html>

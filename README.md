@@ -108,6 +108,8 @@ Xinghan Project · Observation and Construction
 
 **八轮之后，丢了哪一位？**　[切换两组人](four-color/marked/census.html) · [手算](four-color/marked/census.md) · [证明与复核](four-color/marked/census-proof.md)。同一批立方体答卷反复试，每轮见亮即停，只记匿名人数。恢复 31 格实际人数最坏恰需八轮，恢复奇偶恰需九轮。给出的前八轮只丢一位，它管着四格。还给出一人换卷却看似从未换卷的反例。
 
+**看几处就够了？**　[自己拨立方体](four-color/marked/ports.html) · [手算](four-color/marked/ports.md) · [两个精确档位](four-color/marked/ports-proof.md)。对连通三价网，分两岸时须选半数顶点，分不成两岸时恰好少一个。这里要决定所有满足三边求和约束的转向。入选数向上补到三的倍数就给出实边点数上限。两岸图保证能亮，其余图的未选转向仍可能覆盖所有选择。
+
 **转一转，能听到更多吗？**　[三个实验](four-color/marked/turn.html) · [六次换卷的手算](four-color/marked/turn.md) · [双控制的证明](four-color/marked/turn-proof.md)。在立方体单点见亮实验中，固定问法最坏多花 8 问，随机选朝向能把最坏平均差降到 4.5 问。达到这条线的任意有效五问都被迫共用一种前四问结构。即使转遍所有方向，模二和模三的盲区仍在。
 
 **那张卷真的出现过吗？**　[亲手换一次](four-color/marked/window.html) · [三张卷的例子](four-color/marked/window.md) · [任意次数的证明](four-color/marked/window-proof.md)。同一人在第 4 轮后从卷 5 换成卷 25，九轮记录却可唯一认出卷 21。若容许至多一次改变，保证固定解释曾真实出现，完整人数恰需十五轮，奇偶恰需十七轮。仍不能保证最后一刻。
