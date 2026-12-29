@@ -129,6 +129,7 @@ import FifteenMeanBest
 import FifteenPriorDual
 import FifteenCensusTwins
 import FifteenWindowAnswer
+import FifteenTurnConstraint
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
@@ -394,6 +395,10 @@ Listen.Hear.Mean 分开见亮、恢复单点答卷与同时完成两者。对第
 Listen.Hear.Prior 对立方体第 2 组任意自然数频数给出三种最优性准则。只有 137、140、143 号不能提前交卷。见亮的最优值总能由一个五问次序和一份逐步下界共同见证。
 匿名轮次一见亮就停。整数或奇数模数大于一时恰需八轮，正偶数模数下恰需九轮。以 81 份各一次计价，完整轮表的最少问数分别为 1144 与 1293。前八轮的奇偶读数恰好遗失一个共同位。见 CensusTwins 及 CensusPrices。
 允许匿名记录中途换卷 n 次。要保证静态解释曾在一个非空段真实出现，整数恰需 7(n+1)+1 轮，奇偶恰需 8(n+1)+1 轮，标准问价也精确达到。只看最后一轮仍不能保证当前解释。见 WindowAnswer 及 WindowOptimum。
+Census.Turn.fixed_loss、minimax、real_lower 与 real_upper 给出一人换卷时固定问序和随机轮表的最小最坏额外费用。many_minimax 允许多份基准和多人换卷。
+Census.Turn.necessary_form 证明在五问清单中达到最优反过来迫使前四问等同于同一坐标架族。least_orientations 与 odd_eighteen 检验镜像奇偶。
+Census.Turn.number、frame_limit、one_extra 和 blind_if 核对观察剩下的全部余数解释，以及代价最优带来的永久盲区。
+Census.Turn.dual_control 和 universal 同时实现两种保证，前者给出禁用镜像时的精确最小轮数，后者的下界对任意有效五问清单都成立。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

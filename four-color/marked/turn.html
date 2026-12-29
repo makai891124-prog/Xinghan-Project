@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 · 转一转，能听到更多吗？</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+header,nav,.row,.bar,.note,.status{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;color:var(--mute);font-size:14px}
+nav{gap:18px}h1{font:700 clamp(29px,4vw,44px)/1.3 var(--serif);margin:28px 0 10px}
+h2{font:700 22px/1.5 var(--serif);margin:0 0 8px}
+.lead{max-width:53em}button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 12px;min-height:44px;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea0);border-color:var(--sea);box-shadow:inset 0 -3px var(--sea)}
+.bar{margin:20px 0 15px}.bar>span{font-size:14px;color:var(--mute);margin-right:6px}
+.work{display:grid;grid-template-columns:minmax(300px,.98fr) minmax(368px,1.2fr);gap:23px;align-items:start}
+.chart,.choices{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.mute,small{font-size:14px;color:var(--mute)}
+svg{width:min(100%,375px);display:block;margin:3px auto 8px}svg text{font:600 15px var(--mono);text-anchor:middle;fill:var(--ink)}
+.aa{color:var(--sea)}.bb{color:var(--rust)}
+.status{padding:8px 0;border-top:1px solid var(--line);gap:6px 12px;font-size:15px}.status strong{min-width:1em}
+
+[hidden]{display:none!important}
+h3{font:700 18px/1.5 var(--serif);margin:16px 0 7px}.hint{padding:12px 15px;margin-top:14px;background:var(--sea0);border-radius:10px}
+strong.big{font:700 27px var(--mono)}.key{color:var(--sea);font-weight:600}
+label{display:inline-flex;align-items:center;gap:7px;min-height:44px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--sea)}
+input[type=range]{width:100%;margin:0;min-height:38px;accent-color:var(--sea)}
+label.range{display:flex;justify-content:space-between;flex-wrap:wrap}
+hr{height:1px;border:0;background:var(--line);margin:18px 0}
+table{border-collapse:collapse;width:100%;font:15px/1.55 var(--mono);margin:11px 0 8px}
+th,td{text-align:right;padding:8px 3px;border-bottom:1px solid var(--line)}
+th{font:600 14px/1.5 system-ui,sans-serif}th:first-child,td:first-child{text-align:left}
+td:first-child{font-family:inherit}
+tr.tint{background:var(--sea0)}td.bold{font-weight:700;color:var(--rust)}
+.eq{font:600 17px/1.8 var(--mono);padding:8px 0}.flash{display:inline-block;min-width:26px;text-align:center;padding:0 4px;background:var(--rust0);color:var(--rust);border-radius:5px}
+details{margin:16px 0}summary{cursor:pointer;color:var(--sea);font-weight:600;padding:8px 0;min-height:44px}
+footer{margin-top:20px;border-top:1px solid var(--line);padding:14px 0;color:var(--mute)}
+.bar label{gap:7px}.bar>button{flex:0 1 auto}
+.order{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}
+.order span{padding:3px 10px;border:1px solid var(--line);border-radius:6px;font:16px/1.6 var(--mono)}
+.order span.on{background:var(--rust0);border-color:var(--rust);font-weight:700;color:var(--rust)}
+.order span.dim{opacity:.7;text-decoration:line-through}
+.order b{font-size:14px;min-width:3em}
+.leg{font-size:14px;text-align:center;color:var(--mute);margin:8px 0 12px}
+.pair{display:grid;grid-template-columns:1fr auto;gap:6px 13px;align-items:baseline;margin:14px 0}
+.pair b{font:600 20px var(--mono);text-align:right}
+.list{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}
+.list span{width:33px;line-height:30px;text-align:center;border-radius:5px;background:var(--sea0);font-family:var(--mono)}
+.list span.flipped{background:var(--rust0);color:var(--rust);font-weight:700}
+.list span.selected{outline:2px solid var(--ink)}
+#tape{font:16px/1.8 var(--mono);margin:8px 0}
+#tape span{display:inline-block;text-align:center;width:25px;border-radius:4px;margin:1.5px;background:var(--blue0)}
+#tape span.second{background:var(--rust0)}
+.band{position:relative;margin:15px 0 10px}
+.band div{background:var(--sea0);color:var(--sea);font:600 14px/1.85 var(--mono);text-align:center;border-radius:5px}
+.band div.cut{background:var(--rust0);color:var(--rust)}
+.band i{position:absolute;top:-5px;bottom:-5px;border-left:2px dashed var(--rust)}
+#counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(37px,1fr));gap:5px}
+#counts span{display:grid;place-items:center;background:var(--bg);border-radius:6px;padding:4px 0}
+#counts span.changed{background:var(--blue0);color:var(--blue)}
+#counts small{font-size:12px}#counts b{font:600 17px var(--mono)}
+#tB td{white-space:nowrap}.label{letter-spacing:.08em;color:var(--sea);font:600 14px/1.5 system-ui}
+@media(max-width:830px){.work{grid-template-columns:1fr;gap:14px}body{max-width:685px;padding:18px 18px 44px}}
+@media(max-width:480px){.chart,.choices{padding:13px}body{padding:15px 11px 30px}button,select{padding:6px 9px;font-size:15px}.bar{gap:7px}table{font-size:14px}td,th{padding:7px 2px}nav{gap:12px}h1{margin-top:22px}.order span{padding:3px 7px}.bar>button{flex:auto}.pair{gap:6px}.pair b{font-size:18px}}
+</style>
+</head>
+<body>
+<header><b>星 汉　/　六个面 · 双控制</b><nav><a href="faces.html">读图</a><a href="window.html">换卷</a><a href="turn.md">手算</a><a href="turn-proof.md">证明</a></nav></header>
+<h1>转一转，能听到更多吗？</h1>
+<p class="lead">把立方体的六个面画成一张地图。每条边都能问一句“两侧的颜色一样吗？”不同就亮。每人拿一张卷，第一次亮就停。怎样才能既问得省，又能保证与所有记录相符的那张人数表确实出现过？</p>
+<nav class="bar" aria-label="三个实验"><button id="tab0" aria-pressed="true" aria-controls="fee">一　只换一人</button><button id="tab1" aria-pressed="false" aria-controls="sight">二　看见盲区</button><button id="tab2" aria-pressed="false" aria-controls="time">三　两种控制</button></nav>
+<main>
+<section id="fee">
+<div class="work">
+<div class="chart">
+<div class="row"><label>原卷<select id="from"></select></label><span>→</span><label>新卷<select id="to"></select></label></div>
+<div class="row" style="margin-top:12px"><button id="old">看原卷</button><button id="new">看新卷</button><button id="case">22 换 1</button></div>
+<div id="graph"></div>
+<div class="leg">小号数字是边号，粗线是本卷会亮的边。<br>外面一圈也算一个面。面内的 0 和 1 表示两种颜色。</div>
+<div class="row"><label>问法<select id="family"><option value="A">甲</option><option value="B">乙</option></select></label><label>朝向<select id="direction"></select></label></div><small>0 至 23 是旋转。乙还可选 24 至 47 的镜像。</small>
+<div class="row" style="margin-top:8px"><button id="prev">← 上一个</button><button id="next">下一个 →</button></div>
+<div id="steps"></div><p class="mute">框内是边号。橙框是第一次亮，划去的是省下的题。</p>
+</div>
+<div class="choices">
+<div class="label">一批 81 人 · 每轮重新开始</div>
+<h2>对方先换卷，你再抽方向</h2>
+<p>原来准备的 81 张卷做完要问 143 次。现在其中一人换了卷。先知道换卷后各卷人数的人能挑出最省的顺序。看看自己比他多花几问。</p>
+<div aria-live="polite" id="bill"></div>
+<p id="arithmetic" class="hint"></p>
+<h3>换卷的六种办法</h3>
+<p class="mute">点任一行的卷号试算。表里只改变一个人的卷，三列都算整批人的费用。选好朝向后，把最后一列加起来。</p>
+<table><thead><tr><th>原 → 新</th><th>预知</th><th id="pick">本次</th><th>多问</th></tr></thead><tbody id="transfers"></tbody></table>
+<div id="sum" class="eq"></div>
+<p>任何问法在这六种换卷上合计至少多 27 问。因此随机抽方向也至少有一种换卷平均多花 4.5 问。乙均匀抽 24 个旋转就能达到这条界线。</p>
+</div>
+</div>
+<details><summary>为什么有 31 种卷，人数却是 81？</summary><p>六个面各写 0 或 1，同时翻转全体符号不会改变亮边。固定左面为 0，剩下五面按右、上、下、外、内的顺序，分别记 1、2、4、8、16 分。有 1 的位置加起来就是卷号。全零永远不会亮，排除后还有 31 种。立方体实验的 81 份记忆会给出相同的卷，人数就这样累加。见<a href="faces.md">六面问卷</a>。</p></details>
+</section>
+<section id="sight" hidden>
+<div class="work">
+<div class="chart">
+<div class="label">先用完整人数</div><h2>两组人各拿四张卷</h2>
+<p>左组拿 11、12、18、21。右组拿 10、13、19、20。每轮交换方向，记录每问后仍没亮的人数。</p>
+<div class="bar"><label>旋转<select id="look"></select></label><button id="eight">跳到 8</button></div>
+<div id="diff"></div>
+<p id="saw" class="hint" aria-live="polite"></p>
+<p style="margin-top:14px">甲与乙的标准费用同为 143。甲转遍 24 个方向也分不开这两组人。对乙，完整人数下精心选出的九个方向足以区分任意两张不同的人数表。</p>
+</div>
+<div class="choices">
+<div class="label">再试只记余数</div><h2>换成乙，还有看不见的东西吗？</h2>
+<p>把一批固定的 81 人交给乙的九轮试题。若只记奇偶，3 和 5 都报 1。模 6 时，8 和 14 都报 2。这里我们也只要求还原每类人数的余数。</p>
+<div class="bar"><label>记录<select id="mod"><option value="0">完整人数</option><option value="2">奇偶</option><option value="3">模 3</option><option value="5">模 5</option><option value="6" selected>模 6</option><option value="12">模 12</option><option value="35">模 35</option></select></label><label><input id="bonus" type="checkbox">加问边 11 和 4 的共同暗数</label></div>
+<div class="row"><label>相容表<select id="which"></select></label><b id="choices" aria-live="polite"></b></div>
+<p class="mute">上方小字是卷号，下面是人数或余数。淡蓝底表示相对第一份表有变化。</p>
+<div id="counts"></div><p id="extra" class="eq"></p>
+<details><summary>核对九轮原记录</summary><table id="tB"></table></details>
+<p id="same" class="hint"></p>
+<button id="export9" style="margin-top:12px">导出给 turn.py</button>
+</div>
+</div>
+</section>
+<section id="time" hidden>
+<div class="work">
+<div class="chart">
+<div class="label">安排方向 · 检查总费用</div><h2>比允许的改变次数多留一扇窗</h2>
+<p>每一轮的问法都留在乙的旋转或镜像之内。把名单上的方向等机会抽取，固定人群下最坏平均多花 4.5 问。按名单顺序逐轮走完，可防从没发生过的固定解释。</p>
+<label class="range" for="changes">最多换卷 <strong id="nshow"></strong></label><input type="range" min="0" max="12" value="1" id="changes">
+<label><input type="checkbox" id="pure">只准旋转，不许镜像</label>
+<div id="need" aria-live="polite" class="hint"></div>
+<h3>实际方向清单</h3><div class="list" id="order"></div>
+<p class="mute">0 到 23 是旋转，24 到 47 是镜像。允许重复。方框标出当前选中的一轮。</p>
+<label class="range" for="round">第几轮 <b id="rshow"></b></label><input type="range" id="round" min="1" max="18" value="1">
+<div class="order" id="actual"></div>
+</div>
+<div class="choices">
+<div class="label">检查时间 · 每轮只记人数</div><h2>他曾经拿过这张卷吗？</h2>
+<p>试一次换卷。你知道只有一位答题人。系统看的只是每轮第几问亮。只要一种不变的卷能解释所有轮次，就能保证它曾在手里出现。</p>
+<div class="bar"><label>先拿<select id="pre"></select></label><label>后拿<select id="post"></select></label></div>
+<div class="row"><button id="late">末轮悄悄换卷</button><button id="break">中途换卷</button></div>
+<label class="range" for="gap">在第几轮之后换 <b id="gapshow"></b></label><input type="range" min="1" max="17" value="17" id="gap">
+<div class="band" id="bands"></div>
+<p class="mute">每条横带是连续九轮。竖线标出实际换卷时刻。橙色带被切开，绿色带完整。每条带的左右端都算一轮。</p>
+<h3>每轮第几问亮</h3><div id="tape"></div>
+<p id="answer" class="hint" aria-live="polite"></p>
+<button id="exportT" style="margin-top:12px">导出给 turn_time.py</button>
+</div>
+</div>
+<details><summary>哪两件事不能混为一谈？</summary><p>省费用时，同一批人固定下来，只抽一次方向。防止从未有过的解释时，按清单逐轮观察，每轮之间整批人数都允许一起变，记录完整人数。第二个保证不限制变动期间的平均费用，也不承诺最后一轮是谁。这一页让一人至多换一次，只演示其中一个特例。若把次数调到零，就一直用原卷。</p></details>
+</section>
+</main>
+<footer><p>这三项实验只涉及立方体的单点见亮提问。它们不能保证一般平面图有非零泡沫求值。<a href="turn.md">回到手算</a> · <a href="turn-proof.md">核对最优性与限制</a></p></footer>
+<script id="tables" type="application/json">{"A":[[0,4,8,1,3],[10,8,4,11,9],[8,10,0,9,11],[4,0,10,3,1],[4,10,0,7,6],[8,0,10,2,5],[0,8,4,5,2],[10,4,8,6,7],[11,9,1,8,10],[3,1,9,0,4],[1,3,11,4,0],[9,11,3,10,8],[1,11,3,2,7],[9,3,11,5,6],[3,9,1,6,5],[11,1,9,7,2],[2,5,7,0,8],[6,7,5,4,10],[7,6,2,10,4],[5,2,6,8,0],[5,6,2,3,9],[7,2,6,1,11],[2,7,5,11,1],[6,5,7,9,3]],"B":[[5,6,1,11,0],[6,5,11,1,10],[2,7,9,3,8],[7,2,3,9,4],[3,9,7,2,4],[9,3,2,7,8],[1,11,5,6,0],[11,1,6,5,10],[7,6,8,0,11],[6,7,0,8,3],[2,5,4,10,1],[5,2,10,4,9],[4,10,2,5,1],[10,4,5,2,9],[0,8,6,7,3],[8,0,7,6,11],[11,9,0,4,2],[9,11,4,0,6],[1,3,10,8,7],[3,1,8,10,5],[8,10,3,1,5],[10,8,1,3,7],[0,4,11,9,2],[4,0,9,11,6],[5,6,11,1,8],[6,5,1,11,4],[2,7,3,9,0],[7,2,9,3,10],[3,9,2,7,0],[9,3,7,2,10],[1,11,6,5,4],[11,1,5,6,8],[7,6,0,8,1],[6,7,8,0,9],[2,5,10,4,11],[5,2,4,10,3],[4,10,5,2,3],[10,4,2,5,11],[0,8,7,6,1],[8,0,6,7,9],[11,9,4,0,7],[9,11,0,4,5],[1,3,8,10,2],[3,1,10,8,6],[8,10,1,3,2],[10,8,3,1,6],[0,4,9,11,5],[4,0,11,9,7]],"common":[2,2,3,2,3,1,1,2,3,3,6,3,6,1,3,2,3,3,6,3,6,1,3,1,1,1,3,1,3,1,2],"plans":{"main":[0,1,2,12,13,14,16,17,18,3,15,19],"dual":[0,21,16,28,35,3,18,12,15,7,8,13,19,14,17,2,46,1],"three":[0,12,14,2,19,16,21,4,10,9,4,19,23,21,7,15,0,10,9,5,21,16,15,23,7,3,0,16,8,13],"five":[0,14,13,3,17,1,20,6,18,6,15,11,2,17,12,20,1,8,11,4,17,18,12,14,5,6,9,10,22,21,3,4,16,1,8,10,5,20,22,18,12,22],"stride":[0,2,23,18,20,9,14,10,17,19,8,12,11,7,1,4,15,13,6,3,5,22,16,21]},"best":[[143,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,141,141],[139,143,139,141,139,141,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139],[142,142,143,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140],[139,141,139,143,139,141,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139],[142,140,140,142,143,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140],[140,143,140,143,140,143,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140],[139,139,139,139,139,139,143,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139],[139,139,139,139,139,139,139,143,139,139,139,139,139,139,139,141,139,139,139,139,139,139,139,141,139,139,139,139,139,139,139],[142,140,140,140,140,140,140,142,143,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140],[140,142,140,140,140,140,140,142,140,143,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140],[142,142,142,142,142,142,142,142,142,142,143,142,142,142,142,142,142,142,142,142,142,142,142,142,142,142,142,142,142,142,142],[140,140,140,142,140,140,140,142,140,140,140,143,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140],[142,142,142,142,142,142,142,142,142,142,142,142,143,142,142,142,142,142,142,142,142,142,142,142,142,142,142,142,142,142,142],[139,139,139,139,139,139,139,139,139,139,139,139,139,143,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139],[140,140,140,140,140,140,140,140,140,140,140,140,140,140,143,142,140,140,140,140,140,140,140,140,140,140,140,140,140,140,142],[139,139,139,139,139,139,139,141,139,139,139,139,139,139,139,143,139,139,139,139,139,139,139,141,139,139,139,139,139,139,139],[142,140,140,140,140,140,140,140,140,140,140,140,140,140,140,142,143,140,140,140,140,140,140,140,140,140,140,140,140,140,140],[140,142,140,140,140,140,140,140,140,140,140,140,140,140,140,142,140,143,140,140,140,140,140,140,140,140,140,140,140,140,140],[142,142,142,142,142,142,142,142,142,142,142,142,142,142,142,142,142,142,143,142,142,142,142,142,142,142,142,142,142,142,142],[140,140,140,142,140,140,140,140,140,140,140,140,140,140,140,142,140,140,140,143,140,140,140,140,140,140,140,140,140,140,140],[142,142,142,142,142,142,142,142,142,142,142,142,142,142,142,142,142,142,142,142,143,142,142,142,142,142,142,142,142,142,142],[139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,143,139,139,139,139,139,139,139,139,139],[140,140,140,140,140,140,140,142,140,140,140,140,140,140,140,140,140,140,140,140,140,140,143,140,140,140,140,140,140,140,142],[140,140,140,140,140,140,140,143,140,140,140,140,140,140,140,143,140,140,140,140,140,140,140,143,140,140,140,140,140,140,140],[139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,143,139,139,139,139,139,139],[139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,143,139,139,139,139,139],[140,140,140,142,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,143,140,140,140,142],[139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,143,139,139,139],[140,142,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,143,140,142],[143,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,140,143,143],[141,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,141,143]],"ghost":[2,2,4,2,4,4,0,2,4,4,3,4,3,0,4,2,4,4,3,4,3,0,4,4,0,0,4,0,4,4,2],"panels":[[16,11,3,5,8,21,6,15,13],[7,4,15,22,10,1,20,18,9]],"six":[7,8,21,28,35,46]}</script>
+<script>
+"use strict"
+const $=s=>document.getElementById(s), d=JSON.parse($('tables').textContent)
+const sides=[[2,4],[4,0],[0,2],[4,1],[3,4],[1,2],[1,3],[0,3],[2,5],[5,1],[3,5],[5,0]]
+const dots=[[32,38],[300,38],[300,306],[32,306],[117,123],[215,123],[215,221],[117,221]]
+const links=[[0,1],[0,3],[0,4],[1,2],[2,3],[1,5],[2,6],[3,7],[4,5],[5,6],[6,7],[4,7]]
+const faces=[[0,4,7,3],[1,2,6,5],[0,1,5,4],[3,7,6,2],[],[4,5,6,7]]
+const labels=[[77,172],[255,172],[166,79],[166,263],[166,13],[166,172]]
+const title=['左','右','上','下','外','内']
+const transfers=[[7,1],[14,2],[22,4],[25,8],[26,16],[28,31]]
+const seq=(n,a=0)=>Array.from({length:n},(_,i)=>i+a)
+const options=(id,n,v,a=0)=>{$(id).innerHTML=seq(n,a).map(i=>'<option>'+i+'</option>').join('');$(id).value=v}
+const get=s=>Number($(s).value), txt=(s,v)=>$(s).textContent=v
+const press=(id,b)=>$(id).setAttribute('aria-pressed',b)
+for(const [k,h] of ['fee','sight','time'].entries())$('tab'+k).onclick=()=>['fee','sight','time'].forEach((s,j)=>{$(s).hidden=s!==h;press('tab'+j,k===j)})
+const bit=(i,j)=>j===0?0:(i>>(j-1))&1
+const bright=(i,e)=>bit(i,sides[e][0])!==bit(i,sides[e][1])
+const lengthOf=(i,path)=>path.findIndex(e=>bright(i,e))+1
+const crowd=ids=>seq(31,1).map(i=>+ids.includes(i))
+const sum=a=>a.reduce((x,y)=>x+y,0), rem=(v,m)=>m?v%m:v
+const still=(x,path)=>seq(5).map(k=>sum(x.map((v,j)=>lengthOf(j+1,path)>k?v:0)))
+const pair=x=>sum(x.map((v,j)=>!bright(j+1,11)&&!bright(j+1,4)?v:0))
+const fee=(p,x,y)=>143+lengthOf(y,p)-lengthOf(x,p)
+const show=x=>Number.isInteger(x)?String(x):x.toFixed(3).replace(/0+$/,'')
+const steps=(p,i,name='')=>'<div class="order"><b>'+name+'</b>'+p.map((e,j)=>'<span class="'+(i===j+1?'on':i&&j>=i?'dim':'')+'">'+e+'</span>').join('')+'</div>'
+function draw(i){
+  const color=j=>bit(i,j)?'var(--blue0)':'var(--paper)'
+  let html='<svg viewBox="0 0 332 335" role="img" aria-label="卷 '+i+'，亮边号 '+seq(12).filter(e=>bright(i,e)).join('、')+'"><rect x="0" y="0" width="332" height="335" rx="12" fill="'+color(4)+'"/>'
+  faces.forEach((f,j)=>{if(f.length)html+='<polygon points="'+f.map(v=>dots[v].join(',')).join(' ')+'" fill="'+color(j)+'"/>'})
+  links.forEach(([v,w],e)=>{
+    let [a,b]=dots[v],[c,f]=dots[w],lit=bright(i,e)
+    html+='<path d="M'+a+' '+b+'L'+c+' '+f+'" stroke="'+(lit?'var(--rust)':'var(--wire)')+'" stroke-width="'+(lit?5:1.6)+'"/>'
+    html+='<g transform="translate('+(a+c)/2+' '+(b+f)/2+')"><circle r="13.5" fill="'+(lit?'var(--rust0)':'var(--paper)')+'" stroke="'+(lit?'var(--rust)':'var(--wire)')+'"/><text y="5" style="fill:'+(lit?'var(--rust)':'var(--ink)')+'">'+e+'</text></g>'
+  })
+  dots.forEach(([x,y])=>{html+='<circle cx="'+x+'" cy="'+y+'" r="3.7" fill="var(--ink)"/>'})
+  labels.forEach(([x,y],j)=>{html+='<text style="font:600 16px system-ui" x="'+x+'" y="'+(y+5)+'">'+title[j]+' '+bit(i,j)+'</text>'})
+  $('graph').innerHTML=html+'</svg>'
+}
+let fresh=true
+function calc(){
+  const x=get('from'),y=get('to'),m=$('family').value,i=get('direction'),p=d[m][i],o=d.best[x-1][y-1]
+  const cost=fee(p,x,y),avg=sum(d.B.slice(0,24).map(path=>fee(path,x,y)))/24
+  press('old',!fresh);press('new',fresh)
+  draw(fresh?y:x)
+  $('steps').innerHTML=steps(p,lengthOf(x,p),'卷 '+x)+steps(p,lengthOf(y,p),'卷 '+y)
+  $('bill').innerHTML='<div class="pair"><span>预知人数后再选</span><b>'+o+'</b><span>所选方向 · '+(m==='A'?'甲':'乙')+' '+i+'</span><b>'+cost+'</b><span>乙的 24 个旋转平均</span><b>'+show(avg)+'</b></div><div class="status"><span>本次多问</span><strong class="big bb">'+(cost-o)+'</strong><span>乙平均多问</span><strong class="big aa">'+show(avg-o)+'</strong></div>'
+  txt('arithmetic','把原来这人的 '+lengthOf(x,p)+' 问拿走，再补上新卷的 '+lengthOf(y,p)+' 问。143 − '+lengthOf(x,p)+' + '+lengthOf(y,p)+' = '+cost+'。')
+  txt('pick',(m==='A'?'甲':'乙')+' '+i)
+  const vals=transfers.map(([a,b])=>[a,b,d.best[a-1][b-1],fee(p,a,b)])
+  if(!$('transfers').children.length){
+    $('transfers').innerHTML=vals.map(([a,b])=>'<tr><td><button>'+a+' → '+b+'</button></td><td></td><td></td><td></td></tr>').join('')
+    ;[...$('transfers').querySelectorAll('button')].forEach((b,j)=>b.onclick=()=>move(...transfers[j]))
+  }
+  vals.forEach(([a,b,h,t],j)=>{
+    const r=$('transfers').children[j]
+    r.className=x===a&&y===b?'tint':''
+    ;[h,t,t-h].forEach((z,k)=>r.cells[k+1].textContent=z)
+  })
+  const gap=sum(vals.map(v=>v[3]-v[2]))
+  txt('sum','合计多问 '+gap+' 次。平均 '+gap+' ÷ 6 '+(gap%3===0?'= ':'≈ ')+show(gap/6)+'。')
+}
+function move(a,b){$('from').value=a;$('to').value=b;fresh=true;calc()}
+function initDir(){const m=$('family').value;options('direction',d[m].length,get('direction')%d[m].length);calc()}
+options('from',31,22,1);options('to',31,1,1);options('direction',24,0)
+$('from').onchange=()=>{fresh=false;calc()};$('to').onchange=()=>{fresh=true;calc()}
+$('old').onclick=()=>{fresh=false;calc()};$('new').onclick=()=>{fresh=true;calc()}
+$('family').onchange=initDir;$('direction').onchange=calc
+$('case').onclick=()=>{$('family').value='A';options('direction',24,0);move(22,1)}
+for(const [b,h]of [['prev',-1],['next',1]])$(b).onclick=()=>{const n=$('direction').length;$('direction').value=(get('direction')+h+n)%n;calc()}
+calc()
+const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+function compare(){
+  const k=get('look'), rows=[], left=crowd([11,12,18,21]),right=crowd([10,13,19,20])
+  for(const m of ['A','B']){
+    const path=d[m][k],a=still(left,path),b=still(right,path)
+    rows.push([path,a,b])
+  }
+  $('diff').innerHTML=rows.map(([path,a,b],j)=>'<h3>'+(j?'乙':'甲')+' · '+k+'</h3>'+steps(path,0,'边号')+'<table><thead><tr><th>问后</th><th>起初</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>'+[a,b].map((u,t)=>'<tr><td>'+(t?'右组':'左组')+'</td>'+u.map((w,i)=>'<td class="'+(a[i]===b[i]?'':'bold')+'">'+w+'</td>').join('')+'</tr>').join('')+'</tbody></table>').join('')
+  const i=rows[1][1].findIndex((z,i)=>z!==rows[1][2][i])
+  txt('saw',i===-1?'这一方向上两组的记录完全一样。再试试方向 8。':'乙在第 '+i+' 问后分开两组。左组还有 '+rows[1][1][i]+' 人没亮，右组还有 '+rows[1][2][i]+' 人没亮。')
+}
+options('look',24,8);$('look').onchange=compare;$('eight').onclick=()=>{$('look').value=8;compare()};compare()
+function download(name,obj){
+ const a=document.createElement('a'), url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}))
+ a.download=name;a.href=url;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+function packet(x=d.common,m=get('mod'),extra=$('bonus').checked){
+ const obj={modulus:m,panel:0,total:rem(sum(x),m),still:d.panels[0].map(k=>still(x,d.B[k]).slice(1).map(v=>rem(v,m)))}
+ if(extra)obj.extra=rem(pair(x),m)
+ return obj
+}
+function blind(reset=true){
+ const m=get('mod'),g=m?(m%2===0?2:1)*(m%3===0?3:1):1,n=$('bonus').checked?1:g
+ if(reset)options('which',n,1,1)
+ const h=get('which')-1, x=d.common.map((v,j)=>rem(v+h*(m/g)*d.ghost[j],m)),y=packet(x)
+ if(!equal(y,packet()))throw Error('different record')
+ txt('choices',n+' 份相容表')
+ $('counts').innerHTML=x.map((v,j)=>'<span class="'+(v===rem(d.common[j],m)?'':'changed')+'"><small>'+ (j+1)+'</small><b>'+v+'</b></span>').join('')
+ txt('extra','这份表在 11、4 都暗的读数为 '+rem(pair(x),m)+'。')
+ $('tB').innerHTML='<thead><tr><th>方向</th><th>起初</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>'+y.still.map((v,j)=>'<tr><td>'+d.panels[0][j]+'</td>'+[y.total,...v].map(z=>'<td>'+z+'</td>').join('')+'</tr>').join('')+'</tbody>'
+ txt('same',n>1?'这 '+n+' 种余数表都能逐项对上记录。让乙继续旋转或照镜子也分不开。试试再记录一次两边都暗的人数。':g>1?'额外这一项能把原来 '+g+' 份相容表分开。九轮之外还有这笔观测开销。':'九轮已经足够。'+(m?'模数和 6 互质。':'完整保留了人数。'))
+}
+$('mod').onchange=()=>blind();$('bonus').onchange=()=>blind();$('which').onchange=()=>blind(false);$('export9').onclick=()=>download('turn.json',packet());blind()
+function sequence(n,pure){
+ let q=Math.floor(n/3),r=n%3,end='main'
+ if(r===2)end='three'
+ if(r===1){
+   if(!pure)end='dual'
+   else if(n===1)end='stride'
+   else{q--;end='five'}
+ }
+ const keys=[...seq(q).flatMap(()=>d.plans.stride),...d.plans[end]]
+ const offsets=seq(n+1).map(i=>8*i+Number(end==='dual'&&i===n))
+ return {keys,offsets}
+}
+const params=()=>[get('changes'),$('pure').checked]
+const historyFor=()=>{
+ const [n,pure]=params(),{keys}=sequence(n,pure)
+ return {changes:n,pure,rounds:keys.map((k,i)=>still(crowd([get(!n||i<get('gap')?'pre':'post')]),d.B[k]))}
+}
+function current(){
+ const {keys}=sequence(...params()),j=get('round')-1
+ txt('rshow',(j+1)+' / '+keys.length)
+ $('actual').innerHTML=steps(d.B[keys[j]],0,'边号')
+ ;[...$('order').children].forEach((e,i)=>e.classList.toggle('selected',i===j))
+}
+function live(){
+ const [n,pure]=params(),{keys,offsets}=sequence(n,pure),m=keys.length,gap=n?get('gap'):m
+ const a=get('pre'),b=get('post'),change=n>0&&a!==b
+ txt('gapshow',change?gap:'不换')
+ $('gap').disabled=!change;$('post').disabled=n===0
+ const st=keys.map((k,i)=>lengthOf(i<gap?a:b,d.B[k]))
+ const found=seq(31,1).filter(v=>keys.every((k,i)=>lengthOf(v,d.B[k])===st[i]))
+ $('bands').innerHTML=offsets.map(k=>{
+    const hit=change&&k<gap&&gap<k+9
+    return '<div class="'+(hit?'cut':'')+'" style="margin-left:'+100*k/m+'%;width:'+900/m+'%" aria-label="第 '+(k+1)+' 至 '+(k+9)+' 轮，'+(hit?'有变化':'完整')+'">'+(m<=42?(k+1)+'–'+(k+9):hit?'×':'✓')+'</div>'
+ }).join('')+(change?'<i style="left:'+100*gap/m+'%"></i>':'')
+ $('tape').innerHTML=st.map((t,i)=>'<span class="'+(change&&i>=gap?'second':'')+'">'+t+'</span>').join('')
+ if(found.length>1||found.length===1&&found[0]!==a&&(!change||found[0]!==b))throw Error('bad history')
+ txt('answer',!found.length?'没有从头到尾都能解释这些读数的固定卷。系统应当保留这个冲突。':'唯一固定解释是卷 '+found[0]+'。'+(change&&found[0]!==b?'它曾出现，最后一轮实际是卷 '+b+'。':'这里最后一轮也拿着它。其他记录未必如此。'))
+ return found
+}
+function plan(last=false){
+ const [n,pure]=params(),{keys}=sequence(n,pure),m=keys.length,h=keys.filter(z=>z>=24).length
+ const keep=last||get('gap')===Number($('gap').max)
+ $('round').max=m;$('gap').max=m-1
+ if(keep)$('gap').value=m-1
+ txt('nshow',n+' 次')
+ txt('need','最短 '+m+' 轮，其中镜像 '+h+' 轮。需要 '+(n+1)+' 扇九轮窗口，至少 '+(8*n+9)+' 轮。'+(pure&&n===1?'18 轮必须用奇数个镜像，所以这里要 24 轮。':'还要把轮数向上取到 6 的倍数。'))
+ $('order').innerHTML=keys.map(k=>'<span class="'+(k>=24?'flipped':'')+'">'+k+'</span>').join('')
+ current();live()
+}
+function sample(late){
+ if(get('changes')===0)$('changes').value=1
+ plan()
+ const {keys}=sequence(...params())
+ const path=d.B[keys.at(-1)]
+ $('pre').value=late?30:5
+ $('post').value=late?[1,31].find(v=>lengthOf(v,path)===lengthOf(30,path)):25
+ $('gap').value=late?keys.length-1:Math.min(keys.length-1,4)
+ live()
+}
+options('pre',31,30,1);options('post',31,1,1)
+$('changes').oninput=()=>plan();$('pure').onchange=()=>plan();$('round').oninput=current
+$('pre').onchange=live;$('post').onchange=live;$('gap').oninput=live
+$('late').onclick=()=>sample(true);$('break').onclick=()=>sample(false)
+$('exportT').onclick=()=>download('turn-time.json',historyFor())
+sample(true)
+</script>
+</body>
+</html>
