@@ -56,6 +56,7 @@
 |连通的图只放三点就够吗？|[菱形环的两道关](diamond.md) · [动手](diamond.html) · [证明](diamond-proof.md) · [复算](diamond-checks.md)|形变回返的最低点数可无界。菱形环的全部亮表与二进制、三进制自由选择一一对应|
 |只留第一名会漏掉什么？|[三根接线](triple.md) · [试换一点](triple.html) · [证明](triple-proof.md) · [复核](triple-checks.md)|三线切口各留至多两份同价方案足以拼回全局最优。立方体和十二面体的实图例子从六点降回三点|
 |今天的回答相同，明天还能分开吗|[两张纸](listen.md) · [动手](listen.html) · [推导](listen-proof.md) · [核验](listen-checks.md)|立方体的 10 类与 243 类，固定的 24 问与 54 点同时最少|
+|听过回答再选下一题，省了多少？|[六次全灭](hear.md) · [试一试](hear.html) · [证明](hear-proof.md) · [复算](hear-checks.md)|立方体 243 种记忆最坏恰需 12 问，最多再添 24 点即可|
 |一段过去需要记住多少？|[八元数基元左乘](action.md)|固定观察范围后，位置、相对符号、全部带号作用分别恰需 3、6、7 位|
 |实际机器会保留什么？|[离线量子信道模型](hardware/README.md)|三步回返与两比特 Pauli 模型。只含线路与合成对照，不涉及硬件提交|
 
@@ -88,7 +89,7 @@ cd ../marked
 python -B -X utf8 replay.py --full --lean
 ```
 
-主工程 [Study](../Lean/Study.lean) 和[声明索引](../checks/proofs.tsv)中的 `Fifteen` 系列有 584 个模块、3875 条定理和辅助引理。工程共 12,493 条，按[公理依赖表](../checks/axioms.tsv)和 `leanchecker --fresh` 复核。[新的 14 份正反核验](wide-checks.md)与[调度比较中去重的 1,095 份](disk-results.md)单独计。[65 份留空判别输入](pivot-checks.md)涉及同一批旧题的重新选点与一张足球。另 76 份具体图的 Lean 输入由 [certificates.py](certificates.py) 临时生成，单独核验。[这次对照](guard-results.md)另有 46 份首轮标记、2 份追加标记和 10 份逐边预报。加上旧例共 124 份选点证书，预报单列。另有[新对照](cuts-results.md)的 162 份首轮和 3 份追加实边点表。另有 [11 种接合类型的共同见证](contact-checks.md)。可选 `--quantum` 增加 [NumPy 和 Qiskit 的离线测试](hardware/README.md)。
+主工程 [Study](../Lean/Study.lean) 和[声明索引](../checks/proofs.tsv)中的 `Fifteen` 系列有 608 个模块、3988 条定理和辅助引理。工程共 12,606 条，按[公理依赖表](../checks/axioms.tsv)和 `leanchecker --fresh` 复核。[新的 14 份正反核验](wide-checks.md)与[调度比较中去重的 1,095 份](disk-results.md)单独计。[65 份留空判别输入](pivot-checks.md)涉及同一批旧题的重新选点与一张足球。另 76 份具体图的 Lean 输入由 [certificates.py](certificates.py) 临时生成，单独核验。[这次对照](guard-results.md)另有 46 份首轮标记、2 份追加标记和 10 份逐边预报。加上旧例共 124 份选点证书，预报单列。另有[新对照](cuts-results.md)的 162 份首轮和 3 份追加实边点表。另有 [11 种接合类型的共同见证](contact-checks.md)。可选 `--quantum` 增加 [NumPy 和 Qiskit 的离线测试](hardware/README.md)。
 
 [扩张复核](future.py)已包含在上述重放中。也可以单独用 `python -B future.py` 检查。浏览器直接打开 [future.html](future.html)，在同一张图上比较两条边。两行点位读数全同，就能决定这次指定的共同接入会失去原点信号。允许改动单侧历史时需要重新计算。
 

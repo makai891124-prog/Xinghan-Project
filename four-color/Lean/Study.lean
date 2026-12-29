@@ -118,6 +118,8 @@ import FifteenBranchFast
 import FifteenDiamondAll
 import FifteenTripleSolve
 import FifteenListenTotal
+import FifteenHearDecision
+import FifteenHearPrice
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
@@ -372,6 +374,8 @@ Triple.formula、glue、existence 验证三线切口的精确外部读数、复�
 Triple.report_spec、two_enough、cutSolve、solves 与 verified 每边只传一至两份最低费用原始点表，拼接得到全局最优或判定全灭。
 Listen.sealed_iff、threshold 证明通用三线读出，Listen.only_outside、open_inside、short_iff 给出立方体切口的 10 类和 243 类精确记忆。
 Listen.double_minimum 对同一旧表的独立副本，证明所有预定亮灭提问中 24 问、54 个新增点同时最少。
+Listen.Hear.optimum 对同一立方体，允许根据回答选择下一份加点表时，构造最坏十二问的树并用两题的交叠证明下界。
+Listen.Hear.both 复用已知回答，给出树高十二、最坏新增点数二十四的实际方案。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

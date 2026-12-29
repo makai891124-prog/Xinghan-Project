@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 · 六次全灭，知道了什么？</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+header,nav,.row,.bar,.note,.status{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;color:var(--mute);font-size:14px}
+nav{gap:18px}h1{font:700 clamp(29px,4vw,44px)/1.3 var(--serif);margin:28px 0 10px}
+h2{font:700 22px/1.5 var(--serif);margin:0 0 8px}
+.lead{max-width:53em}button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 12px;min-height:44px;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea0);border-color:var(--sea);box-shadow:inset 0 -3px var(--sea)}
+.bar{margin:20px 0 15px}.bar>span{font-size:14px;color:var(--mute);margin-right:6px}
+.work{display:grid;grid-template-columns:minmax(300px,.98fr) minmax(368px,1.2fr);gap:23px;align-items:start}
+.chart,.choices{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.mute,small{font-size:14px;color:var(--mute)}
+svg{width:min(100%,375px);display:block;margin:3px auto 8px}svg text{font:600 15px var(--mono);text-anchor:middle;fill:var(--ink)}
+.aa{color:var(--sea)}.bb{color:var(--rust)}
+.status{padding:8px 0;border-top:1px solid var(--line);gap:6px 12px;font-size:15px}.status strong{min-width:1em}
+
+.row,.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.graph{display:flex;flex-direction:column;gap:12px}
+#edge{color:var(--rust);font-weight:600}
+#memo,#words,.num{font:500 17px/1.5 var(--mono)}
+#memo,.num{font-size:15px;color:var(--mute)}
+#words{font-size:19px;color:var(--sea);margin-block:10px}
+button.primary{color:var(--paper);background:var(--sea);border-color:var(--sea);font-weight:600}
+button[disabled]{opacity:.55;cursor:default}
+#title{margin:0}.bar{margin-bottom:16px}
+.tally{display:grid;grid-template-columns:auto 1fr 32px;align-items:center;gap:10px 12px;margin:20px 0}
+.tally b{text-align:right;font:600 18px var(--mono)}
+.rail{display:block;background:var(--sea0);height:15px;border-radius:4px;overflow:hidden}
+.rail i{display:block;height:100%;background:var(--sea)}
+#proof:empty,[hidden]{display:none!important}#proof,#done,#why{color:var(--blue);background:var(--blue0);padding:13px 15px;border-radius:7px}
+#done,#proof{margin-bottom:14px}
+#log{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0}
+.past{font-size:14px;padding:5px 9px;min-width:93px}
+#last{margin:14px 0;color:var(--mute)}
+aside,footer{margin-top:23px}aside p,details p{max-width:52em;margin-bottom:9px}
+details{padding-block:15px;border-top:1px solid var(--line);margin-top:19px}
+summary{cursor:pointer;margin-bottom:12px;font-weight:600}
+footer{font-size:15px;line-height:1.8}footer nav{margin-top:12px}
+@media(max-width:940px){body{padding:17px}.work{gap:12px}.chart,.choices{padding:15px}}
+@media(max-width:774px){.work{grid-template-columns:1fr}.graph{display:grid;grid-template-columns:1fr 1fr;gap:7px 17px}.head{grid-column:1/-1}.graph div:first-child{grid-column:1/-1}.graph svg{grid-row:2/5}#memo{grid-column:2}.bar button{padding:7px 9px}}
+@media(max-width:572px){.graph{display:flex;gap:6px}.graph svg{max-width:255px}.row{gap:8px}body{padding:13px}.bar{gap:7px}.chart,.choices{padding:14px}#words{font-size:16px}.controls button{padding:7px 9px}.tally{gap:8px}}
+@media(max-width:370px){body{padding:10px}.chart,.choices{padding:11px}.controls{gap:6px}.controls button{font-size:15px}.past{min-width:75px}}
+</style></head><body>
+<header><span>星汉计划　/　听到以后再问</span><nav><a href="listen.html">先试固定提问</a><a href="hear.md">手算</a><a href="hear-proof.md">证明</a></nav></header>
+<main><h1>六次全灭，知道了什么？</h1>
+<p class="lead">桌上有 243 种记忆。提问者看不见旧点表，每次只能在它的副本上添点，听一次亮灭。前六次一个都没亮，却已经排除了 201 种。</p>
+<div class="bar"><label>给提问者藏起第 <select id="num"></select> 号</label><button data-n="86">六次全灭</button><button data-n="0">早早就亮</button><button data-n="130">甲的旧表</button><button data-n="232">乙的旧表</button></div>
+<div class="work">
+<section class="chart graph"><div class="head"><h2 id="title"></h2><p class="mute">只画本题新增的十字。边号和上次一样。每次另拿一份旧表，原来的点仍然藏着。</p></div>
+<svg id="cube" viewBox="0 0 334 330" role="img" aria-label="立方体上本题追加的点"></svg>
+<p id="edge"></p><p id="why"></p><p id="memo"></p>
+</section>
+<section class="choices">
+<div aria-live="polite"><h2 id="result"></h2><p id="count"></p><p id="words"></p></div>
+<div class="controls"><button class="primary" id="next">读这一问</button><button id="prev">退一问</button><button id="skip">走到最后</button></div>
+<div class="tally">
+<span>0 组</span><span class="rail"><i id="b0"></i></span><b id="n0"></b>
+<span>1 组</span><span class="rail"><i id="b1"></i></span><b id="n1"></b>
+<span>2 组</span><span class="rail"><i id="b2"></i></span><b id="n2"></b>
+</div>
+<p id="proof"></p><p id="done" aria-live="polite" hidden></p>
+<p class="mute">记录中 1 表示亮，0 表示灭。三组按旧表总点数除以三的余数区分。选一条记录就能回到那一步。</p>
+<div id="log" role="group" aria-label="已经听到的回答"></div><p id="last"></p>
+</section></div>
+<aside><h2>这次怎样省下了十二问</h2>
+<p>原先把题目一次写好，得准备 24 问。现在一组一组试。只要有一盏灯亮了，就知道剩下的题该留给哪一组。六次都灭也很有用，能确定藏起来的四个数字中最后一位的值，再换一种问法就能找到组别。</p>
+<p>最坏情况下是 12 问，合计最多再放 24 点。程序用共享边号重新生成图上的所有实现，列出还剩多少种，仅供读者检查。下一道题只看之前的回答。</p></aside>
+<details><summary>为什么少问一次就不行</summary>
+<p>如果一共只有十一问，先走六次全灭。每道题只碰到其中一组。三组平分时，每一组至少剩下 14 种。若没有平分，就有一组问不到两次，这一组就至少剩下 41 种。剩下的五问即使每一次都把可能性分得一样多，也只能分开 2 × 2 × 2 × 2 × 2 = 32 种。</p>
+<p>一条提问最多有两个答案。为何两次全灭至少留下 14 种，需要看同一组的两次提问交叠多少。见<a href="hear-proof.md">符号和的推导</a>。</p></details>
+</main><footer>问数下界限于在同一份未知点表的独立副本上添加圆点、每次取得无误差的一个二值读数。存储、试探和计价是不同的任务。
+<nav><a href="hear-checks.md">复算</a><a href="hear.py">提问程序</a><a href="listen.html">对比两张原表</a><a href="triple.html">三根接线</a></nav></footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),seq=n=>Array.from({length:n},(_,i)=>i)
+const edges=[[0,1],[0,3],[0,4],[1,2],[2,3],[1,5],[2,6],[3,7],[4,5],[5,6],[6,7],[4,7]]
+const coords=[[24,22],[310,22],[310,308],[24,308],[113,111],[221,111],[221,219],[113,219]]
+const P=[0,1,2]
+const mod=x=>(x%3+3)%3,sum=a=>a.reduce((s,t)=>s+t,0),key=d=>d.join('')
+const tern=(i,n)=>seq(n).map(k=>Math.floor(i/3**k)%3)
+const cubes=[]
+function extend(c,at){
+  if(c.length===12){cubes.push(c);return}
+  const [a,b]=edges[c.length]
+  for(const x of P){
+    if((at[a]|at[b])&(1<<x))continue
+    at[a]|=1<<x;at[b]|=1<<x
+    extend([...c,x],at)
+    at[a]^=1<<x;at[b]^=1<<x
+  }
+}
+extend([],Array(8).fill(0))
+function root(i,j,k){return cubes.find(c=>key(c.slice(0,3))==='012'&&c[3]===i&&c[4]===j&&c[8]===k).slice(3)}
+const roots=[root(1,0,0),root(2,0,0),root(1,2,0),root(1,0,1)]
+function state(d){return [sum(d),...roots.map(c=>sum(d.map((v,i)=>v*c[i])))].map(mod)}
+function rank(x){return sum(x.map((v,i)=>v*3**i))}
+function write(n){
+  const [r,h,a,b,c]=tern(n,5),g=a-h,y=h+a,v=g-b,t=c-h,s=r-y-v-t
+  return [-s-g,v,g-s,0,y,t,0,0,0].map(mod)
+}
+function ask(d,p){
+  const a=p.map((v,j)=>v+(j<3?0:d[j-3]))
+  let r=0
+  for(const c of cubes)r^=1+mod(sum(a.map((v,j)=>v*c[j])))
+  if(r!==0&&r!==1)throw Error('closed value')
+  return r
+}
+function graphic(a){
+  const svg=$('cube')
+  let s=''
+  for(const [i,[u,v]] of edges.entries()){
+    const [x,y]=coords[u],[X,Y]=coords[v],dx=X-x,dy=Y-y,r=Math.hypot(dx,dy)
+    const cx=(x+X)/2,cy=(y+Y)/2
+    const live=a[i]>0
+    const tone=live?'rust':i<3?'blue':'wire'
+    s+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="var(--'+tone+')" stroke-width="'+(live?4:2.4)+'" '+(i<3?'stroke-dasharray="5 4"':'')+'/>'
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="13" fill="var(--'+(live?'rust0':'paper')+')" stroke="var(--'+tone+')"/><text x="'+cx+'" y="'+(cy+5)+'">'+i+'</text>'
+    for(let j=0;j<a[i];j++){
+      const px=cx+dx/r*(23+13*j),py=cy+dy/r*(23+13*j)
+      s+='<path d="M-5 0H5M0 -5V5" transform="translate('+px+' '+py+')" stroke="var(--rust)" stroke-width="3.5"/>'
+    }
+  }
+  svg.innerHTML=s+coords.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="6" fill="var(--'+(i?'ink':'blue')+')"/>').join('')
+}
+const moves=(a,start)=>a.flatMap((v,i)=>v?[String(start+i)+' 号'+(v===2?'两点':'一点')]:[]).join('，')||'无'
+
+const templates={'0000':[],'0002':[8],'0001':[2,11],'0100':[1,5],'0200':[2,3],'0010':[4],'0020':[1,7],'1111':[2],'1211':[5]}
+const issue=(r,word)=>{
+ const marks=templates[word],p=seq(12).map(i=>+(marks.includes(i)))
+ p[0]=mod(-r-marks.length)
+ return p
+}
+function* policy(){
+ for(const r of [0,2,1]){
+  const a=yield [r,'0000','换到第 '+r+' 组，先听它会不会亮。']
+  const b=yield [r,'0002','留在第 '+r+' 组，只换最后一个盲点。']
+  if(a||b){
+   for(const q of ['0001','0100','0200','0010','0020','1111'])
+    yield [r,q,'至少亮了一次，已经知道是第 '+r+' 组。补齐其余六问。']
+   return
+  }
+ }
+ let r
+ if(yield [0,'0001','六次都灭。若真是第 0 组，换到第三个盲点就一定亮。'])r=0
+ else if(yield [1,'0001','已排除第 0 组。对第 1 组也问同样的问题。'])r=1
+ else r=2
+ const m=(yield [r,'1111','确定是第 '+r+' 组。用这一问选定第二种标定。'])?1:2
+ const k=yield [r,'00'+m+'0','换第三个位置。这个回答还会决定最后一问。']
+ yield [r,'0'+m+'00','同样的方法再看第二个位置。']
+ yield [r,k?'00'+(3-m)+'0':'1211',k?'第三个位置有差别，换个盲点再听一次。':'第三个位置已经确定，最后一问留给第二个位置。']
+}
+function plan(prefix){
+ const it=policy()
+ let n=it.next()
+ for(const v of prefix){if(n.done)throw Error('long transcript');n=it.next(v)}
+ if(!n.done){
+  const [r,w,why]=n.value
+  return {r,w,why,d:issue(r,w)}
+ }
+ return null
+}
+const all=seq(243).map(write)
+function live(r,q){return r.filter(i=>ask(all[i],q.d)===q.v)}
+function cases(rows){return [0,1,2].map(k=>rows.filter(i=>i%3===k).length)}
+function trace(i){
+ let left=seq(243),total=0
+ const bits=[],history=[]
+ for(let n=0;n<13;n++){
+  const p=plan(bits)
+  if(!p)return {history,left,total}
+  const v=ask(all[i],p.d)
+  bits.push(v);p.v=v;total+=sum(p.d)
+  const next=live(left,p)
+  history.push({...p,total,before:cases(left),after:cases(next),count:next.length})
+  left=next
+ }
+ throw Error('over budget')
+}
+let index=86,turn=0,replay
+function pick(n){
+ index=n;turn=0;replay=trace(index)
+ $('num').value=index;update()
+}
+function update(){
+ const events=replay.history,end=turn===events.length
+ const last=turn?events[turn-1]:null,p=end?last:events[turn]
+ const tally=last?last.after:[81,81,81]
+ graphic(p.d)
+ $('edge').textContent=moves(p.d,0)==='无'?'不添点，直接问。':'新增　'+moves(p.d,0)
+ $('title').textContent=end?'最后一题的加点':'准备第 '+(turn+1)+' 问'
+ $('why').textContent=end?'这一轮已经结束。旧表没有交给选题程序，全部提问只由之前的亮灭决定。':p.why
+ $('result').textContent=turn?'第 '+turn+' 问'+(last.v?'亮了':'灭了')+'。还剩 '+sum(tally)+' 种可能。':'还没问，三个组各有 81 种。'
+ $('words').textContent=turn?events.slice(0,turn).map(q=>q.v?'1':'0').join(' '):'—'
+ $('count').textContent='已问 '+turn+' 次，新增 '+(last?last.total:0)+' 点'
+ $('next').disabled=end;$('prev').disabled=!turn;$('skip').disabled=end
+ $('next').textContent=end?'已完成':'读这一问'
+ for(const i of [0,1,2]){
+   $('b'+i).style.width=100*tally[i]/81+'%'
+   $('n'+i).textContent=tally[i]
+ }
+ $('done').hidden=!end
+ $('done').textContent='找到了第 '+replay.left[0]+' 号记忆。九条边的一种写法为 '+key(all[index])+'。总计 '+events.length+' 问、'+replay.total+' 个新增点。'
+ $('log').replaceChildren()
+ for(const [j,e]of events.slice(0,turn).entries()){
+   const a=document.createElement('button')
+   a.className='past';a.setAttribute('aria-pressed',j+1===turn)
+   a.textContent=(j+1)+'　'+(e.v?'亮':'灭')+'　余 '+e.count
+   a.onclick=()=>{turn=j+1;update()}
+   $('log').appendChild(a)
+ }
+ $('last').textContent=last?'刚才问的加点　'+moves(last.d,0)+'。':'按“读这一问”，让第一盏灯回答。'
+ $('memo').textContent=(end?'最后用的':'将要用的')+'标定　'+p.r+' 组　'+p.w
+ $('proof').textContent=turn===6&&sum(tally)===42?'三组各留下 14 种，共 42 种。再问五次最多分出 32 种，至少还要六次。':''
+}
+for(const i of seq(243)){
+ const o=document.createElement('option');o.value=i;o.textContent=i;$('num').append(o)
+}
+$('num').onchange=()=>pick(Number($('num').value))
+$('next').onclick=()=>{turn++;update()}
+$('prev').onclick=()=>{turn--;update()}
+$('skip').onclick=()=>{turn=replay.history.length;update()}
+for(const b of document.querySelectorAll('[data-n]'))b.onclick=()=>{pick(+b.dataset.n);if(index===86){turn=6;update()}}
+pick(86);turn=6;update()
+</script></body></html>

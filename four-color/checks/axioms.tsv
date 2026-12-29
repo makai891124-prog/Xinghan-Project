@@ -2147,6 +2147,119 @@ Xinghan.Marked.join_blind	Classical.choice, Quot.sound, propext
 Xinghan.Marked.handle_dot	Classical.choice, Quot.sound, propext
 Xinghan.Marked.theta_handle	Classical.choice, Quot.sound, propext
 Xinghan.Marked.orbit_dot	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.same	none
+Xinghan.Marked.Listen.Hear.cheap_eight	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.pick_nz	none
+Xinghan.Marked.Listen.Hear.swap_bit	none
+Xinghan.Marked.Listen.Hear.odd_b	none
+Xinghan.Marked.Listen.Hear.first_wide	propext
+Xinghan.Marked.Listen.Hear.both_one	none
+Xinghan.Marked.Listen.Hear.two_read	none
+Xinghan.Marked.Listen.Hear.same_digit	propext
+Xinghan.Marked.Listen.Hear.done	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.phase_bit	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.linear	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.actual	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.by_series	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.all_eight	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.one_digit	none
+Xinghan.Marked.Listen.Hear.one_full	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.all_step	propext
+Xinghan.Marked.Listen.Hear.lonely	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.divided	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.extracted	propext
+Xinghan.Marked.Listen.Hear.separated	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.isolated	propext
+Xinghan.Marked.Listen.Hear.dark_bound	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.all_shut	propext
+Xinghan.Marked.Listen.Hear.identified	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.scan_depth	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.ideal_depth	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.optimum	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.finish_three	propext
+Xinghan.Marked.Listen.Hear.finish_four	propext
+Xinghan.Marked.Listen.Hear.four_depth	none
+Xinghan.Marked.Listen.Hear.pair_reads	propext
+Xinghan.Marked.Listen.Hear.final_reads	propext
+Xinghan.Marked.Listen.Hear.scan_reads	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.same_group	propext
+Xinghan.Marked.Listen.Hear.different	propext
+Xinghan.Marked.Listen.Hear.bright	propext
+Xinghan.Marked.Listen.Hear.bar_value	propext
+Xinghan.Marked.Listen.Hear.blind	none
+Xinghan.Marked.Listen.Hear.shut	propext
+Xinghan.Marked.Listen.Hear.tell	propext
+Xinghan.Marked.Listen.Hear.contrast	none
+Xinghan.Marked.Listen.Hear.identify	none
+Xinghan.Marked.Listen.Hear.paired	none
+Xinghan.Marked.Listen.Hear.recognized	none
+Xinghan.Marked.Listen.Hear.paired_notches	propext
+Xinghan.Marked.Listen.Hear.bits_suffice	propext
+Xinghan.Marked.Listen.Hear.restore	propext
+Xinghan.Marked.Listen.Hear.pivot	propext
+Xinghan.Marked.Listen.Hear.indicates	propext
+Xinghan.Marked.Listen.Hear.top_value	propext
+Xinghan.Marked.Listen.Hear.pivot_balance	propext
+Xinghan.Marked.Listen.Hear.pivot_notch	propext
+Xinghan.Marked.Listen.Hear.issued	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.issued_exact	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.real_depth	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.sub	propext
+Xinghan.Marked.Listen.Hear.capacity	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.cut	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.contracted	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.round_cost	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.fees	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.final_cost	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.real_cost	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.both	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.mate_inj	propext
+Xinghan.Marked.Listen.Hear.cheap_reads	propext
+Xinghan.Marked.Listen.Hear.pair_cheaper	propext
+Xinghan.Marked.Listen.Hear.known	propext
+Xinghan.Marked.Listen.Hear.round_reads	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.all_late	propext
+Xinghan.Marked.Listen.Hear.economized	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.round_depth	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.low_depth	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.shared	propext
+Xinghan.Marked.Listen.Hear.shared2	none
+Xinghan.Marked.Listen.Hear.equal_spot	propext
+Xinghan.Marked.Listen.Hear.sign_xor	none
+Xinghan.Marked.Listen.Hear.factor	propext
+Xinghan.Marked.Listen.Hear.exactly_one	none
+Xinghan.Marked.Listen.Hear.two_forms	none
+Xinghan.Marked.Listen.Hear.single_sum	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.add_difference	propext
+Xinghan.Marked.Listen.Hear.pair_form	none
+Xinghan.Marked.Listen.Hear.joint_sum	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.uniform	propext
+Xinghan.Marked.Listen.Hear.plain	propext
+Xinghan.Marked.Listen.Hear.moved_one	propext
+Xinghan.Marked.Listen.Hear.notched	propext
+Xinghan.Marked.Listen.Hear.looked	propext
+Xinghan.Marked.Listen.Hear.tri_step	propext
+Xinghan.Marked.Listen.Hear.tri_add	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.tri_scale	propext
+Xinghan.Marked.Listen.Hear.four_step	propext
+Xinghan.Marked.Listen.Hear.four_add	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.four_scale	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.four_prod	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.all_add	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.moved	none
+Xinghan.Marked.Listen.Hear.same_depth	propext
+Xinghan.Marked.Listen.Hear.shape_real	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.make_real	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.to_ideal	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.to_real	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.first	propext
+Xinghan.Marked.Listen.Hear.six_dark	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.at_least	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.lower	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.number	none
+Xinghan.Marked.Listen.Hear.forty_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.overlap	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.fourteen	Classical.choice, Quot.sound, propext
 Xinghan.Marked.mem_lit	propext
 Xinghan.Marked.lit_bound	Classical.choice, Quot.sound, propext
 Xinghan.Marked.live_dot_bound	Classical.choice, Quot.sound, propext
