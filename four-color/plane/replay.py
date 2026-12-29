@@ -28,7 +28,8 @@ Mixed Slices Leading Minor Switches Response Reach Families
 Echo Playback Sight
 Closed Coherence Pieces Windows Payment OrderChain Ladder BuildProbe
 Reanchor PatchGrow OriginChoice
-FreeForest Erasure Mobile Choices Census Capacity AuditRoute
+FreeForest Erasure Mobile Choices Census Capacity
+Frames3 Projections FourCorners Offsets Bills FrameMap SameReading ThreePins AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

@@ -1,4 +1,4 @@
-import Capacity
+import ThreePins
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -312,6 +312,48 @@ import Capacity
 #print axioms Xinghan.Plane.forest_mass
 #print axioms Xinghan.Plane.exact_controls
 #print axioms Xinghan.Plane.equalities_needed
+#print axioms Xinghan.Plane.zero_alone
+#print axioms Xinghan.Plane.three_same
+#print axioms Xinghan.Plane.signed_zero
+#print axioms Xinghan.Plane.blend_live
+#print axioms Xinghan.Plane.blend_dot
+#print axioms Xinghan.Plane.Quiet.blend
+#print axioms Xinghan.Plane.axis_left
+#print axioms Xinghan.Plane.axis_right
+#print axioms Xinghan.Plane.corner_through
+#print axioms Xinghan.Plane.every_sheet_fails
+#print axioms Xinghan.Plane.projection_iff
+#print axioms Xinghan.Plane.blend_solves
+#print axioms Xinghan.Plane.span_obstruction
+#print axioms Xinghan.Plane.avoid_two
+#print axioms Xinghan.Plane.row_split
+#print axioms Xinghan.Plane.row_equal
+#print axioms Xinghan.Plane.first_row
+#print axioms Xinghan.Plane.SquareExit.swapRows
+#print axioms Xinghan.Plane.SquareExit.transpose
+#print axioms Xinghan.Plane.square_exit
+#print axioms Xinghan.Plane.plus_or_minus
+#print axioms Xinghan.Plane.cover_square
+#print axioms Xinghan.Plane.axes_ok
+#print axioms Xinghan.Plane.offset_exit
+#print axioms Xinghan.Plane.Quiet.add
+#print axioms Xinghan.Plane.fourth_exit
+#print axioms Xinghan.Plane.tilted_sub
+#print axioms Xinghan.Plane.offsets_distinct
+#print axioms Xinghan.Plane.collision_solves
+#print axioms Xinghan.Plane.distinct_bills
+#print axioms Xinghan.Plane.two_rows
+#print axioms Xinghan.Plane.quiet_iff
+#print axioms Xinghan.Plane.quiet_solution
+#print axioms Xinghan.Plane.frame_colour
+#print axioms Xinghan.Plane.frame_barrier
+#print axioms Xinghan.Plane.frame_tests
+#print axioms Xinghan.Plane.six_solve
+#print axioms Xinghan.Plane.pair_product
+#print axioms Xinghan.Plane.common_witness
+#print axioms Xinghan.Plane.six_no_live
+#print axioms Xinghan.Plane.pay_except
+#print axioms Xinghan.Plane.three_pins
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
