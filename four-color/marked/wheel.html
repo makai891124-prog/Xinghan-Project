@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 15 · 走完一圈以后</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:28px 32px 64px;background:var(--bg);color:var(--ink);font:16px/1.77 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+nav,footer,.row{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav,footer{justify-content:space-between;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line);padding:0 0 12px}
+footer{margin-top:30px;border-top:1px solid var(--line);padding:12px 0;border-bottom:0}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}h1,h2{font-family:var(--serif);letter-spacing:-.03em}
+h1{font-size:clamp(30px,5vw,48px);text-wrap:balance;line-height:1.32;margin:22px 0 12px}h2{font-size:clamp(22px,3vw,28px);line-height:1.4}
+h3{font-size:17px}.note,small{color:var(--mute);font-size:14px}p{max-width:46em;text-wrap:pretty}
+button,select{min-height:44px;font:inherit;font-weight:550;padding:8px 13px;border:1px solid var(--wire);border-radius:7px;line-height:1.4;background:var(--paper);color:var(--ink);cursor:pointer}
+button:hover:enabled,select:hover{border-color:var(--sea);color:var(--sea);background:var(--sea0)}
+button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#choose{margin:22px 0 17px}#size{margin-left:6px}#recipe{color:var(--sea);border-color:var(--sea)}
+.work{display:grid;grid-template-columns:minmax(0,46%) 1fr;border-block:1px solid var(--line)}
+.left{background:var(--paper);padding:14px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#diagram{width:100%;max-width:442px;position:relative;aspect-ratio:1}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--ink);font-size:17px;text-anchor:middle;dominant-baseline:central;font-family:var(--mono);font-weight:600}
+#diagram button{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--wire);font:600 16px/1 var(--mono);background:var(--paper);color:var(--mute)}
+#diagram .used{background:var(--sea);color:var(--paper);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--sea)}
+#diagram button[aria-pressed=true]{background:var(--rust);color:var(--paper);outline:3px solid var(--rust);outline-offset:2px}
+#diagram button:hover{outline:2px solid var(--blue);outline-offset:2px}
+.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;line-height:1.4;font-size:14px;color:var(--mute)}
+#reading{display:block;font:bold 42px/1.12 var(--serif)}
+#diagram .ok,.ok{color:var(--sea)}.warn{color:var(--rust)}
+#instruction{min-height:3.6em;font-size:15px;margin:8px 8px 0}.right{padding:24px 0 23px 28px;min-width:0;display:flex;flex-direction:column;gap:13px;justify-content:center}
+.grid{display:grid;gap:3px 2px;text-align:center;font:600 16px/1 var(--mono);align-items:stretch;margin:3px 0}
+.grid>span{display:flex;align-items:center;justify-content:center;min-height:32px}
+.grid .name{font:500 14px/1.3 system-ui,sans-serif;justify-content:start}
+.grid .tick{font-size:14px;font-weight:500;color:var(--mute)}
+.grid .step{background:var(--blue0);color:var(--blue);border-radius:4px}
+.grid .home{background:var(--sea0);color:var(--sea)}
+.grid .stop{color:var(--rust);background:var(--rust0)}
+#why{min-height:3.5em}#answer{margin:3px 0 0}
+#facts{padding:13px 0 20px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}.notes p,.notes h3{margin-bottom:6px}
+details{margin:14px 0}summary{cursor:pointer;color:var(--sea);font-weight:600}details p{margin-top:9px}
+@media(max-width:870px){body{padding:22px}.work{grid-template-columns:1fr}.right{padding:18px 0}#instruction{min-height:0}.left{padding:12px}.grid{gap:3px}}
+@media(max-width:610px){body{padding:14px}.notes{grid-template-columns:1fr}#choose{gap:8px}.left{padding:12px 4px}.grid{gap:3px 1px;font-size:14px}.grid .name,.grid .tick{font-size:12px}#diagram button{height:clamp(24px,8vw,34px);width:clamp(24px,8vw,34px);font-size:15px}.center{font-size:12px}#reading{font-size:32px}button{padding:8px 10px}#instruction{font-size:14px}}
+</style></head>
+<body>
+<nav><a href="README.md">星汉计划　/　四色探索</a><span>15　环上的选择</span></nav>
+<h1>走完一圈，为什么会归零？</h1>
+<p>拿六个圆点，放到两圈相连的边上。试试「每列一点」，再把一个点挪到隔壁列的外圈。两次都用了六个点，回来的路有几条？</p>
+<div id="choose" class="row">
+<label>圈长<select id="size" aria-label="圈长"></select></label>
+<button id="recipe">交替放点</button><button id="ones">每列一点</button><button id="rungs">横档各一点</button><button id="heap">全放一处</button>
+</div>
+<section class="work">
+<div class="left">
+<div id="diagram" role="group" aria-label="边上的数字是点数，从有点的边搬一个到另一条边"></div>
+<p id="instruction" aria-live="polite"></p>
+</div>
+<div class="right">
+<h2 id="answer" aria-live="polite"></h2>
+<p id="why"></p>
+<div class="row"><button id="origin">换个起点</button><button id="undo">撤回移动</button><span id="which" class="note"></span></div>
+<div id="path" class="grid" role="group" aria-label="三种出发值的逐列记录"></div>
+<p class="note">表头是列号。前两行数同列的内外圈点和顺时针方向的横档点。后三行从左往右读，每格是离开一列时传给下一列的数。✓ 表示回到出发值，× 表示这一步走不通。</p>
+<p id="firstStep"></p>
+</div>
+</section>
+<p id="facts"></p>
+<div class="notes">
+<div><h3>一列只做两次减法</h3><p>从上一列收到一个数。用 2 减去它，再减内外圈点数，得到留给本列的份数。横档本身有一份，加上它的点数，再减去留给本列的份数，剩下的传给下一列。</p><p>留给自己和传给邻居的两个数，都须在 0、1、2 中，且彼此不同。图上外圈与内圈的对应位置共用一个变量。两处的点数可以相加。</p></div>
+<div><h3>换个起点会怎样？</h3><p>起点换了，经过各列的次序也跟着换。原来能走完整圈的每份记录都能找到新的出发值。挪动圆点则会改变要满足的条件。</p><p>只看两圈时，划掉恰有一点的列。余下的列必须非空，并沿圈严格交替出现两点和零点，才会读到 1。</p></div>
+</div>
+<details><summary>看原图边号与数学适用范围</summary>
+<p id="physical"></p>
+<p>这里采用棱柱三价网和固定的同向镜像封口。图上每个小圆是可以放点的边。图中间的 0 或 1 是泡沫求值，每条回返对应一次乘积展开的选择。两条回返在特征二相消。回返条数与合法边着色数是两个量。一般无桥平面三价网仍需要新的论证。</p></details>
+<footer><a href="flat.html">上一站　白边引路</a><a href="wheel.md">用纸笔走六步</a><a href="wheel-proof.md">证明与计数</a><a href="wheel-checks.md">复核材料</a></footer>
+<script>
+"use strict";
+const addresses={"3":[[2,3,0],[5,6,4],[7,8,1]],"4":[[2,3,0],[5,6,4],[8,9,7],[10,11,1]],"5":[[2,3,0],[5,6,4],[8,9,7],[11,12,10],[13,14,1]],"6":[[2,3,0],[5,6,4],[8,9,7],[11,12,10],[14,15,13],[16,17,1]],"7":[[2,3,0],[5,6,4],[8,9,7],[11,12,10],[14,15,13],[17,18,16],[19,20,1]],"8":[[2,3,0],[5,6,4],[8,9,7],[11,12,10],[14,15,13],[17,18,16],[20,21,19],[22,23,1]],"9":[[2,3,0],[5,6,4],[8,9,7],[11,12,10],[14,15,13],[17,18,16],[20,21,19],[23,24,22],[25,26,1]],"10":[[2,3,0],[5,6,4],[8,9,7],[11,12,10],[14,15,13],[17,18,16],[20,21,19],[23,24,22],[26,27,25],[28,29,1]]};
+const by=id=>document.getElementById(id);
+const labels=["外圈","内圈","横档"];
+const list=n=>Array.from({length:n},(_,i)=>i);
+let n=6,q=[],selection=null,start=0,historyQ=[];
+const place=(i,j)=>addresses[n][i][j];
+const point=(idx,r)=>{
+  const t=2*Math.PI*idx/n-Math.PI/2;
+  return [50+Math.cos(t)*r,50+Math.sin(t)*r];
+};
+const number=x=>x.toLocaleString("zh-CN");
+function load(kind){
+  n=Number(by("size").value);q=Array(3*n).fill(0);
+  if(kind==="heap")q[place(0,0)]=n;
+  else for(let i=0;i<n;i++){
+    if(kind==="recipe")q[place(i,0)]=(n%2&&i===0)?1:(i%2===n%2?2:0);
+    else q[place(i,kind==="ones"?0:2)]=1;
+  }
+  start=0;selection=null;historyQ=[];
+  setup();paint();
+}
+function setup(){
+  let lines='<circle cx="200" cy="200" r="172"/><circle cx="200" cy="200" r="98"/>',nodes="",words="",buttons="";
+  for(let i=0;i<n;i++){
+    const a=point(i+.5,43),b=point(i+.5,24.5),v=point(i,16.7);
+    lines+='<line x1="'+4*a[0]+'" y1="'+4*a[1]+'" x2="'+4*b[0]+'" y2="'+4*b[1]+'"/>';
+    for(const p of [a,b])nodes+='<circle cx="'+4*p[0]+'" cy="'+4*p[1]+'" r="4"/>';
+    words+='<text data-column="'+i+'" x="'+4*v[0]+'" y="'+4*v[1]+'">'+i+'</text>';
+    for(let j=0;j<3;j++){
+      const [x,y]=point(i+(j===2 ? .5 : 0),[43,24.5,33.75][j]);
+      buttons+='<button data-address="'+place(i,j)+'" style="left:'+x+'%;top:'+y+'%"></button>';
+    }
+  }
+  by("diagram").innerHTML='<svg viewBox="0 0 400 400" aria-hidden="true"><g stroke="var(--wire)" fill="none" stroke-width="2.2">'+lines+'</g><g fill="var(--ink)">'+nodes+'</g>'+words+'<path id="here" fill="var(--blue)" d="M192 0L208 0L200 8Z"/></svg><div class="center"><small>读数</small><b id="reading"></b></div>'+buttons;
+}
+function position(e){
+  const i=addresses[n].findIndex(c=>c.includes(e));
+  return "第 "+i+" 列"+labels[addresses[n][i].indexOf(e)];
+}
+function move(e){
+  if(selection===null){
+    if(q[e]===0){by("instruction").textContent=position(e)+"没有点。先选有数字的实心圆。";return}
+    selection=e;
+  } else {
+    if(selection!==e){historyQ.push(q.slice());q[selection]--;q[e]++}
+    selection=null;
+  }
+  paint();
+}
+function traverse(p,offset,edges){
+  return [0,1,2].map(i=>{
+    let v=i,arr=[],note=null,stopped=false;
+    for(let j=0;j<edges.length;j++){
+      const idx=(offset+j)%edges.length,c=edges[idx];
+      const d=p[c[0]]+p[c[1]],r=p[c[2]];
+      const own=2-v-d,send=1+r-own;
+      const bad=own<0||own>2||send<0||send>2||own===send;
+      note??={i,idx,d,r,own,send,bad};
+      if(bad){arr.push("×");stopped=true;break}
+      v=send;arr.push(send);
+    }
+    return {i,arr,note,home:!stopped&&v===i};
+  });
+}
+function total(k){
+  const trace=M=>{
+    let A=M;
+    for(let m=1;m<k;m++)A=A.map(r=>r.map((_,i)=>r.reduce((s,x,j)=>s+x*M[j][i],0)));
+    return A.reduce((s,r,i)=>s+r[i],0);
+  };
+  const two=trace([[2,1],[1,0]])+1;
+  const one=trace([[3,4,5],[1,2,3],[0,1,1]])-2*two;
+  let all=1;
+  for(let i=1;i<=k;i++)all=all*(3*k+i-1)/i;
+  return {all,one,two};
+}
+function paint(){
+  by("here").setAttribute("transform","rotate("+(360*start/n)+" 200 200)");
+  for(const a of by("diagram").querySelectorAll("text"))a.style.fill=Number(a.dataset.column)===start?"var(--blue)":"var(--mute)";
+  by("undo").disabled=!historyQ.length&&selection===null;
+  for(const button of by("diagram").querySelectorAll("button")){
+    const e=Number(button.dataset.address);
+    button.className=q[e]?"used":"";
+    button.setAttribute("aria-label",position(e)+"，边 "+e+"，"+q[e]+" 个点");
+    button.setAttribute("aria-pressed",String(selection===e));button.textContent=q[e]||"·";
+  }
+  by("instruction").textContent=selection!==null?
+    "已选"+position(selection)+"。再点另一个圆，把一个点移过去。点原处取消。":
+    "先点实心圆，再点目标圆，移动一个点。圈内小字是列号，三角标出起点。";
+  const out=traverse(q,start,addresses[n]);
+  const count=out.filter(r=>r.home).length;
+  by("reading").className=count===1?"ok":"warn";by("reading").textContent=count%2;
+  by("answer").textContent=["没有走完的路","一条路回到了原点","两条路，正好抵消"][count];
+  by("why").textContent=count===0?"三种出发值都未能按规则回返。这只能说明当前放法读到零。":count===1?
+    "只有从 "+out.find(r=>r.home).i+" 出发的记录能回到自身。另两条中途被截住。":
+    "从 "+out.filter(r=>r.home).map(r=>r.i).join(" 和 ")+" 出发都能回来。只看奇偶，两次成功相加就读到 0。";
+  by("which").textContent="从第 "+start+" 列走";
+  const order=list(n).map(i=>(i+start)%n),grid=by("path");
+  grid.style.gridTemplateColumns="minmax(47px,1.9fr) repeat("+n+",1fr) 20px";
+  const tile=(t,c="")=>'<span class="'+c+'">'+t+'</span>';
+  const row=(name,vals,tone="",end="")=>tile(name,"name")+list(n).map(i=>tile(vals[i]??"–",vals[i]==="×"?"step stop":vals[i]!==undefined?tone:"tick")).join("")+tile(end,end==="✓"?"ok":"tick");
+  grid.innerHTML=row("列号",order,"tick")+row("两圈",order.map(i=>q[place(i,0)]+q[place(i,1)]))+
+    row("横档",order.map(i=>q[place(i,2)]))+out.map(r=>row("从 "+r.i,r.arr,r.home?"step home":"step",r.home?"✓":"")).join("");
+  const {i,idx,d,r,own,send,bad}=(out.find(t=>t.home)||out[0]).note;
+  by("firstStep").textContent="试算第 "+idx+" 列。从 "+i+" 出发，本列留 2 − "+i+" − "+d+" = "+own+"，送出 1 + "+r+" − "+(own<0?"("+own+")":own)+" = "+send+"。"+(bad?"这一步不满足规则。":"可以继续。");
+  const t=total(n);
+  by("facts").innerHTML="固定这张 "+(2*n)+" 个顶点的图，把 "+n+" 个点放在 "+(3*n)+" 条边上，共 <strong>"+number(t.all)+"</strong> 种。其中 <strong class='ok'>"+number(t.one)+" 种</strong>读到 1，另有 "+number(t.two)+" 种是两路抵消。";
+  const dots=q.flatMap((k,e)=>Array(k).fill(e));
+  by("physical").textContent="程序里的实边号为 "+dots.join("、")+"。各列依次列出外圈、内圈和通往下一列的横档。"+addresses[n].map((a,i)=>"第 "+i+" 列（"+a.join("，")+"）").join("，")+"。";
+}
+by("size").innerHTML=list(8).map(i=>'<option value="'+(i+3)+'">'+(i+3)+'</option>').join("");
+by("size").value="6";by("size").onchange=()=>load("recipe");
+for(const k of ["recipe","ones","rungs","heap"])by(k).onclick=()=>load(k);
+by("origin").onclick=()=>{start=(start+1)%n;paint()};
+by("undo").onclick=()=>{if(selection!==null)selection=null;else if(historyQ.length)q=historyQ.pop();paint()};
+by("diagram").addEventListener("click",e=>{if(e.target.dataset.address!==undefined)move(Number(e.target.dataset.address))});
+load("recipe");
+</script>
+</body></html>

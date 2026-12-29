@@ -2645,6 +2645,118 @@ Xinghan.Marked.read_weight	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Z_join	Classical.choice, Quot.sound, propext
 Xinghan.Marked.read_cycle	Classical.choice, Quot.sound, propext
 Xinghan.Marked.charge_law	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.ignore_ones	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.zigzag	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.trace_value	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.rises_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.pairs_light	none
+Xinghan.Marked.Wheel.prepend_one	none
+Xinghan.Marked.Wheel.col_add	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.census_add	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.census_scale	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.census_total	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.census_eq	Quot.sound, propext
+Xinghan.Marked.Wheel.subtract	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.uses_links	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.links_length	Classical.choice, propext
+Xinghan.Marked.Wheel.raise_eq	propext
+Xinghan.Marked.Wheel.raise_other	propext
+Xinghan.Marked.Wheel.raise_swap	Quot.sound
+Xinghan.Marked.Wheel.off_grid	Quot.sound, propext
+Xinghan.Marked.Wheel.peel	Quot.sound, propext
+Xinghan.Marked.Wheel.expand_two	none
+Xinghan.Marked.Wheel.peel_link	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.flow_ends	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.by_start	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.count_start	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.fixed_count	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.charge	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.small_letters	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.at_most_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.exact_sub	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.indicators	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.on_rails	Classical.choice, propext
+Xinghan.Marked.Wheel.together	Classical.choice, propext
+Xinghan.Marked.Wheel.on_bars	Classical.choice, propext
+Xinghan.Marked.Wheel.shift_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.shift_many	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.all_single	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.two_steps	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.gap_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.gap_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.tandem_step	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.tiles_even	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.small_gap	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.large_gap	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.returns_pair	propext
+Xinghan.Marked.Wheel.cancellation	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.path_forms	Classical.choice, propext
+Xinghan.Marked.Wheel.tour_forms	Classical.choice, propext
+Xinghan.Marked.Wheel.tour_second	Classical.choice, propext
+Xinghan.Marked.Wheel.vertices	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.at_rail	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.check_prism	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.physical	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.complete	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.no_load	Classical.choice, propext
+Xinghan.Marked.Wheel.marked_prism	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.all_sizes	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.located	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.loaded_path	Classical.choice, propext
+Xinghan.Marked.Wheel.loaded_tour	Classical.choice, propext
+Xinghan.Marked.Wheel.count_rungs	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.count_rails	Quot.sound, propext
+Xinghan.Marked.Wheel.count_marks	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.more_at	propext
+Xinghan.Marked.Wheel.other	propext
+Xinghan.Marked.Wheel.more_add	propext
+Xinghan.Marked.Wheel.more_swap	Quot.sound, propext
+Xinghan.Marked.Wheel.more_off	Quot.sound, propext
+Xinghan.Marked.Wheel.high	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.square	Quot.sound
+Xinghan.Marked.Wheel.fourth	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.split_block	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.pairs_count	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.count	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.lit	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.times	propext
+Xinghan.Marked.Wheel.placed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.success	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.criterion	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.all_starts	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.two_routes	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.only_one	propext
+Xinghan.Marked.Wheel.coefficient_returns	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.arbitrary	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.return_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.uses_rungs	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.uses_rows	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.rows_length	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.block	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.sweep	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.rule	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.divide_same	none
+Xinghan.Marked.Wheel.split_next	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.one0	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.one1	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.one2	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.one_apply	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.pair0	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.pair1	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.pair2	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.pair_apply	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.count_all	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.count_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.formula	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.six	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.step	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.join	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.pay_at	propext
+Xinghan.Marked.Wheel.passage	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.rim_size	Classical.choice, propext
+Xinghan.Marked.Wheel.uses_rim	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.trace_eq	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Wheel.closed_trace	Classical.choice, Quot.sound, propext
 Xinghan.Marked.field_shift	propext
 Xinghan.Marked.field_add	none
 Xinghan.Marked.field_scale	Classical.choice, propext

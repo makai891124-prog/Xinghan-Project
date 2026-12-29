@@ -1,0 +1,287 @@
+{
+  "totals": [
+    {
+      "n": 3,
+      "total": 165,
+      "ways": 138,
+      "two": 15,
+      "one": 108,
+      "zero": 42,
+      "paired": 6,
+      "rail_vectors": 6
+    },
+    {
+      "n": 4,
+      "total": 1365,
+      "ways": 704,
+      "two": 35,
+      "one": 634,
+      "zero": 696,
+      "paired": 28,
+      "rail_vectors": 14
+    },
+    {
+      "n": 5,
+      "total": 11628,
+      "ways": 3616,
+      "two": 83,
+      "one": 3450,
+      "zero": 8095,
+      "paired": 30,
+      "rail_vectors": 30
+    },
+    {
+      "n": 6,
+      "total": 100947,
+      "ways": 18604,
+      "two": 199,
+      "one": 18206,
+      "zero": 82542,
+      "paired": 124,
+      "rail_vectors": 62
+    },
+    {
+      "n": 7,
+      "total": 888030,
+      "ways": 95752,
+      "two": 479,
+      "one": 94794,
+      "zero": 792757,
+      "paired": 126,
+      "rail_vectors": 126
+    },
+    {
+      "n": 8,
+      "total": 7888725,
+      "ways": 492864,
+      "two": 1155,
+      "one": 490554,
+      "zero": 7397016,
+      "paired": 508,
+      "rail_vectors": 254
+    },
+    {
+      "n": 9,
+      "total": 70607460,
+      "ways": 2536968,
+      "two": 2787,
+      "one": 2531394,
+      "zero": 68073279,
+      "paired": 510,
+      "rail_vectors": 510
+    },
+    {
+      "n": 10,
+      "total": 635745396,
+      "ways": 13058848,
+      "two": 6727,
+      "one": 13045394,
+      "zero": 622693275,
+      "paired": 2044,
+      "rail_vectors": 1022
+    },
+    {
+      "n": 11,
+      "total": 5752004349,
+      "ways": 67219488,
+      "two": 16239,
+      "one": 67187010,
+      "zero": 5684801100,
+      "paired": 2046,
+      "rail_vectors": 2046
+    },
+    {
+      "n": 12,
+      "total": 52251400851,
+      "ways": 346007600,
+      "two": 39203,
+      "one": 345929194,
+      "zero": 51905432454,
+      "paired": 8188,
+      "rail_vectors": 4094
+    },
+    {
+      "n": 13,
+      "total": 476260169700,
+      "ways": 1781049952,
+      "two": 94643,
+      "one": 1780860666,
+      "zero": 474479214391,
+      "paired": 8190,
+      "rail_vectors": 8190
+    },
+    {
+      "n": 14,
+      "total": 4353548972850,
+      "ways": 9167830336,
+      "two": 228487,
+      "one": 9167373362,
+      "zero": 4344381371001,
+      "paired": 32764,
+      "rail_vectors": 16382
+    },
+    {
+      "n": 15,
+      "total": 39895566894540,
+      "ways": 47190767008,
+      "two": 551615,
+      "one": 47189663778,
+      "zero": 39848376679147,
+      "paired": 32766,
+      "rail_vectors": 32766
+    }
+  ],
+  "all_cases": [
+    {
+      "size": 3,
+      "physical": 165,
+      "aliases": 56,
+      "records": 6,
+      "zero": 42,
+      "one": 108,
+      "two": 15,
+      "plan": [
+        2,
+        5,
+        5
+      ],
+      "rails": 6
+    },
+    {
+      "size": 4,
+      "physical": 1365,
+      "aliases": 330,
+      "records": 18,
+      "zero": 696,
+      "one": 634,
+      "two": 35,
+      "plan": [
+        2,
+        2,
+        8,
+        8
+      ],
+      "rails": 14
+    },
+    {
+      "size": 5,
+      "physical": 11628,
+      "aliases": 2002,
+      "records": 30,
+      "zero": 8095,
+      "one": 3450,
+      "two": 83,
+      "plan": [
+        2,
+        5,
+        5,
+        11,
+        11
+      ],
+      "rails": 30
+    },
+    {
+      "size": 6,
+      "physical": 100947,
+      "aliases": 12376,
+      "records": 66,
+      "zero": 82542,
+      "one": 18206,
+      "two": 199,
+      "plan": [
+        2,
+        2,
+        8,
+        8,
+        14,
+        14
+      ],
+      "rails": 62
+    }
+  ],
+  "paired": [
+    {
+      "size": 3,
+      "rows": 2,
+      "tested": 9,
+      "paired": 6,
+      "samples": 128
+    },
+    {
+      "size": 4,
+      "rows": 6,
+      "tested": 78,
+      "paired": 28,
+      "samples": 128
+    },
+    {
+      "size": 5,
+      "rows": 6,
+      "tested": 120,
+      "paired": 30,
+      "samples": 128
+    },
+    {
+      "size": 6,
+      "rows": 14,
+      "tested": 1140,
+      "paired": 124,
+      "samples": 128
+    },
+    {
+      "size": 7,
+      "rows": 14,
+      "tested": 1771,
+      "paired": 126,
+      "samples": 128
+    },
+    {
+      "size": 8,
+      "rows": 30,
+      "tested": 17550,
+      "paired": 508,
+      "samples": 128
+    },
+    {
+      "size": 9,
+      "rows": 30,
+      "tested": 27405,
+      "paired": 510,
+      "samples": 128
+    },
+    {
+      "size": 10,
+      "rows": 62,
+      "tested": 0,
+      "paired": null,
+      "samples": 128
+    },
+    {
+      "size": 11,
+      "rows": 62,
+      "tested": 0,
+      "paired": null,
+      "samples": 128
+    },
+    {
+      "size": 12,
+      "rows": 126,
+      "tested": 0,
+      "paired": null,
+      "samples": 128
+    }
+  ],
+  "long": [
+    11,
+    12,
+    17,
+    32,
+    63,
+    64,
+    129,
+    256,
+    999,
+    1000,
+    10001
+  ]
+}
