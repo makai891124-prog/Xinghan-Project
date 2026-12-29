@@ -41,7 +41,7 @@
 |只在列内挪点与交换整列有何不同？|[实验 16](segment.html) · [三道门](segment.md) · [证明](segment-proof.md) · [复核](segment-checks.md)|三种操作权限的充要条件，五列例子和 4、3、9 位的最小记忆|
 |足球上十个点怎么放？|[手算](twig.md) · [证明](twig-proof.md) · [复算](twig-checks.md)|简单圆盘图最大度三的完整判别。树上不放点，三个接触的收口放一点|
 |指定哪些盘留空，能补救吗？|[实验 17](football.html) · [满行秩](pivot.md) · [证明](pivot-proof.md) · [复核](pivot-checks.md)|动态三行条件下的双向判别，先空盘，再用二元消元选点|
-|中途再决定有用吗？|[事前计划](disk-plan.md) · [384 张输入](checks/disk-plan.json) · [计算协议](disk_trial.py)|从 DAS 的 timing51 移入两段决策树。训练、同规模留出和放大留出按地图分开|
+|中途再决定有用吗？|[事前计划](disk-plan.md) · [384 张输入](checks/disk-plan.json) · [计算协议](disk_trial.py) · [冻结模型](checks/disk-model.json)|从 DAS 的 timing51 移入两段决策树。训练、同规模留出和放大留出按地图分开|
 |一段过去需要记住多少？|[八元数基元左乘](action.md)|固定观察范围后，位置、相对符号、全部带号作用分别恰需 3、6、7 位|
 |实际机器会保留什么？|[离线量子信道模型](hardware/README.md)|三步回返与两比特 Pauli 模型。只含线路与合成对照，不涉及硬件提交|
 
