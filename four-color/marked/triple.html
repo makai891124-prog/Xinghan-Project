@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 · 同价的另一种答案</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+nav,footer,.row{display:flex;gap:7px 14px;align-items:center;flex-wrap:wrap}
+nav,footer{justify-content:space-between;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line);padding:0 0 10px}
+footer{border:0;border-top:1px solid var(--line);padding:14px 0;margin-top:32px}
+header{max-width:800px;margin:25px 0 21px}
+h1,h2{font-family:var(--serif);letter-spacing:-.02em}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.3;margin-bottom:11px}
+h2{font-size:21px}
+.note,.caption{color:var(--mute);font-size:14px}
+button,select{font:inherit;color:inherit;line-height:1.4;padding:7px 13px;min-height:44px;max-width:100%;min-width:0;border:1px solid var(--line);background:var(--paper);border-radius:8px}
+button:hover{border-color:var(--sea)}
+button[aria-pressed=true]{color:var(--sea);background:var(--sea0);border-color:var(--sea);font-weight:600}
+button:active{transform:translateY(1px)}
+.line{display:grid;grid-template-columns:1.9fr 1fr;align-items:start;gap:25px}
+.figure{position:relative;min-width:0;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:17px}
+#net{width:100%;display:block}
+.wire{fill:none;stroke:var(--wire);stroke-width:2.6}
+.port{stroke-dasharray:8 4}
+.left .active,#left .active{stroke:var(--sea)}
+.edge.marked{stroke-width:6.2;stroke-linecap:round}
+#net .left{color:var(--sea)}
+#net .right{color:var(--blue)}
+#net .bridge{color:var(--rust)}
+#net .marked{stroke:currentColor;stroke-dasharray:none}
+#net .point{fill:currentColor;stroke:var(--paper);stroke-width:2}
+#net .num{dominant-baseline:central;text-anchor:middle;font:600 18px var(--mono);fill:var(--paper)}
+.node{fill:var(--ink)}
+#net .small{fill:var(--mute);font:19px system-ui,sans-serif;text-anchor:middle}
+#net .count{font:600 21px var(--mono);fill:var(--rust)}
+#net .hollow{stroke:currentColor;fill:var(--paper);stroke-width:2}
+.labels{display:flex;justify-content:space-between;gap:6px;color:var(--mute);font-size:14px;margin-top:10px}
+.control{display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:12px;margin:12px 0 0}
+.control section{min-width:0}
+h3{font-size:15px;font-weight:500}
+.control .row{gap:5px;margin:7px 0}
+.control strong{font-size:15px;font-weight:500}
+#tabs{margin:10px 0 15px;gap:7px}
+#tabs button{font-size:15px}
+#panel{padding:12px 0}
+#panel h2{font-size:26px;line-height:1.45}
+#result{font-size:16px;margin:7px 0 15px}
+.bad{color:var(--rust)}
+.good{color:var(--sea)}
+.blue{color:var(--blue)}
+#tests{display:grid;gap:9px;margin:8px 0}
+#tests div{border-top:1px solid var(--line);padding-top:9px}
+#tests b{font:600 18px/1.7 var(--mono)}
+#explain{margin-top:16px;padding-top:18px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:26px}
+#explain p{margin-top:8px}
+details{margin-top:16px}
+summary{color:var(--sea)}
+#extra{font-size:15px}
+@media(max-width:935px){body{padding:15px 21px 20px}.line{grid-template-columns:1fr;gap:4px}.figure{max-width:760px}#tests{grid-template-columns:1fr 1fr 1fr;gap:13px}#panel{padding:16px 0}#explain{margin:8px 0}header{margin:18px 0}}
+@media(max-width:600px){body{padding:13px}#explain,#tests{grid-template-columns:1fr;gap:12px}.figure{padding:10px}.control{display:flex;flex-wrap:wrap;gap:10px}.control section{flex:auto}.control button,.control select{padding-inline:9px}#tabs button{padding:5px 9px}.labels{font-size:12px}#net .num{font-size:23px}#net .small{display:none}.wire{stroke-width:3.7}.edge.marked{stroke-width:9}#net .point{stroke-width:1.3}}
+</style>
+</head>
+<body>
+<nav><span>星汉计划　/　三条共用接线</span><a href="diamond.html">两道关的菱形环 ↗</a></nav>
+<header>
+<h1>只留下第一名，会错过什么？</h1>
+<p>立方体和十二面体各去掉一个角，用三根线接起来。左边最少一点，右边最少两点。两份首选碰巧相消。试着保留右边，把左边那一点从 11 号边挪到 10 号边。</p>
+</header>
+<div class="row" id="tabs">
+<button id="first">两边都用首选</button>
+<button id="pay">只补接线</button>
+<button id="swapL">左边换同价</button>
+<button id="swapR">右边换同价</button>
+<button id="zero">试一份内部相消</button>
+</div>
+<div class="line">
+<div class="figure">
+<svg id="net" role="img" aria-label="三条共用线连接两块真实的三价图" viewBox="0 0 766 382"></svg>
+<div class="labels"><span class="good">左 · 立方体缺一角</span><span>接线 0、1、2</span><span class="blue">右 · 十二面体缺一角</span></div>
+<div class="control">
+<section><h3>左侧放一点</h3><div class="row"><select id="L" aria-label="左侧边号"></select></div><strong id="qL" class="good"></strong></section>
+<section><h3>接线上再加点</h3><div class="row" id="panelH"><button></button><button></button><button></button></div><strong id="qH"></strong></section>
+<section><h3>右侧放两点</h3><div class="row"><select id="R" aria-label="右侧第一点边号"></select><select id="S" aria-label="右侧第二点边号"></select></div><strong id="qR" class="blue"></strong></section>
+</div>
+<p class="note">图上实心圆内是边号。空心外圈表示同一条边有两点。从上到下的接线编号为 0、1、2，按按钮使该线的点数逐次加一，两点后归零。</p>
+</div>
+<section id="panel" aria-live="polite">
+<h2 id="status"></h2>
+<p id="result"></p>
+<div id="tests">
+<div><h3>① 全图点数</h3><b id="sum"></b><p id="total" class="caption"></p></div>
+<div><h3>② 正反能分开吗</h3><b id="dir"></b><p id="diff" class="caption"></p></div>
+<div><h3>③ 用原图复算</h3><b id="cross"></b><p id="raw" class="caption"></p></div>
+</div>
+</section>
+</div>
+<div id="explain">
+<section><h2>先问哪一句？</h2><p>先把三根接线的标签按 0、1、2 排列。只问左边，在这种排列下，最少放几点能读出一个非零值？再问右边。这里有三个非零值，把它们的指数叫作“相位”，记成 0、1、2。相位 0 代表数 1。</p></section>
+<section><h2>再问一句就够吗？</h2><p>有了首选，再问同样省的放法里，能不能读出另一个非零值。能就留一份。若初选相消，换任一侧的同价备选都能改变方向差。若两边都没备选且总数刚好整除，就只能走到下一个三的倍数。</p></section>
+</div>
+<details><summary>怎样从原图独立检查？</summary><p id="extra"></p></details>
+<footer><span>这张图仅作示范。最低费用的拼接定理适用于任意合规三线切口。</span><span><a href="triple.md">入门</a>　<a href="triple-proof.md">证明</a>　<a href="triple-checks.md">复算</a></span></footer>
+<script>
+"use strict"
+const $=x=>document.getElementById(x),seq=n=>Array.from({length:n},(_,i)=>i)
+const stars=[
+ [0,3,5],[3,4,6],[4,1,7],[2,8,11],[5,8,9],[6,9,10],[7,10,11],
+ [0,12,20],[12,13,21],[13,14,22],[14,15,23],[15,16,24],[16,17,25],[17,18,26],[18,19,27],[19,1,28],
+ [2,29,37],[20,30,38],[21,29,31],[22,30,32],[23,31,33],[24,32,34],[25,33,35],[26,34,36],[27,35,37],[28,36,38]]
+const points=[[93,78],[222,78],[294,191],[93,304],[23,191],[156,191],[222,304],
+ [661,55],[732,134],[648,143],[625,185],[580,185],[557,221],[507,218],[456,281],[418,185],[661,315],[552,37],[732,236],[586,110],[648,227],[557,149],[586,260],[507,152],[552,333],[456,89]]
+const ends=seq(39).map(e=>points.filter((_,j)=>stars[j].includes(e)))
+const paths=['M93 78 V41 Q93 16 118 16 H640 Q661 16 661 37 V55','M294 191 L418 185','M93 304 V341 Q93 366 118 366 H640 Q661 366 661 345 V315']
+const ticks=[[356,16],[356,188],[356,366]]
+const plans={first:[11,32,37,0,0,0],pay:[11,32,37,2,1,0],swapL:[10,32,37,0,0,0],swapR:[11,20,35,0,0,0],zero:[11,12,13,0,0,0]}
+const trit=k=>(k%3+3)%3
+const slots=[$('L'),$('R'),$('S')],hs=[...document.querySelectorAll('#panelH button')]
+function states(){
+ const c=Array(39).fill(-1),out=[],near=seq(39).map(e=>[...new Set(stars.filter(t=>t.includes(e)).flat().filter(j=>j!==e))])
+ function visit(){
+  let index=-1,allowed=[]
+  for(let e=0;e<39;e++)if(c[e]<0){
+   let used=0
+   for(let j of near[e])if(c[j]>=0)used|=1<<c[j]
+   const free=[0,1,2].filter(x=>!(used&(1<<x)))
+   if(!free.length)return
+   if(index<0||allowed.length>free.length){index=e;allowed=free}
+  }
+  if(index<0){out.push(c.slice());return}
+  for(let x of allowed){c[index]=x;visit()}
+  c[index]=-1
+ }
+ visit();return out
+}
+const all=states(),base=all.filter(c=>c[0]===0&&c[1]===1&&c[2]===2)
+const dedup=(a,b)=>[...new Map(base.map(c=>[c.slice(a,b).join(''),c])).values()]
+const left=dedup(3,12),right=dedup(12,39)
+function read(set,edges){let q=0;for(const c of set){let i=0;for(let e of edges)i+=c[e];q^=1+i%3}return q}
+function inspect(w){
+ const [a,b,c,x,y,z]=w,l=read(left,[a]),r=read(right,[b,c])
+ const n=3+x+y+z,shift=l&&r?trit(l+r-2+y-z):null
+ const v=Number(shift!==null&&shift!==0&&n%3===0)
+ const dots=[a,b,c,...Array(x).fill(0),...Array(y).fill(1),...Array(z).fill(2)]
+ return {l,r,n,shift,v,dots}
+}
+function draw(dots){
+ const group=e=>e<3?'bridge':e<12?'left':'right'
+ let out='',top=''
+ for(let e of seq(39)){
+  let [a,b]=ends[e],w=dots.filter(i=>i===e).length
+  let pos=e<3?ticks[e]:a.map((x,i)=>(x+b[i])/2)
+  let [x,y]=pos
+  out+='<g class="'+group(e)+'"><path class="wire edge '+(w?'marked ':'')+(e<3?'port':'')+'" d="'+(e<3?paths[e]:'M'+a.join(' ')+'L'+b.join(' '))+'"/></g>'
+  if(w){
+   let edge=e<3,small=matchMedia('(max-width:600px)').matches
+   let r=edge?13:small?18:15
+   top+='<g class="'+group(e)+'" transform="translate('+x+' '+y+')">'+(w===2?'<circle class="hollow" r="'+(r+2)+'"/>':'')+'<circle class="point" r="'+r+'"/><text class="num" y="1">'+e+'</text></g>'
+  }else if(e<3)top+='<text class="small" x="'+x+'" y="'+(y+(e===2?-10:23))+'">'+e+'</text>'
+ }
+ for(let [x,y] of points)out+='<circle class="node" r="5" cx="'+x+'" cy="'+y+'"/>'
+ $('net').innerHTML=out+top
+ $('net').setAttribute('aria-label','26 个顶点，39 条边。圆点依次在这些边上 '+dots.join('、'))
+}
+let word=[]
+function set(id,s){$(id).textContent=s}
+function show(w){
+ word=w.slice()
+ const [a,b,c,x,y,z]=word,{l,r,n,shift,v,dots}=inspect(word)
+ const actual=read(all,dots)
+ if(actual!==v)throw Error('incorrect reconstruction')
+ slots.forEach((e,i)=>{e.value=word[i]})
+ hs.forEach((b,i)=>{b.textContent=word[i+3];b.setAttribute('aria-label','接线 '+i+' 上有 '+b.textContent+' 点，再加一');b.setAttribute('aria-pressed',word[i+3]?'true':'false')})
+ for(let id of Object.keys(plans))$(id).setAttribute('aria-pressed',word.join()===plans[id].join()?'true':'false')
+ draw(dots)
+ set('status',(v?'亮 · 1':'灭 · 0')+'　共 '+n+' 点');$('status').className=v?'good':'bad'
+ set('qL','相位 '+(l-1));set('qR',r?'相位 '+(r-1):'内部相消')
+ set('qH','1 号减 2 号得 '+(y-z))
+ set('sum',n+' ÷ 3  余 '+n%3);set('total',n%3?'总点数还没有完成回返。':'通过，点数能被 3 整除。')
+ set('dir',shift===null?'右边内部已相消':(l-1)+' + '+(r-1)+' + '+y+' − '+z+'  余 '+shift)
+ set('diff',shift===null?'整块都没有贡献。':shift?'通过，正反两种方向可区分。':'方向余数为零，两种方向彼此相消。')
+ set('cross','分块 '+v+'  /  全图 '+actual)
+ set('raw','用 '+left.length+' 份左侧记录、'+right.length+' 份右侧记录算分块值。再对整图 '+all.length+' 份记录直接求和。')
+ set('result',!r?'这对点在右侧已经相消，接线上怎么补都补不回来。试换右边同价的另一对。':v?(n===3?'达到了最低点数。接线上没有花费。':'读到了信号。改用“左边换同价”的三点方案，可以少用 '+(n-3)+' 点。'):n%3?'请先让全图总数能被三整除，再看正反差。':'保持总数，换一侧同价的放法。也可以固定内部，试用三点调整接线。')
+}
+for(let [id,w] of Object.entries(plans))$(id).onclick=()=>show(w)
+slots.forEach((el,i)=>{
+ for(let j of seq(i?27:9))el.add(new Option((j+(i?12:3))+' 号',j+(i?12:3)))
+ el.onchange=()=>{word[i]=Number(el.value);show(word)}
+})
+hs.forEach((el,j)=>el.onclick=()=>{word[j+3]=trit(word[j+3]+1);show(word)})
+set('extra','页面从 26 组三元组生成全部相容记录。固定三根接线的顺序，分别把左右内部的重复记录删掉。每份记录按标记读出 1、ω、ω² 中的一个，编码为 1、2、3，用逐位异或相加。这是小图上的独立对照。公开的构造程序没有把合法颜色当输入，也不生成整图合法记录列表。')
+show(plans.first)
+matchMedia('(max-width:600px)').addEventListener('change',()=>show(word))
+</script>
+</body>
+</html>

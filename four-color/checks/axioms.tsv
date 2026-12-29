@@ -4054,6 +4054,106 @@ Xinghan.Marked.common_transfer	Classical.choice, Quot.sound, propext
 Xinghan.Marked.cross26_edge	Classical.choice, propext
 Xinghan.Marked.dark26_edge	Classical.choice, Quot.sound, propext
 Xinghan.Marked.two_rows26	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.slide	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.slide_by	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.reflect	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.charged_zero	Quot.sound, propext
+Xinghan.Marked.Triple.exits	Quot.sound, propext
+Xinghan.Marked.Triple.Patch.nodup	Quot.sound, propext
+Xinghan.Marked.Triple.Patch.outside	Quot.sound, propext
+Xinghan.Marked.Triple.Patch.separate	Quot.sound, propext
+Xinghan.Marked.Triple.Patch.names_iff	propext
+Xinghan.Marked.Triple.Patch.test_on	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.Patch.same	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.Patch.blocked	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.needed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.existence	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.multiple	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.base_bound	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.cut_mod	propext
+Xinghan.Marked.Triple.blank_cost	propext
+Xinghan.Marked.Triple.coordinates	propext
+Xinghan.Marked.Triple.realize	propext
+Xinghan.Marked.Triple.direction	none
+Xinghan.Marked.Triple.actual	propext
+Xinghan.Marked.Triple.reflected_seed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.value	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.Join.clean	Quot.sound, propext
+Xinghan.Marked.Triple.Join.order	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.Join.first	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.exterior	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.together	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.glue	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.glue_live	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.packed	Classical.choice, propext
+Xinghan.Marked.Triple.frame_response	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.formula	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.amp_eq	none
+Xinghan.Marked.Triple.visits	propext
+Xinghan.Marked.Triple.listed	Quot.sound, propext
+Xinghan.Marked.Triple.unused	Quot.sound, propext
+Xinghan.Marked.Triple.delayed_forward	Quot.sound, propext
+Xinghan.Marked.Triple.setup	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.install_best	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.cancels	none
+Xinghan.Marked.Triple.two_enough	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.get_hit	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.absent	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.authentic	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.picked	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.active	Classical.choice, propext
+Xinghan.Marked.Triple.inactive	Classical.choice, propext
+Xinghan.Marked.Triple.same_reading	Classical.choice, propext
+Xinghan.Marked.Triple.same_cost	none
+Xinghan.Marked.Triple.Join.left_agrees	propext
+Xinghan.Marked.Triple.Join.right_agrees	propext
+Xinghan.Marked.Triple.Join.actual_face	Quot.sound, propext
+Xinghan.Marked.Triple.split_cost	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.Join.price	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.tip_awake	none
+Xinghan.Marked.Triple.tip_cost	none
+Xinghan.Marked.Triple.computed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.connections	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.build	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.gate	propext
+Xinghan.Marked.Triple.raw_ok	Classical.choice, propext
+Xinghan.Marked.Triple.bare_trace	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.evaluate_both	Classical.choice, propext
+Xinghan.Marked.Triple.combined	Classical.choice, propext
+Xinghan.Marked.Triple.irrelevant	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.forward_run	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.part_order	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.current_eq	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.stored	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.retained_open	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.normal_linear	Classical.choice, propext
+Xinghan.Marked.Triple.ask_linear	Classical.choice, propext
+Xinghan.Marked.Triple.drops	Classical.choice, propext
+Xinghan.Marked.Triple.asks_for	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.prime_ticket	Classical.choice, propext
+Xinghan.Marked.Triple.Ticket.of_phase	Classical.choice, propext
+Xinghan.Marked.Triple.Ticket.level	Classical.choice, propext
+Xinghan.Marked.Triple.first_min	Classical.choice, propext
+Xinghan.Marked.Triple.formula_shift	propext
+Xinghan.Marked.Triple.adjusted	Classical.choice, propext
+Xinghan.Marked.Triple.assign	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.observe	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.splice_spec	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.Patch.reorder	Quot.sound, propext
+Xinghan.Marked.Triple.solves	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.verified	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.integrated	Classical.choice, propext
+Xinghan.Marked.Triple.line	propext
+Xinghan.Marked.Triple.six	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.trace_off	propext
+Xinghan.Marked.Triple.traced	Classical.choice, propext
+Xinghan.Marked.Triple.same_phase	Classical.choice, propext
+Xinghan.Marked.Triple.compact	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.report_spec	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.no_gain	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.extra	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.exact_cost	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Triple.no_overpay	Classical.choice, Quot.sound, propext
 Xinghan.Marked.four_moments	Classical.choice, propext
 Xinghan.Marked.three_axes	Classical.choice, Quot.sound, propext
 Xinghan.Marked.axes_free	Classical.choice, Quot.sound, propext

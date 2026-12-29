@@ -61,6 +61,7 @@ def main():
         run("check_mirror.py", "--full")
     print(run("check_branch.py", *(["--full"] if args.full else []), *(["--lean"] if args.lean else [])).strip().splitlines()[-1])
     print(run("check_diamond.py", *(["--full"] if args.full else []), *(["--lean"] if args.lean else [])).strip().splitlines()[-1])
+    print(run("check_triple.py", *(["--full"] if args.full else []), *(["--lean"] if args.lean else [])).strip().splitlines()[-1])
     report = run("contact_lean.py", *(["--lean"] if args.lean else []))
     print(report.strip().splitlines()[-1], flush=True)
     compare(args.lean)

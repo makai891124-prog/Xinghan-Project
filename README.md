@@ -86,6 +86,8 @@ Xinghan Project · Observation and Construction
 
 **菱形环的两道关**　[亲手挪一点](four-color/marked/diamond.html) · [入门](four-color/marked/diamond.md) · [证明](four-color/marked/diamond-proof.md) · [核对](four-color/marked/diamond-checks.md)。每一段的方向余数都非零，全图点数还须被三整除。在形变恒等回返中，m 段的最低费用是向上补到 3 的倍数。由段数直接构造全部亮表，最少点数在连通简单无桥平面三价图中也无统一常数上限。
 
+**三线切口各留一至两份同价点表**　[把 11 号换成 10 号](four-color/marked/triple.html) · [手算](four-color/marked/triple.md) · [证明](four-color/marked/triple-proof.md) · [复核](four-color/marked/triple-checks.md)。左右各算一份最省方案，再问有无同价异相备选。这样就能在任意合规三线切口拼回全图最少点数的形变读数，或证明该图所有点表都为零。没有证明所有无桥平面输入都成功。
+
 五个位置上，每一对允许同色的点都能分别找到一份合适的着色。能否找到一份着色，同时兑现两次复用？这次尝试从边界观察出发，用 Lean 4 推出边数界和一般五色定理，证明一般四色与五邻点复用条件等价。**绕开构型分类的四色证明仍未完成。**
 
 **从最初的标价问题重读四色**　[简明导读](four-color/valuation-atlas.md) · [五点互动页](four-color/kernel.html) · [已排除的十二项分支](four-color/twelve-defect.md) · [核计数和四比一](four-color/kernel-field.md) · [能先指出一条边吗](four-color/shared-edge.md) · [互补两侧](four-color/outer-classes.md) · [动手换簇](four-color/paired-rim.html) · [至少三处](four-color/weak-sides.md) · [长奇环](four-color/weak-gap.md) · [升到高维](four-color/higher-view.md) · [两面四方向](four-color/four-directions.html)

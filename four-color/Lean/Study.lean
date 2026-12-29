@@ -116,6 +116,7 @@ import FifteenMirrorSearch
 import FifteenMirrorMean
 import FifteenBranchFast
 import FifteenDiamondAll
+import FifteenTripleSolve
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
@@ -366,6 +367,8 @@ Branch.preserve、future、width_bound 验证同一批前缀标记对所有后�
 Branch.agrees、optimal、all_zero 与 fast_iff 从星表直接构造全局最少圆点的非零方案或判定所有读数为零。
 Diamond.replace、port_value、criterion 把菱形段的两个方向分开。非零恰好同时满足每段有向和及全局整除。
 Diamond.exact_minimum、recover、complete、unique_code 给出任意正段数的最少点数与全部非零点表的无重编码。
+Triple.formula、glue、existence 验证三线切口的精确外部读数、复合方式与非零性分解。
+Triple.report_spec、two_enough、cutSolve、solves 与 verified 每边只传一至两份最低费用原始点表，拼接得到全局最优或判定全灭。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
