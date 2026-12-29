@@ -111,6 +111,7 @@ import FifteenExchangeSignal
 import FifteenCompassPlanes
 import FifteenOriginMark
 import FifteenSelectorLamps
+import FifteenRibbonSum
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
@@ -352,6 +353,8 @@ Recall.exact_time、exact_count 与 scan_on_graph 区分两个候选的最短期
 Recall.chart、local_memory、exact_room 核对固定同一张图上的完整标记、有限可见的最少名字与剩余层数门槛。
 Selector.threshold、under_forever 与 same_globe 验证二值筛选何时足够、何时所有未来都无法补回遗失的区别。
 Selector.recovers、optimal_bits 与 exact_lamp 核对逐步补记的代价和最早可能相反的亮灯时刻。
+Ribbon.criterion、optimal 与 solve 在多环上核对匹配汇总的净量判据、最少的非中心点边与实际构造。
+Ribbon.parity、bridge 把全部匹配异或还原成单次形变读数，并标出仍待证明的条件。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

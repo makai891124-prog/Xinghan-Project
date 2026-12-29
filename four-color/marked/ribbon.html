@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 26 · 立方体的两条环</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+nav,footer,.row{display:flex;gap:7px 14px;align-items:center;flex-wrap:wrap}
+nav,footer{justify-content:space-between;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line);padding:0 0 10px}
+footer{border:0;border-top:1px solid var(--line);padding:14px 0;margin-top:32px}
+header{max-width:800px;margin:25px 0 21px}
+h1,h2{font-family:var(--serif);letter-spacing:-.02em}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.3;margin-bottom:11px}
+h2{font-size:23px}h3{font-weight:650;font-size:17px}
+button{border:1px solid var(--line);color:var(--ink);background:var(--paper);font:inherit;border-radius:9px;padding:6px 13px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--sea)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+button[aria-pressed="true"],button.solid{color:var(--paper);background:var(--sea);border-color:var(--sea)}
+
+h2{line-height:1.43;margin-bottom:10px}
+section,details{border:1px solid var(--line);border-radius:15px;padding:20px;background:var(--paper);min-width:0}
+.small,small{color:var(--mute);font-size:14px}
+.strong{color:var(--sea);font-weight:650}
+button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+button:disabled{opacity:.54;cursor:default}
+main{display:grid;grid-template-columns:1.22fr 1fr;gap:18px}
+.wide{grid-column:1/-1}
+.row{gap:9px;margin:12px 0}
+.note,.ok,.bad{background:var(--sea0);color:var(--sea);padding:11px 15px;border-radius:10px}
+.bad{background:var(--rust0);color:var(--rust)}
+summary{cursor:pointer;font-weight:650;line-height:2}
+details p{margin-top:10px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+svg{max-width:100%;display:block;margin:0 auto;overflow:visible;font-family:system-ui,"Microsoft YaHei",sans-serif}
+svg text{fill:var(--ink)}
+@media(max-width:850px){body{max-width:670px;padding:18px 22px 34px}main{grid-template-columns:1fr}}
+@media(max-width:510px){body{padding:15px 12px 30px;font-size:15px}header{margin:22px 0 16px}section,details{padding:14px}main{gap:13px}button{padding:6px 10px}}
+
+h3{margin:12px 0 6px}
+button{line-height:1.4}fieldset{border:none;padding:0;margin:0}
+svg{width:min(100%,425px);height:auto;color:var(--ink)}
+svg text{font-family:inherit;font-weight:600}
+.edge,.ends{fill:none;stroke-linecap:round}
+.g0{color:var(--sea)}.g1{color:var(--rust)}.gm{color:var(--blue)}
+svg .edge{stroke:currentColor;stroke-width:3.5}
+svg .gm .edge{stroke-dasharray:6 7}
+svg .g0 text,svg .g1 text,svg .gm text{fill:currentColor}
+svg .vertex{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+svg .dot{fill:currentColor}
+#marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#marks button{padding:6px 1px;font-size:15px}
+#marks button b{display:block;min-height:21px;font-size:15px}
+#marks button span{display:block;font-size:12px}
+#marks button.gm{border:1px dashed currentColor}
+#marks button.g1{background:var(--rust0)}
+#marks button.g0{background:var(--sea0)}
+#options{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#options button{text-align:left;padding:8px}
+#options button b{display:block}
+#options small{color:inherit;font-size:13px}
+#options button[aria-pressed=true]{text-decoration:none}
+.big{font-size:clamp(26px,3vw,34px);font-weight:700;line-height:1.5}
+.hr{margin:18px 0 15px;padding-top:15px;border-top:1px solid var(--line)}
+#nets{min-height:60px}
+#ways{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;width:min(100%,316px);margin:6px 0 12px}
+#ways span{color:var(--mute);background:var(--bg);font:15px/1.4 var(--mono);display:grid;place-items:center;aspect-ratio:1;border-radius:5px}
+#ways span.yes{background:var(--sea);color:var(--paper)}
+#ways span.sel{outline:2px solid var(--rust);outline-offset:1px}
+#ways span.chosen{border:1px dashed var(--ink)}
+@media(max-width:370px){#options button{padding:6px 3px;font-size:14px}#options small{font-size:12px}}
+@media(max-width:510px){#ways{gap:4px}}
+</style></head><body>
+<nav><a href="needle.html">← 一条环</a><span>星汉计划　/　动手试验 26</span><a href="ribbon.md">手算这张图</a></nav>
+<header><h1>两条环，一个点放到哪里？</h1>
+<p>把立方体摊成两个套在一起的正方形。选出四条虚线，让每个角只碰到其中一条。先在剩下的每条环上各放一点，再决定虚线上要不要放点。</p></header>
+<main>
+<section>
+<h2>一　同一个立方体</h2>
+<svg id="graph" viewBox="0 0 344 344" role="img" aria-label="八个顶点和十二条编号边，虚线是选中的匹配"></svg>
+<p class="small">数字是边号。实线旁的正负号沿每条环交替出现。蓝色虚线上的点不计入环的净量。每个按钮按 0、1、2 循环。</p>
+<div class="row"><button id="seed">每环一点</button><button id="clear">全拿掉</button><button id="example">汇总为零也能亮</button></div>
+<div id="marks" role="group" aria-label="逐边改点数"></div>
+<div class="hr"><h3>当前这一次有多少组匹配投了 1？</h3>
+<p id="actual" class="big"></p>
+<p id="actualNote" class="small"></p></div>
+</section>
+<section>
+<h2>二　把四条虚线的放法全加起来</h2>
+<p>每条虚线各有三种选法，合起来 3 × 3 × 3 × 3 = 81 种。下面每格是一种。1 代表这次非零，0 代表零，实框是当前这次。</p>
+<div id="nets" class="mono" aria-live="polite"></div>
+<div id="ways" aria-label="81 个补法的读数"></div>
+<div id="sum" aria-live="polite"></div>
+<h3 class="hr">沿奇数个 1 的分支走</h3>
+<p class="small">一次只定一条虚线，按 0、1、2 分三堆。如果总数是奇数，至少一堆仍有奇数个 1。选最先出现的那堆。</p>
+<p id="stepInfo" class="note" style="margin-top:12px"></p>
+<div class="row"><button id="next" class="solid">定一条边</button><button id="finish">一直定到最后</button><button id="back">退一步</button></div>
+<p id="choices" class="small"></p>
+</section>
+<section class="wide">
+<h2>三　换一组虚线，再看这一次</h2>
+<p>立方体一共有九组这样的匹配。选一个按钮，上图将保留当前所有点，改变分组。九组的票始终针对同一份点表。投 1 的组数为奇数时，当前这一次读数是 1。</p>
+<div id="options" class="row" role="group" aria-label="切换匹配"></div>
+<p id="notice" class="note"></p>
+</section>
+<details class="wide"><summary>为什么先数净量，再看奇偶？</summary>
+<p>每一条环上，正位的点数减去负位的点数就是净量。净量为 3 的倍数时，这条环的两个方向贡献相同，按这里的加法正好抵消。如果所有环都避开 3 的倍数，这组虚线汇总为 1，它投 1 票。</p>
+<p>1 加 1 回到 0。这种加法叫异或。汇总为零只说明 81 种补法中有偶数个 1。可能一个也没有，也可能有好几个。每环至少一处有点是保证汇总非零所需的条件。</p>
+<p>程序用循环顺序和净量计算。另有独立脚本直接求和，核对了全部 531,441 种点表。显示的是四元素域上的形变读数。这里没有对任意平面图的匹配存在性作假定。</p>
+</details>
+</main>
+<footer><a href="ribbon.md">先读两条环</a><a href="ribbon-proof.md">一般推导</a><a href="ribbon-checks.md">全部点表对照</a></footer>
+<script>
+'use strict'
+
+const $=k=>document.getElementById(k)
+const seq=n=>Array.from({length:n},(_,i)=>i)
+const groups=[
+ [[4,5,6,7],[[0,3,2,1],[8,11,10,9]]],
+ [[0,2,8,10],[[1,5,9,6],[3,4,11,7]]],
+ [[1,3,9,11],[[0,4,8,5],[2,6,10,7]]],
+ [[0,2,9,11],[[1,5,8,4,3,7,10,6]]],
+ [[0,6,7,8],[[1,5,9,10,11,4,3,2]]],
+ [[1,4,7,9],[[0,3,2,6,10,11,8,5]]],
+ [[2,4,5,10],[[0,3,7,11,8,9,6,1]]],
+ [[1,3,8,10],[[0,4,11,7,2,6,9,5]]],
+ [[3,5,6,11],[[0,4,8,9,10,7,2,1]]]
+]
+const net=(c,w)=>c.reduce((s,e,i)=>s+w[e]*(i%2?-1:1),0)
+const ballot=(g,w)=>Number(g[1].every(c=>net(c,w)%3!==0))
+const total=w=>groups.reduce((x,g)=>x+ballot(g,w),0)
+const label=(g,e)=>{
+  for(const [i,c] of g[1].entries())if(c.includes(e))return ['g'+i,c.indexOf(e)%2?'−':'+']
+  return ['gm','']
+}
+const points=[[33,33],[311,33],[311,311],[33,311],[104,104],[240,104],[240,240],[104,240]]
+const labels=[[172,15],[326,172],[172,328],[16,172],[84,53],[260,53],[260,292],[84,292],[172,124],[217,172],[172,221],[127,172]]
+const pair=e=>e<4?[e,(e+1)%4]:e<8?[e-4,e]:[e-4,4+(e-7)%4]
+const glyph=(g,w,e)=>{
+  const [i,j]=pair(e),[a,b]=points[i],[u,v]=points[j],[x,y]=labels[e],[style,sign]=label(g,e)
+  const p=w[e]===2?[.405,.595]:w[e]?[.5]:[]
+  const dot=t=>'<circle class="dot" cx="'+(a+t*(u-a))+'" cy="'+(b+t*(v-b))+'" r="6"/>'
+  return '<g class="'+style+'"><line class="edge" x1="'+a+'" y1="'+b+'" x2="'+u+'" y2="'+v+'"/>'+p.map(dot).join('')+
+    '<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="15">'+e+sign+'</text></g>'
+}
+let group=0,word=Array(12).fill(0),prefix=[],history=[]
+const tags=seq(81).map(i=>seq(4).map(j=>Math.floor(i/(3**(3-j)))%3))
+function page(){
+  const g=groups[group],M=g[0]
+  return tags.map(t=>{const w=word.slice();M.forEach((x,i)=>{w[x]=t[i]})
+    return {t,value:total(w)%2,now:M.every((x,i)=>word[x]===t[i]),valid:prefix.every((d,i)=>d===t[i])}})
+}
+const branches=rows=>seq(3).map(j=>rows.filter(v=>v.valid&&v.t[prefix.length]===j&&v.value).length)
+function go(){
+  const counts=branches(page()),z=counts.findIndex(t=>t%2)
+  if(z<0||prefix.length>=4)return false
+  const e=groups[group][0][prefix.length]
+  history.push(word[e]);prefix.push(z);word[e]=z
+  return true
+}
+function render(){
+  const g=groups[group],M=g[0],cycles=g[1]
+  $('graph').innerHTML=word.map((_,i)=>glyph(g,word,i)).join('')+
+    points.map(([x,y])=>'<circle class="vertex" cx="'+x+'" cy="'+y+'" r="5"/>').join('')
+  word.forEach((n,e)=>{
+    let b=$('marks').children[e]
+    const [style,sign]=label(g,e)
+    b.className=style
+    b.innerHTML='<span>边 '+e+' '+(sign||'虚')+'</span><b>'+n+' 点</b>'
+    b.setAttribute('aria-label','边 '+e+' 当前 '+n+' 个点，点击更改')
+  })
+  const hits=total(word),rows=page(),yes=rows.reduce((s,z)=>s+z.value,0)
+  $('actual').textContent=hits+' 组投 1　读数 '+hits%2
+  $('actual').className='big '+(hits%2?'g0':'g1')
+  $('actualNote').textContent='共放了 '+word.reduce((a,b)=>a+b,0)+' 个点。改一次虚线上的点，当前票数可能会变，这一组选定虚线的汇总不变。'
+  $('nets').innerHTML=cycles.map((c,j)=>{
+    const s=net(c,word),v=c.map((e,i)=>(i%2?' − ':i?' + ':'')+word[e]).join('')
+    return '<div class="g'+j+'">环 '+(j+1)+'　'+v+' = '+s+'，'+(s%3?'通过':'抵消')+'</div>'
+  }).join('')
+  $('ways').innerHTML=rows.map(v=>'<span class="'+(v.value?'yes ':'')+(v.now?'sel ':'')+(v.valid&&prefix.length?'chosen':'')+'">'+v.value+'</span>').join('')
+  $('sum').className=yes%2?'ok':'bad'
+  $('sum').textContent=yes+' 个 1，汇总为 '+yes%2+'。'+(yes%2?'可以逐步选出一个非零读数。':yes?'还有个别补法能亮，这组汇总不能作保证。':'全部为零。')
+  const done=prefix.length===4, counts=branches(rows)
+  $('stepInfo').textContent=done?'四条虚线都定好了。单次读数是 '+hits%2+'。':yes%2?'下一条是边 '+M[prefix.length]+'。放 0、1、2 点后，三堆各剩 '+counts.join('、')+' 个 1。':'先按“每环一点”，或试试移动一个实线点。'
+  $('next').disabled=$('finish').disabled=done||!(yes%2)
+  $('back').disabled=!prefix.length
+  $('choices').textContent=prefix.length?'已经固定 '+prefix.map((d,i)=>'边 '+M[i]+' 放 '+d+' 点').join('、')+'。虚框标出留下的格子。':'改动点数或匹配会重新开始选边。81 格按虚线编号从小到大排，最后一条边的点数变化最快。'
+  groups.forEach((gg,i)=>{
+    const b=$('options').children[i];b.setAttribute('aria-pressed',i===group)
+    b.innerHTML='<b>'+(i+1)+' 组　'+ballot(gg,word)+'</b><small>'+gg[0].join(' · ')+'</small>'
+  })
+  $('notice').textContent='选中第 '+(group+1)+' 组。下排四个数是虚线边号。移开虚线后得到 '+cycles.length+' 条环，汇总投 '+yes%2+'。'
+}
+function reset(){prefix=[];history=[];render()}
+function seed(){word.fill(0);for(const c of groups[group][1])word[c[0]]=1;reset()}
+for(let i=0;i<12;i++){const b=document.createElement('button');b.onclick=()=>{word[i]=(word[i]+1)%3;reset()};$('marks').append(b)}
+for(let i=0;i<9;i++){const b=document.createElement('button');b.onclick=()=>{group=i;reset()};$('options').append(b)}
+$('seed').onclick=seed
+$('clear').onclick=()=>{word.fill(0);reset()}
+$('example').onclick=()=>{group=0;word.fill(0);word[6]=1;word[7]=2;reset()}
+$('next').onclick=()=>{go();render()}
+$('finish').onclick=()=>{while(go()){} render()}
+$('back').onclick=()=>{if(prefix.length){prefix.pop();word[groups[group][0][prefix.length]]=history.pop();render()}}
+seed()
+</script>
+</body></html>

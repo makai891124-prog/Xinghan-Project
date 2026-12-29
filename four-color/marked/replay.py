@@ -40,7 +40,7 @@ def main():
     args = p.parse_args()
     if sys.version_info < (3, 10):
         raise SystemExit("need Python 3.10+")
-    for job in ("check_probe", "check_foam", "six", "graft", "action7", "check_moments", "future", "four_lamps", "check_belt", "check_contact", "fault", "check_span", "check_echo", "check_frames", "check_shore", "check_reach", "check_tangent", "check_residue", "check_sector", "check_flat", "check_wheel", "check_segment", "check_twig", "check_pivot", "check_wide", "check_exchange", "check_tours", "check_origin_walk", "check_latitude", "check_recall", "check_selector"):
+    for job in ("check_probe", "check_foam", "six", "graft", "action7", "check_moments", "future", "four_lamps", "check_belt", "check_contact", "fault", "check_span", "check_echo", "check_frames", "check_shore", "check_reach", "check_tangent", "check_residue", "check_sector", "check_flat", "check_wheel", "check_segment", "check_twig", "check_pivot", "check_wide", "check_exchange", "check_tours", "check_origin_walk", "check_latitude", "check_recall", "check_selector", "check_ribbon"):
         run(job+".py")
     if args.quantum:
         for job in ("gf4_channel", "pauli_twin", "basis_action"):
@@ -57,6 +57,7 @@ def main():
         run("check_wide.py", "--full")
         run("check_exchange.py", "--full")
         run("check_latitude.py", "--full")
+        run("check_ribbon.py", "--full")
     report = run("contact_lean.py", *(["--lean"] if args.lean else []))
     print(report.strip().splitlines()[-1], flush=True)
     compare(args.lean)
