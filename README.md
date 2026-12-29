@@ -14,6 +14,10 @@ Xinghan Project · Observation and Construction
 
 **[读 100 页 PDF](four-color/guide/guide.pdf) · [下载离线互动版 ZIP](https://raw.githubusercontent.com/makai891124-prog/Xinghan-Project/refs/heads/main/four-color/guide/interactive.zip) · [看第一题和选读路线](four-color/guide/README.md)**　解压后用浏览器打开 HTML 即可。
 
+## 从空白地图开始 · [把颜色原点放回地图](four-color/plane/)
+
+给一张地图复制三层，为什么一处偏移不可能单独出现？[从 15 个面手算起](four-color/plane/README.md) · [看 Lean 4 如何证明偏移可以彼此隔开](four-color/plane/Begin.lean) · [剩余方程与文献核查](four-color/plane/SOURCES.md)。让它们同时归零仍待证明。
+
 ## 2026 年末回望 · [谁看见了整条直线？](reflections/2026/README.md)
 
 如果你生活在一条直线上，只看见眼前的点亮了、暗了、又亮了，凭什么知道第二次亮起的还是第一盏灯？马凯与 ChatGPT 从这次追问回看 2025 年的 DeepSeek 对话和《宣言》，一路谈到点与度量、四色地图、时间、记忆，以及人为什么愿意信任一面会回答的镜子。

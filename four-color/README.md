@@ -6,6 +6,8 @@
 
 **第一次接触四色问题？**　从[《从一个点到一张四色地图》](guide/)开始。试着跟踪一个点，看看同样两次换色，为什么它有时动两次，有时一次也不动。[PDF 第 27–29 页](guide/guide.pdf)和[离线互动版](https://raw.githubusercontent.com/makai891124-prog/Xinghan-Project/refs/heads/main/four-color/guide/interactive.zip)的实验 01 讲的是同一张图。
 
+**[从空白地图选颜色原点](plane/)**　同一张地图，同样标出三个面，为什么换个位置就能把偏移全部消去？[手算 15 个面](plane/README.md) · [局部回返与三层展开](plane/PROOF.md) · [Lean 4 的无条件结果与剩余目标](plane/Begin.lean)。任意地图上的同时平衡仍是缺口。
+
 **[同一张网，错开一步](../reductions/2026/gln_boundary/CLOCK.md)**　144 种着色，为什么同步看会全暗？[亲手挪点](../reductions/2026/gln_boundary/index.html) · [整数秩与同步读数](../reductions/2026/gln_boundary/SeamClock.lean) · [复算](../reductions/2026/gln_boundary/results.json)。
 
 **[同一张网，哪些圆点能挪走？](../reductions/2026/gln_boundary/README.md)**　五条接缝，60 种平衡排列。两边各认出 30 种，怎样分辨它们是否相同？[看双控制的量词和两个上限](../reductions/2026/gln_boundary/PROOF.md) · [复算挪点前后](../reductions/2026/gln_boundary/transport.py)。

@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""Prepare and replay the plane reduction in a fresh Lake workspace.
+
+Run with --source to use a local Git mirror. Otherwise the pinned upstream
+files and dependencies are fetched. Only the selected modules are exported.
+The Lean audit checks the axioms of the *displayed types*, including premises.
+"""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+LOCK = json.loads((HERE / "source-lock.json").read_bytes())
+SHA = "20fa34599f5189dd569d96dd22f306c94ab1c446"
+URL = "https://github.com/RBarish-UTokyo/FourColorTheorem-Lean4.git"
+ROOTS = "Discretize Finitize Coloring Cube Jordan".split()
+ORDER = """
+Fibre Orbits Atlas TaitAtlas Heawood Target Splitting Defects Branching Frames
+Rotation Pins Balance Polar Growth Spanning Trace Forest Begin AuditRoute
+""".split()
+AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
+
+
+def ensure(cond, msg):
+    if not cond:
+        raise RuntimeError(msg)
+
+
+def call(*args, cwd, capture=False, env=None, data=None):
+    p = subprocess.run(
+        list(map(str, args)), cwd=cwd, input=data, env=env,
+        stdout=subprocess.PIPE if capture else None, check=True,
+    )
+    return p.stdout
+
+
+def git(path, *args, data=None):
+    return call("git", "-c", "core.longpaths=true", *args, cwd=path,
+                capture=True, data=data)
+
+
+def clone(path, url, rev, bare=False):
+    path.mkdir(parents=True, exist_ok=False)
+    git(path, "init", "--quiet", *(["--bare"] if bare else []))
+    git(path, "remote", "add", "origin", url)
+    if bare:
+        git(path, "config", "remote.origin.promisor", "true")
+        git(path, "config", "remote.origin.partialclonefilter", "blob:none")
+    for attempt in range(3):
+        try:
+            git(path, "fetch", "--quiet", "--no-tags", "--depth=1",
+                *(["--filter=blob:none"] if bare else []), "origin", rev)
+            break
+        except subprocess.CalledProcessError:
+            if attempt == 2:
+                raise
+    if not bare:
+        git(path, "-c", "core.autocrlf=false", "checkout", "--quiet", "--detach", rev)
+        ensure(git(path, "rev-parse", "HEAD").decode().strip() == rev, path.name)
+
+
+def export(repo, root, fetch):
+    ensure(LOCK["commit"] == SHA and LOCK["upstream"] == URL, "unexpected pin")
+    checks = LOCK["sha256"]
+    tree = git(repo, "ls-tree", "-r", "-z", SHA)
+    entries = {}
+    for line in tree.split(b"\0"):
+        if line:
+            meta, name = line.split(b"\t", 1)
+            if name.decode() in checks:
+                mode, typ, oid = meta.split()
+                ensure(mode in (b"100644", b"100755") and typ == b"blob", name)
+                entries[name.decode()] = oid
+    ensure(entries.keys() == checks.keys(), "missing source")
+    batch = b"".join(oid + b"\n" for oid in entries.values())
+    if fetch:
+        git(repo, "fetch", "--no-tags", "--quiet", "--recurse-submodules=no",
+            "--filter=blob:none", "--stdin", "origin", data=batch)
+    raw = git(repo, "cat-file", "--batch", data=batch)
+    for name, oid in entries.items():
+        header, raw = raw.split(b"\n", 1)
+        ident, typ, size = header.split()
+        ensure(oid == ident and typ == b"blob", name)
+        n = int(size)
+        data, raw = raw[:n], raw[n + 1:]
+        ensure(hashlib.sha256(data).hexdigest() == checks[name], name)
+        p = root / name
+        ensure(root in p.resolve().parents and not p.exists(), name)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(data)
+
+
+def dependency(root, p):
+    rev, url, name = p["rev"], p["url"], p["name"]
+    ensure(re.fullmatch(r"[a-zA-Z0-9_.-]+", name) and name not in {".", ".."}, name)
+    ensure(re.fullmatch(r"[a-f0-9]{40}", rev), name)
+    ensure(url.startswith(("https://github.com/leanprover-community/",
+                           "https://github.com/leanprover/")), url)
+    clone(root / ".lake" / "packages" / name, url, rev)
+    print("dependency", name, rev, flush=True)
+
+
+def prepare(root, repo):
+    fetch = repo is None
+    if fetch:
+        repo = root / ".upstream.git"
+        clone(repo, URL, SHA, bare=True)
+    export(repo, root, fetch)
+    for m in ORDER:
+        name = m + ".lean"
+        shutil.copyfile(HERE / name, root / name)
+    packages = json.loads((root / "lake-manifest.json").read_bytes())["packages"]
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(lambda p: dependency(root, p), packages))
+
+
+def sources(root):
+    selected = list((root / "FourColor").rglob("*.lean"))
+    ensure(len(selected) == 26, "upstream module count")
+    for path, sha in LOCK["sha256"].items():
+        ensure(hashlib.sha256((root / path).read_bytes()).hexdigest() == sha, path)
+    known = {f.relative_to(root).with_suffix("").as_posix().replace("/", ".")
+             for f in selected}
+    ensure(set(root.glob("*.lean")) == {root / (m + ".lean") for m in ORDER}, "local modules")
+    libs = set()
+    for f in selected + [root / (n + ".lean") for n in ORDER]:
+        src = f.read_text(encoding="utf-8")
+        ensure(not re.search(r"\b(sorry|admit|native_decide|unsafe)\b|(?m:^\s*(?:protected\s+|private\s+)?axiom\s)", src), f.name)
+        if f.parent == root:
+            ensure(f.read_bytes() == (HERE / f.name).read_bytes(), f.name)
+        for m in re.findall(r"^import\s+([\w.]+)", src, re.M):
+            if m.startswith("Mathlib."):
+                libs.add(m)
+            else:
+                ensure(m in known, f"{f.name} depends on unlisted {m}")
+        if f.parent == root:
+            known.add(f.stem)
+    print("sources verified", len(selected), "+", len(ORDER), flush=True)
+    return sorted(libs)
+
+
+def audit(root, output):
+    expected = re.findall(r"^#print axioms (\S+)$", (root / "AuditRoute.lean").read_text("utf8"), re.M)
+    found = re.findall(r"'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",
+                       output)
+    ensure([n for n, _ in found] == expected and len(expected) == len(set(expected)) > 0,
+           "missing or duplicate axiom report")
+    used = {a.strip() for _, group in found for a in group.split(",") if a.strip()}
+    ensure(used <= AXIOMS, f"unexpected axioms {used - AXIOMS}")
+    ensure("solution : Xinghan.Plane.BalanceGoal" in output, "missing premise in final check")
+    print("audit", len(found), "declarations", sorted(used))
+    print("PASS for the reduction. BalanceGoal remains an explicit premise.")
+
+
+def build(root, skip_cache):
+    libs = sources(root)
+    version = call("lean", "--version", cwd=root, capture=True).decode()
+    print(version.strip(), flush=True)
+    ensure("version 4.35.0-rc2" in version, "Lean version mismatch")
+    if not skip_cache:
+        call("lake", "exe", "cache", "get", *libs, cwd=root)
+    call("lake", "build", *["FourColor." + t for t in ROOTS], cwd=root)
+    env = os.environ.copy()
+    dep = call("lake", "env", sys.executable, "-c",
+               "import os;print(os.environ['LEAN_PATH'])", cwd=root, capture=True).decode().strip()
+    env["LEAN_PATH"] = dep + os.pathsep + str(root)
+    for name in ORDER:
+        print("checking", name, flush=True)
+        cmd = ["lean", "-j", "2", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false",
+               "--tstack=131072", "-o", name + ".olean", name + ".lean"]
+        if name != "AuditRoute":
+            call(*cmd, cwd=root, env=env)
+        else:
+            out = subprocess.run(cmd, cwd=root, env=env,
+                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            (root / "axioms.log").write_bytes(out.stdout)
+            text = out.stdout.decode()
+            if out.returncode:
+                print(text)
+                out.check_returncode()
+            print(text[text.index("def Xinghan.Plane.SignGoal"):])
+            audit(root, text)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("work", type=Path, help="a NEW directory outside this source directory")
+    parser.add_argument("--source", type=Path, help="optional existing Git clone of the upstream")
+    parser.add_argument("--resume", action="store_true", help="reuse a prepared workspace you trust")
+    parser.add_argument("--no-cache", action="store_true", help="let Lake build dependencies locally")
+    args = parser.parse_args()
+    root = args.work.resolve()
+    ensure(root != HERE and HERE not in root.parents, "use an external workspace")
+    os.environ.setdefault("LEAN_NUM_THREADS", "3")
+    os.environ["PYTHONUTF8"] = "1"
+    for k in ("LEAN_PATH", "LEAN_SRC_PATH", "LEAN_SYSROOT", "ELAN_TOOLCHAIN"):
+        os.environ.pop(k, None)
+    if not args.resume:
+        root.mkdir(parents=True, exist_ok=False)
+        prepare(root, args.source.resolve() if args.source else None)
+    build(root, args.no_cache)
+
+
+if __name__ == "__main__":
+    main()
