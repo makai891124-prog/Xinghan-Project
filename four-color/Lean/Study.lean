@@ -110,6 +110,7 @@ import FifteenWideDark
 import FifteenExchangeSignal
 import FifteenCompassPlanes
 import FifteenOriginMark
+import FifteenNeedleRings
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
@@ -343,6 +344,9 @@ Compass 的 full_range、two_actual、cannot_win 与 no_decision 在同一张网
 Compass 的 approved、closed_shift 与 minimum_area 核对验收条件、平移与整坐标面积方案。
 Moving 的 two_controls、by_tapes 与 no_direction 分别核对时序拼接、覆盖和失去方向后的剩余读数。
 Moving 的 shaped、network、dots_from_odd 与 tapes_iff 接回无交叉判断、三角覆盖与环带标记。
+Meeting 的 with_atlas、criterion_ask、same 与 surgery 连接几何象限、偏移分类与改动一处的判断。
+Latitude 的 all_programs、fifth、proper 与 marked 验证奇数纬线族的最省修复、回返与环带标记。
+Latitude.exact、together 连接从北到南的积分与同一圈的传播。Needle 的去色输入从 single 推到 from_dimensions。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

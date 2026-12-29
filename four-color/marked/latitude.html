@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 22 · 回到同一列了吗？</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+nav,footer,.row{display:flex;gap:7px 14px;align-items:center;flex-wrap:wrap}
+nav,footer{justify-content:space-between;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line);padding:0 0 10px}
+footer{border:0;border-top:1px solid var(--line);padding:14px 0;margin-top:32px}
+header{max-width:800px;margin:25px 0 21px}
+h1,h2{font-family:var(--serif);letter-spacing:-.02em}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.3;margin-bottom:11px}
+h2{font-size:23px}h3{font-weight:650;font-size:17px}
+button{border:1px solid var(--line);color:var(--ink);background:var(--paper);font:inherit;border-radius:9px;padding:6px 13px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--sea)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+button[aria-pressed="true"],button.solid{color:var(--paper);background:var(--sea);border-color:var(--sea)}
+
+h2{line-height:1.43;margin-bottom:10px}
+section,details{border:1px solid var(--line);border-radius:15px;padding:20px;background:var(--paper);min-width:0}
+.small,small{color:var(--mute);font-size:14px}
+.strong{color:var(--sea);font-weight:650}
+button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+button:disabled{opacity:.54;cursor:default}
+main{display:grid;grid-template-columns:1.22fr 1fr;gap:18px}
+.wide{grid-column:1/-1}
+.row{gap:9px;margin:12px 0}
+.note,.ok,.bad{background:var(--sea0);color:var(--sea);padding:11px 15px;border-radius:10px}
+.bad{background:var(--rust0);color:var(--rust)}
+summary{cursor:pointer;font-weight:650;line-height:2}
+details p{margin-top:10px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+svg{max-width:100%;display:block;margin:0 auto;overflow:visible;font-family:system-ui,"Microsoft YaHei",sans-serif}
+svg text{fill:var(--ink)}
+@media(max-width:850px){body{max-width:670px;padding:18px 22px 34px}main{grid-template-columns:1fr}}
+@media(max-width:510px){body{padding:15px 12px 30px;font-size:15px}header{margin:22px 0 16px}section,details{padding:14px}main{gap:13px}button{padding:6px 10px}}
+
+#route{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:14px 0}
+#route button{padding:3px 0;line-height:1.3;border-radius:8px;font-size:19px;font-family:var(--mono)}
+#route span{display:block;font-size:12px}
+#route button.edge{border-color:var(--blue)}
+#route button.current{background:var(--sea0);border-color:var(--sea);color:var(--sea);outline:2px solid var(--sea);outline-offset:-2px}
+#route button.current span{font-weight:bold;text-decoration:underline}
+#route button.broken{background:var(--rust0);color:var(--rust)}
+.clock{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin:15px 0}
+.clock div{border-top:2px solid var(--line);padding-top:9px}
+.clock b{display:block;font:600 22px/1.6 var(--mono)}
+h3{font-weight:600}
+#result{font-size:18px;font-weight:650;margin-bottom:12px}
+#sheet{width:100%;margin:7px 0}
+#n{padding:6px 8px;border:1px solid var(--line);color:var(--ink);background:var(--paper);border-radius:9px;font:inherit;min-height:44px}
+@media(max-width:1050px) and (min-width:851px),(max-width:445px){#route{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<nav><a href="origin-walk.html">← 21　移动原点</a><span>星汉 · 22 / 纬线</span><a href="needle.html">23　放圆点 →</a></nav>
+<header>
+<h1>回到同一列，颜色回来了吗？</h1>
+<p>把一圈摊开，左右两端还接着。每下一层，带双圈的点可以直走或往左斜走。先试试连走 5、10、20 步，再改动其中一步。</p>
+</header>
+<main>
+<section>
+<h2>看三层相邻的纬线</h2>
+<div class="row"><label for="n">每圈</label><select id="n"><option>3</option><option selected>5</option><option>7</option><option>9</option></select><span>列</span><button id="show" aria-pressed="false">只看类别位</button><button id="pair">换起始方向</button></div>
+<svg role="img" id="sheet" aria-label="三层局部和前后相接的列"></svg>
+<p class="small">双圈表示本层改动的一处。实线两头的类别位相同，虚线两头不同。圆内两符号同号时类别位为 0，异号时为 1。前一个符号就是方向位，＋代表 1。左右的短线绕至对侧。</p>
+<div id="graph" class="row" aria-live="polite"></div>
+<p class="small" id="check"></p>
+</section>
+<section>
+<h2>从第 0 层走到第 <span id="step">5</span> 层</h2>
+<div class="row" id="jump"><button data-d="0">起点</button><button data-d="5">5 步</button><button data-d="10">10 步</button><button data-d="20">20 步</button></div>
+<div id="result" class="note" aria-live="polite"></div>
+<div id="clocks" class="clock"></div>
+<h3>点箭头选中某一步</h3>
+<div id="route" aria-label="选择第几步"></div>
+<div class="row"><button id="toggle" class="solid">改成直走</button><button id="break">试跳两列</button><button id="reset">恢复全斜走</button></div>
+<p id="arithmetic"></p>
+</section>
+<section class="wide"><h2>给两只钟各记一笔</h2>
+<p>斜走时，列号减 1，方向加四分之一圈。直走时，列号不动，方向减四分之一圈。第一只钟绕一圈要走完所有列，第二只钟只用四格。</p>
+<p id="programs" class="row strong"></p>
+<p>起始方向是两个记账位 A、B。A 填进双圈位置的方向位。从它右边开始，依次填入 B 的反面、B、B 的反面、B……。位置和方向都回来时，整层的符号也回来。这里只比较两层，并没有把它们粘成同一层。</p>
+</section>
+<details class="wide"><summary>为什么漏改一层不行？跳两列又会怎样？</summary>
+<p>初始时同一纬线的类别位全相同。如果保留它们，方向位必须黑白交替。奇数个位置绕回来会在最后碰到同色。因此每圈至少改动一处。这里保留两极初值，每圈恰好改一处，已达到下界。</p>
+<p>一旦跳到既不在正下方、也不在左下方的一列，会有一个三角形三处类别位全相同。它们互相挨着，方向位只有两个取值，谁填都不够。试跳时我们只显示类别位，三角形用星号标出。</p>
+<p>这个圆筒是球面三角剖分的中段。北极接第 0 层，南极接第 20 层。图中只放大三层，检验包括两极和全部 21 层。这里的每一步是跨过一层，和早先在一张图上翻色的时间步需要分开理解。</p>
+</details>
+</main>
+<footer><a href="latitude.md">读这一节的推导</a><a href="latitude-proof.md">核对公式与 Lean</a><a href="needle.html">下一步，给十二面体放圆点 →</a></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),sign=x=>x?"＋":"−",sig=s=>s.map(sign).join(""),mod=(a,n)=>(a%n+n)%n;
+let bits=Array(20).fill(1),at=5,initial=0,only=false,data;
+const states=[[1,1],[0,1],[0,0],[1,0]];
+function plan(n,steps,w){
+ const col=[0],rows=[],p=[],q=[],dirs=[w],triangles=[];
+ for(let r=0;r<=20;r++){
+   const [a,b]=states[dirs[r]];
+   for(let i=0;i<n;i++){
+     let d=mod(i-col[r],n);
+     p.push((r%2)^Number(!d));q.push(!d?a:(b^(d%2)));
+   }
+   rows.push(p.slice(-n).map((z,i)=>[q[r*n+i],z^q[r*n+i]]));
+   if(r<20){
+     col.push(mod(col[r]-steps[r],n));dirs.push(mod(dirs[r]+(steps[r]?1:-1),4))
+   }
+ }
+ let N=p.length,S=N+1;
+ p.push(1,1);q.push(1-states[w][0],1-states[dirs[20]][0]);
+ const id=(r,i)=>r*n+mod(i,n);
+ for(let i=0;i<n;i++){
+   triangles.push([N,id(0,i),id(0,i+1)],[S,id(20,i+1),id(20,i)]);
+   for(let r=0;r<20;r++){
+     let a=id(r,i),b=id(r,i+1),c=id(r+1,i),d=id(r+1,i+1);
+     triangles.push([b,a,c],[c,d,b]);
+   }
+ }
+ let broken=triangles.filter(t=>t.every(i=>p[i]===p[t[0]]));
+ let good=triangles.filter(t=>new Set(t.map(i=>2*p[i]+q[i])).size===3).length;
+ return {col,dirs,rows,p,q,n,broken,good,total:triangles.length}
+}
+
+function draw(){
+ const {n,col,p,rows,broken}=data;
+ const width=Math.max($("sheet").clientWidth,242),compact=width<370;
+ const base=Math.max(0,Math.min(at-1,18)),W=width-29,D=W/n;
+ const pos=(i,r)=>[29+D*(i+.5),74+109*(r-base)];
+ const radius=Math.min(22,.37*D),textSize=Math.min(16,Math.max(11,radius*.83));
+ let h="";
+ const tone=(s)=>"var(--"+s+")";
+ function label(x,y,s,size,clr="mute"){
+   return '<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+size+'" style="fill:'+tone(clr)+'">'+s+'</text>';
+ }
+ for(let i=0;i<n;i++)h+=label(pos(i,base)[0],20,i,13);
+ h+=label(12,20,"列",12);
+ for(let r=base;r<base+3;r++){
+   let y=pos(0,r)[1];
+   if(at===r)h+='<rect x="0" y="'+(y-38)+'" rx="13" width="'+width+'" height="76" fill="var(--sea0)"/>';
+   h+=label(12,y+4,r,14,r===at?"sea":"mute")
+ }
+ function link(i,r,j,s){
+   const k=mod(j,n),same=p[r*n+i]===p[s*n+k],a=pos(i,r),b=pos(j,s);
+   let dash=same?'stroke-width="2.6" stroke="var(--sea)"':'stroke-width="1.3" stroke-dasharray="4 3" stroke="var(--wire)"';
+   if(j===k){h+='<path d="M'+a+' L'+b+'" fill="none" '+dash+'/>';return}
+   const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2],dx=j===n?-W:W,actual=pos(k,s);
+   h+='<path d="M'+a+' L'+mid+' M'+[mid[0]+dx,mid[1]]+' L'+actual+'" fill="none" '+dash+'/>';
+ }
+ for(let r=base;r<base+3;r++)for(let j=0;j<n;j++){
+   link(j,r,j+1,r);
+   if(r<base+2){link(j,r,j,r+1);link(j,r,j-1,r+1)}
+ }
+ const bad=new Set(broken.flat());
+ for(let r=base;r<base+3;r++)for(let j=0;j<n;j++){
+   const id=r*n+j,focus=col[r]===j,[x,y]=pos(j,r),b=only||broken.length;
+   const tag=b?p[id]:rows[r][j][0]*2+rows[r][j][1],color=["blue","rust","sea","ink"][tag];
+   const fill=color==="ink"?"var(--ink)":tone(color+"0");
+   let text=b?String(p[id]):sig(rows[r][j]);
+   if(focus)h+='<circle cx="'+x+'" cy="'+y+'" r="'+(radius+3.4)+'" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8"/>';
+   h+='<circle cx="'+x+'" cy="'+y+'" r="'+radius+'" fill="'+fill+'" stroke="'+tone(color)+'" stroke-width="1.5"/>';
+   h+=label(x,y+textSize*.34,text,b?14:textSize,color==="ink"?"paper":color);
+   if(bad.has(id))h+=label(x,y-radius-7,"✦",15,"rust");
+ }
+ $("sheet").setAttribute("viewBox","0 0 "+width+" 342");
+ $("sheet").setAttribute("aria-label","第 "+base+" 到 "+(base+2)+" 层，改动列号 "+col.slice(base,base+3).join("，"));
+ $("sheet").innerHTML=h;
+}
+function render(focus=false){
+ const n=Number($("n").value);
+ data=plan(n,bits,initial);
+ const {dirs,col,broken,good,total,rows}=data;
+ const invalid=broken.length>0;
+ const m=bits.slice(0,at).reduce((a,b)=>a+b,0);
+ const returned=col[at]===0,oriented=dirs[at]===dirs[0],s=bits[at-1];
+ $("step").textContent=at;
+ $("show").disabled=invalid;
+ $("pair").disabled=invalid;
+ $("show").setAttribute("aria-pressed",String(only||invalid));
+ $("show").textContent=invalid?"只看类别位":only?"显示两位符号":"只看类别位";
+ $("toggle").textContent=s===1?"改成直走":"改成斜走";
+ $("toggle").disabled=$("break").disabled=at===0;
+ $("break").textContent=s===2?"撤回跳步":"试跳两列";
+ $("route").innerHTML=bits.map((b,j)=>'<button class="'+[j+1===at?"current":"",(j+1)%5===0?"edge":"",b===2?"broken":""].join(" ")+'" aria-label="第 '+(j+1)+' 步，'+["直走","斜走","跳两列"][b]+'" aria-current="'+(j+1===at?"step":"false")+'" data-i="'+(j+1)+'"><span>'+(j+1)+'</span>'+["↓","↙","⇇"][b]+'</button>').join("");
+ if(focus&&at)$("route").children[at-1].focus({preventScroll:true});
+ for(let b of $("jump").children)b.setAttribute("aria-pressed",String(+b.dataset.d===at));
+ $("result").className=invalid?"bad":"ok";
+ $("result").textContent=invalid?"出现无法补全的三角形":at===0?"从第 0 列出发":returned?(oriented?"列号和方向同时回来":"列号回来了，方向还没有"):(oriented?"方向回来了，列号还没有":"列号和方向都没回来");
+ $("graph").className="row "+(invalid?"bad":"ok");
+ $("graph").textContent=invalid?"冲突三角形共 "+broken.length+" 个":good+" / "+total+" 个三角形都是三色";
+ $("check").textContent=invalid?"同一类只能填两种颜色。跳到错误的一列，会在相邻两层挤出三处同类互邻。":"已检验两极在内的 "+(21*n+2)+" 个位置。第 "+at+" 层双圈点的符号为 "+sig(rows[at][col[at]])+"。";
+ $("arithmetic").textContent=invalid?"跳步破坏了直或斜的条件，方向公式暂时停用。选中跳步即可撤回。":"走了 "+at+" 步，其中 "+m+" 步斜走。列号后退 "+m+" 格，方向累计 "+(2*m-at)+" 个四分之一圈。";
+ $("clocks").innerHTML='<div>起点 → 终点列号<b>0 → '+col[at]+'</b></div><div>方向状态 A、B<b>'+(invalid?"无解":sig(states[initial])+' → '+sig(states[dirs[at]]))+'</b></div>';
+ $("programs").textContent="每圈 "+n+" 列，21 层。最少要改 21 处。类别位共有 "+(n*2**20).toLocaleString("en-US")+" 条最省路线，每条对应 4 份带标签的方向位表。";
+ draw()
+}
+function select(i,focus){
+ at=i;render(focus)
+}
+$("jump").onclick=e=>{if(e.target.dataset.d)select(+e.target.dataset.d)};
+$("route").onclick=e=>{const b=e.target.closest("button");if(b)select(+b.dataset.i,true)};
+$("show").onclick=()=>{only=!only;render()};
+$("n").onchange=()=>render();
+$("pair").onclick=()=>{initial=(initial+1)%4;render()};
+$("toggle").onclick=()=>{if(at){bits[at-1]=bits[at-1]===1?0:1;render()}};
+$("reset").onclick=()=>{bits.fill(1);initial=0;only=false;render()};
+$("break").onclick=()=>{if(at){let old=bits[at-1];bits=bits.map(b=>b===2?1:b);bits[at-1]=old===2?1:2;render()}};
+render();window.addEventListener("resize",draw)
+</script>
+</body>
+</html>

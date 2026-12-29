@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 23 · 哪一支留着出口？</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+nav,footer,.row{display:flex;gap:7px 14px;align-items:center;flex-wrap:wrap}
+nav,footer{justify-content:space-between;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line);padding:0 0 10px}
+footer{border:0;border-top:1px solid var(--line);padding:14px 0;margin-top:32px}
+header{max-width:800px;margin:25px 0 21px}
+h1,h2{font-family:var(--serif);letter-spacing:-.02em}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.3;margin-bottom:11px}
+h2{font-size:23px}h3{font-weight:650;font-size:17px}
+button{border:1px solid var(--line);color:var(--ink);background:var(--paper);font:inherit;border-radius:9px;padding:6px 13px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--sea)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+button[aria-pressed="true"],button.solid{color:var(--paper);background:var(--sea);border-color:var(--sea)}
+
+h2{line-height:1.43;margin-bottom:10px}
+section,details{border:1px solid var(--line);border-radius:15px;padding:20px;background:var(--paper);min-width:0}
+.small,small{color:var(--mute);font-size:14px}
+.strong{color:var(--sea);font-weight:650}
+button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+button:disabled{opacity:.54;cursor:default}
+main{display:grid;grid-template-columns:1.22fr 1fr;gap:18px}
+.wide{grid-column:1/-1}
+.row{gap:9px;margin:12px 0}
+.note,.ok,.bad{background:var(--sea0);color:var(--sea);padding:11px 15px;border-radius:10px}
+.bad{background:var(--rust0);color:var(--rust)}
+summary{cursor:pointer;font-weight:650;line-height:2}
+details p{margin-top:10px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+svg{max-width:100%;display:block;margin:0 auto;overflow:visible;font-family:system-ui,"Microsoft YaHei",sans-serif}
+svg text{fill:var(--ink)}
+@media(max-width:850px){body{max-width:670px;padding:18px 22px 34px}main{grid-template-columns:1fr}}
+@media(max-width:510px){body{padding:15px 12px 30px;font-size:15px}header{margin:22px 0 16px}section,details{padding:14px}main{gap:13px}button{padding:6px 10px}}
+
+#net{width:100%;max-width:435px}
+#choice,#log{display:grid;gap:7px}
+#choice{grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0}
+#choice button{padding:8px 0}
+#choice strong{font-size:18px;display:block}
+#choice small{display:block}
+#choice .odd{background:var(--sea0);color:var(--sea);border-color:var(--sea)}
+#log{grid-template-columns:repeat(10,minmax(0,1fr));margin:15px 0;gap:4px}
+#log span{border-bottom:2px solid var(--line);text-align:center;font-family:var(--mono);line-height:1.5;padding:3px 0}
+#log span.now{color:var(--rust);background:var(--rust0);border-bottom-color:var(--rust)}
+#log small{display:block;font-size:12px}
+#num{display:inline-block;font-size:36px;line-height:1.3;letter-spacing:-.04em;color:var(--sea)}
+#num.even{color:var(--rust)}
+#diagnosis{margin:10px 0}
+#now{margin-top:18px}
+#key{font-size:15px}
+#input{margin:10px 0}
+#input button{padding-inline:10px}
+@media(max-width:450px){#choice strong{font-size:16px}#choice small{font-size:12px}#input button{padding-inline:8px}}
+</style>
+</head>
+<body>
+<nav><a href="latitude.html">← 22　纬线</a><span>星汉 · 23 / 圆点</span><a href="needle.md">读数学解释</a></nav>
+<header>
+<h1>哪一支还留着出口？</h1>
+<p>十二面体有 30 条边。先在蓝边放一个点，再决定十条粗边各放几个点。读数是 1 就算找到出口。每次选剩下出口数为奇数的一支，看能不能一直走到底。</p>
+</header>
+<main>
+<section>
+<h2>同一张网，十次选择</h2>
+<div class="row" id="input"><button id="anchor" aria-pressed="true">蓝边放一点</button><button id="empty" aria-pressed="false">蓝边留空</button><button id="route" aria-pressed="false">换成直走</button></div>
+<svg id="net" role="img" aria-label="十二面体的平面展开，十条可以改变的边"></svg>
+<p class="small" id="key">蓝边固定，双线标出本次要选的位置。粗实线已经决定，粗虚线还有待选择。黑白圆点表示已放的点，细线一直留空。</p>
+<p class="row strong" id="scope"></p>
+</section>
+<section>
+<h2 id="heading">还可以怎样放？</h2>
+<p><strong id="num"></strong> <span id="outof"></span></p>
+<p id="diagnosis" aria-live="polite"></p>
+<div id="log" aria-label="十条可选边的点数"></div>
+<h3 id="now"></h3>
+<div id="choice"></div>
+<div class="row">
+<button id="next" class="solid">走第一条奇数支</button><button id="undo">退一步</button><button id="restart">回到开头</button>
+</div>
+<p id="status" class="small" aria-live="polite"></p>
+</section>
+<details class="wide" open><summary>为什么看奇偶？</summary>
+<p>房间里有奇数颗豆子。全部倒进三个盒子，不可能三个盒子里都是偶数颗。每选一次，就把所有剩余方案按这条边放零、一、两个点分成三盒。只需知道每盒的奇偶性，挑一盒奇数的继续。</p>
+<p>试试“蓝边留空”。起点的出口总数变成偶数，仍然可能有出口。偶数只表示这一次相加时两两抵消。也可以手动挑一盒偶数，看看后面会怎样。</p>
+</details>
+<details class="wide"><summary>计数从哪里来？</summary>
+<p>本页在本地按面表重新生成三价网。沿一条截面把同名边对齐，对每个三价点保留三个不同的域标签，合并相同的边界记录。然后对十条粗边逐一做三项精确变换，一次得到所有 3¹⁰ 个 0 或 1。上面显示的是其中 1 的普通整数个数。</p>
+<p>计算使用四元素域，具体是 E₁＝E₂＝0、E₃＝1 的形变环带读数。这个练习说明一张图上的存在性。它没有证明任意图都能这样选第一条蓝边，也没有证明原始常数项非零。</p>
+</details>
+</main>
+<footer><a href="latitude.html">上一节，改变路线</a><a href="latitude-checks.md">核对十二面体</a><a href="needle.md">从一条边到整圈 →</a></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),full=3**10,fmt=n=>n.toLocaleString("en-US");
+const mul=[[0,0,0,0],[0,1,2,3],[0,2,3,1],[0,3,1,2]];
+const legs=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+let pin=true,straight=false,answer=[],state,totals;
+function graph(straight){
+ const T=[];
+ for(let i=0;i<5;i++)T.push([10,i,(i+1)%5]);
+ for(let i=0;i<5;i++)T.push([(i+1)%5,i,5+i],[5+i,5+(i+1)%5,(i+1)%5]);
+ for(let i=0;i<5;i++)T.push([11,5+(i+1)%5,5+i]);
+ const key=(x,y)=>12*Math.min(x,y)+Math.max(x,y),ends=new Map();
+ const cubes=T.map((t,i)=>t.map((v,j)=>{
+   let e=key(v,t[(j+1)%3]);
+   if(!ends.has(e))ends.set(e,[]);
+   ends.get(e).push(i);
+   return e
+ }));
+ const E=[...ends.keys()].sort((a,b)=>a-b);
+ const p=[1,0,0,0,0,1,1,1,1,1,1,0];p[straight?5:9]=0;
+ const order=[];
+ for(let i=0;i<cubes.length;i++)for(const e of cubes[i]){
+   if(ends.get(e)[1]===i&&p[Math.floor(e/12)]===p[e%12])order.push(e)
+ }
+ if(order.length!==10||order.includes(1))throw Error("edge partition");
+ return {cubes,E,order,ends}
+}
+function spectrum({cubes,order},pin){
+ // key = outstanding colors as a string, then ':' and the 10-leg base-3 exponent address.
+ let line=[],msg=new Map([[':0',1]]);
+ for(const tri of cubes){
+   const old=tri.filter(e=>line.includes(e)),fresh=tri.filter(e=>!line.includes(e));
+   const carry=line.filter(e=>!tri.includes(e)),out=new Map();
+   const idx=old.map(e=>line.indexOf(e)),thru=carry.map(e=>line.indexOf(e));
+   const tap=old.map(e=>order.indexOf(e)),blue=old.indexOf(1);
+   for(const [id,val] of msg){
+     if(!val)continue;
+     const charges=+id.slice(line.length+1),q=idx.map(j=>+id[j]);
+     const factor=pin&&blue>=0?1+q[blue]:1;
+     let n=charges;
+     tap.forEach((i,j)=>{if(i>=0)n+=q[j]*3**i});
+     const rem=thru.map(j=>id[j]).join("");
+     for(const z of legs){
+       if(!q.every((a,j)=>a===z[j]))continue;
+       const key=rem+z.slice(q.length).join("")+":"+n;
+       out.set(key,(out.get(key)||0)^mul[factor][val])
+     }
+   }
+   msg=out;line=carry.concat(fresh)
+ }
+ const f=new Uint8Array(full);
+ for(const [key,w] of msg)f[+key.slice(1)]=w;
+ for(let h=1;h<full;h*=3)for(let i=0;i<full;i+=3*h)for(let j=i;j<i+h;j++){
+    const a=f[j],b=f[j+h],c=f[j+2*h];
+    f[j]=a^b^c; f[j+h]=a^mul[2][b]^mul[3][c]; f[j+2*h]=a^mul[3][b]^mul[2][c]
+ }
+ if(f.some(x=>x>1))throw Error("nonbinary value");
+ let total=[f];
+ while(total[0].length>1){
+    const a=total[0],n=a.length/3,b=new Uint32Array(n);
+    for(let j=0;j<n;j++)b[j]=a[j]+a[j+n]+a[j+2*n];
+    total.unshift(b)
+ }
+ return total
+}
+
+function draw(){
+ const {ends,order,E}=state,w=Math.min($("net").clientWidth||420,435);
+ const point=i=>{
+  const [r,p]=i<5?[.46,i*2]:i<15?[.316,i-5]:[.157,(i-15)*2+1];
+  const a=Math.PI*(p/5-.5);
+  return [w*(.5+r*Math.cos(a)),w*(.5+r*Math.sin(a))]
+ };
+ const segment=(a,b,c,v,s="")=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+v+'" '+s+'/>';
+ const circle=(a,r,c,b,v)=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'" fill="'+c+'" stroke="'+b+'" stroke-width="'+v+'"/>';
+ let wires="",dots="",nodes="";
+ for(let e of E){
+   const [a,b]=ends.get(e).map(point),sel=order.indexOf(e),is=sel===answer.length;
+   if(is){
+     wires+=segment(a,b,"var(--rust)",10)+segment(a,b,"var(--paper)",6)+segment(a,b,"var(--rust)",1.4,'stroke-dasharray="4 3"')
+   }else{
+     const unresolved=sel>=answer.length,c=e===1?"blue":sel<0?"wire":"sea";
+     wires+=segment(a,b,"var(--"+c+")",e===1?5:sel<0?1.35:3.5,unresolved?'stroke-dasharray="5 4"':"")
+   }
+   const k=e===1?Number(pin):sel<0?0:answer[sel]||0;
+   for(let j=0;j<k;j++){
+     const t=k===1?.5:j===0?.36:.64;
+     dots+=circle(a.map((v,i)=>v*(1-t)+b[i]*t),Math.max(4,w*.015),"var(--ink)","var(--paper)",1.65)
+   }
+ }
+ for(let i=0;i<20;i++)nodes+=circle(point(i),3.4,"var(--paper)","var(--ink)",1.4);
+ $("net").setAttribute("viewBox","0 0 "+w+" "+w);
+ $("net").innerHTML=wires+nodes+dots;
+ $("net").setAttribute("aria-label","十二面体，固定蓝边放 "+Number(pin)+" 点。其余已选 "+answer.length+" 条，点数依次为 "+answer.join("，"));
+}
+function poolState(){
+ let k=answer.length,j=answer.reduce((a,d,i)=>a+d*3**i,0);
+ let r=totals[k][j],ch=k===10?[]:[0,1,2].map(i=>totals[k+1][j+i*3**k]);
+ return {k,r,ch}
+}
+function update(){
+ const {k,r,ch}=poolState(),done=k===10,lit=!!(r%2),total=3**(10-k);
+ $("heading").textContent=done?"全部选完了":"留下了多少个出口？";
+ $("num").textContent=fmt(r);
+ $("num").className=lit?"":"even";
+ $("outof").textContent=" 个出口 / "+fmt(total)+" 种放法";
+ $("scope").textContent="已用 "+(Number(pin)+answer.reduce((a,b)=>a+b,0))+" 个点，另有 "+(10-k)+" 条边待选。";
+ $("diagnosis").textContent=done?(r?"读数是 1，找到一组标记。":"读数是 0，退一步可以重新选择。"):lit?"奇数。下一步一定还有至少一支为奇数。":r?"偶数。这里有出口，但它们两两抵消。":"这条路没有出口了，可以退回重选。";
+ $("diagnosis").className=lit?"ok":"bad";
+ $("log").innerHTML=state.order.map((e,i)=>'<span class="'+(i===k?'now':'')+'"><small>'+(i+1)+'</small>'+(i<k?answer[i]:i===k?"?":"·")+'</span>').join("");
+ $("now").textContent=done?"已选的十个数写在上面":"第 "+(k+1)+" 条粗边要放几个点？";
+ $("choice").innerHTML=ch.map((v,i)=>'<button data-id="'+i+'" class="'+(v%2?'odd':'')+'">放 '+i+' 点<strong>'+fmt(v)+'</strong><small>'+(v%2?'奇数':v?'偶数':'无出口')+'</small></button>').join("");
+ $("next").disabled=!ch.some(v=>v%2);
+ $("undo").disabled=!k;
+ $("anchor").setAttribute("aria-pressed",String(pin));
+ $("empty").setAttribute("aria-pressed",String(!pin));
+ $("route").setAttribute("aria-pressed",String(straight));
+ $("route").textContent=straight?"换成斜走":"换成直走";
+ $("status").textContent=done?"独立输入的点数按边号为 "+state.E.map(e=>e===1?Number(pin):answer[state.order.indexOf(e)]||0).join("")+"。":ch.map(fmt).join(" ＋ ")+" ＝ "+fmt(r)+"。"+(!ch.some(i=>i%2)?"可以手动点一支试试，或退回。":"");
+ draw()
+}
+function setup(){
+ answer=[];state=graph(straight);totals=spectrum(state,pin);update()
+}
+$("anchor").onclick=()=>{pin=true;setup()};
+$("empty").onclick=()=>{pin=false;setup()};
+$("route").onclick=()=>{straight=!straight;setup()};
+$("choice").onclick=e=>{
+ const b=e.target.closest("button");
+ if(b){answer.push(+b.dataset.id);update();let p=$("choice").querySelector("button.odd")||$("choice").querySelector("button")||$("undo");p.focus({preventScroll:true})}
+};
+$("next").onclick=()=>{const i=poolState().ch.findIndex(n=>n%2);if(i>=0){answer.push(i);update()}};
+$("undo").onclick=()=>{if(answer.length){answer.pop();update()}};
+$("restart").onclick=()=>{answer=[];update()};
+setup();window.addEventListener("resize",draw)
+</script>
+</body>
+</html>

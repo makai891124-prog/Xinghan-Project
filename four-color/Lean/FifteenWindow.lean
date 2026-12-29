@@ -75,9 +75,9 @@ theorem no_signal (s : List E) (hs : s.Nodup) (l : List E) (w : ∀ e ∈ l, e �
       (read_shift s hs x m .b f d).trans (eq .b)
     rw [e,a,k,mul0,mul0,add0,add0]
 
-theorem pin_signal (w : ∀ e ∈ l, e ∈ names fs) (m : Pins fs l)
-    (p : ∃ b, Proper fs b) : ∃ d, onlyOn l d ∧ score fs d ≠ 0 := by
-  obtain ⟨b,h⟩ := p
+theorem pin_read (w : ∀ e ∈ l, e ∈ names fs) (m : Pins fs l)
+    {b : E → P} (h : Proper fs b) :
+    read (names fs) (inspect l b (test fs)) bare = 1 := by
   let f := inspect l b (test fs)
   have eq (c : E → P) (a : ∀ e ∈ names fs, b e = c e) : f c = 1 := by
     unfold f
@@ -91,15 +91,19 @@ theorem pin_signal (w : ∀ e ∈ l, e ∈ names fs) (m : Pins fs l)
     apply eq
     intro e he
     rw [← a _ he,← nz c z e he,pp,nn]
-  have odd : read (names fs) f bare = 1 := by
-    rw [odd_sum _ (names_nodup fs) b f]
-    · exact eq _ (fun e he => by simp [mask,he])
-    intro c k a
-    by_cases z : f c = 0
-    · have u : f k = 0 := Classical.byContradiction fun ne =>
-        one_nz ((sym k c (center_symm a) ne).symm.trans z)
-      rw [u,z]
-    exact (eq c (nz c z)).trans (sym c k a z).symm
+  rw [odd_sum _ (names_nodup fs) b f]
+  · exact eq _ (fun e he => by simp [mask,he])
+  intro c k a
+  by_cases z : f c = 0
+  · have u : f k = 0 := Classical.byContradiction fun ne =>
+      one_nz ((sym k c (center_symm a) ne).symm.trans z)
+    rw [u,z]
+  exact (eq c (nz c z)).trans (sym c k a z).symm
+
+theorem pin_signal (w : ∀ e ∈ l, e ∈ names fs) (m : Pins fs l)
+    (p : ∃ b, Proper fs b) : ∃ d, onlyOn l d ∧ score fs d ≠ 0 := by
+  obtain ⟨b,h⟩ := p
+  have odd := pin_read w m h
   apply Classical.byContradiction
   intro none
   have g : ∀ d, onlyOn l d → score fs d = 0 :=
