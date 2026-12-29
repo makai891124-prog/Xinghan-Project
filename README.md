@@ -50,6 +50,8 @@ Xinghan Project · Observation and Construction
 
 **把颜色合成黑白**　[为什么是边 39](four-color/marked/sector.md) · [球面与奇偶](four-color/marked/sector-proof.md) · [重新拼出曲面](four-color/marked/sector-checks.md)。固定一组黑白读数后，只有全由球面组成的组才可能对原点作贡献。每个球面要奇数个点还是偶数个点，可以从二元行关系直接算出。
 
+**白边引路，黑边读数**　[自己选](four-color/marked/flat.html) · [手算 14 张照片](four-color/marked/flat.md) · [最少八组与偶圈](four-color/marked/flat-proof.md) · [先锁 96 张图](four-color/marked/cuts-plan.md)。成对放点时，能沿较小一半走到唯一一张的条件已经可以证明。单球面组若要一起挡住所有两点观察，非空时至少要八组。
+
 五个位置上，每一对允许同色的点都能分别找到一份合适的着色。能否找到一份着色，同时兑现两次复用？这次尝试从边界观察出发，用 Lean 4 推出边数界和一般五色定理，证明一般四色与五邻点复用条件等价。**绕开构型分类的四色证明仍未完成。**
 
 **从最初的标价问题重读四色**　[简明导读](four-color/valuation-atlas.md) · [五点互动页](four-color/kernel.html) · [已排除的十二项分支](four-color/twelve-defect.md) · [核计数和四比一](four-color/kernel-field.md) · [能先指出一条边吗](four-color/shared-edge.md) · [互补两侧](four-color/outer-classes.md) · [动手换簇](four-color/paired-rim.html) · [至少三处](four-color/weak-sides.md) · [长奇环](four-color/weak-gap.md) · [升到高维](four-color/higher-view.md) · [两面四方向](four-color/four-directions.html)

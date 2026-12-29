@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 13 与 14 · 白边引路，黑边读数</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}body{margin:auto;max-width:1060px;padding:32px 32px 72px;background:var(--bg);color:var(--ink);font:16px/1.77 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+nav,footer,.flex,.modes,.route,.actions{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}
+nav,footer{justify-content:space-between;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line);padding:0 0 12px}
+footer{margin-top:36px;border-top:1px solid var(--line);padding:13px 0;border-bottom:0}a{color:var(--sea);text-underline-offset:4px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif);letter-spacing:-.03em}h1{font-size:clamp(31px,5vw,49px);line-height:1.38;margin:21px 0 12px}
+h2{font-size:clamp(22px,3vw,29px);line-height:1.45}h3{font-size:17px}p{max-width:46em;text-wrap:pretty}.note,small{font-size:14px;color:var(--mute)}
+button,select{padding:9px 14px;min-height:44px;font:inherit;font-weight:550;line-height:1.45;background:var(--paper);color:var(--ink);border:1px solid var(--wire);border-radius:7px;cursor:pointer}
+select{min-width:83px}button:hover:enabled,select:hover{border-color:var(--sea);background:var(--sea0)}button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.modes{border-bottom:1px solid var(--line);margin:20px 0 22px;gap:0 22px}
+.modes button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:10px 0;color:var(--mute)}
+.modes button[aria-pressed=true]{border-color:var(--sea);color:var(--sea)}
+#example{color:var(--sea)}.work{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);border-block:1px solid var(--line);margin:22px 0}
+.figure{display:flex;flex-direction:column;gap:10px;justify-content:center;align-items:center;background:var(--paper);padding:14px 14px 20px}
+svg{display:block;width:100%;max-width:394px}svg text{fill:var(--ink);font-family:var(--mono);font-size:16px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+#graph{aspect-ratio:1.11}.figure p{font-size:14px;color:var(--mute);text-align:center}
+.panel{min-width:0;padding:18px 0 18px 30px;display:grid;gap:15px;align-content:center}
+.choice{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.choice button{flex:1}.choice button:enabled{border-color:var(--sea);color:var(--sea);background:var(--sea0)}
+#advance{font-size:15px}#result{font-size:21px;line-height:1.5;font-weight:650;color:var(--sea)}#result small{font-weight:400;display:block}
+.route{gap:5px}.token{font-size:14px;border-radius:5px;border:1px solid var(--line);padding:4px 8px}.token.past{background:var(--sea0);color:var(--sea);border-color:transparent}
+.actions{gap:8px}.actions button{font-size:15px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.group{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 13px}.group .bits{font:600 17px var(--mono);letter-spacing:1px}
+.group b{float:right;font-size:15px;font-weight:600}.group small{display:block;min-height:25px;letter-spacing:.02em;font-family:var(--mono)}
+.guide{color:var(--blue);background:var(--blue0);border-color:var(--blue)}.actual{color:var(--rust);background:var(--rust0);border-color:var(--rust)}
+.group.guide.actual{border-color:var(--sea);color:var(--sea);background:var(--sea0)}
+.legend{font-size:14px}.key{padding:2px 6px;border-radius:5px}.guide,.actual{font-weight:600}.group.guide small,.group.actual small{color:inherit}
+details{margin:20px 0 0;border-top:1px solid var(--line);padding-top:12px}details p{margin:10px 0}summary{cursor:pointer;color:var(--sea);font-weight:550;padding:6px 0}
+#loops{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0}.loop{padding:6px 4px;text-align:center;min-width:0}
+.loop svg{max-width:185px;margin:auto;aspect-ratio:1}.loop b{font:600 14px system-ui;color:var(--sea)}
+#switches button[aria-pressed=true]{border-color:var(--sea);background:var(--sea0);color:var(--sea)}
+#cube .group b{float:none;display:block}#cube .group.good{border-color:var(--rust);background:var(--rust0);color:var(--rust)}
+#cube .group.picked{outline:2px solid var(--blue);outline-offset:1px}
+.readout{font-family:var(--serif);font-weight:700;font-size:23px;color:var(--sea)}
+.copy{margin:9px 0 16px}.tip{border-left:3px solid var(--sea);padding:4px 0 4px 14px;margin-top:13px}
+@media(max-width:810px){body{padding:20px}.panel{padding-left:18px}.work{grid-template-columns:1fr 1.1fr}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.group{padding:9px}#loops{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:734px){.work{display:flex;flex-direction:column}.panel{padding:17px 0}.figure{padding:12px 8px}#graph{max-width:330px}.grid{grid-template-columns:1fr 1fr}.work{margin:14px 0}
+.group .bits{font-size:15px}.modes{gap:0 14px}.modes button{font-size:15px}.actions button{padding:8px 11px}}
+@media(max-width:520px){body{padding:16px}.choice label{width:100%}.choice label select{margin-left:8px}.choice button{padding-inline:7px}h1{font-size:30px}#loops{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.group small{font-size:13px}.loop{padding:2px 0}}
+</style></head>
+<body>
+<nav><span>星汉计划　/　四色问题　/　13 与 14</span><a href="flat.md">回到推导</a></nav>
+<h1>白边引路，黑边读数</h1>
+<p>先把三种颜色压成两种。红色记作白，蓝和黄都记作黑。每张照片保留所有边的黑白读数。沿着同一条边放两个点，能筛出在这条边上读到黑色的照片。</p>
+<div class="modes"><button id="tabA" aria-pressed="true" aria-controls="expA">13　找一组点</button><button id="tabB" aria-pressed="false" aria-controls="expB">14　看五个圈</button></div>
+<section id="expA">
+<h2>从十四张照片中选出六个点</h2>
+<p class="copy">每次选能分开照片的边，保留较少的一边。平分时随你选。三步后，每条选过的边各放两个点。</p>
+<div class="work">
+<div class="figure">
+<svg id="graph" viewBox="0 0 360 324" role="img" aria-label="六棱柱的平面图，共十二个顶点，边号从零到十七"></svg>
+<p id="caption"></p></div>
+<div class="panel">
+<div class="route" id="steps"></div>
+<div class="choice"><label>第几号边 <select id="edge"></select></label><button id="takeWhite">白</button><button id="takeBlack">黑</button></div>
+<p id="advance"></p>
+<p id="result" aria-live="polite"></p>
+<div class="actions"><button id="undo">退一步</button><button id="reset">从头试</button><button id="example">看 5、7、16</button></div>
+</div></div>
+<h3 id="buckets"></h3>
+<div class="grid" id="boxes"></div>
+<div class="flex legend"><span class="key guide">◇ 设计时保留</span><span class="key actual">● 实际要求全黑</span><span>0 是白，1 是黑。下排是照片号。</span></div>
+<p class="tip" id="story"></p>
+<details><summary>为什么可以反着选？</summary>
+<p>想把最后一步的白换成黑。换以前，把这一步整个拿掉，就少放了两个点。在这道题里，少于六点时完整求值必为零。因此白和黑两组的数目相加是偶数，二者的奇偶必相同。对更早的选择，把“白”写成“全部去掉黑”，逐次展开，所有少问过至少一次的读数也都为零。</p>
+<p>这十四张是六棱柱上给定两份相同操作记录后，双色曲面全由球面组成、且每一块都要求偶数个点的照片。另有其他照片不参与这种成对放点。这里把图上的点画在边附近，实际贴在对应的薄片上。<a href="sector.md">从接缝开始读</a>。</p>
+</details>
+</section>
+<section id="expB" hidden>
+<h2>五个圈，为什么只用三个开关？</h2>
+<p class="copy">在另一张有 48 个顶点的图里，八张照片的变化只发生在下面五个圈上。按 A、B、C 试试看。相同字母的圈必须一起翻。圈上数字是边号，实心读黑，空心读白。</p>
+<div class="flex" id="switches"><button data-bit="1" aria-pressed="false">A　0</button><button data-bit="2" aria-pressed="false">B　0</button><button data-bit="4" aria-pressed="false">C　0</button><span id="current" aria-live="polite"></span></div>
+<div id="loops"></div>
+<p class="note">只画会变化的边，按实际相邻次序排成圈。未变化的边仍然参与下方的试读。</p>
+<h3 class="copy">这一回只放两个点，每次各选一条边</h3>
+<div class="flex"><label>第一个点 <select id="a"></select></label><label>第二个点 <select id="b"></select></label></div>
+<div class="grid" id="cube"></div>
+<p id="score" class="readout" aria-live="polite"></p>
+<p id="why"></p>
+<details><summary>黑白照片怎样编号？</summary><p>这里给八条独立实边依次分配 1、2、4、8、16、32、64、128。读到黑的那几条对应的数加起来，就是照片号。从 67 出发，A 翻动权重 8 的一位，B 同时翻动权重 16 和 32 的两位，C 翻动权重 128 的一位。图上的字母在说开关，边号仍然在说边。</p><p><a href="flat-proof.md">为什么八是最小值</a> · <a href="flat-checks.md">验证记录</a></p></details>
+</section>
+<noscript>实验需要启用 JavaScript。<a href="flat.md">阅读两个手算例子</a></noscript>
+<footer><span>球面组　·　适用于页面给定的两种封口</span><a href="tangent.html">上一页　多放一个点</a></footer>
+<script>
+"use strict";
+const $=x=>document.getElementById(x);
+const prism=[5,20,4,4,2,1,1,8,3,3,32,11,11,59,43,43,16,16];
+const pool=[5,6,17,22,27,31,45,46,49,53,59,61,62,63];
+const mask=[2,2,4,6,1,2,6,4,3,2,6,4,1,6,4,3,2,2,8,10,2,10,8,2,10,8,10,8,2,2,8,2,10,2,8,10,17,2,1,32,1,2,50,34,16,34,34,16,16,3,3,64,67,50,67,128,50,178,128,178,64,195,3,67,50,128,242,178,64,128,178,50];
+const rings=[[1,[18,21,22,24,25,26,27,19]],[1,[30,32,34,35]],[2,[36,48,45,39,43,44,46,47]],[4,[55,61,65,67,58,57]],[4,[59,69,70,66]]];
+function bit(m,x){let u=m&x,b=0;while(u){u&=u-1;b^=1}return b}
+const photos=Array.from({length:8},(_,j)=>67^((j&1)?8:0)^((j&2)?48:0)^((j&4)?128:0));
+let trail=[],sample=0;
+function walk(r){return pool.filter(u=>r.every(([i,b])=>bit(prism[i],u)===b))}
+function buckets(r){
+ const out=Array.from({length:1<<r.length},()=>[]);
+ for(const x of pool)out[r.reduce((v,[i])=>v*2+bit(prism[i],x),0)].push(x);
+ return out
+}
+function list(el,n,d){$(el).innerHTML=Array.from({length:n},(_,i)=>'<option>'+i+'</option>').join("");$(el).value=String(d)}
+for(const [i,n,v]of [["edge",18,5],["a",72,18],["b",72,55]])list(i,n,v);
+function pt(cx,cy,r,i,n,turn=0){
+ const a=2*Math.PI*(i+turn)/n;
+ return [cx+r*Math.cos(a),cy+r*Math.sin(a)]
+}
+function circle([x,y],r,fill,stroke="none",width=1.6){
+ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'"/>'
+}
+function text([x,y],n,color="var(--ink)"){
+ return '<text x="'+x+'" y="'+y+'" style="fill:'+color+'">'+n+'</text>'
+}
+function line([x,y],[a,b],c,w){
+ return '<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'
+}
+function draw(preview){
+ const xy=(r,i)=>pt(180,162,r,i,6);
+ let lines="",nodes="",labels="";
+ function edge(a,b,e){
+  const done=trail.some(([j])=>e===j),next=e===preview&&!done;
+  const c=done?"var(--rust)":next?"var(--sea)":"var(--wire)";
+  const x=(a[0]+b[0])/2, y=(a[1]+b[1])/2;
+  lines+=line(a,b,c,done||next?4.8:2.3);
+  labels+=circle([x,y],14,done?"var(--rust0)":next?"var(--sea0)":"var(--paper)",c)+(text([x,y],e,next||done?c:"var(--ink)"));
+  if(done){
+   const dx=(b[0]-a[0])/Math.hypot(b[0]-a[0],b[1]-a[1]),dy=(b[1]-a[1])/Math.hypot(b[0]-a[0],b[1]-a[1]);
+   for(const v of [20,-20])labels+=circle([x+v*dx,y+v*dy],4.4,c,"var(--paper)",1.2)
+  }
+ }
+ for(let i=0;i<6;i++){
+  edge(xy(159,i),xy(159,i+1),[5,8,11,14,16,2][i]);
+  edge(xy(74,i),xy(74,i+1),[6,9,12,15,17,3][i]);
+  edge(xy(159,i),xy(74,i),[0,4,7,10,13,1][i]);
+  nodes+=circle(xy(159,i),4.4,"var(--ink)")+circle(xy(74,i),4.4,"var(--ink)")
+ }
+ $("graph").innerHTML=lines+nodes+labels
+}
+function suggested(){
+ const seen=walk(trail);
+ return [5,7,16,...prism.keys()].find(e=>new Set(seen.map(x=>bit(prism[e],x))).size===2)??0
+}
+function update(){
+ const d=trail.length,done=d===3,active=walk(trail);
+ const groups=buckets(trail),want=trail.reduce((v,[i,b])=>2*v+b,0),actual=groups.at(-1);
+ const e=+$("edge").value,black=active.filter(u=>bit(prism[e],u)).length,white=active.length-black;
+ draw(done?-1:e);
+ $("caption").textContent=done?"边上成对的小点是实际点位":"青色是待选边，带点的棕色边已选";
+ $("steps").innerHTML='<span class="note">14 张</span>'+trail.map(([i,b],j)=>'<span>→</span><span class="token past">边 '+i+' '+(b?"黑":"白")+' · '+walk(trail.slice(0,j+1)).length+' 张</span>').join("");
+ $("edge").disabled=done;
+ $("takeWhite").hidden=done;$("takeBlack").hidden=done;
+ $("takeWhite").disabled=done||white===0||white>black;
+ $("takeBlack").disabled=done||black===0||black>white;
+ $("takeWhite").textContent=done?"白 "+white+" 张":"保留白 "+white;
+ $("takeBlack").textContent=done?"黑 "+black+" 张":"保留黑 "+black;
+ $("undo").disabled=!d;$("reset").disabled=!d;
+ $("advance").textContent=done?"六点位置为 "+trail.map(([i])=>i+"、"+i).join("、")+"。":!white||!black?"这个位置的读数全相同。请换一条边，比如 "+suggested()+"。":white===black?"两边一样多。可以任选其中一边。":"保留"+(white<black?"白":"黑")+"色一边，下一步只看这 "+Math.min(white,black)+" 张照片。";
+ $("result").innerHTML=done?"原点读数为 "+(actual.length%2)+"<small>设计时留下 "+active.length+" 张，实际全黑有 "+actual.length+" 张。</small>":"已放 "+(2*d)+" 个点，还可以再选 "+(3-d)+" 条边。";
+ $("buckets").textContent=d?"按边 "+trail.map(t=>t[0]).join("、")+" 的读数把照片分开":"出发前的十四张照片";
+ $("boxes").style.gridTemplateColumns=!d?"1fr":d===1?"repeat(2,minmax(0,1fr))":"";
+ $("boxes").innerHTML=groups.map((arr,j)=>{
+  const a=want===j,b=groups.length-1===j;
+  return '<div class="group'+(a&&d?' guide':'')+(b&&d?' actual':'')+'"><b>'+arr.length+' 张</b><span class="bits">'+(d?((a?"◇ ":"")+(b?"● ":"")+j.toString(2).padStart(d,"0")):"全部")+'</span><small>'+arr.join(" · ")+'</small></div>'
+ }).join("");
+ $("story").textContent=done?"四个点时每组都是偶数。再问一次，八组同时变成奇数。设计时走的是 "+want.toString(2).padStart(3,"0")+"，实际放点只读 111。两处数目可以不同，奇偶恰好一致。":d?"先看每组的张数。少于六个点时，任一种黑白组合下的照片数都必须是偶数。":"照片号只用来认出同一份记录。先选边 5，看看这十四张怎样分成两组。"
+}
+function setTrail(r){
+ trail=r;
+ $("edge").value=String(trail.length===3?trail.at(-1)[0]:suggested());
+ update()
+}
+$("edge").onchange=update;
+$("takeWhite").onclick=()=>setTrail(trail.concat([[+$("edge").value,0]]));
+$("takeBlack").onclick=()=>setTrail(trail.concat([[+$("edge").value,1]]));
+$("example").onclick=()=>setTrail([[5,0],[7,0],[16,0]]);
+$("undo").onclick=()=>setTrail(trail.slice(0,-1));
+$("reset").onclick=()=>setTrail([]);
+function digits(j){return [1,2,4].map(v=>Number(Boolean(v&j))).join("")}
+function pair(a,b){return photos.map(x=>bit(mask[a],x)&&bit(mask[b],x))}
+function cube(){
+ const x=photos[sample];
+ $("current").textContent="照片 "+x+" · ABC 为 "+digits(sample);
+ document.querySelectorAll("#switches button").forEach((el,i)=>{
+   const v=Number(Boolean(sample&Number(el.dataset.bit)));
+   el.setAttribute("aria-pressed",String(Boolean(v)));el.textContent="ABC"[i]+"　"+v
+ });
+ $("loops").innerHTML=rings.map(([t,r],i)=>{
+  const q=r.map((n,j)=>pt(89,88,65,j,r.length,-r.length/4));
+  const change=Boolean(t&sample),h="ABC"[Math.log2(t)];
+  let pic=q.map((v,j)=>line(v,q[(j+1)%r.length],"var(--wire)",2.5)).join("");
+  for(let j=0;j<r.length;j++){
+   const hot=bit(mask[r[j]],x);
+   pic+=circle(q[j],17,hot?"var(--ink)":"var(--paper)","var(--ink)",2)+text(q[j],r[j],hot?"var(--paper)":"var(--ink)")
+  }
+  const desc=r.map(n=>n+(bit(mask[n],x)?" 黑":" 白")).join("，");
+  return '<div class="loop"><svg role="img" aria-label="'+desc+'" viewBox="0 0 178 178">'+pic+'</svg><b>'+h+' · '+r.length+' 边 · '+(change?"已翻":"原位")+'</b></div>'
+ }).join("");
+ const a=+$("a").value,b=+$("b").value,passes=pair(a,b),n=passes.reduce((a,b)=>a+b,0);
+ $("cube").innerHTML=photos.map((p,j)=>'<div class="group'+(j===sample?" picked":"")+(passes[j]?" good":"")+'"><span class="bits">'+digits(j)+'</span><b>'+(j===sample?"◇ ":"")+'照片 '+p+'</b><small>'+(bit(mask[a],p)?"黑":"白")+" · "+(bit(mask[b],p)?"黑":"白")+(passes[j]?"　通过":"")+'</small></div>').join("");
+ $("score").textContent="共 "+n+" 张通过，原点读数为 "+n%2+"。";
+ const missing=[1,2,4].filter(v=>!bit([0,8,48,0,128][v],mask[a])&&!bit([0,8,48,0,128][v],mask[b]));
+ $("why").textContent="两个点最多碰到两个开关。把开关 "+"ABC"[Math.log2(missing[0])]+" 翻一下，这两处的读数都不变。每一张通过的照片都会有一位同样通过的伙伴。"
+}
+document.querySelectorAll("#switches button").forEach(el=>el.onclick=()=>{sample^=Number(el.dataset.bit);cube()});
+$("a").onchange=$("b").onchange=cube;
+function page(second){
+ $("tabA").setAttribute("aria-pressed",String(!second));$("tabB").setAttribute("aria-pressed",String(second));
+ $("expA").hidden=second;$("expB").hidden=!second
+}
+$("tabA").onclick=()=>page(false);$("tabB").onclick=()=>page(true);
+update();cube();page(location.hash==="#loops")
+</script></body></html>
