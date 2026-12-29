@@ -1,0 +1,20 @@
+name = "xinghan_seam"
+version = "1.0.0"
+defaultTargets = ["SeamAudit"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "GlnObservationToolkit"
+srcDir = "../gln_observation_toolkit"
+
+[[lean_lib]]
+name = "SeamAudit"
+roots = ["SeamWords", "SeamDual", "SeamLift", "SeamBasis", "SeamBound", "SeamSize", "SeamSharp", "SeamMinimum", "SeamRung", "SeamLadder", "SeamGate", "SeamInside", "SeamProgram", "SeamRank", "SeamSquare", "SeamGraph", "SeamRoute", "SeamCollapse", "SeamFace", "SeamTrace", "SeamSpectrum", "SeamFaceTop", "SeamPhase", "SeamContraction", "SeamCurrent", "SeamOrientation", "SeamRigid", "SeamCut", "SeamFree", "SeamGauge", "SeamClean", "SeamOperators", "SeamSupports", "SeamOrbit", "SeamFibre", "SeamPeel", "SeamPin", "SeamFeedback", "SeamPush", "SeamTransport", "SeamAudit"]

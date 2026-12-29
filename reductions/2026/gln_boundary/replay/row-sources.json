@@ -1,0 +1,421 @@
+[
+  {
+    "module": "AbcConjecture.Foundations.Statement.RingIdentity",
+    "sha256": "2d0f2ddc4cb9f8166aa14418e15e09c46d576e006adc56af24ddec1df5fbbea1",
+    "imports": [],
+    "depth": 0
+  },
+  {
+    "module": "AbcConjecture.Preliminaries.Tensor.FieldOfTwoElements.Crossing",
+    "sha256": "6759a3c2b130c20e5095f3fe04ba1e2ede01a43dddfd064417d845acc6716193",
+    "imports": [],
+    "depth": 0
+  },
+  {
+    "module": "AbcConjecture.Preliminaries.Tensor.SpectralPoints.Defs",
+    "sha256": "981a2eec304682376b802a114a53708e918c53edba6128e4a1f6577aeddf54a2",
+    "imports": [],
+    "depth": 0
+  },
+  {
+    "module": "AbcConjecture.Preliminaries.Tensor.SpectralPoints.ConeDuality",
+    "sha256": "e543a508af2323ff385bf4403834f3bc39e2a158ba6e05ab2fea565a792df998",
+    "imports": [],
+    "depth": 0
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.RatedStatements",
+    "sha256": "628caf1f83a0148cac818929c0c793b6b353a6b14294654ae22e5300ae5806a7",
+    "imports": [
+      "AbcConjecture.Foundations.Statement.RingIdentity"
+    ],
+    "depth": 1
+  },
+  {
+    "module": "AbcConjecture.Preliminaries.Tensor.ParityComputable.TernaryConstraints",
+    "sha256": "0ed72bf5a832d224ed706696e210c1871defca2645f4466677f555735197bfca",
+    "imports": [
+      "AbcConjecture.Preliminaries.Tensor.FieldOfTwoElements.Crossing"
+    ],
+    "depth": 1
+  },
+  {
+    "module": "AbcConjecture.Preliminaries.Tensor.SpectralPoints.Gauges",
+    "sha256": "88915579ee9c6e036c58deade9da5f476b6ef0e1653c49ea172eea3a3bafe47e",
+    "imports": [
+      "AbcConjecture.Preliminaries.Tensor.SpectralPoints.Defs",
+      "AbcConjecture.Preliminaries.Tensor.SpectralPoints.ConeDuality"
+    ],
+    "depth": 1
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Weights",
+    "sha256": "2691fed218645381af7599e55af9ce1051937d0512c53b193974aab3050a79e0",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.RatedStatements"
+    ],
+    "depth": 2
+  },
+  {
+    "module": "AbcConjecture.Preliminaries.Tensor.ParityComputable.RingSystems",
+    "sha256": "7dbd293b9ece4a8aa6edf9ed84c84817a85223232a1cac0c0233fd3015a72c12",
+    "imports": [
+      "AbcConjecture.Preliminaries.Tensor.ParityComputable.TernaryConstraints"
+    ],
+    "depth": 2
+  },
+  {
+    "module": "AbcConjecture.Preliminaries.Tensor.SortingNetworks.WeightedConstraints",
+    "sha256": "5c13ee57107e350ee72e696115ae867a7919896493f112f2c3a5f075d77a67b3",
+    "imports": [
+      "AbcConjecture.Preliminaries.Tensor.SpectralPoints.Gauges"
+    ],
+    "depth": 2
+  },
+  {
+    "module": "AbcConjecture.Preliminaries.Tensor.SortingNetworks.WeightedNetworks",
+    "sha256": "dacb707315bb5ccbad84b9f2e62b1fc9c91121e93df8f9018db7e8e10483e78b",
+    "imports": [
+      "AbcConjecture.Preliminaries.Tensor.SortingNetworks.WeightedConstraints"
+    ],
+    "depth": 3
+  },
+  {
+    "module": "AbcConjecture.Preliminaries.Tensor.SortingNetworks.Statements",
+    "sha256": "e4ca59ccea4eb50db73ec478ef887b9131f638af7ac7f577fd12577cd9d5bd35",
+    "imports": [
+      "AbcConjecture.Preliminaries.Tensor.SortingNetworks.WeightedNetworks"
+    ],
+    "depth": 4
+  },
+  {
+    "module": "AbcConjecture.Preliminaries.Tensor.SortingNetworks.UniformFamilies",
+    "sha256": "1bf31516d197be69f55ca4b5b906b968def7f0385ed89ced43143c4d6c7fe6f7",
+    "imports": [
+      "AbcConjecture.Preliminaries.Tensor.SortingNetworks.WeightedNetworks"
+    ],
+    "depth": 4
+  },
+  {
+    "module": "AbcConjecture.Preliminaries.Tensor.SpectralPoints.BitonicSortingNetwork",
+    "sha256": "65209859cdb25407f55f2158a698204c1d5ed5d85c543670bb58ec0997b03ecc",
+    "imports": [
+      "AbcConjecture.Preliminaries.Tensor.SortingNetworks.Statements"
+    ],
+    "depth": 5
+  },
+  {
+    "module": "AbcConjecture.Preliminaries.Tensor.SortingNetworks.NormalizedStates",
+    "sha256": "5de64096724f92ac309a6a431b9514a0daea3277d7190290dffb0a729c8705ef",
+    "imports": [
+      "AbcConjecture.Preliminaries.Tensor.SortingNetworks.UniformFamilies"
+    ],
+    "depth": 5
+  },
+  {
+    "module": "AbcConjecture.Preliminaries.Tensor.SortingNetworks.StarMove",
+    "sha256": "b1df23a898f46f7ce96b93bc68a44de686028b6a2ceb943b55d08a5d35eb0fd1",
+    "imports": [
+      "AbcConjecture.Preliminaries.Tensor.SortingNetworks.NormalizedStates"
+    ],
+    "depth": 6
+  },
+  {
+    "module": "AbcConjecture.Preliminaries.Tensor.SortingNetworks.RoutingStep",
+    "sha256": "75c2eed4ec7bdc6a2e0640220187719b45d33a480d2ee6eb53cc300de6f27216",
+    "imports": [
+      "AbcConjecture.Preliminaries.Tensor.SortingNetworks.StarMove",
+      "AbcConjecture.Preliminaries.Tensor.SortingNetworks.Statements"
+    ],
+    "depth": 7
+  },
+  {
+    "module": "AbcConjecture.Preliminaries.Tensor.SortingNetworks.CoverTowers",
+    "sha256": "43ba18bb899bce046ea5daf52ddc95eee787db54d5379f0622c287eb8911e40b",
+    "imports": [
+      "AbcConjecture.Preliminaries.Tensor.SortingNetworks.RoutingStep"
+    ],
+    "depth": 8
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Indicators",
+    "sha256": "14b3a0041d5f8457fd7c1fb65b622be9e0f9e476d0d211201c3ae398517a9cb4",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.Weights",
+      "AbcConjecture.Preliminaries.Tensor.SortingNetworks.CoverTowers",
+      "AbcConjecture.Preliminaries.Tensor.ParityComputable.RingSystems"
+    ],
+    "depth": 9
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.WeightAlgebraDigits",
+    "sha256": "ff099193432c6856a9e7ee8a421cc69cf9518607dd78d0ab59674dd35c2296e2",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.Indicators"
+    ],
+    "depth": 10
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Nets.Defs",
+    "sha256": "8b35b5e9692c032a6eeac40ec04a846cacf1762878cd6ff7b41722ca1d80f432",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.Indicators"
+    ],
+    "depth": 10
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.ExpansionStep.DroppedParts",
+    "sha256": "2825d65085f00ca09b9e3f4d1dd8a3697344058f1f48a838af7a89421b5f66c4",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.WeightAlgebraDigits"
+    ],
+    "depth": 11
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.ExpansionStep.RankBounds",
+    "sha256": "cd5c4ee5fe47d1bdc6b635ba4dfdc533dc00e008749c31f91f6291316a0d6b0e",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.WeightAlgebraDigits"
+    ],
+    "depth": 11
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Nets.Calculus.Factors",
+    "sha256": "d14e7a8fa3efe2b69123707510539dcbf530691a0de9c886f5de8105da609cbd",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.Nets.Defs"
+    ],
+    "depth": 11
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.ExpansionStep",
+    "sha256": "4539b54fd9cd038ea8de5d036f07497eaa8b4558a437f61748893fa97352e857",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.WeightAlgebraDigits",
+      "AbcConjecture.Foundations.DiagonalArgument.ExpansionStep.DroppedParts",
+      "AbcConjecture.Foundations.DiagonalArgument.ExpansionStep.RankBounds"
+    ],
+    "depth": 12
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Nets.Calculus",
+    "sha256": "6e932925d1795a9a452b4ab46fb4321e2bec0a0512233cb7aa77f31eff97bb3b",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.Nets.Defs",
+      "AbcConjecture.Foundations.DiagonalArgument.Nets.Calculus.Factors"
+    ],
+    "depth": 12
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.CrossingsGadget.BlockWords",
+    "sha256": "c48f79ec5daecd6a7d5f99ba17fd73b52e845e15c568242f3f9704e3a5eb433e",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.ExpansionStep",
+      "AbcConjecture.Foundations.DiagonalArgument.ExpansionStep.DroppedParts"
+    ],
+    "depth": 13
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Rewriting.Flags",
+    "sha256": "d808f99c953f831f5b826173e37b7a4f973917fd38394f8739caa79376c1b753",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.ExpansionStep"
+    ],
+    "depth": 13
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Nets.CoverCalculus",
+    "sha256": "1bf781b3557eca29f82aeb575ee2d1010a3338ff5d14e9facd6903e2ce06020b",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.Nets.Calculus",
+      "AbcConjecture.Foundations.DiagonalArgument.Nets.Calculus.Factors"
+    ],
+    "depth": 13
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Rewriting.Pushforward",
+    "sha256": "052d2db71ba8a41da321a45683fa2f76976af8f95c8aad3f2d0cbbcafd94d55c",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.ExpansionStep"
+    ],
+    "depth": 13
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Nets.Consistency",
+    "sha256": "0ad0eb421c3a5962c93628663f9ee68481919daf700b81d129013231dff552da",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.Nets.CoverCalculus",
+      "AbcConjecture.Preliminaries.Tensor.SpectralPoints.BitonicSortingNetwork"
+    ],
+    "depth": 14
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Rewriting.TransferMatrices",
+    "sha256": "b1e242b1d1ab4c52b0d127d578eefdf97cfa4d7cdb218be6992893cbb53f7cf0",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.Rewriting.Pushforward"
+    ],
+    "depth": 14
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Nets.UniversalNet",
+    "sha256": "612df5bc25357382a8aa5dd91eb40dc00de94fab206de557005c095cd4542c73",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.Nets.Consistency"
+    ],
+    "depth": 15
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Rewriting",
+    "sha256": "32268c5c2ab8e26e899f66df6e94368250c8d4bd7f62935a013369e182513dd0",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.ExpansionStep",
+      "AbcConjecture.Foundations.DiagonalArgument.Rewriting.TransferMatrices",
+      "AbcConjecture.Foundations.DiagonalArgument.Rewriting.Flags"
+    ],
+    "depth": 15
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Nets.Arithmetic",
+    "sha256": "752dce512c982a5052993356d6611f5416fd13e3e18f72c499fb28a1c27b4ab6",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.Nets.UniversalNet"
+    ],
+    "depth": 16
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Splitting.IndexFunctions",
+    "sha256": "f100849361895919b7ecc64d3d1d0fc95ca84c2759552bbe6e0e818870af790f",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.Nets.Arithmetic",
+      "AbcConjecture.Foundations.DiagonalArgument.Rewriting"
+    ],
+    "depth": 17
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Nets.Size.AdderTreeThermometerCode",
+    "sha256": "8d7b8ace09541cca28283e13f8222cac8500a6e1a0dd0ad3845ff8a704a0bb46",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.Nets.Arithmetic"
+    ],
+    "depth": 17
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Splitting.Programs",
+    "sha256": "7474e05e68ae25b30d9cf891b95463d0f7996a5c9d619a70a2e6cfb54c47948c",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.Splitting.IndexFunctions"
+    ],
+    "depth": 18
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Nets.Size.ButterflySum",
+    "sha256": "bcc75ebe0822641e7c19013913719a919e1126e4f87d0f26c21f858b9f9c432a",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.Nets.Size.AdderTreeThermometerCode"
+    ],
+    "depth": 18
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Splitting.States",
+    "sha256": "6ba5ae2c5d113e4a6a2c87566512fcabb16ceb785065b2940a65a4e66cd06305",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.Splitting.Programs"
+    ],
+    "depth": 19
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Nets.Size",
+    "sha256": "e9febebcb66f4cfd9fccc78e3b9ba55ffadabda0e7a11dff05085cc1896e9a88",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.Nets.Arithmetic",
+      "AbcConjecture.Foundations.DiagonalArgument.WeightAlgebraDigits",
+      "AbcConjecture.Foundations.DiagonalArgument.Nets.Size.ButterflySum"
+    ],
+    "depth": 19
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Splitting.Defs",
+    "sha256": "441ebac6af187448c78bc44d9df83d8bfb0f3c406d47b9fa0df9aaa5f4041143",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.Splitting.States"
+    ],
+    "depth": 20
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Splitting.CrossingRouterGadget.WordNets",
+    "sha256": "57dd6920118175643fc750ed60aabbc205b35cf37a6467c86c4f4db6cf1890b6",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.Nets.Size"
+    ],
+    "depth": 20
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.CrossingsGadget.FourWordCrossing.Defs",
+    "sha256": "a7d3d5643e713ea8d037be5f289f7ee6b4fbb30360949f96a9182b1031b4fd3a",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.CrossingsGadget.BlockWords",
+      "AbcConjecture.Foundations.DiagonalArgument.Nets.Size"
+    ],
+    "depth": 20
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.CrossingsGadget.FourWordCrossing.Basic",
+    "sha256": "ee977b38ae7f63cc3c21e24361e537d6398a93eb0b711a55d1aac09550bee6fd",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.CrossingsGadget.FourWordCrossing.Defs"
+    ],
+    "depth": 21
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.CrossingsGadget.FourWordCrossing.BlockSystems",
+    "sha256": "df78b1d35b05c1a97686dc113a5da9308d574c47d9eb53d645a46a70b402bf07",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.CrossingsGadget.FourWordCrossing.Basic"
+    ],
+    "depth": 22
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.CrossingsGadget.FourWordCrossing.RingOfNets",
+    "sha256": "0079716898438c62bd24c0f09cfbcb558bcb0893e2bdcc390413e5d11455c93a",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.CrossingsGadget.FourWordCrossing.BlockSystems"
+    ],
+    "depth": 23
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.CrossingsGadget.FourWordCrossing.NormalForm",
+    "sha256": "07131942b5426ba6d8d88cbd45082179d5d81bccd88f55d8bcdbdd11ec4e393a",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.CrossingsGadget.FourWordCrossing.RingOfNets"
+    ],
+    "depth": 24
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.CrossingsGadget.FourWordCrossing.Main",
+    "sha256": "aadd50310a75a6ec720fb86e407eabcbaa18cd7132ed070dce831920eabadf4a",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.CrossingsGadget.FourWordCrossing.NormalForm"
+    ],
+    "depth": 25
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.CrossingsGadget.FourWordCrossing",
+    "sha256": "6d498c6222671564603a0bd0aa1a52aac7a8f452c37c9c1ae77cd84068cf6c3c",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.CrossingsGadget.FourWordCrossing.Defs",
+      "AbcConjecture.Foundations.DiagonalArgument.CrossingsGadget.FourWordCrossing.Main"
+    ],
+    "depth": 26
+  },
+  {
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Splitting.CrossingRouterGadget.RowCut",
+    "sha256": "c779ca502c395c0a86347112d1c6095286e4ba97512537984253b0d6ef3dd73a",
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.Splitting.Defs",
+      "AbcConjecture.Foundations.DiagonalArgument.CrossingsGadget.FourWordCrossing",
+      "AbcConjecture.Foundations.DiagonalArgument.Splitting.CrossingRouterGadget.WordNets"
+    ],
+    "depth": 27
+  }
+]

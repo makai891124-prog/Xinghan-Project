@@ -6,6 +6,8 @@
 
 **第一次接触四色问题？**　从[《从一个点到一张四色地图》](guide/)开始。试着跟踪一个点，看看同样两次换色，为什么它有时动两次，有时一次也不动。[PDF 第 27–29 页](guide/guide.pdf)和[离线互动版](https://raw.githubusercontent.com/makai891124-prog/Xinghan-Project/refs/heads/main/four-color/guide/interactive.zip)的实验 01 讲的是同一张图。
 
+**[同一张网，哪些圆点能挪走？](../reductions/2026/gln_boundary/README.md)**　五条接缝，60 种平衡排列。两边各认出 30 种，怎样分辨它们是否相同？[看双控制的量词和两个上限](../reductions/2026/gln_boundary/PROOF.md) · [复算挪点前后](../reductions/2026/gln_boundary/transport.py)。
+
 **[记录都还在，为什么灯灭了？](marked/future.md)**　同一张网有 18 份相容记录。改变一侧的接法，只留 12 份，39 个位置反而亮了 26 处。[动手选两条边](marked/future.html) · [哪些区别可以在共同扩张时合并](marked/future-proof.md)。
 
 **第十五次推演 · [同一张网，两侧怎样认出彼此？](marked/README.md)**　[动手试六盏灯](marked/lights.md) · [四张圆盘，五个括号](marked/foam.md) · [两侧共用同一张图](marked/splice.md) · [移动一簇坐标](marked/elimination.md) · [点数的精确门槛](marked/moments.md) · [同一颗点为什么亮了](marked/panel.md) · [核对具体证书](marked/pilot.md) · [为什么还要记一个负号](marked/action.md)。一般非零构造仍未解决。

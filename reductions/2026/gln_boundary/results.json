@@ -1,0 +1,947 @@
+{
+  "large": true,
+  "levels": [
+    1,
+    0,
+    3,
+    6,
+    21,
+    60,
+    183,
+    546,
+    1641,
+    4920,
+    14763
+  ],
+  "shapes": {
+    "assigned_programs": 367,
+    "pairs": [
+      {
+        "vertices": 18,
+        "edges": 27,
+        "faces": 11,
+        "simple": true,
+        "connected": true,
+        "orientable_genus": 0,
+        "bridges": 0,
+        "ports": 3,
+        "controls": 18,
+        "seam_dots": [
+          0,
+          1,
+          2
+        ],
+        "seam_cost": 3,
+        "answer": 1,
+        "peak_by_half": [
+          12,
+          12
+        ],
+        "direct_peak": 12
+      },
+      {
+        "vertices": 36,
+        "edges": 54,
+        "faces": 20,
+        "simple": true,
+        "connected": true,
+        "orientable_genus": 0,
+        "bridges": 0,
+        "ports": 4,
+        "controls": 40,
+        "seam_dots": [
+          0,
+          1,
+          2,
+          2
+        ],
+        "seam_cost": 5,
+        "answer": 1,
+        "peak_by_half": [
+          36,
+          36
+        ],
+        "direct_peak": 42
+      },
+      {
+        "vertices": 54,
+        "edges": 81,
+        "faces": 29,
+        "simple": true,
+        "connected": true,
+        "orientable_genus": 0,
+        "bridges": 0,
+        "ports": 5,
+        "controls": 62,
+        "seam_dots": [
+          0,
+          1,
+          2,
+          2,
+          2
+        ],
+        "seam_cost": 7,
+        "answer": 1,
+        "peak_by_half": [
+          108,
+          108
+        ],
+        "direct_peak": 120
+      },
+      {
+        "vertices": 72,
+        "edges": 108,
+        "faces": 38,
+        "simple": true,
+        "connected": true,
+        "orientable_genus": 0,
+        "bridges": 0,
+        "ports": 6,
+        "controls": 84,
+        "seam_dots": [
+          0,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "seam_cost": 9,
+        "answer": 1,
+        "peak_by_half": [
+          324,
+          324
+        ],
+        "direct_peak": 366
+      },
+      {
+        "vertices": 90,
+        "edges": 135,
+        "faces": 47,
+        "simple": true,
+        "connected": true,
+        "orientable_genus": 0,
+        "bridges": 0,
+        "ports": 7,
+        "controls": 106,
+        "seam_dots": [
+          0,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "seam_cost": 11,
+        "answer": 1,
+        "peak_by_half": [
+          972,
+          972
+        ],
+        "direct_peak": 1092
+      },
+      {
+        "vertices": 108,
+        "edges": 162,
+        "faces": 56,
+        "simple": true,
+        "connected": true,
+        "orientable_genus": 0,
+        "bridges": 0,
+        "ports": 8,
+        "controls": 128,
+        "seam_dots": [
+          0,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "seam_cost": 13,
+        "answer": 1,
+        "peak_by_half": [
+          2916,
+          2916
+        ]
+      },
+      {
+        "vertices": 126,
+        "edges": 189,
+        "faces": 65,
+        "simple": true,
+        "connected": true,
+        "orientable_genus": 0,
+        "bridges": 0,
+        "ports": 9,
+        "controls": 150,
+        "seam_dots": [
+          0,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "seam_cost": 15,
+        "answer": 1,
+        "peak_by_half": [
+          8748,
+          8748
+        ]
+      },
+      {
+        "vertices": 144,
+        "edges": 216,
+        "faces": 74,
+        "simple": true,
+        "connected": true,
+        "orientable_genus": 0,
+        "bridges": 0,
+        "ports": 10,
+        "controls": 172,
+        "seam_dots": [
+          0,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "seam_cost": 17,
+        "answer": 1,
+        "peak_by_half": [
+          26244,
+          26244
+        ]
+      }
+    ],
+    "polygons": [
+      {
+        "vertices": 12,
+        "edges": 18,
+        "faces": 8,
+        "simple": true,
+        "connected": true,
+        "orientable_genus": 0,
+        "bridges": 0,
+        "k": 3,
+        "seam": [
+          0,
+          2,
+          1
+        ],
+        "internal_dots": 12,
+        "reading": 1,
+        "signed_heights": [
+          [
+            -1,
+            -1,
+            0,
+            -1
+          ]
+        ],
+        "peak": 12,
+        "nonzero_tests": 6
+      },
+      {
+        "vertices": 22,
+        "edges": 33,
+        "faces": 13,
+        "simple": true,
+        "connected": true,
+        "orientable_genus": 0,
+        "bridges": 0,
+        "k": 4,
+        "seam": [
+          0,
+          2,
+          1,
+          1
+        ],
+        "internal_dots": 23,
+        "reading": 1,
+        "signed_heights": [
+          [
+            -1,
+            -1,
+            -1,
+            0,
+            -1
+          ]
+        ],
+        "peak": 42,
+        "nonzero_tests": 12
+      },
+      {
+        "vertices": 32,
+        "edges": 48,
+        "faces": 18,
+        "simple": true,
+        "connected": true,
+        "orientable_genus": 0,
+        "bridges": 0,
+        "k": 5,
+        "seam": [
+          0,
+          2,
+          1,
+          1,
+          1
+        ],
+        "internal_dots": 34,
+        "reading": 1,
+        "signed_heights": [
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            -1
+          ]
+        ],
+        "peak": 96,
+        "nonzero_tests": 30
+      },
+      {
+        "vertices": 42,
+        "edges": 63,
+        "faces": 23,
+        "simple": true,
+        "connected": true,
+        "orientable_genus": 0,
+        "bridges": 0,
+        "k": 6,
+        "seam": [
+          0,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "internal_dots": 45,
+        "reading": 1,
+        "signed_heights": [
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            -1
+          ]
+        ],
+        "peak": 210,
+        "nonzero_tests": 60
+      },
+      {
+        "vertices": 52,
+        "edges": 78,
+        "faces": 28,
+        "simple": true,
+        "connected": true,
+        "orientable_genus": 0,
+        "bridges": 0,
+        "k": 7,
+        "seam": [
+          0,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "internal_dots": 56,
+        "reading": 1,
+        "signed_heights": [
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            -1
+          ]
+        ],
+        "peak": 432,
+        "nonzero_tests": 126
+      },
+      {
+        "vertices": 62,
+        "edges": 93,
+        "faces": 33,
+        "simple": true,
+        "connected": true,
+        "orientable_genus": 0,
+        "bridges": 0,
+        "k": 8,
+        "seam": [
+          0,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "internal_dots": 67,
+        "reading": 1,
+        "signed_heights": [
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            -1
+          ]
+        ],
+        "peak": 882,
+        "nonzero_tests": 252
+      },
+      {
+        "vertices": 72,
+        "edges": 108,
+        "faces": 38,
+        "simple": true,
+        "connected": true,
+        "orientable_genus": 0,
+        "bridges": 0,
+        "k": 9,
+        "seam": [
+          0,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "internal_dots": 78,
+        "reading": 1,
+        "signed_heights": [
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            -1
+          ]
+        ],
+        "peak": 1776,
+        "nonzero_tests": 510
+      },
+      {
+        "vertices": 82,
+        "edges": 123,
+        "faces": 43,
+        "simple": true,
+        "connected": true,
+        "orientable_genus": 0,
+        "bridges": 0,
+        "k": 10,
+        "seam": [
+          0,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "internal_dots": 89,
+        "reading": 1,
+        "signed_heights": [
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            -1
+          ]
+        ],
+        "peak": 3570,
+        "nonzero_tests": 1020
+      }
+    ]
+  },
+  "orientation": {
+    "tests": 20331,
+    "raw_permutation_tests": 891,
+    "k4": {
+      "status": "witness",
+      "tested": 2,
+      "dots": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "orientations": 5,
+      "rigid": 5,
+      "ambiguous": 0,
+      "parity": 1,
+      "by_multiplicity": {
+        "1": 5
+      }
+    }
+  },
+  "masks": {
+    "parallel": 30,
+    "star": 30,
+    "intersection": 0,
+    "balanced": 60
+  },
+  "translations": {
+    "examples": [
+      {
+        "strip": {
+          "before": 1,
+          "after": 1,
+          "d": [
+            0,
+            1,
+            2
+          ],
+          "cleared": [
+            0,
+            0,
+            0
+          ],
+          "former_internal": 18,
+          "new_internal": 24,
+          "forest": [
+            0,
+            1,
+            2
+          ],
+          "chords": [],
+          "vertices": 18
+        },
+        "face": {
+          "before": 1,
+          "after": 1,
+          "d": [
+            0,
+            2,
+            1
+          ],
+          "cleared": [
+            0,
+            0,
+            0
+          ],
+          "former_internal": 12,
+          "new_internal": 12,
+          "forest": [
+            0,
+            1,
+            2
+          ],
+          "chords": [],
+          "vertices": 12
+        }
+      },
+      {
+        "strip": {
+          "before": 1,
+          "after": 1,
+          "d": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "cleared": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "former_internal": 40,
+          "new_internal": 48,
+          "forest": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "chords": [],
+          "vertices": 36
+        },
+        "face": {
+          "before": 1,
+          "after": 1,
+          "d": [
+            0,
+            2,
+            1,
+            1
+          ],
+          "cleared": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "former_internal": 23,
+          "new_internal": 24,
+          "forest": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "chords": [],
+          "vertices": 22
+        }
+      },
+      {
+        "strip": {
+          "before": 1,
+          "after": 1,
+          "d": [
+            0,
+            1,
+            2,
+            2,
+            2
+          ],
+          "cleared": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "former_internal": 62,
+          "new_internal": 72,
+          "forest": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "chords": [],
+          "vertices": 54
+        },
+        "face": {
+          "before": 1,
+          "after": 1,
+          "d": [
+            0,
+            2,
+            1,
+            1,
+            1
+          ],
+          "cleared": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "former_internal": 34,
+          "new_internal": 36,
+          "forest": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "chords": [],
+          "vertices": 32
+        }
+      },
+      {
+        "strip": {
+          "before": 1,
+          "after": 1,
+          "d": [
+            0,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "cleared": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "former_internal": 84,
+          "new_internal": 96,
+          "forest": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "chords": [],
+          "vertices": 72
+        },
+        "face": {
+          "before": 1,
+          "after": 1,
+          "d": [
+            0,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cleared": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "former_internal": 45,
+          "new_internal": 48,
+          "forest": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "chords": [],
+          "vertices": 42
+        }
+      },
+      {
+        "strip": {
+          "before": 1,
+          "after": 1,
+          "d": [
+            0,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "cleared": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "former_internal": 106,
+          "new_internal": 120,
+          "forest": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "chords": [],
+          "vertices": 90
+        },
+        "face": {
+          "before": 1,
+          "after": 1,
+          "d": [
+            0,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cleared": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "former_internal": 56,
+          "new_internal": 60,
+          "forest": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "chords": [],
+          "vertices": 52
+        }
+      },
+      {
+        "strip": {
+          "before": 1,
+          "after": 1,
+          "d": [
+            0,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "cleared": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "former_internal": 128,
+          "new_internal": 144,
+          "forest": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "chords": [],
+          "vertices": 108
+        },
+        "face": {
+          "before": 1,
+          "after": 1,
+          "d": [
+            0,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cleared": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "former_internal": 67,
+          "new_internal": 72,
+          "forest": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "chords": [],
+          "vertices": 62
+        }
+      }
+    ],
+    "one_cycle": [
+      "1",
+      "2"
+    ],
+    "two_cycles": [
+      "11",
+      "12",
+      "21",
+      "22"
+    ],
+    "nets": [
+      {
+        "vertices": 4,
+        "edges": 6,
+        "faces": 4,
+        "simple": true,
+        "connected": true,
+        "orientable_genus": 0,
+        "bridges": 0
+      },
+      {
+        "vertices": 4,
+        "edges": 6,
+        "faces": 4,
+        "simple": false,
+        "connected": true,
+        "orientable_genus": 0,
+        "bridges": 0
+      }
+    ],
+    "translations": 48
+  },
+  "legacy_checks": 24
+}

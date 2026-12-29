@@ -1,0 +1,128 @@
+{
+  "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+  "parser_headers_sha256": "6e963335a96f7283a6b54700a3c34e2939205dcc475c8491ee7dcff8c8967a05",
+  "all_files": 129503,
+  "lean_files": 129497,
+  "source_lines": 18202147,
+  "all_bytes": 1238088057,
+  "lean_bytes": 1237758691,
+  "import_occurrences": 372467,
+  "local_imports": 344088,
+  "local_arcs": 344046,
+  "outside_imports": 28379,
+  "outside_distinct": 1955,
+  "extra_root_counts": {
+    "Mathlib": 1953,
+    "Lean": 2
+  },
+  "header_flags": {
+    "module": 3465,
+    "export": 371060,
+    "meta": 1,
+    "all": 10
+  },
+  "regex_differences": 0,
+  "file_hits": {
+    "Challenge": {
+      "sorry": 516
+    }
+  },
+  "result_closure": 129496,
+  "not_reached": 1,
+  "not_reached_examples": [
+    "Challenge"
+  ],
+  "challenge_in_results": false,
+  "longest_internal_chain_edges": 288,
+  "longest_from_results_edges": 288,
+  "results_per_branch": [
+    [
+      "Results.Main",
+      128001,
+      59367
+    ],
+    [
+      "Results.Definitions",
+      69382,
+      749
+    ],
+    [
+      "Results.Beyond",
+      2753,
+      742
+    ],
+    [
+      "Results.Clauses.Defs.Statement",
+      1,
+      1
+    ],
+    [
+      "Results.Clauses.Defs.Shtuka",
+      1,
+      1
+    ],
+    [
+      "Results.Clauses.Defs.Lefschetz",
+      1,
+      1
+    ]
+  ],
+  "shared_at_least_two": 68634,
+  "shared_all": 0,
+  "row_route": [
+    "Results.All",
+    "Results.Main",
+    "AnabelianGeometry.ProPReciprocityLaw.Main",
+    "AbelianVarieties.PadicPeriodBound.HeightLimitLattices.TorsionCongruence.General",
+    "AbelianVarieties.PadicPeriodBound.HeightLimitLattices.TorsionCongruence.ShortFixedVectors",
+    "AbelianVarieties.PadicPeriodBound.HeightLimitLattices.ComplexReduction.DegreeExists",
+    "AbcConjecture.Foundations.DiagonalArgument",
+    "AbcConjecture.Foundations.DiagonalArgument.Main",
+    "AbcConjecture.Foundations.DiagonalArgument.Diagonalization.Cells",
+    "AbcConjecture.Foundations.DiagonalArgument.Diagonalization.Parameters",
+    "AbcConjecture.Foundations.DiagonalArgument.Diagonalization.Parameters.Defs",
+    "AbcConjecture.Foundations.DiagonalArgument.Diagonalization.SplittingLevel",
+    "AbcConjecture.Foundations.DiagonalArgument.Windows.PieceSystems",
+    "AbcConjecture.Foundations.DiagonalArgument.Splitting.LevelZero",
+    "AbcConjecture.Foundations.DiagonalArgument.Splitting.CrossingRouterGadget",
+    "AbcConjecture.Foundations.DiagonalArgument.Splitting.CrossingRouterGadget.Crossing",
+    "AbcConjecture.Foundations.DiagonalArgument.Splitting.CrossingRouterGadget.RowCut"
+  ],
+  "row_prerequisites": 50,
+  "row_clients": 308,
+  "row_mathlib": 40,
+  "most_direct_clients": [
+    [
+      2561,
+      "ForMathlib.Compatibility.MemLp"
+    ],
+    [
+      1833,
+      "AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand"
+    ],
+    [
+      412,
+      "AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.BasicProperties"
+    ],
+    [
+      339,
+      "AlgebraicGeometry.Resolution.Statement"
+    ],
+    [
+      298,
+      "AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor"
+    ],
+    [
+      213,
+      "AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero"
+    ],
+    [
+      209,
+      "AlgebraicGeometry.Resolution.Principalization.Seq.MarkedSeq"
+    ],
+    [
+      202,
+      "AlgebraicGeometry.Resolution.Coordinates.SNC"
+    ]
+  ]
+}

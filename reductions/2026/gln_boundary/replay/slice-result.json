@@ -1,0 +1,88 @@
+{
+  "axioms": {
+    "Row.cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Row.mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Row.net": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Row.send": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_slots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "prod_corners_of_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "prod_sum_diag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sideOf_net": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sideOf_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "square_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sum_eq_sum_sum_wires": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sum_option_curry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "wires_sdOf_eq_ite": [
+      "propext"
+    ]
+  },
+  "closure": "22edde94e7c179404f0be993a73cb3f33358bcfa70a54e3830032fbf0b768e8c",
+  "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+  "flags": [
+    "-j2",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-DmaxSynthPendingDepth=3"
+  ],
+  "lean_commit": "5045d0056413266e57c625dcd7c365b10e377c52",
+  "manifest": "204a869a4f504fc120c8a0a5d3634062f7e1f058826c0095786987bf63ad762e",
+  "modules": 51,
+  "source": {
+    "depth": 27,
+    "imports": [
+      "AbcConjecture.Foundations.DiagonalArgument.Splitting.Defs",
+      "AbcConjecture.Foundations.DiagonalArgument.CrossingsGadget.FourWordCrossing",
+      "AbcConjecture.Foundations.DiagonalArgument.Splitting.CrossingRouterGadget.WordNets"
+    ],
+    "module": "AbcConjecture.Foundations.DiagonalArgument.Splitting.CrossingRouterGadget.RowCut",
+    "sha256": "c779ca502c395c0a86347112d1c6095286e4ba97512537984253b0d6ef3dd73a"
+  }
+}

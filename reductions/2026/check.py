@@ -15,6 +15,7 @@ def main() -> None:
         HERE / "gln_observation_toolkit" / "check_gln_toolkit.py",
         HERE / "hc_cocharacter_apartment" / "check_hc_apartment.py",
         HERE / "ring_threshold_zero_sum" / "check_ring_zero_sum.py",
+        HERE / "gln_boundary" / "check_seam.py",
     ]
     for script in scripts:
         print(f"=== 运行 {script.relative_to(HERE)} ===", flush=True)
