@@ -109,6 +109,7 @@ import FifteenPivotGraph
 import FifteenWideDark
 import FifteenExchangeSignal
 import FifteenCompassPlanes
+import FifteenOriginMark
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
@@ -340,6 +341,8 @@ Exchange.Sixteen 的 no_order、shared 与 indistinguishable 核对同图异序�
 Compass 的 enough、feasible、common_laps 与 same_site 识别标定等价、相容性和多轮共用约束。
 Compass 的 full_range、two_actual、cannot_win 与 no_decision 在同一张网的固定三处检验问数。
 Compass 的 approved、closed_shift 与 minimum_area 核对验收条件、平移与整坐标面积方案。
+Moving 的 two_controls、by_tapes 与 no_direction 分别核对时序拼接、覆盖和失去方向后的剩余读数。
+Moving 的 shaped、network、dots_from_odd 与 tapes_iff 接回无交叉判断、三角覆盖与环带标记。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

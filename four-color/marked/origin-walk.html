@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 21 · 原点走了，什么留下？</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+nav,footer,.row{display:flex;gap:7px 14px;align-items:center;flex-wrap:wrap}
+nav,footer{justify-content:space-between;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line);padding:0 0 10px}
+footer{border:0;border-top:1px solid var(--line);padding:14px 0;margin-top:32px}
+header{max-width:800px;margin:25px 0 21px}
+h1,h2{font-family:var(--serif);letter-spacing:-.02em}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.3;margin-bottom:11px}
+h2{font-size:23px}h3{font-weight:650;font-size:17px}
+button{border:1px solid var(--line);color:var(--ink);background:var(--paper);font:inherit;border-radius:9px;padding:6px 13px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--sea)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+button[aria-pressed="true"],button.solid{color:var(--paper);background:var(--sea);border-color:var(--sea)}
+main{display:grid;grid-template-columns:1fr 1.08fr;gap:18px}
+section,details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 21px;min-width:0}
+h2{line-height:1.4;margin:0 0 7px}
+.small,caption{font-size:14px;color:var(--mute)}
+button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+#choices,#moves{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 15px}
+#choices button{flex:1;white-space:nowrap}
+#moves{margin:10px 0}
+#moves button{flex:1;padding-inline:9px;white-space:nowrap}
+button:disabled{cursor:default;color:var(--mute);background:transparent;border-style:dashed}
+#grid{display:block;width:100%;height:auto;max-width:463px;margin:auto}
+#local,#hint{font-size:15px;border-left:3px solid var(--blue);padding:9px 12px;background:var(--blue0);margin-top:10px}
+#hint{text-wrap:pretty}
+#local b{font-size:16px;font-weight:600}
+table{font:15px/1.6 var(--mono);text-align:center;border-collapse:collapse;width:100%;margin:13px 0 8px}
+th,td{padding:7px 2px;border-bottom:1px solid var(--line)}
+th,caption{font-family:system-ui,"Microsoft YaHei",sans-serif;font-weight:500;color:var(--mute)}
+caption{text-align:left}tr.live{background:var(--sea0);font-weight:700}
+.bad{color:var(--rust)}.good{color:var(--sea)}
+.tests{display:grid;gap:7px;background:var(--bg);border-radius:10px;padding:12px 15px;line-height:1.6;margin:13px 0}
+#falsify[aria-pressed=true]{color:var(--paper);background:var(--rust)}
+.rule{margin-top:6px}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 9px;font:16px/1.3 var(--mono)}
+#chips span{border-radius:8px;flex:1;min-width:44px;text-align:center;padding:9px 2px;background:var(--tint);color:var(--text)}
+#chips span b{display:block;font:600 16px system-ui;margin-bottom:5px}
+details{margin-top:18px}
+summary{cursor:pointer;font-weight:600;padding:6px 0}
+details p{margin-top:10px}
+@media(max-width:880px){body{padding:16px 18px 48px}main{grid-template-columns:1fr}#grid{max-width:400px}#choices button{flex:1 0 24%}}
+@media(max-width:480px){body{padding:16px 12px 42px}section,details{padding:14px}#choices button{padding-inline:8px;font-size:15px;flex-basis:39%}#moves button{flex-basis:42%}.row{gap:8px}table{font-size:14px}}
+@media(max-width:350px){section,details{padding:11px}th{font-size:13px}tr td{padding:7px 0}#chips{gap:5px}}
+</style>
+</head>
+<body>
+<nav><a href="tours.html">← 实验 20 · 回路和提问</a><span>星汉计划　/　实验 21</span></nav>
+<header><h1>原点走了，什么留下？</h1>
+<p>沿边走，每一步都能搬动原点、转动坐标轴。让第一步多记两格，哪道检查能发现它？</p></header>
+<div id="choices" role="group" aria-label="选择路线">
+<button>两条同号边</button><button>三角形</button><button>半格面积</button><button>斜四边形甲</button><button>斜四边形乙</button>
+</div>
+<main>
+<section>
+<h2>此刻只看一条边</h2>
+<p class="small">粗边是当前一步，虚线连接同标签的点。细蓝线是这一步的坐标轴，箭头指向正方向。</p>
+<svg xmlns="http://www.w3.org/2000/svg" id="grid" role="img" aria-label="整数方格、闭路与当前视角"></svg>
+<div id="moves" role="group" aria-label="切换步数"></div>
+<div class="row">
+<button id="jump">跳换原点</button><button id="rotate">转轴 90°</button><button id="reset">恢复本题</button>
+</div>
+<div id="local" aria-live="polite"></div>
+</section>
+<section>
+<h2>全程能对上吗？</h2>
+<p class="small">坐标只留横、竖两位奇偶。0 表示偶，1 表示奇。下表的位移已转回共同的方向，余数是长平方除以 4 的余数。</p>
+<table><caption>沿边走一圈的原始记录</caption>
+<thead><tr><th>边</th><th>位移</th><th>余数</th><th>标签</th><th>面积项</th></tr></thead>
+<tbody id="log"></tbody></table>
+<div class="row">
+<button id="falsify" aria-pressed="false">首步多记两格</button>
+</div>
+<div class="tests" aria-live="polite"><div id="first"></div><div id="second"></div></div>
+<div class="row"><h3 id="what">图上原始标签</h3><button id="repair">统一翻号</button></div>
+<div id="chips"></div><p class="small" id="explain"></p>
+</section>
+</main>
+<p id="hint"></p>
+<details><summary>面积项、同号和翻号是怎么算的？</summary>
+<p>从 (0,0) 出发，累加已经走过的位移。站在 (x,y)，下一步为 (u,v)，这一步的面积项是 xv − yu。把一圈的面积项加起来，就得到二倍有向面积。顺时针可以是负数。每次搬原点后直接把两端的局部坐标相乘再相减，会丢掉它们之间的联系。</p>
+<p>如果某一步的长平方能被 4 整除，那么横、竖位移都是偶数。遇见这样的边，翻号开关应当改变状态。其余边上开关保持原样。绕一圈能回到同样的开关状态，就可以把开关打开的点的横向标签统一翻转。原本冲突的两端就能分开。</p>
+<p>这里每张图只有一条基本圈。遇到有岔路的地图，还要核对不同路线在同一个地点的坐标和开关能否同时一致。标签按整数格的奇偶来读。实际象限由坐标的正负来读，两套规则会给出不同结果。</p>
+</details>
+<footer><a href="origin-walk.md">手算与结论</a><a href="origin-proof.md">严格推导</a><a href="origin-checks.md">程序与复核</a><a href="README.md">回到研究目录</a></footer>
+<script>
+"use strict";
+const $=s=>document.getElementById(s), names="ABCD";
+const cases=[
+ {p:[[0,0],[2,0],[3,1],[1,3]],k:[0,1,2,3],h:"AB 和 CD 两条边各有一次同号。先沿 A、B、C、D 走，再把 B、C 的第一个数码翻转。四条边上相邻的标签都分开了。"},
+ {p:[[0,0],[2,0],[1,1]],k:[3,0,1],h:"三个点围成面积为 1 的三角形，二倍面积是 2。只有 AB 一处同号。换原点、转坐标轴都不能改变这一点。这份坐标过不了关，图本身当然可以着色。"},
+ {p:[[0,0],[1,0],[0,1]],k:[0,0,0],h:"三个点围出半格面积。若每次拿当前起点当原点，局部行列式就全为零。把位移累加起来再算，二倍面积是 1。"},
+ {p:[[0,0],[1,2],[3,3],[2,1]],k:[0,1,0,1],h:"甲和乙的默认局部记录逐步相同。选取 AB、BC、CD、DA 比较两图，留意从第二步起轴的方向。甲的二倍有向面积为 −6。"},
+ {p:[[0,0],[1,2],[2,0],[1,-2]],k:[0,0,0,0],h:"乙的默认局部记录与甲逐步相同。丢掉方向后只凭这些记录分不出 −6 和 −8。两者都是偶数。"}];
+const tone=[["sea","sea0"],["blue","blue0"],["rust","rust0"],["ink","bg"]];
+const plus=([x,y],[a,b])=>[x+a,y+b], minus=([x,y],[a,b])=>[x-a,y-b], det=([x,y],[a,b])=>x*b-y*a;
+const rotate=([x,y],k)=>[[x,y],[y,-x],[-x,-y],[-y,x]][(k%4+4)%4];
+const xy=p=>"("+p.join(",")+")", tag=([x,y])=>(x&1)+2*(y&1), bits=q=>""+(q&1)+(q>>1);
+let active=0,edge=0,angles=[],origins=[],damaged=false,fixed=false,current;
+function select(c){
+ active=c;edge=0;damaged=false;fixed=false;
+ angles=cases[c].k.slice();origins=angles.map(()=>0);
+ $("moves").replaceChildren();
+ angles.forEach((v,i)=>{
+  const b=document.createElement("button");b.textContent=names[i]+" → "+names[(i+1)%angles.length];
+  b.onclick=()=>{edge=i;paint()};$("moves").append(b);
+ });
+ paint();
+}
+function read(){
+ const p=cases[active].p,n=p.length;
+ let pos=[0,0],sum=0,mask=0,naive=0;
+ const flips=[],rows=p.map((a,i)=>{
+  const b=p[(i+1)%n],o=[a,b,...[[a[0]-1,a[1]+1],[a[0]+1,a[1]-1],[a[0]-1,a[1]-1],[a[0]+1,a[1]+1]].filter(q=>xy(q)!==xy(b))][origins[i]],k=angles[i];
+  const q=rotate(minus(a,o),k),r=rotate(minus(b,o),k),m=(i===0&&damaged)?plus(r,[2,0]):r;
+  const d=rotate(minus(m,q),-k),rem=(d[0]**2+d[1]**2)%4,w=det(pos,d);
+  pos=plus(pos,d);sum+=w;naive+=det(q,m);
+  flips.push(mask);mask^=Number(rem===0);
+  return {q,r,m,o,k,d,rem,w};
+ });
+ const fit=pos.every(x=>x===0),pass=fit&&!mask;
+ const labels=p.map((v,i)=>tag(v)^(fixed&&pass?flips[i]:0));
+ return {p,n,pos,sum,mask,naive,flips,rows,fit,pass,labels};
+}
+function draw({p,n,rows,labels}){
+ const {o,k}=rows[edge],svg=$("grid"),size=Math.max(240,Math.round(svg.getBoundingClientRect().width)),height=Math.min(size,356);
+ const X=p.map(z=>z[0]).concat(o[0]),Y=p.map(z=>z[1]).concat(o[1]);
+ const loX=Math.min(...X),loY=Math.min(...Y),hiX=Math.max(...X),hiY=Math.max(...Y);
+ const step=Math.min((size-86)/(hiX-loX),(height-86)/(hiY-loY),86);
+ const loc=([x,y])=>[size/2+(x-(loX+hiX)/2)*step,height/2-(y-(loY+hiY)/2)*step];
+ svg.setAttribute("viewBox","0 0 "+size+" "+height);
+ const line=(a,b,c,w,extra="")=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="var(--'+c+')" stroke-width="'+w+'" '+extra+'/>';
+ let s="";
+ for(let i=loX;i<=hiX;i++){const x=loc([i,0])[0];s+=line([x,19],[x,height-19],"line",1)}
+ for(let i=loY;i<=hiY;i++){const y=loc([0,i])[1];s+=line([19,y],[size-19,y],"line",1)}
+ s+='<polygon points="'+p.map(a=>loc(a).join(",")).join(" ")+'" fill="var(--sea0)" opacity=".63"/>';
+ const axis=(name,dx,dy)=>{
+  const [x,y]=loc(o),tip=[dx===0?x:dx>0?size-9:9,dy===0?y:dy>0?height-9:9];
+  const tail=[dx===0?x:dx>0?9:size-9,dy===0?y:dy>0?9:height-9],t=minus(tip,[9*dx,9*dy]);
+  return line(tail,tip,"blue",1.8)+line(tip,plus(t,[-4*dy,4*dx]),"blue",2)+line(tip,plus(t,[4*dy,-4*dx]),"blue",2)+'<text x="'+(t[0]+12*dy)+'" y="'+(t[1]+13*dx+4)+'" text-anchor="middle" font-size="15" font-style="italic" fill="var(--blue)">'+name+'</text>';
+ };
+ const [rx,ry]=rotate([1,0],k);
+ s+=axis("x",rx,ry)+axis("y",ry,-rx);
+ p.forEach((a,i)=>{
+  const j=(i+1)%n,eq=labels[i]===labels[j],u=loc(a),v=loc(p[j]);
+  if(i===edge)s+=line(u,v,"paper",10);
+  s+=line(u,v,eq?"rust":"sea",i===edge?6:2.5,eq?'stroke-dasharray="9 5"':"");
+ });
+ p.forEach((a,i)=>{
+  const [x,y]=loc(a),[c,bg]=tone[labels[i]],z=minus(a,o);
+  if(z[0]===0&&z[1]===0)s+='<circle cx="'+x+'" cy="'+y+'" r="20" fill="none" stroke="var(--blue)" stroke-width="2"/>';
+  s+='<circle cx="'+x+'" cy="'+y+'" r="14" fill="var(--'+bg+')" stroke="var(--'+c+')" stroke-width="2"/><text x="'+x+'" y="'+(y+5)+'" fill="var(--'+c+')" text-anchor="middle" font-weight="700" font-size="15">'+names[i]+'</text>';
+ });
+ const [ox,oy]=loc(o);
+ if(!p.some(a=>a[0]===o[0]&&a[1]===o[1]))s+='<circle cx="'+ox+'" cy="'+oy+'" r="5" stroke="var(--blue)" stroke-width="2" fill="var(--paper)"/>';
+ svg.innerHTML=s;
+ svg.setAttribute("aria-label",p.map((a,i)=>names[i]+xy(a)).join("，")+"。当前边 "+names[edge]+names[(edge+1)%n]+"。原点 "+xy(o)+"，逆时针 "+(k*90)+" 度。");
+}
+function paint(){
+ current=read();
+ const {p,n,pos,sum,naive,flips,rows,fit,pass,labels}=current;
+ Array.from($("choices").children).forEach((b,i)=>b.setAttribute("aria-pressed",i===active));
+ Array.from($("moves").children).forEach((b,i)=>b.setAttribute("aria-pressed",i===edge));
+ $("falsify").setAttribute("aria-pressed",damaged);
+ $("falsify").textContent=damaged?"撤回两格":"首步多记两格";
+ $("repair").textContent=fixed?"看原标签":"统一翻号";
+ $("repair").disabled=!pass||!flips.includes(1);
+ $("what").textContent=fixed?"翻号后的标签":"图上原始标签";
+ const z=rows[edge];
+ $("local").innerHTML="<b>原点 "+xy(z.o)+"　逆时针 "+z.k*90+"°</b><br>此刻读到 "+xy(z.q)+" → "+xy(z.r)+(damaged&&edge===0?"<br>右端被记为 <b class='bad'>"+xy(z.m)+"</b>":"")+"<br>直接累加各步局部行列式得 "+naive+"。";
+ $("log").innerHTML=rows.map((z,i)=>'<tr class="'+(i===edge?"live":"")+'"><td>'+names[i]+names[(i+1)%n]+'</td><td class="'+(damaged&&i===0?"bad":"")+'">'+xy(z.d)+'</td><td>'+z.rem+'</td><td class="'+(z.rem?"":"bad")+'">'+(z.rem?"不同":"相同")+'</td><td>'+z.w+'</td></tr>').join("");
+ $("first").innerHTML='<b class="'+(fit?"good":"bad")+'">① '+(fit?"已回原位":"没有回去")+'</b>　总位移 '+xy(pos);
+ $("second").innerHTML=fit?'<b class="'+(pass?"good":"bad")+'">② '+(pass?"同奇偶":"奇偶不合")+'</b>　二倍有向面积 '+sum+'，共 '+n+' 步。':"② 暂停。还没有一条自洽的闭路。";
+ $("chips").innerHTML=labels.map((q,i)=>'<span style="--tint:var(--'+tone[q][1]+');--text:var(--'+tone[q][0]+')"><b>'+names[i]+(fixed&&flips[i]?" ↺":"")+'</b>'+bits(q)+'</span>').join("");
+ $("explain").textContent=!fit?"局部多记两格，各步的长平方模 4 全都没变。全图的共同坐标发现了矛盾。":!pass?"这一圈有奇数次同号，按规则翻号回到 A 时会要求 A 同时有两个标签。":!flips.includes(1)?"两端已经都分开了，不必翻号。":fixed?"↺ 表示第一个数码已翻转。坐标和上表保持原样。":"从 A 开始，走过同号边时切换开关。只给开关打开的点翻号。";
+ $("hint").textContent=cases[active].h;
+ draw(current);
+}
+Array.from($("choices").children).forEach((b,c)=>b.onclick=()=>select(c));
+$("jump").onclick=()=>{origins[edge]=(origins[edge]+1)%5;paint()};
+$("rotate").onclick=()=>{angles[edge]=(angles[edge]+1)%4;paint()};
+$("reset").onclick=()=>select(active);
+$("falsify").onclick=()=>{damaged=!damaged;fixed=false;edge=0;paint()};
+$("repair").onclick=()=>{fixed=!fixed;paint()};
+select(0);
+window.addEventListener("resize",()=>draw(current));
+</script>
+</body>
+</html>
