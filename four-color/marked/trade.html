@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 · 多给一问，少花一点</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+header,nav,.row,.bar,.note,.status{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;color:var(--mute);font-size:14px}
+nav{gap:18px}h1{font:700 clamp(29px,4vw,44px)/1.3 var(--serif);margin:28px 0 10px}
+h2{font:700 22px/1.5 var(--serif);margin:0 0 8px}
+.lead{max-width:53em}button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 12px;min-height:44px;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea0);border-color:var(--sea);box-shadow:inset 0 -3px var(--sea)}
+.bar{margin:20px 0 15px}.bar>span{font-size:14px;color:var(--mute);margin-right:6px}
+.work{display:grid;grid-template-columns:minmax(300px,.98fr) minmax(368px,1.2fr);gap:23px;align-items:start}
+.chart,.choices{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.mute,small{font-size:14px;color:var(--mute)}
+svg{width:min(100%,375px);display:block;margin:3px auto 8px}svg text{font:600 15px var(--mono);text-anchor:middle;fill:var(--ink)}
+.aa{color:var(--sea)}.bb{color:var(--rust)}
+.status{padding:8px 0;border-top:1px solid var(--line);gap:6px 12px;font-size:15px}.status strong{min-width:1em}
+
+
+.work{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.chart{padding:16px;min-width:0}
+.row{gap:10px}
+ol{list-style:none;padding:0;margin:7px 0 0;display:grid}
+li,.keys{font:15px/1.7 var(--mono);display:grid;align-items:center;grid-template-columns:32px 1.4fr .75fr .75fr .78fr;gap:3px}
+.keys{padding:0 8px;color:var(--mute);font:14px/1.5 system-ui}
+li{padding:5px 8px;border-bottom:1px solid var(--line);min-width:0}
+li.now{background:var(--sea0);border-radius:6px}
+li span:nth-child(n+3),.keys span:nth-child(n+3){text-align:right}
+li .on{color:var(--rust);font-weight:bold}
+.price{color:var(--sea);font-weight:bold;min-height:32px}
+#judge{margin:16px 0 14px;border-inline-start:3px solid var(--blue);color:var(--blue);padding-left:11px}
+#next{background:var(--sea);color:var(--paper)}
+button:disabled{opacity:.5;cursor:default}
+#position{color:var(--mute);min-width:6em}#now{margin:8px 0 0;color:var(--mute);min-height:2em}
+.pick{margin:12px 0 17px}.moves{min-height:3.5em;line-height:1.55;margin:3px 0 10px}
+aside{margin:22px 0;max-width:53em}aside p{margin-bottom:9px}
+footer{border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:840px){body{padding:15px}.chart{padding:12px}li,.keys{grid-template-columns:23px 1.6fr .8fr .8fr .9fr;padding:5px 3px;font-size:14px}.bar{gap:7px}}
+@media(max-width:620px){.work{grid-template-columns:1fr}body{padding:12px}.bar button,.pick button{padding:7px 9px}.moves{min-height:1em}.keys,li{grid-template-columns:22px 1.4fr 35px 38px 43px}.row{gap:8px}}
+</style></head><body>
+<header><span>星汉计划　/　问数与费用</span><nav><a href="hear.html">十二问</a><a href="fare.html">同答的人</a><a href="trade.md">证明</a></nav></header>
+<main><h1>多给一问，能少花一点吗？</h1>
+<p class="lead">两人各自认同一份旧表。第一位要在十二问内认完。第二位可以多问一次，但每份最多添二十三点。试着换人，看省下的钱是谁花的。</p>
+<div class="bar"><label>记忆编号　<select id="num"></select></label><button data-id="86">86 号省一点</button><button data-id="85">85 号多一问</button><button data-id="137">九次全灭</button><button data-id="0">走同一条路</button></div>
+<div id="judge" aria-live="polite"></div>
+<div class="row pick"><button id="prev">退一问</button><button id="next">读下一问</button><button id="home">从头开始</button><button id="end">看到最后</button><span id="position"></span></div>
+<div class="work">
+<section class="chart"><h2>最多十二问</h2><p class="price" id="price0"></p><p class="moves" id="move0"></p>
+<div class="keys"><span>次</span><span>组　盲点</span><span>回答</span><span>添点</span><span>累计</span></div><ol id="log0"></ol></section>
+<section class="chart"><h2>最多二十三点</h2><p class="price" id="price1"></p><p class="moves" id="move1"></p>
+<div class="keys"><span>次</span><span>组　盲点</span><span>回答</span><span>添点</span><span>累计</span></div><ol id="log1"></ol></section>
+</div>
+<p id="now"></p>
+<aside><h2>这一点是怎样挪出来的</h2>
+<p>看 86 号的第八问。第二位先在 4 号边添一点。若灯亮，后来花四点问清第三位到底是 0 还是 1。若灯灭而且最后确认属于第 2 组，第三位就只能是 2。换成 85 号，新问法给第 1 组留到第九问才能确认，所以要到第十三问才结束。</p>
+<p id="counts"></p>
+<p>每一问从一份新的独立副本开始，累计只算后来添的点。页面在同一张立方体上，逐次把各顶点相容的 24 份标号相加。编号只交给答题者。两套提问程序各自只听自己之前得到的亮灭。</p></aside>
+</main><footer><nav><a href="trade.md">怎么排出这套题</a><a href="trade.py">提问者</a><a href="check_trade.py">原图复算</a><a href="fare-proof.md">十二问的下界</a></nav></footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),seq=n=>Array.from({length:n},(_,i)=>i)
+const edges=[[0,1],[0,3],[0,4],[1,2],[2,3],[1,5],[2,6],[3,7],[4,5],[5,6],[6,7],[4,7]]
+const coords=[[24,22],[310,22],[310,308],[24,308],[113,111],[221,111],[221,219],[113,219]]
+const P=[0,1,2]
+const mod=x=>(x%3+3)%3,sum=a=>a.reduce((s,t)=>s+t,0),key=d=>d.join('')
+const tern=(i,n)=>seq(n).map(k=>Math.floor(i/3**k)%3)
+const cubes=[]
+function extend(c,at){
+  if(c.length===12){cubes.push(c);return}
+  const [a,b]=edges[c.length]
+  for(const x of P){
+    if((at[a]|at[b])&(1<<x))continue
+    at[a]|=1<<x;at[b]|=1<<x
+    extend([...c,x],at)
+    at[a]^=1<<x;at[b]^=1<<x
+  }
+}
+extend([],Array(8).fill(0))
+function root(i,j,k){return cubes.find(c=>key(c.slice(0,3))==='012'&&c[3]===i&&c[4]===j&&c[8]===k).slice(3)}
+const roots=[root(1,0,0),root(2,0,0),root(1,2,0),root(1,0,1)]
+function state(d){return [sum(d),...roots.map(c=>sum(d.map((v,i)=>v*c[i])))].map(mod)}
+function rank(x){return sum(x.map((v,i)=>v*3**i))}
+function write(n){
+  const [r,h,a,b,c]=tern(n,5),g=a-h,y=h+a,v=g-b,t=c-h,s=r-y-v-t
+  return [-s-g,v,g-s,0,y,t,0,0,0].map(mod)
+}
+function ask(d,p){
+  const a=p.map((v,j)=>v+(j<3?0:d[j-3]))
+  let r=0
+  for(const c of cubes)r^=1+mod(sum(a.map((v,j)=>v*c[j])))
+  if(r!==0&&r!==1)throw Error('closed value')
+  return r
+}
+const moves=(a,start)=>a.flatMap((v,i)=>v?[String(start+i)+' 号'+(v===2?'两点':'一点')]:[]).join('，')||'无'
+
+const templates={'0000':[],'0002':[8],'0001':[2,11],'0100':[1,5],'0200':[2,3],'0010':[4],'0020':[1,7],'1111':[2],'1211':[5],'1110':[2,8],'0120':[1,6],'1101':[7],'1201':[6]}
+const issue=(r,word)=>{
+ const marks=templates[word],p=seq(12).map(i=>+(marks.includes(i)))
+ p[0]=mod(-r-marks.length)
+ return p
+}
+function* policy(){
+ for(const r of [0,2,1]){
+  const a=yield [r,'0000','换到第 '+r+' 组，先听它会不会亮。']
+  const b=yield [r,'0002','留在第 '+r+' 组，只换最后一个盲点。']
+  if(a||b){
+   for(const q of ['0001','0100','0200','0010','0020','1111'])
+    yield [r,q,'至少亮了一次，已经知道是第 '+r+' 组。补齐其余六问。']
+   return
+  }
+ }
+ let r
+ if(yield [0,'0001','六次都灭。若真是第 0 组，换到第三个盲点就一定亮。'])r=0
+ else if(yield [1,'0001','已排除第 0 组。对第 1 组也问同样的问题。'])r=1
+ else r=2
+ const m=(yield [r,'1111','确定是第 '+r+' 组。用这一问选定第二种标定。'])?1:2
+ const k=yield [r,'00'+m+'0','换第三个位置。这个回答还会决定最后一问。']
+ yield [r,'0'+m+'00','同样的方法再看第二个位置。']
+ yield [r,k?'00'+(3-m)+'0':'1211',k?'第三个位置有差别，换个盲点再听一次。':'第三个位置已经确定，最后一问留给第二个位置。']
+}
+
+function* fit(r){
+ for(const w of ['0001','0100','0200','0010','0020','1111'])yield [r,w]
+}
+function* odd(r){
+ const m=(yield [r,'1111'])?1:2
+ const c=yield [r,'00'+m+'0']
+ yield [r,'0'+m+'00']
+ yield [r,c?'00'+(3-m)+'0':'1211']
+}
+function* changed(){
+ for(const r of [0,2]){
+   const a=yield [r,'0000'],b=yield [r,'0002']
+   if(a||b){yield* fit(r);return}
+ }
+ if(yield [1,'0000']){
+  yield [1,'0002'];yield* fit(1);return
+ }
+ if(yield [0,'0001']){yield* odd(0);return}
+ if(yield [1,'0002']){
+  const zero=yield [1,'0001'],top=yield [1,'1110']
+  if(!zero){
+    const m=top?2:1,c=yield [1,'00'+m+'0']
+    yield [1,'0'+m+'00']
+    yield [1,c?'00'+(3-m)+'0':'0'+(3-m)+'00']
+  }else if(!top){
+    const b=yield [1,'0100']
+    yield [1,'0010'];yield [1,b?'0200':'0020']
+  }else if(yield [1,'0120']){
+    const b=yield [1,'0100']
+    yield [1,b?'0200':'0010']
+  }else{
+    yield [1,'0200'];yield [1,'0010']
+  }
+  return
+ }
+ if(yield [2,'0010']){
+  for(const w of ['1101','1201','0100','0020'])yield [2,w]
+  return
+ }
+ if(yield [1,'0001']){yield* odd(1);return}
+ for(const w of ['1101','1201','0100'])yield [2,w]
+}
+const sheets=seq(243).map(write)
+function trace(i,choose){
+ const it=choose(),path=[]
+ let bit,total=0
+ for(;;){
+  const u=it.next(bit)
+  if(u.done)return {path,n:path.length,total}
+  const [r,w]=u.value,d=issue(r,w)
+  bit=ask(sheets[i],d)
+  total+=sum(d)
+  path.push({r,w,d,bit,total})
+ }
+}
+const runs=seq(243).map(i=>[trace(i,policy),trace(i,changed)])
+
+const diff=(n,unit)=>n===0?'等'+unit:n>0?'多 '+n+' '+unit:'少 '+(-n)+' '+unit
+let index=86,step=0,limit=0
+function render(){
+ const [a,b]=runs[index],end=step===limit
+ $('position').textContent=step+' / '+limit
+ $('prev').disabled=$('home').disabled=step===0
+ $('next').disabled=$('end').disabled=end
+ for(const [i,T] of [a,b].entries()){
+  const n=Math.min(step,T.n),p=T.path[n-1],done=n===T.n
+  $('price'+i).textContent=(done?'已认出　':'已读　')+n+' 问，合计 '+(n?p.total:0)+' 点'
+  $('move'+i).textContent=n?'第 '+n+' 问　'+(sum(p.d)?moves(p.d,0):'不添点')+'。':'还没有读到回答。'
+  $('log'+i).replaceChildren()
+  for(let j=0;j<n;j++){
+   const q=T.path[j],li=document.createElement('li');if(j===n-1)li.className='now'
+   li.innerHTML='<span>'+(j+1)+'</span><span>'+q.r+'　'+q.w+'</span><span class="'+(q.bit?'on':'')+'">'+(q.bit?'亮':'灭')+'</span><span>+'+sum(q.d)+'</span><span>'+q.total+'</span>'
+   $('log'+i).append(li)
+  }
+ }
+ $('judge').textContent='第 '+index+' 号　'+(end?'第二种问法'+(b.n===a.n?'问数相同':diff(b.n-a.n,'问'))+'，'+(b.total===a.total?'点数相同':diff(b.total-a.total,'点'))+'。':'同一步可以问不同的问题。看两边刚刚添点的位置。')
+ $('now').textContent=end?'第 '+index+' 号在内部边 3 至 11 的一种写法为 '+key(sheets[index])+'。':'上方记录只列出已经听过的回答。'
+}
+function select(n){
+ $('num').value=n;index=n;step=limit=Math.max(...runs[n].map(t=>t.n))
+ for(const b of document.querySelectorAll('[data-id]'))b.setAttribute('aria-pressed',Number(b.dataset.id)===n)
+ render()
+}
+for(let i=0;i<243;i++)$('num').add(new Option(String(i),String(i)))
+$('num').onchange=()=>select(Number($('num').value))
+for(const b of document.querySelectorAll('[data-id]'))b.onclick=()=>select(Number(b.dataset.id))
+$('prev').onclick=()=>{step--;render()}
+$('next').onclick=()=>{step++;render()}
+$('home').onclick=()=>{step=0;render()}
+$('end').onclick=()=>{step=limit;render()}
+const delta=runs.map(([a,b])=>Math.sign(b.total-a.total))
+$('counts').textContent='243 种各试一次，第二种有 '+delta.filter(v=>v<0).length+' 种省点，'+delta.filter(v=>v>0).length+' 种更贵，'+delta.filter(v=>v===0).length+' 种费用相同。两人总问数都是 '+sum(runs.map(r=>r[0].n)).toLocaleString('zh-CN')+' 次。第一位共添 '+sum(runs.map(r=>r[0].total)).toLocaleString('zh-CN')+' 点，第二位 '+sum(runs.map(r=>r[1].total)).toLocaleString('zh-CN')+' 点。'
+select(86)
+</script></body></html>

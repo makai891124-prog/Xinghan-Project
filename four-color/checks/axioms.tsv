@@ -4392,6 +4392,53 @@ Xinghan.Marked.read_one_now	Classical.choice, Quot.sound, propext
 Xinghan.Marked.code_complete	Classical.choice, Quot.sound, propext
 Xinghan.Marked.exact_code	Classical.choice, propext
 Xinghan.Marked.three_for_future	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Trade.inspect	propext
+Xinghan.Marked.Listen.Hear.Trade.ask1	propext
+Xinghan.Marked.Listen.Hear.Trade.ask2	propext
+Xinghan.Marked.Listen.Hear.Trade.build	propext
+Xinghan.Marked.Listen.Hear.Trade.core	propext
+Xinghan.Marked.Listen.Hear.Trade.shared_xor	none
+Xinghan.Marked.Listen.Hear.Trade.read_joint	propext
+Xinghan.Marked.Listen.Hear.Trade.cross_dark	propext
+Xinghan.Marked.Listen.Hear.Trade.cross_bright	propext
+Xinghan.Marked.Listen.Hear.Trade.cross_three	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Trade.wide_even	propext
+Xinghan.Marked.Listen.Hear.Trade.even_four	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Trade.different_three	propext
+Xinghan.Marked.Listen.Hear.Trade.read_cross	propext
+Xinghan.Marked.Listen.Hear.Trade.initial_even	propext
+Xinghan.Marked.Listen.Hear.Trade.gather	propext
+Xinghan.Marked.Listen.Hear.Trade.e1	propext
+Xinghan.Marked.Listen.Hear.Trade.e2	propext
+Xinghan.Marked.Listen.Hear.Trade.end_on	propext
+Xinghan.Marked.Listen.Hear.Trade.off	propext
+Xinghan.Marked.Listen.Hear.Trade.distinct	propext
+Xinghan.Marked.Listen.Hear.Trade.no_cross	propext
+Xinghan.Marked.Listen.Hear.Trade.both_differ	none
+Xinghan.Marked.Listen.Hear.Trade.changed	propext
+Xinghan.Marked.Listen.Hear.Trade.inverted_ok	propext
+Xinghan.Marked.Listen.Hear.Trade.bright_even	propext
+Xinghan.Marked.Listen.Hear.Trade.interrupted	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Trade.signal	propext
+Xinghan.Marked.Listen.Hear.Trade.zero_gone	propext
+Xinghan.Marked.Listen.Hear.Trade.middle_late	propext
+Xinghan.Marked.Listen.Hear.Trade.final_side	propext
+Xinghan.Marked.Listen.Hear.Trade.last_eight	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Trade.last_six	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Trade.works	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Trade.placed	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Trade.sound	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Trade.replace_cost	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Trade.first_pair	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Trade.tall	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Trade.leaves	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Trade.expense	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Trade.exchange	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Trade.actual_bounds	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Trade.side_init	propext
+Xinghan.Marked.Listen.Hear.Trade.sides	propext
+Xinghan.Marked.Listen.Hear.Trade.short_side	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Trade.long_side	Quot.sound, propext
 Xinghan.Marked.sixteen_crossed	Classical.choice, propext
 Xinghan.Marked.common_transfer	Classical.choice, Quot.sound, propext
 Xinghan.Marked.cross26_edge	Classical.choice, propext
