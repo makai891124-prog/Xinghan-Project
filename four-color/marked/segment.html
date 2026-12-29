@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 16 · 先挪点，再换列</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:28px 32px 64px;background:var(--bg);color:var(--ink);font:16px/1.77 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+nav,footer,.row{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}nav,footer{justify-content:space-between;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line);padding:0 0 12px}
+footer{margin-top:30px;border-top:1px solid var(--line);padding:12px 0;border-bottom:0}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}h1,h2{font-family:var(--serif);letter-spacing:-.03em}
+h1{font-size:clamp(30px,5vw,48px);text-wrap:balance;line-height:1.32;margin:22px 0 12px}h2{font-size:clamp(22px,3vw,28px);line-height:1.4}
+h3{font-size:17px}.note,small{color:var(--mute);font-size:14px}p{max-width:46em;text-wrap:pretty}
+button,select{min-height:44px;font:inherit;font-weight:550;padding:8px 13px;border:1px solid var(--wire);border-radius:7px;line-height:1.4;background:var(--paper);color:var(--ink);cursor:pointer}
+button:hover:enabled,select:hover{border-color:var(--sea);color:var(--sea);background:var(--sea0)}
+button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#choose{margin:19px 0 15px;gap:8px}
+section{margin-top:24px}strong{font-weight:650}
+#question{max-width:100%;margin-bottom:16px}select{max-width:100%;width:auto}
+.work{border-block:1px solid var(--line);display:grid;grid-template-columns:minmax(0,56%) minmax(0,1fr)}
+.left{padding:16px;background:var(--paper)}.right{padding:18px 0 18px 21px}
+#result{font:600 clamp(23px,3vw,30px)/1.4 var(--serif);margin-bottom:7px}
+.good{color:var(--sea)}.bad{color:var(--rust)}
+#explain{min-height:62px}
+#rows{display:grid;gap:4px}
+.line{display:grid;grid-template-columns:1fr repeat(2,1.15fr) 1fr 1fr 2fr;gap:6px;align-items:center;text-align:center;min-height:48px}
+.line+.line{border-top:1px solid var(--line)}
+.head{color:var(--mute);font-size:14px;min-height:22px}
+.dot{font:600 15px var(--mono);color:var(--blue);white-space:nowrap;letter-spacing:-1px}
+.rung{color:var(--rust)}.swap,.move{font-size:14px;min-width:0;padding:6px 1px}
+.swap{font-size:19px}.line b{font:600 18px var(--mono)}
+#track{margin:8px 0 15px;display:grid;gap:3px}
+.path{display:grid;grid-template-columns:46px repeat(var(--n),1fr);align-items:center;gap:4px;text-align:center}
+.cell{background:var(--blue0);color:var(--blue);font:600 17px/2.1 var(--mono);border-radius:4px}
+.stop{color:var(--rust);background:var(--rust0)}.dim{color:var(--mute);background:none}
+.yes{background:var(--sea0);color:var(--sea)}.path small{font-size:13px}
+#mask{margin:12px 0}#action{border-left:3px solid var(--sea);padding-left:12px}
+#trial{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.choice{border-top:2px solid var(--wire);padding-top:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.choice p{flex:1}.choice.on{border-color:var(--sea)}
+.choice.on button{color:var(--sea);border-color:var(--sea)}.choice.on button:hover{background:var(--sea0)}
+.key{font:600 16px var(--mono);background:var(--blue0);color:var(--blue);padding:3px 7px;border-radius:4px}
+details{border-top:1px solid var(--line);padding-top:14px;margin-top:22px}summary{cursor:pointer;font-size:18px;font-weight:600}
+details p,section h2{margin:8px 0 13px}
+#play{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#play p{padding:12px;background:var(--paper)}
+#play strong{display:block}
+@media(max-width:840px){body{padding:18px}.work{grid-template-columns:1fr}.right{padding:19px 8px}#explain{min-height:0}#choose{align-items:flex-start}.line{grid-template-columns:1fr 1.3fr 1.3fr 58px 54px 2fr}}
+@media(max-width:620px){#play,#trial{grid-template-columns:1fr}#trial{gap:12px}.choice{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px}.choice p{grid-column:1;grid-row:2}.choice button{grid-column:2;grid-row:1/3}.choice button{font-size:15px}}
+@media(max-width:450px){body{padding:12px}.left,.right{padding:12px 3px}.line{grid-template-columns:minmax(22px,1fr) 1.4fr 1.4fr 44px 44px 2fr;gap:3px}.dot{font-size:13px}.head{font-size:12px}.path{gap:2px;grid-template-columns:39px repeat(var(--n),1fr)}.path small{font-size:11px}.choice p{font-size:14px}h3{font-size:16px}.line b{font-size:16px}.left p{padding-left:5px}}
+</style></head>
+<body><nav><span>星汉计划　/　实验 16</span><a href="wheel.html">上一节 · 转一圈</a></nav>
+<main>
+<h1>点数没变，换一种走法</h1>
+<p>把棱柱沿一条缝摊开，一列有两条圈边和一根通往下一列的横档。顺着列号走，最后回到第一列。只有一条路回到起点，灯才会亮。</p>
+<div id="choose" class="row"><label for="scene">选择点表</label>
+<select id="scene"><option>五列 · 要用两种动作</option><option>三列 · 两两能过</option><option>三列 · 全在圈边</option><option>六列 · 只换列就够</option><option>四列 · 一列有四点</option><option>六列 · 两路相消</option></select>
+<button id="restore">恢复这题</button><button id="rotate">换起点</button></div>
+<p id="question"></p>
+<div class="work"><div class="left">
+<div id="rows"></div>
+<p class="note" style="margin:12px 0 0">“挪点”把一个圈点移往横档。圈边空了，再按会把本列的点都移回圈边。“⇅”和下一列整列互换，末列和首列互换。</p>
+</div>
+<div class="right">
+<div aria-live="polite"><div id="result"></div><p id="explain"></p></div>
+<div id="track" aria-label="从零、一、二出发的逐列记录"></div>
+<p class="note">从 0 起，把每列点数减 1 再累加就得到高度。每格是走过这列后传出的数。× 表示停在这里，短横表示没走到。完整的一行代表一路回返。</p>
+<p id="mask"></p><p id="action" aria-live="polite"></p>
+</div></div>
+<section><h2>从现在的局面出发</h2>
+<p style="margin-bottom:14px">先猜猜哪一种做得到。下面每个按钮都给出一份实际放法，选完还可以接着改。</p>
+<div id="trial">
+<div class="choice" id="choice0"><h3>只挪列内的点</h3><p id="tip0"></p><button id="try0">看放法</button></div>
+<div class="choice" id="choice1"><h3>只交换整列</h3><p id="tip1"></p><button id="try1">看放法</button></div>
+<div class="choice" id="choice2"><h3>先挪点再交换</h3><p id="tip2"></p><button id="try2">看放法</button></div>
+</div></section>
+<details><summary>为什么记住最后一个数还不够？</summary>
+<p>把前两列包起来。甲、乙都比列数多一个点，各自再接一列补足预算，两个答案一样。再多留一列，能分开它们吗？</p>
+<div class="row"><label for="suffix">共同接上</label><select id="suffix"><option value="A">空的一列</option><option value="AD">空列、一个横档点</option><option value="DA">一个横档点、空列</option><option value="AB">空列、一个圈点</option></select></div>
+<div id="play" aria-live="polite"></div>
+<p>前两列各用四个二进制位。它们记录哪些入口能走，以及能走的入口平移多少。即使两段的总点数相同，入口仍可不同。三个允许入口用三位就能记完。<a href="segment-proof.md">读完整论证</a></p>
+</details>
+</main><footer><span>只讨论这一种棱柱封口。路记录指数分配，和图的着色分开计数。</span><a href="segment.md">纸笔试算</a><a href="segment-checks.md">怎样复查</a></footer>
+<script>
+"use strict";
+const by=id=>document.getElementById(id);
+const sample=[
+ ["XCAAA","试着只挪第一列的一颗点。它能通过第一关吗？再换列，观察第一处 × 怎么变。"],
+ ["ACD","每一列都会拒绝一个起点，三列恰好各拒绝一个。先换起点，再把第二、三列交换试试。"],
+ ["BBB","三列各有一个圈点。换列以后，原来一模一样的三列会变吗？"],
+ ["AAAGGG","三列为空，三列各有两个横档点。每列点数不动，连续三个空位最多要下降几级？"],
+ ["YAAA","总点数已经正确。试试能不能把同一列的四个点分给圈边与横档。"],
+ ["GAGAGA","从两个起点都能回来，两个贡献恰好抵消。只交换两列，试试能不能少一条路。"]
+];
+const glyph=ch=>ch==="X"?[3,0]:ch==="Y"?[4,0]:[(ch.charCodeAt(0)-65)%3,Math.floor((ch.charCodeAt(0)-65)/3)];
+const word=s=>Array.from(s,glyph), bill=s=>s.map(([d,r])=>d+r);
+const ints=[0,1,2];
+let w,options;
+function inspect(u){
+ let h=0,min=0,max=0,mask=7;
+ const cols=u.map(([d,r])=>{
+  h+=d+r-1;min=Math.min(min,h);max=Math.max(max,h);
+  let local=0;
+  for(const k of ints)if(r<=2&&k+h>=0&&k+h<=2&&k+h+r!==2)local|=1<<k;
+  mask&=local;
+  return {h,local,mask};
+ });
+ const alive=ints.filter(i=>mask&(1<<i));
+ const code=!mask?0:h< -1?1:h===-1?1+mask/2:h===0?4+mask:h===1?11+mask:15;
+ return {cols,h,min,max,mask,alive,count:h===0?alive.length:0,code:code.toString(2).padStart(4,"0")};
+}
+function inside(p,min,max){
+ if(max-min>2)return null;
+ if(max===min)return word("B".repeat(p.length-1)+"D");
+ let i=-min;
+ return p.map(x=>{
+  const c=["A",i===2?"D":"B",i===0?"C":"E","F"][x];i+=x-1;
+  return glyph(c);
+ });
+}
+function ordered(u){
+ if(u.some(([d,r])=>d>2||r>2||d+r>3))return null;
+ const a=Array(8).fill(0);
+ u.forEach(([d,r])=>a[d+3*r]++);
+ const [,b,c,d,e,f,g,h]=a;
+ const rest="B".repeat(b)+"CA".repeat(c)+"D".repeat(d)+"FAA".repeat(f)+"GA".repeat(g)+"HAA".repeat(h);
+ if(c+f+h){
+  const z=c?"CA":f?"FAA":"HAA";
+  return word(z.slice(0,-1)+"EA".repeat(e)+"A"+rest.replace(z,""));
+ }
+ if(e)return word("E"+"D".repeat(d)+"A"+"EA".repeat(e-1)+"B".repeat(b)+"GA".repeat(g));
+ if(g&&b)return word("GBA"+"B".repeat(b-1)+"D".repeat(d)+"GA".repeat(g-1));
+ if(g&&d)return word("DGA"+"D".repeat(d-1)+"GA".repeat(g-1));
+ if(g)return word("GGAA"+"GA".repeat(g-2));
+ return b&&d?word("B".repeat(b)+"D".repeat(d)):null;
+}
+function plan(u){
+ const t=inspect(u),p=bill(u),first=inside(p,t.min,t.max);
+ const middle=Math.max(...p)>3?null:Math.max(...p)===1?first:p.map(v=>glyph("ABCF"[v]));
+ return [first,ordered(u),middle?ordered(middle):null,middle];
+}
+const dot=n=>n?"●".repeat(n):"·";
+const local=m=>ints.filter(i=>m&(1<<i)).join("、")||"无";
+const describe=u=>u.map(([d,r])=>d+"+"+r).join("　");
+function render(msg){
+ const a=inspect(w),n=w.length,p=bill(w),width=a.max-a.min;
+ options=plan(w);
+ by("rows").innerHTML='<div class="line head"><span>列</span><span>圈点</span><span>横档</span><span>列内</span><span>换列</span><span>本列准入</span></div>'+
+ w.map(([d,r],i)=>`<div class="line"><b>${i+1}</b><span class="dot" aria-label="圈点 ${d}">${dot(d)}</span><span class="dot rung" aria-label="横档 ${r}">${dot(r)}</span>
+ <button class="move" data-move="${i}" aria-label="挪第${i+1}列的点" ${d+r?"":"disabled"}>挪点</button>
+ <button class="swap" data-swap="${i}" aria-label="交换第${i+1}和第${(i+1)%n+1}列">⇅</button>
+ <span>${local(a.cols[i].local)}</span></div>`).join("");
+ by("result").textContent=["0 路回来，灯灭","1 路回来，灯亮","2 路相消，灯灭"][a.count];
+ by("result").className=a.count===1?"good":"bad";
+ by("explain").textContent=`每列点数 ${p.join("、")}。沿途最低 ${a.min}，最高 ${a.max}，相差 ${width}。`+
+   (width>2?"只要不改动每列点数，三个等级放不下所有高度。":"三层能放下所有高度，还要逐列核对入口。");
+ by("track").style.setProperty("--n",n);
+ by("track").innerHTML='<div class="path"><small>起点</small>'+w.map((_,i)=>"<small>过 "+(i+1)+"</small>").join("")+"</div>"+
+ ints.map(i=>{
+  let gone=false;
+  return `<div class="path"><b>${i}</b>`+a.cols.map(({mask,h})=>{
+    if(gone)return '<span class="cell dim">–</span>';
+    if(!(mask&(1<<i))){gone=true;return '<span class="cell stop">×</span>'}
+    return `<span class="cell ${a.alive.includes(i)?"yes":""}">${i+h}</span>`;
+  }).join("")+"</div>";
+ }).join("");
+ by("mask").innerHTML=`四位记录 <span class="key">${a.code}</span>　共同入口 ${local(a.mask)}`;
+ by("action").textContent=msg;
+ let bad=w.findIndex(([d,r])=>d>2||r>2||d+r>3);
+ const tips=[
+  options[0]?"可以。高度差不超过 2。":"不行。高度差达到 "+width+"。",
+  options[1]?"可以。每列都能走，也有办法锁定一路。":bad>=0?"不行。第 "+(bad+1)+" 列单独就走不通。":"不行。整圈是同一种单点列。",
+  options[2]?"可以。总数足够，每列最多三点。":"不行。至少一列超过三点。"
+ ];
+ for(const i of ints){
+  by("tip"+i).textContent=tips[i];
+  by("choice"+i).classList.toggle("on",!!options[i]);
+  by("try"+i).disabled=!options[i];
+  by("try"+i).textContent=options[i]?"看放法":"无解";
+ }
+}
+by("rows").onclick=e=>{
+ const b=e.target.closest("button");if(!b||b.disabled)return;
+ const move=b.hasAttribute("data-move"),i=Number(move?b.dataset.move:b.dataset.swap),j=(i+1)%w.length;
+ if(move){
+  const [d,r]=w[i];w[i]=d?[d-1,r+1]:[r,0];
+  render("第 "+(i+1)+" 列的点数仍是 "+(d+r)+"。");
+ }else{
+  [w[i],w[j]]=[w[j],w[i]];render("已交换第 "+(i+1)+" 和第 "+(j+1)+" 列。");
+ }
+ document.querySelector("[data-"+(move?"move":"swap")+"='"+i+"']").focus({preventScroll:true});
+};
+function reset(){
+ const [s,q]=sample[by("scene").selectedIndex];
+ w=word(s);by("question").textContent=q;
+ render("“本列准入”从起点算到这里，只查这一关。要过全程，每关都得允许同一个起点。");
+}
+by("scene").onchange=reset;by("restore").onclick=reset;
+by("rotate").onclick=()=>{w.push(w.shift());render("只换了起点。一整圈的回返数保持不变，哪一路能回来可能会变。")};
+for(const i of ints)by("try"+i).onclick=()=>{
+ const z=options[i];if(!z)return;
+ let msg=i!==2?["点数顺序不变。","列内的放法全保留。"][i]:"先按圈点数 + 横档点数写成 "+describe(options[3])+"，再重排。";
+ w=z;
+ render(msg+" 现在是 "+describe(w)+"。");
+};
+function suffix(){
+ by("play").innerHTML=["BC","AF"].map((s,i)=>{
+  const t=inspect(word(s)),v=inspect(word(s+by("suffix").value));
+  return `<p><strong>${["甲　一个圈点、两个圈点","乙　空列、两圈点加一横档点"][i]}</strong>入口 ${local(t.mask)} → ${t.alive[0]+t.h}　记录 <span class="key">${t.code}</span><br>接好后 <b class="${v.count===1?"good":"bad"}">${v.count===1?"亮":"灭"}</b> · ${v.count} 路回返</p>`;
+ }).join("");
+}
+by("suffix").onchange=suffix;suffix();reset();
+</script></body></html>

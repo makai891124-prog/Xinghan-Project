@@ -1,0 +1,95 @@
+{
+  "algebra": {
+    "product": 256,
+    "distinctions": 120,
+    "associative": 4096,
+    "formal": 4608,
+    "words": 7381
+  },
+  "short": [
+    {
+      "size": 3,
+      "physical": 165,
+      "cleared": 56,
+      "quotas": 10,
+      "can_adjust": 10,
+      "bags": 14,
+      "can_order": 10
+    },
+    {
+      "size": 4,
+      "physical": 1365,
+      "cleared": 330,
+      "quotas": 35,
+      "can_adjust": 31,
+      "bags": 33,
+      "can_order": 22
+    },
+    {
+      "size": 5,
+      "physical": 11628,
+      "cleared": 2002,
+      "quotas": 126,
+      "can_adjust": 91,
+      "bags": 70,
+      "can_order": 40
+    },
+    {
+      "size": 6,
+      "physical": 100947,
+      "cleared": 12376,
+      "quotas": 462,
+      "can_adjust": 258,
+      "bags": 149,
+      "can_order": 71
+    }
+  ],
+  "quotas": [
+    {
+      "size": 3,
+      "cap_three": 10,
+      "can_adjust": 10
+    },
+    {
+      "size": 4,
+      "cap_three": 31,
+      "can_adjust": 31
+    },
+    {
+      "size": 5,
+      "cap_three": 101,
+      "can_adjust": 91
+    },
+    {
+      "size": 6,
+      "cap_three": 336,
+      "can_adjust": 258
+    },
+    {
+      "size": 7,
+      "cap_three": 1128,
+      "can_adjust": 715
+    },
+    {
+      "size": 8,
+      "cap_three": 3823,
+      "can_adjust": 1951
+    },
+    {
+      "size": 9,
+      "cap_three": 13051,
+      "can_adjust": 5266
+    },
+    {
+      "size": 10,
+      "cap_three": 44803,
+      "can_adjust": 14103
+    }
+  ],
+  "bags": {
+    "through": 15,
+    "admissible": 7144,
+    "reordered": 7118
+  },
+  "custom": 128
+}

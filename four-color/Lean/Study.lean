@@ -103,6 +103,7 @@ import FifteenSectorPairs
 import FifteenFlatRoute
 import FifteenAtEdge
 import FifteenWheelPhysical
+import FifteenCutBoth
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
@@ -325,6 +326,8 @@ exact_time、fixed_time 和 replace_all 分别核对整张表的问数和逐项�
 Contact.Span.Echo 的 pick_pair、reduction_all 与 paint_ok 核对对角值、二段比较和逐边还原。
 physical_time、physical_fixed、quiet_time、quiet_fixed 核对改变核心标定前后的精确问数。
 Wheel.all_sizes、Wheel.complete 与 Wheel.formula 核对任意长棱柱的真实地址选点、全部读数和准确计数。
+Cut.key_complete、Cut.fixed_width、Cut.three_bits 与 Cut.nine_bits 区分确定的片段、已知点数和形式异或。
+Cut.real_quota、Cut.real_swap 与 Cut.real_both 把列内换位、整列调序及其组合的充要条件接到实边图上。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

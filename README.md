@@ -56,6 +56,8 @@ Xinghan Project · Observation and Construction
 
 **任意长棱柱上的回返**　[挪一个点](four-color/marked/wheel.html) · [纸笔算六步](four-color/marked/wheel.md) · [证明与计数](four-color/marked/wheel-proof.md) · [Lean 入口](four-color/marked/wheel-checks.md)。同一列上两份回返的整数差始终保持。固定镜像封口后，每个圈长都有一个直接可写的非零点表。
 
+**两种动作合用能多做什么**　[实验 16](four-color/marked/segment.html) · [三道门](four-color/marked/segment.md) · [充要条件](four-color/marked/segment-proof.md) · [复核](four-color/marked/segment-checks.md)。同一棱柱上，列内重放看累计高度，交换整列看每列和库存，两者合用只剩总数和单列上限。确定片段、已知预算与形式异或各有自己的最小记忆。
+
 五个位置上，每一对允许同色的点都能分别找到一份合适的着色。能否找到一份着色，同时兑现两次复用？这次尝试从边界观察出发，用 Lean 4 推出边数界和一般五色定理，证明一般四色与五邻点复用条件等价。**绕开构型分类的四色证明仍未完成。**
 
 **从最初的标价问题重读四色**　[简明导读](four-color/valuation-atlas.md) · [五点互动页](four-color/kernel.html) · [已排除的十二项分支](four-color/twelve-defect.md) · [核计数和四比一](four-color/kernel-field.md) · [能先指出一条边吗](four-color/shared-edge.md) · [互补两侧](four-color/outer-classes.md) · [动手换簇](four-color/paired-rim.html) · [至少三处](four-color/weak-sides.md) · [长奇环](four-color/weak-gap.md) · [升到高维](four-color/higher-view.md) · [两面四方向](four-color/four-directions.html)
