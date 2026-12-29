@@ -48,6 +48,7 @@
 |知道所有绕圈结果，能把点放对吗？|[八种记录](tours.md) · [问两次](tours.html) · [证明](tours-proof.md) · [来源](tours-checks.md)|同图三格全范围、共用方向、标定相容、两问下界与最少整数坐标平面|
 |原点和方向一直在换，哪些读数还能接回来？|[四步手算](origin-walk.md) · [双控制](origin-proof.md) · [复核](origin-checks.md) · [实验 21](origin-walk.html)|位移约束与面积奇偶各有作用，三角形覆盖时奇偶表本身就得给出四色|
 |回到同一列后，怎样在实际边上放点？|[实验 22](latitude.html) · [手算](latitude.md) · [证明](latitude-proof.md) · [实验 23](needle.html) · [选点](needle.md) · [复核](latitude-checks.md)|纬线的最少改动、方向回返和一条偏移边上的锚点，按读数的奇偶逐步选完|
+|过去可以压成一个名字吗？|[存档与单灯](recall.md) · [试着回头](recall.html) · [证明](recall-proof.md) · [复核](recall-checks.md)|固定同一张纬线图的余量，区分未知时长、盲退和允许的提问|
 |一段过去需要记住多少？|[八元数基元左乘](action.md)|固定观察范围后，位置、相对符号、全部带号作用分别恰需 3、6、7 位|
 |实际机器会保留什么？|[离线量子信道模型](hardware/README.md)|三步回返与两比特 Pauli 模型。只含线路与合成对照，不涉及硬件提交|
 
@@ -80,7 +81,7 @@ cd ../marked
 python -B -X utf8 replay.py --full --lean
 ```
 
-主工程 [Study](../Lean/Study.lean) 和[声明索引](../checks/proofs.tsv)中的 `Fifteen` 系列有 430 个模块、3023 条定理和辅助引理。工程共 11,641 条，按[公理依赖表](../checks/axioms.tsv)和 `leanchecker --fresh` 复核。[新的 14 份正反核验](wide-checks.md)与[调度比较中去重的 1,095 份](disk-results.md)单独计。[65 份留空判别输入](pivot-checks.md)涉及同一批旧题的重新选点与一张足球。另 76 份具体图的 Lean 输入由 [certificates.py](certificates.py) 临时生成，单独核验。[这次对照](guard-results.md)另有 46 份首轮标记、2 份追加标记和 10 份逐边预报。加上旧例共 124 份选点证书，预报单列。另有[新对照](cuts-results.md)的 162 份首轮和 3 份追加实边点表。另有 [11 种接合类型的共同见证](contact-checks.md)。可选 `--quantum` 增加 [NumPy 和 Qiskit 的离线测试](hardware/README.md)。
+主工程 [Study](../Lean/Study.lean) 和[声明索引](../checks/proofs.tsv)中的 `Fifteen` 系列有 450 个模块、3131 条定理和辅助引理。工程共 11,749 条，按[公理依赖表](../checks/axioms.tsv)和 `leanchecker --fresh` 复核。[新的 14 份正反核验](wide-checks.md)与[调度比较中去重的 1,095 份](disk-results.md)单独计。[65 份留空判别输入](pivot-checks.md)涉及同一批旧题的重新选点与一张足球。另 76 份具体图的 Lean 输入由 [certificates.py](certificates.py) 临时生成，单独核验。[这次对照](guard-results.md)另有 46 份首轮标记、2 份追加标记和 10 份逐边预报。加上旧例共 124 份选点证书，预报单列。另有[新对照](cuts-results.md)的 162 份首轮和 3 份追加实边点表。另有 [11 种接合类型的共同见证](contact-checks.md)。可选 `--quantum` 增加 [NumPy 和 Qiskit 的离线测试](hardware/README.md)。
 
 [扩张复核](future.py)已包含在上述重放中。也可以单独用 `python -B future.py` 检查。浏览器直接打开 [future.html](future.html)，在同一张图上比较两条边。两行点位读数全同，就能决定这次指定的共同接入会失去原点信号。允许改动单侧历史时需要重新计算。
 

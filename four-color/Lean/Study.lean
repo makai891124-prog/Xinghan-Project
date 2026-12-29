@@ -110,7 +110,7 @@ import FifteenWideDark
 import FifteenExchangeSignal
 import FifteenCompassPlanes
 import FifteenOriginMark
-import FifteenNeedleRings
+import FifteenRecallDepth
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
@@ -347,6 +347,9 @@ Moving 的 shaped、network、dots_from_odd 与 tapes_iff 接回无交叉判断�
 Meeting 的 with_atlas、criterion_ask、same 与 surgery 连接几何象限、偏移分类与改动一处的判断。
 Latitude 的 all_programs、fifth、proper 与 marked 验证奇数纬线族的最省修复、回返与环带标记。
 Latitude.exact、together 连接从北到南的积分与同一圈的传播。Needle 的去色输入从 single 推到 from_dimensions。
+Recall 的 unlimited、known、memory、archive 分别证明无时钟、已知时长、盲退、指定存档点所需状态数。
+Recall.exact_time、exact_count 与 scan_on_graph 区分两个候选的最短期限和查明任意过去的最少问数。
+Recall.chart、local_memory、exact_room 核对固定同一张图上的完整标记、有限可见的最少名字与剩余层数门槛。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

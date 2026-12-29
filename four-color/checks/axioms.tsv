@@ -3009,6 +3009,114 @@ Xinghan.Marked.read_add	Classical.choice, propext
 Xinghan.Marked.read_shift	Classical.choice, Quot.sound, propext
 Xinghan.Marked.mask_cons	Quot.sound, propext
 Xinghan.Marked.read_separates	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.addr_safe	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.addr_eq	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.addr_hit	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.unlimited	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.addr_ext	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.pack_safe	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.pack_eq	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.pack_all	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.archive	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.remove	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.cancel	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.swappable	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.cancellation	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.separate	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.minus	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.counts	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.clock_join	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.joined	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.observable	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.word_len	propext
+Xinghan.Marked.Recall.word_s	Quot.sound, propext
+Xinghan.Marked.Recall.word_t	Quot.sound, propext
+Xinghan.Marked.Recall.looking	Quot.sound, propext
+Xinghan.Marked.Recall.check_now	none
+Xinghan.Marked.Recall.split_check	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.radix_pos	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.lengths	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.fits	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.split_nat	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.early	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.enough	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.too_short	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.exact_time	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.enough_length	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.exact_room	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.depth_table	none
+Xinghan.Marked.Recall.trail_prefix	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.turn_prefix	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.extend_len	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.inside_graph	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.chart	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.fixed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.reaches	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.closed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.inside_room	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.no_overlap	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.quotient	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.strip	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.short	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.fold	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.reduced	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.inside	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.exact_example	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.flipTwo	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.scheduled	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.parity	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.sharp_upper	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.reads	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.budget	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.exact_count	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.scan_on_graph	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.home_at_five	none
+Xinghan.Marked.Recall.blind_cases	none
+Xinghan.Marked.Recall.singleton	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.duration	propext
+Xinghan.Marked.Recall.ticks	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.pointer	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.scan	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.upper	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.num_tests	propext
+Xinghan.Marked.Recall.size_zero	propext
+Xinghan.Marked.Recall.double	propext
+Xinghan.Marked.Recall.register_eq	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.register_safe	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.encodes	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.memory	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.full	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.neg_lt	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.neg_neg	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.sum_test	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.bounds	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.finish_eq	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.reset_at	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.onto	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.exact	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.finish_formula	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.least	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.rank_fits	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.rank_all	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.local_memory	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.before	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.final_step	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.start_at	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.path	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.slants_cut	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.slants_end	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.returns	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.real_pair	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.count_missed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.quiet	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.lower	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.cardinal	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.optimal	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.known	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.now	none
+Xinghan.Marked.Recall.branches	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.step_split	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Recall.asks	Classical.choice, Quot.sound, propext
 Xinghan.Marked.cup_reading	Classical.choice, Quot.sound, propext
 Xinghan.Marked.direct_cups	Classical.choice, Quot.sound, propext
 Xinghan.Marked.dots_append	Classical.choice, propext

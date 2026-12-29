@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 24 · 忘掉哪一步？</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+nav,footer,.row{display:flex;gap:7px 14px;align-items:center;flex-wrap:wrap}
+nav,footer{justify-content:space-between;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line);padding:0 0 10px}
+footer{border:0;border-top:1px solid var(--line);padding:14px 0;margin-top:32px}
+header{max-width:800px;margin:25px 0 21px}
+h1,h2{font-family:var(--serif);letter-spacing:-.02em}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.3;margin-bottom:11px}
+h2{font-size:23px}h3{font-weight:650;font-size:17px}
+button{border:1px solid var(--line);color:var(--ink);background:var(--paper);font:inherit;border-radius:9px;padding:6px 13px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--sea)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+button[aria-pressed="true"],button.solid{color:var(--paper);background:var(--sea);border-color:var(--sea)}
+
+h2{line-height:1.43;margin-bottom:10px}
+section,details{border:1px solid var(--line);border-radius:15px;padding:20px;background:var(--paper);min-width:0}
+.small,small{color:var(--mute);font-size:14px}
+.strong{color:var(--sea);font-weight:650}
+button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+button:disabled{opacity:.54;cursor:default}
+main{display:grid;grid-template-columns:1.22fr 1fr;gap:18px}
+.wide{grid-column:1/-1}
+.row{gap:9px;margin:12px 0}
+.note,.ok,.bad{background:var(--sea0);color:var(--sea);padding:11px 15px;border-radius:10px}
+.bad{background:var(--rust0);color:var(--rust)}
+summary{cursor:pointer;font-weight:650;line-height:2}
+details p{margin-top:10px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+svg{max-width:100%;display:block;margin:0 auto;overflow:visible;font-family:system-ui,"Microsoft YaHei",sans-serif}
+svg text{fill:var(--ink)}
+@media(max-width:850px){body{max-width:670px;padding:18px 22px 34px}main{grid-template-columns:1fr}}
+@media(max-width:510px){body{padding:15px 12px 30px;font-size:15px}header{margin:22px 0 16px}section,details{padding:14px}main{gap:13px}button{padding:6px 10px}}
+
+button{line-height:1.55}
+#saves button:disabled{opacity:1;border-radius:50%}
+h3{margin:17px 0 5px}
+select{font:inherit;min-height:44px;color:var(--ink);background:var(--paper);padding:6px 10px;border:1px solid var(--line);border-radius:7px}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:8px 0}
+.grid button{padding:6px 1px}
+#tape button[aria-pressed=true]{background:var(--blue0);color:var(--blue);border-color:var(--blue)}
+.number{font-weight:700;font-size:clamp(28px,4.4vw,44px);line-height:1.2;color:var(--sea);margin:6px 0}
+.tape{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tape span{color:var(--blue);background:var(--blue0);font-weight:600;border-radius:6px;padding:4px 7px}
+.tape i{font-style:normal}
+.arrow{font-size:21px;line-height:1.1}
+.rail{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;margin:14px 0}
+.trail{display:grid;grid-template-columns:repeat(20,1fr);row-gap:8px;font-size:17px}
+.trail b{font-weight:500;text-align:center}
+.trail b.sep{border-right:2px solid var(--rust)}
+#screen{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+#screen span{border-radius:7px;text-align:center;padding:6px;background:var(--bg)}
+#screen .off{color:var(--mute);text-decoration:line-through;text-decoration-thickness:2px}
+#screen .hit{background:var(--sea);color:var(--paper);font-weight:700}
+#screen .ask{color:var(--rust);background:var(--rust0);outline:1px dashed var(--rust);font-weight:700}
+.well{border-top:1px solid var(--line);margin-top:15px;padding-top:14px}
+#answer{min-height:75px}
+#lightbox{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+#lightbox div{padding:9px 2px;text-align:center;background:var(--sea0);color:var(--sea);border-radius:8px}
+#lightbox .dead{color:var(--mute);background:var(--bg)}
+#lightbox span{display:block;font-size:14px}
+#lightbox strong{font-size:19px}
+#left{min-width:140px;max-width:100%;accent-color:var(--sea);height:34px}
+@media(max-width:479px){#lightbox{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(5,1fr)}.trail{grid-template-columns:repeat(10,1fr)}}
+@media(min-width:600px) and (max-width:850px){.grid{grid-template-columns:repeat(10,1fr)}.trail{grid-template-columns:repeat(20,1fr)}}
+@media(max-width:365px){.grid button{min-width:44px}.grid{column-gap:3px}.rail{gap:4px}.trail{font-size:15px}}
+</style>
+</head>
+<body>
+<nav><a href="latitude.html">← 两只钟</a><span>星汉计划　/　动手试验 24</span><a href="recall.md">读故事</a></nav>
+<header>
+<h1>如果能回头，得多记住多少？</h1>
+<p>你在一个五列的圆筒上走。从北向南，每跨一层都要选直走或斜走。直走只把箭头转一格，斜走往左挪一列，还把箭头往相反方向转一格。回到出发列且箭头复原，灯就亮。</p>
+</header>
+<main>
+<section>
+<h2>一　给过去加上存档点</h2>
+<p>走过 20 步，原始记录有 1,048,576 种。你要保留哪些时刻，让人能回到那里继续走？点亮要保留的步数。第 20 步总是保留。</p>
+<div id="saves" class="grid" role="group" aria-label="在第几步结束后存档"></div>
+<div class="row"><button id="one">只看现在</button><button id="every">每五步</button><button id="five">盲退五步</button><button id="all">每步都能退</button></div>
+<div class="well" aria-live="polite">
+<span class="small">所有过去至少要分成</span>
+<div class="number"><span id="size"></span> 种</div>
+<p id="calc"></p>
+<div id="formula" class="tape" aria-label="各段分别需要的状态数"></div>
+</div>
+<h3>同一个名字能容下两段过去吗？</h3>
+<p>点任意一步切换直走 ↓ 和斜走 ↙。现在先看两段历史，用竖线分隔存档。</p>
+<div id="tape" class="grid" role="group" aria-label="改变原来的路线"></div>
+<div class="rail"><small>原路</small><div class="trail" id="real"></div><small>复原</small><div class="trail" id="other"></div></div>
+<div class="note" id="difference" aria-live="polite"></div>
+<div class="row"><button id="preserve">保留能区分它们的时刻</button><button id="origin">重来</button></div>
+<p class="small">复原路线只用存档编号生成，每段先斜走后直走。切换路线时，页面会重算两条路的存档。存档规则和已知的时长不计入名字的长度。</p>
+</section>
+<section>
+<h2>二　只准看一盏灯</h2>
+<p>换个玩法。这次连走过多久都不知道。机器暗中挑了一个状态。每次只看是否复原，一次没亮最多排除一种可能。</p>
+<div class="row"><label for="mode">出题</label><select id="mode"><option value="last">最晚才知道</option><option value="pick">随机藏一个</option><option value="route">取原路终点</option></select></div>
+<div class="row"><button id="step" class="solid">先看现在</button><button id="skip">走到确定</button><button id="again">再出一题</button></div>
+<p id="numbers" class="strong"></p>
+<div id="screen" aria-label="状态编号。横线表示排除，虚线表示即将提问"></div>
+<div id="answer" class="note" aria-live="polite"></div>
+<p id="trace" class="mono small" style="margin-top:10px"></p>
+<h3>为什么刚好是十九问？</h3>
+<p>每一格代表一组“列与朝向”。固定一段后续，只有一格能被它送回家。走法按直、直、直、斜循环。四次看完同一列的四个朝向，再换到下一列。</p>
+<p class="well">首问可以原地看。若连续 19 次都灭，最后一格就确定了。若只给两条候选历史，可以先算哪条离家更近，最多接 6 步，最后只看一次。</p>
+</section>
+<section class="wide">
+<h2>三　先把地图的大小钉死</h2>
+<p>灯只能在图内看。试着走到第 20 步，留下 5 步空间。斜走次数除以 10 的余数不同，是否还能托付给同一个存档？这次只从当前位置继续，无需退回。</p>
+<div class="row"><label for="past">已经走过</label><select id="past"><option value="20">20 步</option><option value="19">19 步</option></select>
+<label for="left">最多还能走 <b id="out">5</b> 步</label><input id="left" type="range" min="0" max="7" step="1" value="5"></div>
+<p id="map" class="small"></p>
+<div id="lightbox"></div>
+<p class="note" id="horizon" aria-live="polite"></p>
+<p class="small" style="margin-top:10px">格子上行是斜走次数的余数。下行是最快复原需要的步数。每种测试都在同一张选好的图内完成，读完灯后沿直线补到南端。计数允许在任意一个剩余层位读灯，包括现在。</p>
+</section>
+<details class="wide"><summary>怎样把前进、撤回和观察分开想？</summary>
+<p>斜走次数为 m，步数为 k。五列图记 m 除以 5 的余数，四个朝向记 2m − k 除以 4 的非负余数。已知 k，只用 m 除以 10 的余数就能还原两只钟。</p>
+<p>在存档点处，两种观察都要答对，因此每一段都要单独记。每段有“长度加一”和“10”中较少的那么多种可能。若有人告诉你撤掉那段有几次斜走，直接从原数里减掉就行。</p>
+<p>这里每种未来都能接成更长的纬线图。我们只比较两只钟有没有同时复原。整张图、哪些边放了点、原始顺序，都可能不同。</p></details>
+</main>
+<footer><a href="latitude.md">从五列图开始</a><a href="recall-proof.md">推导与 Lean 对照</a><a href="recall-checks.md">复核记录</a></footer>
+<script>
+'use strict'
+
+const $ = id => document.getElementById(id)
+const seq = n => Array.from({length:n},(_,i)=>i)
+const initial = () => seq(20).map(i=>+(i>=15))
+const sym = d => d?'↙':'↓'
+const fmt = i => i.toLocaleString('en-US')
+const mod = (x,m) => (x%m+m)%m
+const state = (s,d) => [mod(s[0]-d,5),mod(s[1]+2*d-1,4)]
+const position = w => w.reduce(state,[0,0])
+const at = s => 4*s[0]+mod(2*s[0]+s[1],4)
+const home = s => !s[0]&&!s[1]
+const describe = s => '第 '+s[0]+' 列，箭头 '+['↑','←','↓','→'][s[1]]
+let cuts = new Set([20]), route = initial(), stops, sample, diff
+let hidden, current, queries, resolved, found
+function buttonGroup(id,work){
+  for (const i of seq(20)){
+    const b = document.createElement('button')
+    b.onclick=()=>work(i)
+    $(id).append(b)
+  }
+}
+function put(k){cuts=new Set(k);render()}
+buttonGroup('saves',i=>{
+  const k=i+1
+  if(k!==20){if(cuts.has(k))cuts.delete(k);else cuts.add(k);render()}
+})
+buttonGroup('tape',i=>{route[i]^=1;render()})
+$('one').onclick=()=>put([20])
+$('five').onclick=()=>put([15,16,17,18,19,20])
+$('every').onclick=()=>put([5,10,15,20])
+$('all').onclick=()=>put(seq(20).map(i=>i+1))
+$('origin').onclick=()=>{route=initial();put([20])}
+$('preserve').onclick=()=>{if(diff>0) {cuts.add(diff);render()}}
+function tape(id,w){
+  $(id).innerHTML=w.map((d,i)=>'<b class="'+(cuts.has(i+1)?'sep':'')+'">'+sym(d)+'</b>').join('')
+  $(id).setAttribute('aria-label',w.map((d,i)=>(d?'斜':'直')+(cuts.has(i+1)?'，存档。':'')).join(''))
+}
+function render(){
+  stops=[...cuts].sort((a,b)=>a-b)
+  const factors=[],parts=[]
+  let k=0,code=0
+  for(const t of stops){
+    const r=Math.min(t-k+1,10), m=route.slice(k,t).reduce((a,b)=>a+b,0)%10
+    code=code*r+m
+    factors.push(r)
+    parts.push(t-k)
+    k=t
+  }
+  let q=code
+  sample=[]
+  for(let i=factors.length-1;i>=0;i--){
+    const m=q%factors[i]
+    q=Math.floor(q/factors[i])
+    sample=seq(parts[i]).map(j=>+(j<m)).concat(sample)
+  }
+  const total=factors.reduce((a,b)=>a*b,1)
+  $('size').textContent=fmt(total)
+  $('calc').textContent='分 '+parts.length+' 段。每段的可能数相乘，固定长度需 '+Math.ceil(Math.log2(total))+' 个二进制位。'
+  $('formula').innerHTML=factors.map(r=>'<span>'+r+'</span>').join('<i>×</i>')
+  for (const i of seq(20)){
+    const a=$('saves').children[i],b=$('tape').children[i]
+    a.textContent=i+1
+    a.disabled=i===19
+    a.setAttribute('aria-pressed',cuts.has(i+1))
+    a.setAttribute('aria-label','存档第 '+(i+1)+' 步')
+    b.textContent=sym(route[i])
+    b.setAttribute('aria-label','第 '+(i+1)+' 步'+(route[i]?'斜走':'直走'))
+    b.setAttribute('aria-pressed',!!route[i])
+  }
+  tape('real',route);tape('other',sample)
+  diff=seq(20).findIndex(i=>route[i]!==sample[i])+1
+  const a=position(route.slice(0,diff)),b=position(sample.slice(0,diff))
+  $('difference').textContent='编号 '+code+'（从 0 开始）。'+(diff?'两段路在全部存档点都同效。第 '+diff+' 步后，原路在'+describe(a)+'，复原路在'+describe(b)+'。':'这次复原出的一步也没变。')+' 终点在'+describe(position(route))+'。'
+  $('preserve').disabled=!diff
+  if($('mode').value==='route')start()
+}
+function start(){
+  const v=$('mode').value
+  hidden=v==='route'?position(route):v==='pick'?[Math.floor(Math.random()*5),Math.floor(Math.random()*4)]:[4,3]
+  current=hidden.slice()
+  queries=[];resolved=false;found=-1;draw()
+}
+function advance(){
+  if(resolved)return
+  const i=queries.length
+  const d=i===0?null:+(i%4===0)
+  if(i>0)current=state(current,d)
+  const yes=home(current)
+  queries.push({d,yes})
+  if(yes||i===18){resolved=true;found=yes?i:19}
+  draw()
+}
+function draw(){
+  const q=queries.length, left=resolved?1:20-q
+  $('numbers').textContent='已问 '+q+' 次　走 '+Math.max(0,q-1)+' 步　剩 '+left+' 种'
+  $('screen').innerHTML=seq(20).map(i=>{
+    const c=resolved?(i===found?'hit':'off'):i<q?'off':i===q?'ask':''
+    const txt=c==='off'?'排除':c==='ask'?'下一问':c==='hit'?'确定':'未问'
+    return '<span class="'+c+'" aria-label="'+i+' '+txt+'">'+(c==='hit'?'✓ ':'')+i+'</span>'
+  }).join('')
+  const last=q?queries[q-1].yes?'灯亮了。':'灯没亮。':''
+  $('answer').textContent=resolved?last+' 确定为 '+found+' 号，出发时在'+describe(hidden)+'。'+(q===19&&!queries[18].yes?'最后一个不用再问。':''):last+' 虚线框是接下来要试的编号。划线表示排除。'
+  $('trace').textContent=queries.map(({d,yes})=>(d===null?'原地':sym(d))+(yes?'亮':'灭')).join('  ')
+  $('step').disabled=$('skip').disabled=resolved
+  $('step').textContent=resolved?'已经确定':!q?'先看现在':(q%4===0?'斜走':'直走')+'再看'
+}
+$('mode').onchange=start
+$('step').onclick=advance
+$('skip').onclick=()=>{while(!resolved)advance()}
+$('again').onclick=start
+function finite(){
+  const k=Number($('past').value),l=Number($('left').value)
+  const live=[],dark=[]
+  $('out').textContent=l
+  $('map').textContent='本轮固定 '+(k+l+1)+' 层，五列。共有 '+(10*(k+l+1))+' 个三角面。'
+  $('lightbox').innerHTML=seq(10).map(m=>{
+    const x=mod(-m,5),time=x+mod(x+2*m-k,4),yes=time<=l
+    ;(yes?live:dark).push(m)
+    return '<div class="'+(yes?'':'dead')+'"><strong>余 '+m+'</strong><span>'+time+' 步'+(yes?' ✓':' 超时')+'</span></div>'
+  }).join('')
+  $('horizon').textContent='至少分 '+(live.length+(dark.length?1:0))+' 类。'+(dark.length>1?'余数为 '+dark.join('、')+' 时，怎么试都不会亮，可合在一起。':dark.length?'余数为 '+dark[0]+' 的这一个总是灭，仍可与其余状态分开。':'每个余数都有自己能亮的测试。')
+}
+$('past').onchange=$('left').oninput=finite
+render();start();finite()
+</script>
+</body></html>
