@@ -128,6 +128,7 @@ import FifteenTaskScope
 import FifteenMeanBest
 import FifteenPriorDual
 import FifteenCensusTwins
+import FifteenWindowAnswer
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
@@ -392,6 +393,7 @@ Listen.Hear.Task 在八种明确的立方体实验上证明四种预算判词的
 Listen.Hear.Mean 分开见亮、恢复单点答卷与同时完成两者。对第 2 组所有 81 份记忆各提问一次完整流程，最少总问数为 143、399 与 405。三种结果都由明确提问树达到。
 Listen.Hear.Prior 对立方体第 2 组任意自然数频数给出三种最优性准则。只有 137、140、143 号不能提前交卷。见亮的最优值总能由一个五问次序和一份逐步下界共同见证。
 匿名轮次一见亮就停。整数或奇数模数大于一时恰需八轮，正偶数模数下恰需九轮。以 81 份各一次计价，完整轮表的最少问数分别为 1144 与 1293。前八轮的奇偶读数恰好遗失一个共同位。见 CensusTwins 及 CensusPrices。
+允许匿名记录中途换卷 n 次。要保证静态解释曾在一个非空段真实出现，整数恰需 7(n+1)+1 轮，奇偶恰需 8(n+1)+1 轮，标准问价也精确达到。只看最后一轮仍不能保证当前解释。见 WindowAnswer 及 WindowOptimum。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

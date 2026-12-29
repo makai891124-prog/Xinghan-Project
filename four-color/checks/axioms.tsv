@@ -5396,6 +5396,67 @@ Xinghan.Marked.pin_read	Classical.choice, Quot.sound, propext
 Xinghan.Marked.pin_signal	Classical.choice, Quot.sound, propext
 Xinghan.Marked.scope_mass	Classical.choice, Quot.sound, propext
 Xinghan.Marked.window_bound	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.answer	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.came_but_left	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.rested	propext
+Xinghan.Marked.Listen.Hear.Census.Window.eight_eq	none
+Xinghan.Marked.Listen.Hear.Census.Window.nine_eq	none
+Xinghan.Marked.Listen.Hear.Census.Window.ordinary_hits	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.paired_hits	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.charged	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.cost_even	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.cost_base	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.weaken	none
+Xinghan.Marked.Listen.Hear.Census.Window.lock	none
+Xinghan.Marked.Listen.Hear.Census.Window.tight	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.shorter	none
+Xinghan.Marked.Listen.Hear.Census.Window.unused	none
+Xinghan.Marked.Listen.Hear.Census.Window.last	propext
+Xinghan.Marked.Listen.Hear.Census.Window.one	propext
+Xinghan.Marked.Listen.Hear.Census.Window.later	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.same_person	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.nonzero	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.separate_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.switch_works	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.misled	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.disjoint	none
+Xinghan.Marked.Listen.Hear.Census.Window.first	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.always_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.normal	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.deep_room	none
+Xinghan.Marked.Listen.Hear.Census.Window.integers	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.odd	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.even	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.one_change	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.two_changes	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.realize	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.no_visit	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.pad	none
+Xinghan.Marked.Listen.Hear.Census.Window.observed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.next_cut	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.earliest	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.must_cut	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.seam	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.joined	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.push	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.cheap_all	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.light	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.front	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.side	none
+Xinghan.Marked.Listen.Hear.Census.Window.around	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.walls	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.solid	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.true_routes	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.rounds	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.lower	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.nonempty	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.apart	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.nonnegative	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.proper_both	propext
+Xinghan.Marked.Listen.Hear.Census.Window.odd_count	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.mod_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.mod_many	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.Window.room	Classical.choice, Quot.sound, propext
 Xinghan.Marked.add_join	none
 Xinghan.Marked.ZipPatch.conservation	Classical.choice, Quot.sound, propext
 Xinghan.Marked.ZipPatch.color	Classical.choice, Quot.sound, propext
