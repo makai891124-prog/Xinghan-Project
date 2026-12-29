@@ -46,6 +46,8 @@ Xinghan Project · Observation and Construction
 
 **多放一个点**　[互动问答](four-color/marked/tangent.html) · [手算六种结果](four-color/marked/tangent.md) · [平移与一次变分](four-color/marked/tangent-proof.md) · [独立核验](four-color/marked/tangent-checks.md)。留着完整多项式时，三种封口、$m\ge1$ 个接头，四点问不出所有开关。五点时每段问一次恰好够认回整份历史，交出相容配色也需要同样多的问题。五点的原点值仍为零。
 
+**两个六次幂**　[同一张图](four-color/marked/residue.md) · [独立约束怎样进入求值](four-color/marked/residue-proof.md) · [复核](four-color/marked/residue-checks.md)。给定同一张网的两份操作记录，可以不先固定颜色就直接选点，也可以从一个系数恢复全部次数的多项式。一般图上如何先选到成功的记录还未解决。
+
 五个位置上，每一对允许同色的点都能分别找到一份合适的着色。能否找到一份着色，同时兑现两次复用？这次尝试从边界观察出发，用 Lean 4 推出边数界和一般五色定理，证明一般四色与五邻点复用条件等价。**绕开构型分类的四色证明仍未完成。**
 
 **从最初的标价问题重读四色**　[简明导读](four-color/valuation-atlas.md) · [五点互动页](four-color/kernel.html) · [已排除的十二项分支](four-color/twelve-defect.md) · [核计数和四比一](four-color/kernel-field.md) · [能先指出一条边吗](four-color/shared-edge.md) · [互补两侧](four-color/outer-classes.md) · [动手换簇](four-color/paired-rim.html) · [至少三处](four-color/weak-sides.md) · [长奇环](four-color/weak-gap.md) · [升到高维](four-color/higher-view.md) · [两面四方向](four-color/four-directions.html)

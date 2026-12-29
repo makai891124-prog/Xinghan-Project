@@ -2139,6 +2139,61 @@ Xinghan.Marked.prior_degree	Classical.choice, Quot.sound, propext
 Xinghan.Marked.reserve_exact	Classical.choice, Quot.sound, propext
 Xinghan.Marked.unchanged_anchor	Classical.choice, Quot.sound, propext
 Xinghan.Marked.only_three_levels	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.nonzero	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.one_factor	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.compare_counts	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.exact_record	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.twice_degree	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.realise	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.raw_exact	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.raw_lower	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.lower_degree	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.tight_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.graded_gap	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.same_minimum	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.round_minimum	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.singleton	Quot.sound, propext
+Xinghan.Marked.Residue.form_eval	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.factors_eval	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.payload_eval	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.grid_linear	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.grid_sum	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.grid_scale	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.grid_square	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.grid_congr	propext
+Xinghan.Marked.Residue.orbit_right	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.grid_mono	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.cube_factor	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.rank_identity	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.unique_root	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.candidate_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.closed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.label_in	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.distinct_roots	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.multiset	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.split_count	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.agrees	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.unpinned	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.center	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.roots	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.linear	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.frobenius	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.reduce_root	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.power_sum	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.whole	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.ones	propext
+Xinghan.Marked.Residue.constant	Quot.sound, propext
+Xinghan.Marked.Residue.append	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.sep_mul	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.mult	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.eval_shift	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.eval_product	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.grid_zero	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.interchange	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.front_eq	Quot.sound, propext
+Xinghan.Marked.Residue.singleton_sum	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.transport	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Residue.top_transport	Classical.choice, Quot.sound, propext
 Xinghan.Marked.largest_row	Classical.choice, Quot.sound, propext
 Xinghan.Marked.cloud_leading	Classical.choice, Quot.sound, propext
 Xinghan.Marked.hidden_pay	Classical.choice, Quot.sound, propext
