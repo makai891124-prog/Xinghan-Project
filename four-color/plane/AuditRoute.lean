@@ -1,4 +1,4 @@
-import OriginChoice
+import Capacity
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -275,6 +275,43 @@ import OriginChoice
 #print axioms Xinghan.Plane.pinned_iff
 #print axioms Xinghan.Plane.forest_goal
 #print axioms Xinghan.Plane.real_plane_of_forest
+#print axioms Xinghan.Plane.link_sym
+#print axioms Xinghan.Plane.end_block
+#print axioms Xinghan.Plane.constant_ends
+#print axioms Xinghan.Plane.xor_shift
+#print axioms Xinghan.Plane.xor_restore
+#print axioms Xinghan.Plane.xor_both
+#print axioms Xinghan.Plane.forest_euler
+#print axioms Xinghan.Plane.remains_independent
+#print axioms Xinghan.Plane.count_predicate
+#print axioms Xinghan.Plane.edge_budget
+#print axioms Xinghan.Plane.split_vertices
+#print axioms Xinghan.Plane.component_transfer
+#print axioms Xinghan.Plane.side_flag
+#print axioms Xinghan.Plane.same_site
+#print axioms Xinghan.Plane.same_side
+#print axioms Xinghan.Plane.two_flags
+#print axioms Xinghan.Plane.mobile_iff
+#print axioms Xinghan.Plane.on_sites
+#print axioms Xinghan.Plane.mobile_forest
+#print axioms Xinghan.Plane.mobile_euler
+#print axioms Xinghan.Plane.mobile_transfer
+#print axioms Xinghan.Plane.active_iff
+#print axioms Xinghan.Plane.tribe_onto
+#print axioms Xinghan.Plane.tribe_at_node
+#print axioms Xinghan.Plane.tribe_grouped
+#print axioms Xinghan.Plane.read_scaled
+#print axioms Xinghan.Plane.scale_faithful
+#print axioms Xinghan.Plane.read_ratio
+#print axioms Xinghan.Plane.scale_complete
+#print axioms Xinghan.Plane.two_sides
+#print axioms Xinghan.Plane.split_sides
+#print axioms Xinghan.Plane.tribe_budget
+#print axioms Xinghan.Plane.connected_budget
+#print axioms Xinghan.Plane.choices_count
+#print axioms Xinghan.Plane.forest_mass
+#print axioms Xinghan.Plane.exact_controls
+#print axioms Xinghan.Plane.equalities_needed
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal

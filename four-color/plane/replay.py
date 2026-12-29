@@ -27,7 +27,8 @@ Rotation Pins Balance Polar Growth Spanning Trace Forest Begin
 Mixed Slices Leading Minor Switches Response Reach Families
 Echo Playback Sight
 Closed Coherence Pieces Windows Payment OrderChain Ladder BuildProbe
-Reanchor PatchGrow OriginChoice AuditRoute
+Reanchor PatchGrow OriginChoice
+FreeForest Erasure Mobile Choices Census Capacity AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
