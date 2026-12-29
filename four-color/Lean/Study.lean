@@ -122,6 +122,7 @@ import FifteenHearDecision
 import FifteenHearPrice
 import FifteenFareReal
 import FifteenTradePay
+import FifteenFacesHunt
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
@@ -380,6 +381,7 @@ Listen.Hear.optimum 对同一立方体，允许根据回答选择下一份加点
 Listen.Hear.both 复用已知回答，给出树高十二、最坏新增点数二十四的实际方案。
 Listen.Hear.Fee.optimum_real 进一步证明十二问内最坏至少要加二十四点。两个下界都落在真实输入上。
 Listen.Hear.Trade.exchange 则构造十三问、至多二十三点的真实方案。在二十三点限制下，最坏问数为十三且最少。
+Listen.Hear.Faces 在余二的 81 份记忆上用六个面还原单点题全部读数。证明每份非常值面表都能实现，给出各自重数。任一组单点题保证见亮、恢复整张单点答卷、连通六面三者等价。即使逐题选择，最坏也要五问才见亮。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

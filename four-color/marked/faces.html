@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 · 六个面，五次提问</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+header,nav,.row,.bar,.note,.status{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;color:var(--mute);font-size:14px}
+nav{gap:18px}h1{font:700 clamp(29px,4vw,44px)/1.3 var(--serif);margin:28px 0 10px}
+h2{font:700 22px/1.5 var(--serif);margin:0 0 8px}
+.lead{max-width:53em}button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 12px;min-height:44px;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea0);border-color:var(--sea);box-shadow:inset 0 -3px var(--sea)}
+.bar{margin:20px 0 15px}.bar>span{font-size:14px;color:var(--mute);margin-right:6px}
+.work{display:grid;grid-template-columns:minmax(300px,.98fr) minmax(368px,1.2fr);gap:23px;align-items:start}
+.chart,.choices{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.mute,small{font-size:14px;color:var(--mute)}
+svg{width:min(100%,375px);display:block;margin:3px auto 8px}svg text{font:600 15px var(--mono);text-anchor:middle;fill:var(--ink)}
+.aa{color:var(--sea)}.bb{color:var(--rust)}
+.status{padding:8px 0;border-top:1px solid var(--line);gap:6px 12px;font-size:15px}.status strong{min-width:1em}
+
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:12px 0}
+.grid button{font-size:15px;min-height:48px;padding:6px 1px}.grid b{display:block;font:600 18px var(--mono)}
+#flags button[aria-pressed=true]{background:var(--blue0);border-color:var(--blue);box-shadow:inset 0 -3px var(--blue);color:var(--blue)}
+#edge button[aria-pressed=true]{font-weight:700}.glow{color:var(--rust)}
+#edge span{display:block;font-size:14px;font-weight:500}
+.call{margin:14px 0 0;background:var(--sea0);border-radius:9px;padding:12px 15px}
+.no{background:var(--rust0)}.call b{display:block;font-size:17px}
+h3{font:700 18px/1.6 var(--serif);margin:14px 0 5px}
+svg .tag{font:600 16px system-ui,"Microsoft YaHei",sans-serif}
+svg [data-e],svg [data-f]{cursor:pointer}
+.row button:disabled{opacity:.52;cursor:default}
+#road{font-size:15px;color:var(--mute);margin:10px 0 0}
+code{font:600 1.02em var(--mono);letter-spacing:.04em}
+.readings{padding:17px 1px;display:grid;grid-template-columns:1.03fr 1fr;gap:22px}
+.readings>div{border-top:1px solid var(--line)}
+summary{cursor:pointer;min-height:44px;padding:6px 0;color:var(--sea)}
+details p{max-width:55em;margin:5px 0 8px}
+@media(max-width:900px){.work{gap:14px}body{padding:18px}.chart,.choices{padding:14px}}
+@media(max-width:790px){.work,.readings{grid-template-columns:1fr}.readings{gap:16px}svg{max-width:344px}}
+@media(max-width:440px){body{padding:15px 12px}h1{margin-top:22px}.grid{gap:5px}.grid button{font-size:14px}.choices,.chart{padding:12px}nav{gap:12px}.bar{gap:6px}.bar button,.row button{padding:6px 9px;font-size:15px}}
+@media(max-width:358px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><span>星汉计划　/　读一张立方体</span><nav><a href="faces.md">跟着手算</a><a href="fare.html">三份记忆</a><a href="trade.html">十三问</a></nav></header>
+<main>
+<h1>六个面，五次提问</h1>
+<p class="lead">把立方体摊在纸上，最外边那一圈空白也算一个面。每面写 0 或 1。若一条边两侧数字不同，在这条边添一点，灯就亮。<strong>现在四次都灭了，试试补上 3 号边。</strong></p>
+<div class="bar"><span>换一个局面</span><button id="four">四次都灭</button><button id="twice">四次有亮</button><button id="six">六份记忆</button><button id="all">全部问一遍</button></div>
+<div class="work">
+<section class="chart">
+<h2>出题的人看得见六个面</h2>
+<p class="mute">点面可以翻号。粗实线和实心圆标出已问的边。</p>
+<svg id="cube" viewBox="-5 -39 344 374" role="img" aria-label="平铺立方体，边号和面号可用下方按钮操作"></svg>
+<div id="flags" class="grid" role="group" aria-label="面上的零和一"></div>
+<div class="row"><button id="flip">六面都翻号</button><span class="mute">观察十二个回答有无变化</span></div>
+</section>
+<section class="choices">
+<h2>答题的人只能看见灯</h2>
+<p class="mute">一次只在一张新副本上添一点。按边号加入或撤掉一次提问，没问的边显示问号。</p>
+<div id="edge" class="grid" role="group" aria-label="选择要问的边"></div>
+<div class="row"><button id="basis">用五条边</button><button id="dark">找一份全灭的旧表</button><button id="clear">都不问</button></div>
+<div aria-live="polite" aria-atomic="true">
+<div id="call" class="call"></div>
+<p id="road"></p>
+<h3>这次能推回多少</h3>
+<p id="can"></p>
+</div>
+<div class="row" style="margin-top:12px"><button id="other">换张在已问处同答的表</button><span id="diff" class="mute"></span></div>
+</section>
+</div>
+<section class="readings">
+<div><h3>揭开全部十二个回答</h3><p id="full"></p><p id="nums"></p></div>
+<div><h3>这些数字从哪里来</h3><p>在立方体上，九条边已带有旧点。只讨论旧点总数除以三余二的第 2 组。八十一个编号各取一张代表表，逐边加一点，依照同一张图的二十四种着色重算。六个面上的数字是回答的一种写法。</p></div>
+</section>
+<details><summary>为什么四次全灭，有时反而知道了答卷？</summary>
+<p>在开场的例子里，四个“灭”告诉你左、上、下、外、内五面都相同。第 2 组有条额外线索，六面不可能全相同。所以右面必须与它们不同。你能猜到整张答卷，仍没亲眼见到一盏灯亮。</p>
+<p>选“四次有亮”。右面仍然落单，这回翻它不会使六面全一样。按“换张在已问处同答的表”就能找出两张例子。加问 3 号后，无论收到什么回答，六个面都连上了。</p></details>
+<details><summary>我能自己对照一下旧表吗？</summary><p id="origin"></p><p>边号 0、1、2 暂时空着。其余九个数依次给出 3 至 11 号边上的旧点数。边号与<a href="hear.html">十二问</a>相同。这里采用四元素域形变后封口的读法。结论限定在这张图和这些问题上。</p></details>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),seq=n=>Array.from({length:n},(_,i)=>i)
+const edges=[[0,1],[0,3],[0,4],[1,2],[2,3],[1,5],[2,6],[3,7],[4,5],[5,6],[6,7],[4,7]]
+const coords=[[24,22],[310,22],[310,308],[24,308],[113,111],[221,111],[221,219],[113,219]]
+const P=[0,1,2]
+const mod=x=>(x%3+3)%3,sum=a=>a.reduce((s,t)=>s+t,0),key=d=>d.join('')
+const tern=(i,n)=>seq(n).map(k=>Math.floor(i/3**k)%3)
+const cubes=[]
+function extend(c,at){
+  if(c.length===12){cubes.push(c);return}
+  const [a,b]=edges[c.length]
+  for(const x of P){
+    if((at[a]|at[b])&(1<<x))continue
+    at[a]|=1<<x;at[b]|=1<<x
+    extend([...c,x],at)
+    at[a]^=1<<x;at[b]^=1<<x
+  }
+}
+extend([],Array(8).fill(0))
+function root(i,j,k){return cubes.find(c=>key(c.slice(0,3))==='012'&&c[3]===i&&c[4]===j&&c[8]===k).slice(3)}
+const roots=[root(1,0,0),root(2,0,0),root(1,2,0),root(1,0,1)]
+function state(d){return [sum(d),...roots.map(c=>sum(d.map((v,i)=>v*c[i])))].map(mod)}
+function rank(x){return sum(x.map((v,i)=>v*3**i))}
+function write(n){
+  const [r,h,a,b,c]=tern(n,5),g=a-h,y=h+a,v=g-b,t=c-h,s=r-y-v-t
+  return [-s-g,v,g-s,0,y,t,0,0,0].map(mod)
+}
+function ask(d,p){
+  const a=p.map((v,j)=>v+(j<3?0:d[j-3]))
+  let r=0
+  for(const c of cubes)r^=1+mod(sum(a.map((v,j)=>v*c[j])))
+  if(r!==0&&r!==1)throw Error('closed value')
+  return r
+}
+const names=[...'左右上下外内'],mid=[[66,165],[268,165],[167,64],[167,266],[167,-19],[167,165]]
+const sides=[[2,4],[4,0],[0,2],[4,1],[3,4],[1,2],[1,3],[0,3],[2,5],[5,1],[3,5],[5,0]]
+const cells=[[0,4,7,3],[1,2,6,5],[0,1,5,4],[3,7,6,2],[],[4,5,6,7]]
+const basis=[1,2,3,7,11],four=[1,2,7,11]
+const normalize=f=>f.map(t=>t^f[0])
+const answers=f=>sides.map(([a,b])=>f[a]^f[b])
+const sheets=seq(81).map(i=>{
+ const n=i*3+2,d=write(n)
+ if(rank(state(d))!==n)throw Error('old table')
+ const a=seq(12).map(e=>ask(d,seq(12).map(j=>+(e===j))))
+ return {n,d,a}
+})
+const pools=new Map()
+for(const sheet of sheets){
+ const k=key(sheet.a)
+ if(!pools.has(k))pools.set(k,[])
+ pools.get(k).push(sheet)
+}
+const patterns=seq(31).map(i=>{
+ const f=seq(6).map(j=>j?((i+1)>>(j-1))&1:0),a=answers(f)
+ const list=pools.get(key(a))
+ if(!list)throw Error('face model')
+ return {f,a,list}
+})
+if(pools.size!==31||new Set(patterns.map(t=>key(t.a))).size!==31)throw Error('words')
+let f=[0,1,0,0,0,0],picked=[...four]
+function diagram(){
+ let s='<rect data-f="4" x="-5" y="-39" width="344" height="374" rx="13" fill="var(--'+(f[4]?'blue0':'bg')+')"/>'
+ for(const [i,c] of cells.entries())if(c.length)s+='<polygon data-f="'+i+'" points="'+c.map(j=>coords[j].join(',')).join(' ')+'" fill="var(--'+(f[i]?'blue0':'paper')+')"/>'
+ for(const [i,[x,y]] of mid.entries()){
+  s+='<text data-f="'+i+'" class="tag" x="'+x+'" y="'+(y+6)+'">'+names[i]+' '+f[i]+'</text>'
+ }
+ for(const [e,[i,j]] of edges.entries()){
+  const [x,y]=coords[i],[X,Y]=coords[j],on=picked.includes(e)
+  const stroke=on?'sea':'wire'
+  const tone=on?'sea':'paper'
+  s+='<g data-e="'+e+'"><line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="var(--'+stroke+')" stroke-width="'+(on?4.5:2.3)+'" '+(on?'':'stroke-dasharray="6 4"')+'/>'
+  s+='<circle cx="'+(x+X)/2+'" cy="'+(y+Y)/2+'" r="14" fill="var(--'+tone+')" stroke="var(--'+stroke+')"/><text style="fill:var(--'+(on?'paper':'ink')+')" x="'+(x+X)/2+'" y="'+((y+Y)/2+5)+'">'+e+'</text><circle cx="'+(x+X)/2+'" cy="'+(y+Y)/2+'" r="20" fill="transparent"/></g>'
+ }
+ $('cube').innerHTML=s+coords.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="var(--ink)"/>').join('')
+}
+function groups(){
+ let c=seq(6)
+ for(const e of picked){
+  const [i,j]=sides[e]
+  c=c.map(t=>t===c[j]?c[i]:t)
+ }
+ return [...new Set(c)].map(x=>names.filter((_,i)=>c[i]===x).join('、'))
+}
+const equal=(a,b)=>picked.every(e=>a[e]===b[e])
+const allOff=()=>patterns.find(t=>picked.every(e=>!t.a[e]))
+const other=()=>patterns.find(t=>equal(t.a,answers(f))&&key(t.a)!==key(answers(f)))
+function page(){
+ const a=answers(f),people=pools.get(key(a))||[],valid=people.length>0
+ const groupsHere=groups(),connected=groupsHere.length===1,lost=allOff()
+ const possible=patterns.filter(t=>equal(t.a,a)),diff=other()
+ diagram()
+ for(const [i,el]of [...$('flags').children].entries()){
+  el.setAttribute('aria-pressed',!!f[i])
+  el.innerHTML=names[i]+'<b>'+f[i]+'</b>'
+ }
+ for(const [i,el]of [...$('edge').children].entries()){
+  const show=picked.includes(i),lights=show&&valid&&a[i]
+  const lab=show?(valid?(lights?'亮':'灭'):'—'):'？'
+  el.innerHTML=i+'<span class="'+(lights?'glow':'')+'">'+lab+'</span>'
+  el.setAttribute('aria-pressed',show)
+  el.setAttribute('aria-label',i+' 号边，'+sides[i].map(j=>names[j]).join('和')+'，'+(show?lab:'未问'))
+ }
+ $('dark').disabled=!lost
+ $('other').disabled=!valid||!diff
+ $('call').className=connected?'call':'call no'
+ $('call').innerHTML='<b>问了 '+picked.length+' 条边，'+(connected?'六面已连通':'六面分成 '+groupsHere.length+' 块')+'</b>'+(connected?'对任意第 2 组旧表，至少一次亮，也能推出其余回答。':'这组选边无法对所有旧表保证见亮，也无法对所有旧表保证还原整张答卷。')
+ $('road').textContent=connected?'沿已问的边走，能从左面到任意一面。':'互通的面为 '+groupsHere.join(' ｜ ')+'。'
+ $('can').textContent=!valid?'六面全相同，在这一组找不到对应的旧表。试着任意翻一面。':'这次看见 '+picked.filter(e=>a[e]).length+' 盏灯亮。符合已知回答的有 '+possible.length+' 张完整答卷，背后共 '+sum(possible.map(t=>t.list.length))+' 种记忆。'+(!connected&&possible.length===1?'答案恰好唯一。试试“四次有亮”。':'')
+ $('diff').textContent=!valid?'':diff?'两张在 '+a.findIndex((v,i)=>v!==diff.a[i])+' 号边上不同。':'没有别的完整答卷符合。'
+ $('full').innerHTML=valid?'按 0 至 11 号排列，1 表示亮。<br><code>'+a.join(' ')+'</code>':'全灭的十二位不能出现。'
+ $('nums').textContent=valid?'这一张完整答卷对应 '+people.length+' 种记忆，编号为 '+people.map(t=>t.n).join('、')+'。':'六个面中，至少有两面不同。'
+ $('origin').textContent=valid?'以 '+people[0].n+' 号为例，九条边上的旧点依次为 '+people[0].d.join('、')+'。':'请先翻动一面。'
+ return {possible,connected,people,valid}
+}
+function flip(i){f[i]^=1;page()}
+function choose(e){picked=picked.includes(e)?picked.filter(x=>x!==e):[...picked,e];page()}
+$('cube').addEventListener('click',evt=>{
+ const el=evt.target.closest('[data-e],[data-f]')
+ if(el)el.hasAttribute('data-e')?choose(Number(el.dataset.e)):flip(Number(el.dataset.f))
+})
+for(const i of seq(6)){const el=document.createElement('button');el.onclick=()=>flip(i);$('flags').append(el)}
+for(const i of seq(12)){const el=document.createElement('button');el.onclick=()=>choose(i);$('edge').append(el)}
+$('flip').onclick=()=>{f=f.map(t=>t^1);page()}
+$('basis').onclick=()=>{picked=[...basis];page()}
+$('four').onclick=()=>{f=[0,1,0,0,0,0];picked=[...four];page()}
+$('twice').onclick=()=>{f=[0,1,0,1,0,0];picked=[...four];page()}
+$('six').onclick=()=>{f=[0,1,0,1,0,1];picked=[...basis];page()}
+$('dark').onclick=()=>{f=allOff().f.slice();page()}
+$('other').onclick=()=>{f=other().f.slice();page()}
+$('all').onclick=()=>{picked=seq(12);page()}
+$('clear').onclick=()=>{picked=[];page()}
+page()
+</script>
+</body>
+</html>

@@ -1894,6 +1894,113 @@ Xinghan.Marked.actual_read	Classical.choice, Quot.sound, propext
 Xinghan.Marked.unique_joint	Classical.choice, Quot.sound, propext
 Xinghan.Marked.four_balance	Classical.choice, propext
 Xinghan.Marked.joint_euler	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.real_read	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.hits	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.some_more	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.lift_list	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.paid_lower	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.physical	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.arms	none
+Xinghan.Marked.Listen.Hear.Faces.label_order	propext
+Xinghan.Marked.Listen.Hear.Faces.flip_color	propext
+Xinghan.Marked.Listen.Hear.Faces.relation	propext
+Xinghan.Marked.Listen.Hear.Faces.choose	propext
+Xinghan.Marked.Listen.Hear.Faces.edge_read	propext
+Xinghan.Marked.Listen.Hear.Faces.check3_iff	propext
+Xinghan.Marked.Listen.Hear.Faces.lives	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.fixed_iff	propext
+Xinghan.Marked.Listen.Hear.Faces.split	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.zero_count	Quot.sound
+Xinghan.Marked.Listen.Hear.Faces.one_count	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.one_class	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.side_count	none
+Xinghan.Marked.Listen.Hear.Faces.equal_faces	propext
+Xinghan.Marked.Listen.Hear.Faces.three_modes	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.detected	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.possible_counts	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.solve_bit	none
+Xinghan.Marked.Listen.Hear.Faces.across_two	propext
+Xinghan.Marked.Listen.Hear.Faces.two_axes	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.remaining	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.sum_edge	propext
+Xinghan.Marked.Listen.Hear.Faces.difference	propext
+Xinghan.Marked.Listen.Hear.Faces.one_pair	none
+Xinghan.Marked.Listen.Hear.Faces.exact_see	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.by_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.count_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.count_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.count_none	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.count_missing	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.count_three	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.expand	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.reverse	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.length	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.aligned	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.five	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.spanning	propext
+Xinghan.Marked.Listen.Hear.Faces.minimal	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.known	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.propagated	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.same_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.first_hit	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.wins	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.history	propext
+Xinghan.Marked.Listen.Hear.Faces.delayed	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Faces.dark_if_short	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.short_plan	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.hit_by	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.unavoidable	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.real_fifth	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.prescribed	propext
+Xinghan.Marked.Listen.Hear.Faces.one_arm	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.lone_necessary	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.uniform_axis	propext
+Xinghan.Marked.Listen.Hear.Faces.fixed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.zero_arms	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.invisible_impossible	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.code	none
+Xinghan.Marked.Listen.Hear.Faces.rooted	none
+Xinghan.Marked.Listen.Hear.Faces.pull	Quot.sound
+Xinghan.Marked.Listen.Hear.Faces.spelled	Quot.sound
+Xinghan.Marked.Listen.Hear.Faces.stamp	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.unique_root	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.dictionary	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.root_agrees	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.empty_iff	Quot.sound
+Xinghan.Marked.Listen.Hear.Faces.onto	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.axes	none
+Xinghan.Marked.Listen.Hear.Faces.orbit	none
+Xinghan.Marked.Listen.Hear.Faces.ordered	none
+Xinghan.Marked.Listen.Hear.Faces.row_order	propext
+Xinghan.Marked.Listen.Hear.Faces.base_order	none
+Xinghan.Marked.Listen.Hear.Faces.forward	none
+Xinghan.Marked.Listen.Hear.Faces.swap	none
+Xinghan.Marked.Listen.Hear.Faces.tally	propext
+Xinghan.Marked.Listen.Hear.Faces.two_sides	propext
+Xinghan.Marked.Listen.Hear.Faces.three_writes	propext
+Xinghan.Marked.Listen.Hear.Faces.unique_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.interpolate	propext
+Xinghan.Marked.Listen.Hear.Faces.assemble_eq	propext
+Xinghan.Marked.Listen.Hear.Faces.line_unique	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.coords_unique	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.whole_add	propext
+Xinghan.Marked.Listen.Hear.Faces.across_add	none
+Xinghan.Marked.Listen.Hear.Faces.complete	propext
+Xinghan.Marked.Listen.Hear.Faces.displays	propext
+Xinghan.Marked.Listen.Hear.Faces.same_mixed	none
+Xinghan.Marked.Listen.Hear.Faces.fixed_diff	none
+Xinghan.Marked.Listen.Hear.Faces.only_flip	propext
+Xinghan.Marked.Listen.Hear.Faces.aux_flip	propext
+Xinghan.Marked.Listen.Hear.Faces.through	none
+Xinghan.Marked.Listen.Hear.Faces.constant_on	none
+Xinghan.Marked.Listen.Hear.Faces.cut	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.exact_hit	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.from_loc	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.to_loc	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Faces.face_question	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.draw_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Faces.covered	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Listen.Hear.Fee.on_board	Classical.choice, propext
 Xinghan.Marked.Listen.Hear.Fee.lift_hidden	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Listen.Hear.Fee.placed_ne	none
