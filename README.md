@@ -80,6 +80,8 @@ Xinghan Project · Observation and Construction
 
 **两条环，九组虚线**　[在立方体上选点](four-color/marked/ribbon.html) · [手算](four-color/marked/ribbon.md) · [一般证明](four-color/marked/ribbon-proof.md) · [复核](four-color/marked/ribbon-checks.md)。给定完美匹配，余图全为偶环时，每环一点恰好达到保证汇总非零的实线标记下界。对同一张点表，把全部匹配的票相加取奇偶，精确复原这一次读数。一般图上选出合适匹配仍是难点。
 
+**移动原点和共享虚线**　[两圈共用五条线](four-color/marked/mirror.html) · [五个问题](four-color/marked/questions.html) · [四格入门](four-color/marked/mirror.md) · [最少提问](four-color/marked/questions.md) · [一般推导](four-color/marked/mirror-proof.md) · [核验](four-color/marked/mirror-checks.md)。任意给定完美匹配，只在偶环各预放一点，奇环全空，随后只调虚线点数，保留原问题的非零存在性。允许自由接续时精确需要十七种记录，自适应最坏五问，固定九问。尚未从平面性推出所有环都相容。
+
 五个位置上，每一对允许同色的点都能分别找到一份合适的着色。能否找到一份着色，同时兑现两次复用？这次尝试从边界观察出发，用 Lean 4 推出边数界和一般五色定理，证明一般四色与五邻点复用条件等价。**绕开构型分类的四色证明仍未完成。**
 
 **从最初的标价问题重读四色**　[简明导读](four-color/valuation-atlas.md) · [五点互动页](four-color/kernel.html) · [已排除的十二项分支](four-color/twelve-defect.md) · [核计数和四比一](four-color/kernel-field.md) · [能先指出一条边吗](four-color/shared-edge.md) · [互补两侧](four-color/outer-classes.md) · [动手换簇](four-color/paired-rim.html) · [至少三处](four-color/weak-sides.md) · [长奇环](four-color/weak-gap.md) · [升到高维](four-color/higher-view.md) · [两面四方向](four-color/four-directions.html)

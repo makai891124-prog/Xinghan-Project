@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 28 · 五个问题</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+nav,footer,.row{display:flex;gap:7px 14px;align-items:center;flex-wrap:wrap}
+nav,footer{justify-content:space-between;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line);padding:0 0 10px}
+footer{border:0;border-top:1px solid var(--line);padding:14px 0;margin-top:32px}
+header{max-width:800px;margin:25px 0 21px}
+h1,h2{font-family:var(--serif);letter-spacing:-.02em}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.3;margin-bottom:11px}
+h2{font-size:23px}h3{font-weight:650;font-size:17px}
+button{border:1px solid var(--line);color:var(--ink);background:var(--paper);font:inherit;border-radius:9px;padding:6px 13px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--sea)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+button[aria-pressed="true"],button.solid{color:var(--paper);background:var(--sea);border-color:var(--sea)}
+
+h2{line-height:1.43;margin-bottom:10px}
+section,details{border:1px solid var(--line);border-radius:15px;padding:20px;background:var(--paper);min-width:0}
+.small,small{color:var(--mute);font-size:14px}
+.strong{color:var(--sea);font-weight:650}
+button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+button:disabled{opacity:.54;cursor:default}
+main{display:grid;grid-template-columns:1.22fr 1fr;gap:18px}
+.wide{grid-column:1/-1}
+.row{gap:9px;margin:12px 0}
+.note,.ok,.bad{background:var(--sea0);color:var(--sea);padding:11px 15px;border-radius:10px}
+.bad{background:var(--rust0);color:var(--rust)}
+summary{cursor:pointer;font-weight:650;line-height:2}
+details p{margin-top:10px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+svg{max-width:100%;display:block;margin:0 auto;overflow:visible;font-family:system-ui,"Microsoft YaHei",sans-serif}
+svg text{fill:var(--ink)}
+@media(max-width:850px){body{max-width:670px;padding:18px 22px 34px}main{grid-template-columns:1fr}}
+@media(max-width:510px){body{padding:15px 12px 30px;font-size:15px}header{margin:22px 0 16px}section,details{padding:14px}main{gap:13px}button{padding:6px 10px}}
+
+h3{margin:12px 0 6px}
+button{line-height:1.4}fieldset{border:none;padding:0;margin:0}
+main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media(max-width:850px){main{grid-template-columns:1fr}}
+.big{font-weight:680;font-size:clamp(22px,3vw,31px);color:var(--sea);line-height:1.35}
+.hr{margin:18px 0 12px;border-top:1px solid var(--line);padding-top:15px}
+.grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));margin:12px 0}
+.grid button{padding:7px 2px}
+.grid small{display:block;font-size:12px}
+.grid b{display:block;font-size:18px}
+.tape{display:flex;gap:6px;flex-wrap:wrap}
+.tape i{padding:1px 7px;border:1px solid var(--line);min-width:24px;font-family:var(--mono);font-style:normal;text-align:center;border-radius:4px}
+.now{color:var(--sea);background:var(--sea0);font-weight:700}
+.else{color:var(--rust);background:var(--rust0);font-weight:700}
+.foot{margin-top:17px}
+
+main{align-items:stretch}
+.cardset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 14px}
+.cardset span{padding:7px 5px;text-align:center;line-height:1.45;border:1px dashed var(--line);border-radius:8px;font-size:14px;color:var(--mute)}
+.cardset span b{display:block;letter-spacing:1px;font-family:var(--mono)}
+.cardset .in{color:var(--sea);background:var(--sea0);border:1px solid var(--sea)}
+.cardset .out{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1px}
+#question{font-size:24px;color:var(--blue);font-weight:650}
+#log{list-style:none;padding:0;margin:8px 0}
+#log li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0;gap:6px;flex-wrap:wrap}
+#log li span{display:block}
+#keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:7px}
+#keys button{font-family:var(--mono);padding:6px 0}
+#keys button[aria-pressed=true]{text-decoration:none}
+#outcome:empty{display:none}
+b{font-weight:650}
+.hint{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+summary{line-height:1.7}
+</style></head>
+<body>
+<nav><a href="mirror.html">← 移动原点</a><span>星汉计划　/　动手试验 28</span><a href="questions.md">五问与九问</a></nav>
+<header><h1>隔着一段看不见的路，能问出什么？</h1>
+<p>我藏了一段由 A、B、C 组成的路线。你可以接上一小段，问能不能从某个字母出发，躲开 0，最后回到它。每次都从同一段原路重新问。</p></header>
+<main>
+<section><h2>一　怎样安排提问？</h2>
+<div class="row"><button id="follow">看回答再选</button><button id="fixed">固定九问</button><button id="choose">自己提问</button></div>
+<p id="policy"></p>
+<div class="hint"><span id="question"></span><button id="next" class="solid">问一次</button></div>
+<div class="row"><button id="finish">问到认出</button><button id="back">退一问</button><button id="new">换一段路</button></div>
+<div class="hr"><h3>已经问过什么</h3>
+<ol id="log"></ol><p id="empty" class="small">还没开始提问。</p></div>
+<p id="outcome" class="note" aria-live="polite"></p>
+</section>
+<section><h2>二　哪些过去仍然可能？</h2>
+<p class="big" id="left" aria-live="polite"></p>
+<p class="small">每格第一行是等效的最短示例之一。第二行写着它能通过的路。A↔B 表示两边都能走，A→B 表示只有一条。</p>
+<div class="cardset" id="cards"></div>
+<p class="small">划掉的已经排除。留下的每一类都与前面的所有回答相符。认出来的是这段过去能做什么，完整的原路可能长得多。</p>
+</section>
+<section class="wide"><h2>三　自己挑一条接在后面</h2>
+<p>下面十七种续段，已经能代表任意长度的后续。挑一条就会直接提问。这里允许把原路复制多次，换一张接法固定的网未必允许全部问题。</p>
+<div id="keys" class="foot"></div>
+<p class="small foot">例如，续上“BA”，它只允许从 A 走到 B。这一问能闭合，恰好说明原路允许从 B 到 A。</p>
+</section>
+<details class="wide"><summary>为什么是 17 类？五问与九问都能少吗？</summary>
+<p>空路保留三个起点。非空但只用同一字母，三个字母分别有奇、偶两种作用，共六种。用到不同字母时，至多一条路能活下来，起点与终点各有三种选择。再加全堵住的一类，合计 1＋6＋9＋1＝17。</p>
+<p>每次只得到是或否。四问最多分出十六种结果，五问才可能认出所有类别。如果提前排定问题，必须覆盖三个原地返回和三对双向路线，每对至少问两次，共九问。某个具体答案可能更早揭晓。</p>
+<p>让每种作用恰好当一次谜底，页面使用的自适应策略共问 72 次，最坏 5 次。若按字母串随机抽取，十七类的频率通常不同。这里轮换谜底供观察，没有拿它估计别的分布。</p></details>
+</main>
+<footer><a href="questions.md">为什么最少要问这些</a><a href="mirror-proof.md">怎样回到图上</a><a href="mirror-checks.md">核验数字</a></footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), abc='0ABC'
+const words=['','ABA','AA','A','BB','B','CC','C','BAC','BA','CA','AB','CBA','CB','AC','BC','ACB']
+const shown=i=>words[i]||'空路'
+const ways=w=>[1,2,3].map(x=>{
+ let y=x
+ for(const t of w){if(!y)break;y^=abc.indexOf(t)}
+ return y
+})
+const closed=w=>ways(w).some((y,i)=>i+1===y)
+const names=words.map(w=>{
+ const v=ways(w),a=v.flatMap((y,i)=>y?[[i+1,y]]:[])
+ if(a.length===3)return '原地全通'
+ if(a.length===0)return '全堵住'
+ if(a.length===1)return abc[a[0][0]]+'→'+abc[a[0][1]]
+ if(a[0][0]===a[0][1])return abc[a[0][0]]+'、'+abc[a[1][0]]+' 各回原处'
+ return abc[a[0][0]]+'↔'+abc[a[1][0]]
+})
+const table=words.map(w=>words.map(t=>closed(w+t)))
+const ids=words.map((_,i)=>i)
+const plan=[8,12,16,9,11,10,14,13,15]
+const series=[9,12,7,1,4,15,6,11,0,2,13,16,5,3,14,8,10]
+let which=0,policy='follow',book=[],hidden=9,active=[],pending=null
+function chooseNext(responses){
+ let idx=0
+ const ask=q=>{if(idx===responses.length)throw q;return responses[idx++].yes}
+ function pair(i,known){
+  const x=(i+1)%3,y=(i+2)%3,u=8+3*x+y,v=8+3*y+x
+  if(!ask(u)&&known)return
+  ask(v)
+ }
+ try{
+  if(ask(0)){
+   const a=ask(8),b=ask(12)
+   if(a||b)ask(16)
+  }else if(ask(3)){pair(0,true)}
+  else if(ask(5)){pair(1,true)}
+  else{pair(2,false)}
+  return null
+ }catch(q){if(typeof q==='number')return q;throw q}
+}
+function choose(q){
+ if(q===null||book.some(t=>t.q===q)||active.length===1)return
+ book.push({q,yes:table[hidden][q]})
+ render()
+}
+function start(mode){policy=mode;book=[];render()}
+function render(){
+ active=ids.filter(i=>book.every(t=>table[i][t.q]===t.yes))
+ let found=active.length===1
+ for(const v of ['follow','fixed','choose'])$(v).setAttribute('aria-pressed',v===policy)
+ $('policy').textContent=policy==='follow'?'只看前面的回答挑下一问。最坏问 5 次。':policy==='fixed'?'准备一张 9 项清单，顺序固定。答案只剩一个就停。':'请在第三步点击一条路线。每次挑选都会从原路重新出发。'
+ pending=found?null:policy==='follow'?chooseNext(book):policy==='fixed'?plan[book.length]:null
+ $('question').textContent=found?'认出来了':policy==='choose'?'自己选续段':pending===0?'先不接，能闭合吗？':'接上 '+shown(pending)+' 呢？'
+ $('next').disabled=$('finish').disabled=pending===null
+ $('back').disabled=book.length===0
+ $('left').textContent='第 '+book.length+' 问后，还剩 '+active.length+' 类'
+ $('log').innerHTML=book.map(({q,yes},j)=>'<li><span>第 '+(j+1)+' 问　'+(q?'接 '+shown(q):'不接')+'</span><span class="'+(yes?'strong':'')+'">'+(yes?'可以闭合':'不能闭合')+'</span></li>').join('')
+ $('empty').hidden=!!book.length
+ $('outcome').textContent=found?'这段过去与“'+shown(hidden)+'”作用相同。'+names[hidden]+'。':''
+ $('cards').innerHTML=ids.map(i=>'<span class="'+(active.includes(i)?'in':'out')+'"><b>'+shown(i)+'</b>'+names[i]+'</span>').join('')
+ for(const i of ids){
+  const b=$('keys').children[i]
+  b.disabled=found||book.some(t=>t.q===i)
+  b.setAttribute('aria-pressed',pending===i)
+  b.setAttribute('aria-label','提问，'+(i?'续上 '+words[i]:'不接后续'))
+ }
+}
+for(const i of ids){
+ const b=document.createElement('button');b.textContent=shown(i)
+ b.onclick=()=>{policy='choose';choose(i)}
+ $('keys').append(b)
+}
+for(const m of ['follow','fixed','choose'])$(m).onclick=()=>start(m)
+$('next').onclick=()=>choose(pending)
+$('finish').onclick=()=>{for(let j=0;j<9&&pending!==null;j++)choose(pending)}
+$('back').onclick=()=>{book.pop();render()}
+$('new').onclick=()=>{which=(which+1)%17;hidden=series[which];start(policy)}
+render()
+</script></body></html>

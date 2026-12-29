@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 27 · 原点漏在了哪里</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+nav,footer,.row{display:flex;gap:7px 14px;align-items:center;flex-wrap:wrap}
+nav,footer{justify-content:space-between;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line);padding:0 0 10px}
+footer{border:0;border-top:1px solid var(--line);padding:14px 0;margin-top:32px}
+header{max-width:800px;margin:25px 0 21px}
+h1,h2{font-family:var(--serif);letter-spacing:-.02em}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.3;margin-bottom:11px}
+h2{font-size:23px}h3{font-weight:650;font-size:17px}
+button{border:1px solid var(--line);color:var(--ink);background:var(--paper);font:inherit;border-radius:9px;padding:6px 13px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--sea)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+button[aria-pressed="true"],button.solid{color:var(--paper);background:var(--sea);border-color:var(--sea)}
+
+h2{line-height:1.43;margin-bottom:10px}
+section,details{border:1px solid var(--line);border-radius:15px;padding:20px;background:var(--paper);min-width:0}
+.small,small{color:var(--mute);font-size:14px}
+.strong{color:var(--sea);font-weight:650}
+button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+button:disabled{opacity:.54;cursor:default}
+main{display:grid;grid-template-columns:1.22fr 1fr;gap:18px}
+.wide{grid-column:1/-1}
+.row{gap:9px;margin:12px 0}
+.note,.ok,.bad{background:var(--sea0);color:var(--sea);padding:11px 15px;border-radius:10px}
+.bad{background:var(--rust0);color:var(--rust)}
+summary{cursor:pointer;font-weight:650;line-height:2}
+details p{margin-top:10px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+svg{max-width:100%;display:block;margin:0 auto;overflow:visible;font-family:system-ui,"Microsoft YaHei",sans-serif}
+svg text{fill:var(--ink)}
+@media(max-width:850px){body{max-width:670px;padding:18px 22px 34px}main{grid-template-columns:1fr}}
+@media(max-width:510px){body{padding:15px 12px 30px;font-size:15px}header{margin:22px 0 16px}section,details{padding:14px}main{gap:13px}button{padding:6px 10px}}
+
+h3{margin:12px 0 6px}
+button{line-height:1.4}fieldset{border:none;padding:0;margin:0}
+main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media(max-width:850px){main{grid-template-columns:1fr}}
+.big{font-weight:680;font-size:clamp(22px,3vw,31px);color:var(--sea);line-height:1.35}
+.hr{margin:18px 0 12px;border-top:1px solid var(--line);padding-top:15px}
+.grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));margin:12px 0}
+.grid button{padding:7px 2px}
+.grid small{display:block;font-size:12px}
+.grid b{display:block;font-size:18px}
+.tape{display:flex;gap:6px;flex-wrap:wrap}
+.tape i{padding:1px 7px;border:1px solid var(--line);min-width:24px;font-family:var(--mono);font-style:normal;text-align:center;border-radius:4px}
+.now{color:var(--sea);background:var(--sea0);font-weight:700}
+.else{color:var(--rust);background:var(--rust0);font-weight:700}
+.foot{margin-top:17px}
+
+#graph{width:100%;max-width:395px}
+#graph .wire{stroke:var(--wire);stroke-width:2;stroke-dasharray:5 4}
+#graph .edge{fill:none;stroke-width:3}
+#graph .rim{stroke:var(--sea)}#graph .inside{stroke:var(--blue)}
+#graph .node{fill:var(--paper);stroke-width:2.3}
+#graph text{text-anchor:middle;dominant-baseline:central;font-size:15px}
+#graph .label{font-weight:650;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:7;stroke-linejoin:round}
+#graph .dot{fill:var(--rust);stroke:var(--paper);stroke-width:1.3}
+.trace{border-left:3px solid var(--sea);padding-left:14px;margin:15px 0 20px}
+.trace:last-child{border-color:var(--blue)}
+.trace p{margin:5px 0}
+.trace h3{margin:0}
+.trace .tape{margin:6px 0}
+.summary{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#results{font-size:16px}
+#marks{grid-template-columns:repeat(auto-fit,minmax(82px,1fr))}
+#buttons{grid-template-columns:repeat(5,1fr)}
+#buttons small{font-size:12px}#buttons b{font-size:21px}
+#buttons{gap:5px}
+#marks button b{color:var(--rust)}
+#marks button b.zero{color:var(--mute)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:850px){.split{grid-template-columns:1fr;gap:10px}}
+#example{font-family:var(--mono)}
+</style></head>
+<body>
+<nav><a href="ribbon.html">← 两条环</a><span>星汉计划　/　动手试验 27</span><a href="questions.html">五个问题 →</a></nav>
+<header><h1>同样五根线，为什么这一次绕不回来？</h1>
+<p>一条虚线只有一份读数。外圈和内圈分别走一遍，看看能不能各自选到一个原点。先试“内圈隔一位走”，只改走法，别动虚线。</p></header>
+<div class="row" id="switches" role="group" aria-label="改变图的连接">
+<button id="five">五边形同序</button><button id="star">内圈隔一位走</button><button id="four">正方形</button><button id="three">三角形</button>
+</div>
+<main>
+<section><h2>一　两边共用同一根线</h2>
+<svg id="graph" viewBox="0 0 352 342" role="img" aria-label="带虚线读数的两条环，编号相同的内外顶点共用一根虚线"></svg>
+<p class="small" id="caption"></p>
+<div class="grid" id="buttons"></div>
+<p class="small">点击改读数。每条有 A、B、C 三种可能，两个端点会一起改。圆点数在第三步单独调整。</p>
+<div class="row"><button id="start">起初的读法</button><button id="uniform">全用 A</button><button id="again">换一组能用的</button></div>
+</section>
+<section aria-live="polite"><h2>二　沿途有没有漏掉一个值？</h2>
+<p class="small">从 0 出发。相同的字母加出 0，两个不同字母加出第三个。加 0 保持原样。</p>
+<div id="routes"></div>
+<div id="both"></div>
+<h3 class="hr">换遍虚线上的读数</h3><p id="results"></p>
+<p class="small foot">把各自漏掉的值选作原点，两圈可以选得不同。两圈读到的虚线必须完全相同。</p>
+</section>
+<section class="wide"><h2>三　改放圆点，再把所有可能加回来</h2>
+<div class="split"><div>
+<p id="rule"></p>
+<div class="grid" id="marks"></div>
+<div class="row"><button id="none">虚线不放点</button><button id="make" class="solid">找一次非零</button></div>
+</div>
+<div aria-live="polite">
+<p class="small">当前点表在整张网的读数</p>
+<p class="big" id="lamp"></p>
+<p id="pool"></p><p class="small foot" id="example"></p>
+</div>
+</div>
+</section>
+<details class="wide"><summary>两个问题怎样联系起来？</summary>
+<p>上面试一组虚线值，问两条环能否同时接好。下面改圆点数，问所有可行的虚线读法分别贡献多少，加起来还有没有剩余。上面只挑出一行看，下面总是用到全表。这两件事可以互相核对。</p>
+<p>若值用 A、B、C 表示，乘法里 A 是 1，B×B=C，B×C=A，C×C=B。每放一点，就乘一次这条边上的值。将两圈所有能用的起点分别相乘求和，再乘虚线点数给出的因子，得到这一行的贡献。最后用第一步的加法把每行加在一起。非零结果一定是 A，记作 1。</p>
+<p>正方形的初始例子沿途经过四个值，虽然回到 0 却无处可避开。试着改为 A、A、B、B。两种读法各有两个 A 和两个 B，次序改变就会得到不同的结果。</p></details>
+</main>
+<footer><a href="mirror.md">两条环的共同读数</a><a href="mirror-proof.md">一般公式</a><a href="mirror-checks.md">独立复算</a></footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), abc='0ABC'
+let n=5,k=1,values=[],dots=[],rows=[],live=[],readings=[]
+const pow=x=>1+x%3
+const times=(x,y)=>x&&y?pow(x+y-2):0
+const seq=(m)=>Array.from({length:m},(_,i)=>i)
+const word=(i,n)=>seq(n).map(j=>Math.floor(i/3**(n-1-j))%3)
+const label=w=>w.map(i=>abc[i]).join(' ')
+const index=d=>d.reduce((a,x)=>3*a+x,0)
+function path(v,s){
+ const ids=seq(n).map(i=>(i*s)%n)
+ const p=[0],w=ids.map(i=>v[i])
+ for(const a of w)p.push(p[p.length-1]^a)
+ const gap=[1,2,3].filter(a=>!p.includes(a))
+ const good=p[n]===0&&gap.length>0
+ let z=0
+ if(good) for(const j of gap)z^=n%2?1:j
+ return {ids,p,w,gap,good,z}
+}
+function one(v){
+ const outer=path(v,1),inner=path(v,k)
+ return {v,outer,inner,z:times(outer.z,inner.z)}
+}
+function term(r,d){
+ const g=d.reduce((a,x,i)=>a+x*(r.v[i]-1),0)
+ return times(r.z,pow(g))
+}
+function prepare(){
+ rows=seq(3**n).map(i=>one(word(i,n).map(v=>v+1)))
+ live=rows.filter(r=>r.z)
+ readings=seq(3**n).map(i=>{
+  const d=word(i,n)
+  return live.reduce((s,r)=>s^term(r,d),0)
+ })
+}
+function graph(){
+ const point=(j,r)=>[176+r*Math.sin(2*Math.PI*j/n),171-r*Math.cos(2*Math.PI*j/n)]
+ const str=p=>p.join(' ')
+ const circle=(p,r,c)=>'<circle class="'+c+'" cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'"/>'
+ const txt=(p,t,c='')=>'<text class="'+c+'" x="'+p[0]+'" y="'+p[1]+'">'+t+'</text>'
+ const poly=(r,s,c)=>'<polygon class="edge '+c+'" points="'+seq(n).map(i=>point(i*s,r).join(',')).join(' ')+'"/>'
+ const blend=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t)
+ let g=poly(151,1,'rim')+poly(76,k,'inside')
+ for(let i=0;i<n;i++){
+  g+='<path class="wire" d="M '+str(point(i,76))+' L '+str(point(i,151))+'"/>'
+  if(dots[i]>0)g+=circle(point(i,133),5,'dot')
+  if(dots[i]>1)g+=circle(point(i,94),5,'dot')
+  g+=txt(point(i,114),abc[values[i]],'label')
+ }
+ for(let i=0;i<n;i++) for(const [r,c] of [[151,'rim'],[76,'inside']])g+=circle(point(i,r),12,'node '+c)+txt(point(i,r),i+1)
+ if(n%2===0)for(const r of [151,76])g+=circle(blend(point(0,r),point(-1,r),.5),6,'dot')
+ $('graph').innerHTML=g
+}
+function route(a,title){
+ let reason=a.p[n]!==0?'没有回到 0。':a.good?'可选原点为 '+label(a.gap)+'。':'回到 0，四个值全走过，没有原点可选。'
+ return '<div class="trace"><h3>'+title+'　'+a.ids.map(x=>x+1).join(' → ')+'</h3><p>'+label(a.w)+'</p><div class="tape">'+a.p.map((x,i)=>'<i class="'+(i===n?(a.good?'now':'else'):'')+'">'+abc[x]+'</i>').join('')+'</div><p>'+reason+'</p></div>'
+}
+function render(){
+ const v=one(values),both=v.outer.good&&v.inner.good
+ for(const [key,L,s] of [['three',3,1],['four',4,1],['five',5,1],['star',5,2]])$(key).setAttribute('aria-pressed',n===L&&k===s)
+ $('caption').textContent=k===2?'这里连成非平面的 Petersen 图。两条线穿过的地方没有顶点，不能中途换线。':'上下两层按相同次序连成棱柱。顶点的数字给出虚线号，红点代表放的点数。'
+ graph()
+ seq(n).forEach(i=>{
+  const b=$('buttons').children[i],d=$('marks').children[i]
+  b.innerHTML='<small>线 '+(i+1)+'</small><b>'+abc[values[i]]+'</b>'
+  b.setAttribute('aria-label','虚线 '+(i+1)+' 目前为 '+abc[values[i]]+'，按下轮换字母')
+  d.innerHTML='<small>线 '+(i+1)+'</small><b class="'+(dots[i]?'':'zero')+'">'+dots[i]+' 点</b>'
+  d.setAttribute('aria-label','虚线 '+(i+1)+' 现在放了 '+dots[i]+' 点，按下改变点数')
+ })
+ $('routes').innerHTML=route(v.outer,'外圈')+route(v.inner,'内圈')
+ $('both').className=both?'ok':'bad'
+ $('both').textContent=both?'这组虚线值可以共用，两圈都能闭合。':'这组虚线值不能同时让两圈闭合。'
+ const ok=rows.filter(r=>r.outer.good).length
+ $('results').textContent=rows.length+' 组读法里，外圈有 '+ok+' 组可用，内圈也有 '+rows.filter(r=>r.inner.good).length+' 组可用。两圈都能用的有 '+live.length+' 组。'
+ $('again').disabled=!live.length
+ $('rule').textContent=n%2?'奇环预先留空。现在只在虚线上放点，每条可放 0、1、2 点。':'在每条偶环的 1 号顶点前一条实线上各放一点。接下来只改虚线上的点数。'
+ let t=readings[index(dots)]
+ $('lamp').textContent=(t?'1　有剩余':'0　没有剩余')
+ $('lamp').style.color=t?'var(--sea)':'var(--rust)'
+ $('make').disabled=!live.length
+ const counts=[0,0,0,0]
+ for(const r of live)counts[term(r,dots)]++
+ $('pool').textContent=live.length?'可共用的各行贡献了 '+counts[1]+' 个 A、'+counts[2]+' 个 B、'+counts[3]+' 个 C。换遍虚线点数，'+readings.length+' 份点表里有 '+readings.filter(x=>x).length+' 份非零。':'两边没有一组可以共用，'+readings.length+' 种点表全为零。这一图的交叉次序没有平面实现。'
+ $('example').textContent='上面选中的一行贡献 '+abc[term(v,dots)]+'。只换字母，整张表的和保持原样。'
+}
+function initial(){values=n===4?[1,2,1,2]:seq(n).map(j=>j<2?2+j:1)}
+function set(N,K){
+ n=N;k=K;initial();dots=Array(n).fill(0)
+ prepare()
+ for(const name of ['buttons','marks']){
+  const a=$(name);a.innerHTML='';a.style.gridTemplateColumns='repeat('+n+',minmax(0,1fr))'
+  seq(n).forEach(i=>{
+   const b=document.createElement('button')
+   b.onclick=()=>{if(name==='buttons')values[i]=values[i]%3+1;else dots[i]=(dots[i]+1)%3;render()}
+   a.append(b)
+  })
+ }
+ render()
+}
+$('five').onclick=()=>{if(n===5){k=1;prepare();render()}else set(5,1)}
+$('star').onclick=()=>{if(n===5){k=2;prepare();render()}else set(5,2)}
+$('four').onclick=()=>set(4,1)
+$('three').onclick=()=>set(3,1)
+$('start').onclick=()=>{initial();render()}
+$('uniform').onclick=()=>{values.fill(1);render()}
+$('again').onclick=()=>{
+ const j=live.findIndex(r=>r.v.join('')===values.join(''))
+ values=live[(j+1)%live.length].v.slice();render()
+}
+$('none').onclick=()=>{dots.fill(0);render()}
+$('make').onclick=()=>{dots=word(readings.indexOf(1),n);render()}
+set(5,1)
+</script></body></html>

@@ -2301,6 +2301,196 @@ Xinghan.Marked.Meeting.patch_dots	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Meeting.on_path	Quot.sound, propext
 Xinghan.Marked.Meeting.traced_follows	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Meeting.same	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.as_path	propext
+Xinghan.Marked.Mirror.path_two	none
+Xinghan.Marked.Mirror.ask_unit	propext
+Xinghan.Marked.Mirror.ask_two	propext
+Xinghan.Marked.Mirror.specification	Quot.sound, propext
+Xinghan.Marked.Mirror.measurement	Quot.sound, propext
+Xinghan.Marked.Mirror.free	Quot.sound, propext
+Xinghan.Marked.Mirror.requiring	Quot.sound, propext
+Xinghan.Marked.Mirror.assemble	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.feasible	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.restore	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.window	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.preserve_all	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.in_anchors	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.seated	propext
+Xinghan.Marked.Mirror.covers	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.held	propext
+Xinghan.Marked.Mirror.length_split	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.bill	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.yes_used	propext
+Xinghan.Marked.Mirror.no_used	propext
+Xinghan.Marked.Mirror.small	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.rate	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.mask_fail	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.on_same	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.filter_cons	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.sign_in	Quot.sound, propext
+Xinghan.Marked.Mirror.sign_out	Quot.sound, propext
+Xinghan.Marked.Mirror.rows_cover	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.pinned	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.records_eq	Quot.sound, propext
+Xinghan.Marked.Mirror.off_mark	propext
+Xinghan.Marked.Mirror.on_mark	propext
+Xinghan.Marked.Mirror.advance	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.opening	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.projected	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.dedup_same	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.match_sub	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.forward_formula	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.agree_values	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.gate_len	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.gate_action	none
+Xinghan.Marked.Mirror.gate_path	propext
+Xinghan.Marked.Mirror.look	Quot.sound, propext
+Xinghan.Marked.Mirror.enough	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.semantic	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.contexts	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.surround	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.act_merge	Quot.sound
+Xinghan.Marked.Mirror.composed	Quot.sound, propext
+Xinghan.Marked.Mirror.identity	propext
+Xinghan.Marked.Mirror.assoc	Quot.sound, propext
+Xinghan.Marked.Mirror.result	Quot.sound
+Xinghan.Marked.Mirror.compiled	Quot.sound, propext
+Xinghan.Marked.Mirror.stream	Quot.sound, propext
+Xinghan.Marked.Mirror.reads	Quot.sound, propext
+Xinghan.Marked.Mirror.probe	propext
+Xinghan.Marked.Mirror.nine_ok	Quot.sound, propext
+Xinghan.Marked.Mirror.separate_by	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.diagonal_only	propext
+Xinghan.Marked.Mirror.must_diag	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.method_swap	Quot.sound, propext
+Xinghan.Marked.Mirror.tagged	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.on_two	Classical.choice, propext
+Xinghan.Marked.Mirror.on_one	Classical.choice, propext
+Xinghan.Marked.Mirror.effect	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.nonempty	Quot.sound, propext
+Xinghan.Marked.Mirror.active	Quot.sound, propext
+Xinghan.Marked.Mirror.product	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.per_ring	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.no_loss	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.kinds_len	propext
+Xinghan.Marked.Mirror.kinds_ok	none
+Xinghan.Marked.Mirror.every	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.first	none
+Xinghan.Marked.Mirror.second	none
+Xinghan.Marked.Mirror.branches	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.no_cost	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.total_min	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.preferred_ok	none
+Xinghan.Marked.Mirror.joint	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.front_eq	none
+Xinghan.Marked.Mirror.path_eq	propext
+Xinghan.Marked.Mirror.aside_rim	none
+Xinghan.Marked.Mirror.route	Quot.sound, propext
+Xinghan.Marked.Mirror.fill	Quot.sound, propext
+Xinghan.Marked.Mirror.connected	propext
+Xinghan.Marked.Mirror.on_line	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.on_loop	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.all_edges	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.layout_cons	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.save	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.reg	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.keep_web	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.march	Quot.sound, propext
+Xinghan.Marked.Mirror.dictates	Quot.sound, propext
+Xinghan.Marked.Mirror.pinning	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.agrees_accept	Quot.sound, propext
+Xinghan.Marked.Mirror.exact_pins	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.miss_zero	none
+Xinghan.Marked.Mirror.shift_Q	none
+Xinghan.Marked.Mirror.miss_step	propext
+Xinghan.Marked.Mirror.progress	Quot.sound, propext
+Xinghan.Marked.Mirror.closed_at	Quot.sound, propext
+Xinghan.Marked.Mirror.closed	Quot.sound, propext
+Xinghan.Marked.Mirror.match_true	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.two_needed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.mem_part	Classical.choice, propext
+Xinghan.Marked.Mirror.per_pair	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.per_diag	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.length_all	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.nine_min	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.unit_eq	propext
+Xinghan.Marked.Mirror.void_eq	propext
+Xinghan.Marked.Mirror.separate	propext
+Xinghan.Marked.Mirror.one_eq	propext
+Xinghan.Marked.Mirror.two_eq	propext
+Xinghan.Marked.Mirror.unique	propext
+Xinghan.Marked.Mirror.recorded	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.before_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.repeat_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.free_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.len_letters	propext
+Xinghan.Marked.Mirror.flat_repeat	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.residual	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.front_apply	none
+Xinghan.Marked.Mirror.line_at	Quot.sound, propext
+Xinghan.Marked.Mirror.path_front	Quot.sound, propext
+Xinghan.Marked.Mirror.round_ok	Quot.sound, propext
+Xinghan.Marked.Mirror.from_web	Quot.sound, propext
+Xinghan.Marked.Mirror.same_rim	Quot.sound, propext
+Xinghan.Marked.Mirror.loop_by	Quot.sound, propext
+Xinghan.Marked.Mirror.preserve	Quot.sound, propext
+Xinghan.Marked.Mirror.choice	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.appears	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.output_ok	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.solves_exactly	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.original	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.zero_baseline	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.chairs_eq	none
+Xinghan.Marked.Mirror.chairs_in	propext
+Xinghan.Marked.Mirror.seats	none
+Xinghan.Marked.Mirror.occupied	Quot.sound, propext
+Xinghan.Marked.Mirror.checked	Quot.sound, propext
+Xinghan.Marked.Mirror.check_necessary	Quot.sound, propext
+Xinghan.Marked.Mirror.tails	propext
+Xinghan.Marked.Mirror.transport	propext
+Xinghan.Marked.Mirror.pull	Classical.choice, propext
+Xinghan.Marked.Mirror.separated	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.inspect_order	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.exact_factor	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.pair	none
+Xinghan.Marked.Mirror.restrict	propext
+Xinghan.Marked.Mirror.pair_ok	none
+Xinghan.Marked.Mirror.single_no	Quot.sound, propext
+Xinghan.Marked.Mirror.double_ok	Quot.sound, propext
+Xinghan.Marked.Mirror.short	Quot.sound, propext
+Xinghan.Marked.Mirror.strict	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.sharp	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.point_back	none
+Xinghan.Marked.Mirror.dot_back	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.rank_bound	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.decode_rank	none
+Xinghan.Marked.Mirror.rank_decode	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.optimal	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.all_seventeen	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.before_act	none
+Xinghan.Marked.Mirror.record_eq	Quot.sound
+Xinghan.Marked.Mirror.realized	none
+Xinghan.Marked.Mirror.short_sample	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.exists_leaf	propext
+Xinghan.Marked.Mirror.leaves_le	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.at_least_five	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.five_ok	none
+Xinghan.Marked.Mirror.minimum	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.turn_add	none
+Xinghan.Marked.Mirror.back	none
+Xinghan.Marked.Mirror.pass	propext
+Xinghan.Marked.Mirror.made	Quot.sound, propext
+Xinghan.Marked.Mirror.append	none
+Xinghan.Marked.Mirror.chain	Quot.sound, propext
+Xinghan.Marked.Mirror.backwards	Quot.sound, propext
+Xinghan.Marked.Mirror.rotate	Quot.sound, propext
+Xinghan.Marked.Mirror.reverse_ok	Quot.sound, propext
+Xinghan.Marked.Mirror.signal_cons	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.step_right	Classical.choice, propext
+Xinghan.Marked.Mirror.unpaint	propext
+Xinghan.Marked.Mirror.painted	propext
+Xinghan.Marked.Mirror.growing	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Mirror.open_one	Classical.choice, Quot.sound, propext
 Xinghan.Marked.chart0_fit	propext
 Xinghan.Marked.chart0_verify	Classical.choice, propext
 Xinghan.Marked.chart0_certificate	Classical.choice, Quot.sound, propext
