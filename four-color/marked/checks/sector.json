@@ -1,0 +1,1372 @@
+{
+  "counts": {
+    "one": 127,
+    "self": 59,
+    "genera_0": 892,
+    "groups": 1021,
+    "lifts": 3054,
+    "largest_bits": 152,
+    "largest_dimension": 76,
+    "witnesses": 127,
+    "direct": 18602,
+    "bright": 2934,
+    "lower_degree": 1900,
+    "restricted": 128,
+    "genera_1": 110,
+    "matrix_probes": 19548,
+    "dark": 47,
+    "genera_2": 17,
+    "degree": 10,
+    "genera_3": 2
+  },
+  "joined": {
+    "dark": 3,
+    "genera_1": 102,
+    "groups": 264,
+    "lifts": 864,
+    "genera_2": 36,
+    "genera_0": 84,
+    "genera_3": 30,
+    "genera_4": 12,
+    "largest_bits": 32,
+    "largest_dimension": 16,
+    "matrix_probes": 29304,
+    "direct": 324,
+    "bright": 9,
+    "lower_degree": 72,
+    "restricted": 9,
+    "one": 6,
+    "witnesses": 6
+  },
+  "examples": {
+    "same": {
+      "axes": [
+        39,
+        35,
+        21,
+        15
+      ],
+      "rows": [
+        {
+          "B": 6,
+          "q": 8,
+          "rank": 3,
+          "genus": 1,
+          "components": [
+            6
+          ],
+          "odd": 0
+        },
+        {
+          "B": 7,
+          "q": 8,
+          "rank": 3,
+          "genus": 1,
+          "components": [
+            7
+          ],
+          "odd": 0
+        },
+        {
+          "B": 9,
+          "q": 6,
+          "rank": 2,
+          "genus": 1,
+          "components": [
+            1,
+            8
+          ],
+          "odd": 3
+        },
+        {
+          "B": 14,
+          "q": 8,
+          "rank": 3,
+          "genus": 1,
+          "components": [
+            14
+          ],
+          "odd": 0
+        },
+        {
+          "B": 15,
+          "q": 8,
+          "rank": 3,
+          "genus": 1,
+          "components": [
+            15
+          ],
+          "odd": 0
+        }
+      ],
+      "construction": {
+        "degree": 1,
+        "sectors": 0,
+        "bits": 0,
+        "dimensions": [
+          0,
+          0
+        ],
+        "status": "dark"
+      },
+      "matrix": null
+    },
+    "turn": {
+      "axes": [
+        39,
+        35
+      ],
+      "rows": [
+        {
+          "B": 1,
+          "q": 6,
+          "rank": 1,
+          "genus": 0,
+          "components": [
+            1
+          ],
+          "odd": 1
+        },
+        {
+          "B": 2,
+          "q": 8,
+          "rank": 1,
+          "genus": 1,
+          "components": [
+            2
+          ],
+          "odd": 0
+        },
+        {
+          "B": 3,
+          "q": 8,
+          "rank": 1,
+          "genus": 1,
+          "components": [
+            3
+          ],
+          "odd": 0
+        }
+      ],
+      "construction": {
+        "degree": 1,
+        "sectors": 1,
+        "bits": 2,
+        "dimensions": [
+          1,
+          1
+        ],
+        "status": "one",
+        "dots": [
+          39
+        ]
+      },
+      "matrix": null
+    },
+    "D": {
+      "axes": [
+        4,
+        0,
+        2,
+        27,
+        48,
+        39,
+        60,
+        69
+      ],
+      "rows": [
+        {
+          "B": 45,
+          "q": 12,
+          "rank": 4,
+          "genus": 1,
+          "components": [
+            1,
+            4,
+            8,
+            32
+          ],
+          "odd": 13
+        },
+        {
+          "B": 50,
+          "q": 16,
+          "rank": 6,
+          "genus": 1,
+          "components": [
+            34,
+            16
+          ],
+          "odd": 2
+        },
+        {
+          "B": 54,
+          "q": 18,
+          "rank": 6,
+          "genus": 2,
+          "components": [
+            38,
+            16
+          ],
+          "odd": 3
+        },
+        {
+          "B": 58,
+          "q": 16,
+          "rank": 6,
+          "genus": 1,
+          "components": [
+            42,
+            16
+          ],
+          "odd": 2
+        },
+        {
+          "B": 62,
+          "q": 18,
+          "rank": 6,
+          "genus": 2,
+          "components": [
+            46,
+            16
+          ],
+          "odd": 3
+        },
+        {
+          "B": 67,
+          "q": 16,
+          "rank": 7,
+          "genus": 0,
+          "components": [
+            67
+          ],
+          "odd": 0
+        },
+        {
+          "B": 71,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            71
+          ],
+          "odd": 1
+        },
+        {
+          "B": 75,
+          "q": 16,
+          "rank": 7,
+          "genus": 0,
+          "components": [
+            75
+          ],
+          "odd": 0
+        },
+        {
+          "B": 79,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            79
+          ],
+          "odd": 1
+        },
+        {
+          "B": 115,
+          "q": 16,
+          "rank": 7,
+          "genus": 0,
+          "components": [
+            115
+          ],
+          "odd": 0
+        },
+        {
+          "B": 119,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            119
+          ],
+          "odd": 1
+        },
+        {
+          "B": 123,
+          "q": 16,
+          "rank": 7,
+          "genus": 0,
+          "components": [
+            123
+          ],
+          "odd": 0
+        },
+        {
+          "B": 127,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            127
+          ],
+          "odd": 1
+        },
+        {
+          "B": 146,
+          "q": 20,
+          "rank": 7,
+          "genus": 2,
+          "components": [
+            146
+          ],
+          "odd": 0
+        },
+        {
+          "B": 150,
+          "q": 22,
+          "rank": 7,
+          "genus": 3,
+          "components": [
+            150
+          ],
+          "odd": 1
+        },
+        {
+          "B": 154,
+          "q": 20,
+          "rank": 7,
+          "genus": 2,
+          "components": [
+            154
+          ],
+          "odd": 0
+        },
+        {
+          "B": 158,
+          "q": 22,
+          "rank": 7,
+          "genus": 3,
+          "components": [
+            158
+          ],
+          "odd": 1
+        },
+        {
+          "B": 189,
+          "q": 16,
+          "rank": 5,
+          "genus": 2,
+          "components": [
+            177,
+            4,
+            8
+          ],
+          "odd": 5
+        },
+        {
+          "B": 195,
+          "q": 16,
+          "rank": 7,
+          "genus": 0,
+          "components": [
+            195
+          ],
+          "odd": 0
+        },
+        {
+          "B": 199,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            199
+          ],
+          "odd": 1
+        },
+        {
+          "B": 203,
+          "q": 16,
+          "rank": 7,
+          "genus": 0,
+          "components": [
+            203
+          ],
+          "odd": 0
+        },
+        {
+          "B": 207,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            207
+          ],
+          "odd": 1
+        },
+        {
+          "B": 210,
+          "q": 20,
+          "rank": 7,
+          "genus": 2,
+          "components": [
+            210
+          ],
+          "odd": 0
+        },
+        {
+          "B": 211,
+          "q": 20,
+          "rank": 6,
+          "genus": 3,
+          "components": [
+            19,
+            192
+          ],
+          "odd": 2
+        },
+        {
+          "B": 214,
+          "q": 22,
+          "rank": 7,
+          "genus": 3,
+          "components": [
+            214
+          ],
+          "odd": 1
+        },
+        {
+          "B": 215,
+          "q": 22,
+          "rank": 6,
+          "genus": 4,
+          "components": [
+            23,
+            192
+          ],
+          "odd": 3
+        },
+        {
+          "B": 218,
+          "q": 20,
+          "rank": 7,
+          "genus": 2,
+          "components": [
+            218
+          ],
+          "odd": 0
+        },
+        {
+          "B": 219,
+          "q": 20,
+          "rank": 6,
+          "genus": 3,
+          "components": [
+            27,
+            192
+          ],
+          "odd": 2
+        },
+        {
+          "B": 222,
+          "q": 22,
+          "rank": 7,
+          "genus": 3,
+          "components": [
+            222
+          ],
+          "odd": 1
+        },
+        {
+          "B": 223,
+          "q": 22,
+          "rank": 6,
+          "genus": 4,
+          "components": [
+            31,
+            192
+          ],
+          "odd": 3
+        },
+        {
+          "B": 237,
+          "q": 12,
+          "rank": 4,
+          "genus": 1,
+          "components": [
+            65,
+            4,
+            8,
+            160
+          ],
+          "odd": 13
+        },
+        {
+          "B": 242,
+          "q": 16,
+          "rank": 6,
+          "genus": 1,
+          "components": [
+            98,
+            144
+          ],
+          "odd": 2
+        },
+        {
+          "B": 243,
+          "q": 16,
+          "rank": 7,
+          "genus": 0,
+          "components": [
+            243
+          ],
+          "odd": 0
+        },
+        {
+          "B": 246,
+          "q": 18,
+          "rank": 6,
+          "genus": 2,
+          "components": [
+            102,
+            144
+          ],
+          "odd": 3
+        },
+        {
+          "B": 247,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            247
+          ],
+          "odd": 1
+        },
+        {
+          "B": 250,
+          "q": 16,
+          "rank": 6,
+          "genus": 1,
+          "components": [
+            106,
+            144
+          ],
+          "odd": 2
+        },
+        {
+          "B": 251,
+          "q": 16,
+          "rank": 7,
+          "genus": 0,
+          "components": [
+            251
+          ],
+          "odd": 0
+        },
+        {
+          "B": 253,
+          "q": 16,
+          "rank": 5,
+          "genus": 2,
+          "components": [
+            241,
+            4,
+            8
+          ],
+          "odd": 5
+        },
+        {
+          "B": 254,
+          "q": 18,
+          "rank": 6,
+          "genus": 2,
+          "components": [
+            110,
+            144
+          ],
+          "odd": 3
+        },
+        {
+          "B": 255,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            255
+          ],
+          "odd": 1
+        }
+      ],
+      "construction": {
+        "degree": 2,
+        "sectors": 8,
+        "bits": 16,
+        "dimensions": [
+          1,
+          4,
+          7
+        ],
+        "status": "dark"
+      },
+      "matrix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "C": {
+      "axes": [
+        4,
+        0,
+        15,
+        27,
+        48,
+        39,
+        60,
+        69
+      ],
+      "rows": [
+        {
+          "B": 45,
+          "q": 16,
+          "rank": 5,
+          "genus": 2,
+          "components": [
+            5,
+            8,
+            32
+          ],
+          "odd": 6
+        },
+        {
+          "B": 54,
+          "q": 14,
+          "rank": 6,
+          "genus": 0,
+          "components": [
+            38,
+            16
+          ],
+          "odd": 3
+        },
+        {
+          "B": 62,
+          "q": 14,
+          "rank": 6,
+          "genus": 0,
+          "components": [
+            46,
+            16
+          ],
+          "odd": 3
+        },
+        {
+          "B": 67,
+          "q": 16,
+          "rank": 7,
+          "genus": 0,
+          "components": [
+            67
+          ],
+          "odd": 0
+        },
+        {
+          "B": 75,
+          "q": 16,
+          "rank": 7,
+          "genus": 0,
+          "components": [
+            75
+          ],
+          "odd": 0
+        },
+        {
+          "B": 115,
+          "q": 16,
+          "rank": 7,
+          "genus": 0,
+          "components": [
+            115
+          ],
+          "odd": 0
+        },
+        {
+          "B": 123,
+          "q": 16,
+          "rank": 7,
+          "genus": 0,
+          "components": [
+            123
+          ],
+          "odd": 0
+        },
+        {
+          "B": 150,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            150
+          ],
+          "odd": 1
+        },
+        {
+          "B": 158,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            158
+          ],
+          "odd": 1
+        },
+        {
+          "B": 189,
+          "q": 20,
+          "rank": 6,
+          "genus": 3,
+          "components": [
+            181,
+            8
+          ],
+          "odd": 2
+        },
+        {
+          "B": 195,
+          "q": 16,
+          "rank": 7,
+          "genus": 0,
+          "components": [
+            195
+          ],
+          "odd": 0
+        },
+        {
+          "B": 203,
+          "q": 16,
+          "rank": 7,
+          "genus": 0,
+          "components": [
+            203
+          ],
+          "odd": 0
+        },
+        {
+          "B": 211,
+          "q": 20,
+          "rank": 6,
+          "genus": 3,
+          "components": [
+            19,
+            192
+          ],
+          "odd": 2
+        },
+        {
+          "B": 214,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            214
+          ],
+          "odd": 1
+        },
+        {
+          "B": 219,
+          "q": 20,
+          "rank": 6,
+          "genus": 3,
+          "components": [
+            27,
+            192
+          ],
+          "odd": 2
+        },
+        {
+          "B": 222,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            222
+          ],
+          "odd": 1
+        },
+        {
+          "B": 237,
+          "q": 16,
+          "rank": 5,
+          "genus": 2,
+          "components": [
+            69,
+            8,
+            160
+          ],
+          "odd": 6
+        },
+        {
+          "B": 243,
+          "q": 16,
+          "rank": 7,
+          "genus": 0,
+          "components": [
+            243
+          ],
+          "odd": 0
+        },
+        {
+          "B": 246,
+          "q": 14,
+          "rank": 6,
+          "genus": 0,
+          "components": [
+            102,
+            144
+          ],
+          "odd": 3
+        },
+        {
+          "B": 251,
+          "q": 16,
+          "rank": 7,
+          "genus": 0,
+          "components": [
+            251
+          ],
+          "odd": 0
+        },
+        {
+          "B": 253,
+          "q": 20,
+          "rank": 6,
+          "genus": 3,
+          "components": [
+            245,
+            8
+          ],
+          "odd": 2
+        },
+        {
+          "B": 254,
+          "q": 14,
+          "rank": 6,
+          "genus": 0,
+          "components": [
+            110,
+            144
+          ],
+          "odd": 3
+        }
+      ],
+      "construction": {
+        "degree": 2,
+        "sectors": 12,
+        "bits": 32,
+        "dimensions": [
+          1,
+          7,
+          14
+        ],
+        "status": "one",
+        "dots": [
+          27,
+          69
+        ]
+      },
+      "matrix": [
+        0,
+        0,
+        0,
+        128,
+        0,
+        0,
+        0,
+        8
+      ]
+    },
+    "S": {
+      "axes": [
+        4,
+        0,
+        27,
+        18,
+        48,
+        39,
+        60,
+        69
+      ],
+      "rows": [
+        {
+          "B": 37,
+          "q": 14,
+          "rank": 6,
+          "genus": 0,
+          "components": [
+            5,
+            32
+          ],
+          "odd": 3
+        },
+        {
+          "B": 45,
+          "q": 14,
+          "rank": 6,
+          "genus": 0,
+          "components": [
+            13,
+            32
+          ],
+          "odd": 3
+        },
+        {
+          "B": 58,
+          "q": 14,
+          "rank": 6,
+          "genus": 0,
+          "components": [
+            42,
+            16
+          ],
+          "odd": 3
+        },
+        {
+          "B": 62,
+          "q": 14,
+          "rank": 6,
+          "genus": 0,
+          "components": [
+            46,
+            16
+          ],
+          "odd": 3
+        },
+        {
+          "B": 67,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            67
+          ],
+          "odd": 1
+        },
+        {
+          "B": 79,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            79
+          ],
+          "odd": 1
+        },
+        {
+          "B": 115,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            115
+          ],
+          "odd": 1
+        },
+        {
+          "B": 127,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            127
+          ],
+          "odd": 1
+        },
+        {
+          "B": 154,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            154
+          ],
+          "odd": 1
+        },
+        {
+          "B": 158,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            158
+          ],
+          "odd": 1
+        },
+        {
+          "B": 181,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            181
+          ],
+          "odd": 1
+        },
+        {
+          "B": 189,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            189
+          ],
+          "odd": 1
+        },
+        {
+          "B": 195,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            195
+          ],
+          "odd": 1
+        },
+        {
+          "B": 207,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            207
+          ],
+          "odd": 1
+        },
+        {
+          "B": 211,
+          "q": 22,
+          "rank": 6,
+          "genus": 4,
+          "components": [
+            19,
+            192
+          ],
+          "odd": 3
+        },
+        {
+          "B": 218,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            218
+          ],
+          "odd": 1
+        },
+        {
+          "B": 222,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            222
+          ],
+          "odd": 1
+        },
+        {
+          "B": 223,
+          "q": 22,
+          "rank": 6,
+          "genus": 4,
+          "components": [
+            31,
+            192
+          ],
+          "odd": 3
+        },
+        {
+          "B": 229,
+          "q": 14,
+          "rank": 6,
+          "genus": 0,
+          "components": [
+            69,
+            160
+          ],
+          "odd": 3
+        },
+        {
+          "B": 237,
+          "q": 14,
+          "rank": 6,
+          "genus": 0,
+          "components": [
+            77,
+            160
+          ],
+          "odd": 3
+        },
+        {
+          "B": 243,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            243
+          ],
+          "odd": 1
+        },
+        {
+          "B": 245,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            245
+          ],
+          "odd": 1
+        },
+        {
+          "B": 250,
+          "q": 14,
+          "rank": 6,
+          "genus": 0,
+          "components": [
+            106,
+            144
+          ],
+          "odd": 3
+        },
+        {
+          "B": 253,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            253
+          ],
+          "odd": 1
+        },
+        {
+          "B": 254,
+          "q": 14,
+          "rank": 6,
+          "genus": 0,
+          "components": [
+            110,
+            144
+          ],
+          "odd": 3
+        },
+        {
+          "B": 255,
+          "q": 18,
+          "rank": 7,
+          "genus": 1,
+          "components": [
+            255
+          ],
+          "odd": 1
+        }
+      ],
+      "construction": {
+        "degree": 2,
+        "sectors": 8,
+        "bits": 32,
+        "dimensions": [
+          1,
+          8,
+          16
+        ],
+        "status": "one",
+        "dots": [
+          27,
+          69
+        ]
+      },
+      "matrix": [
+        0,
+        0,
+        128,
+        128,
+        0,
+        0,
+        0,
+        12
+      ]
+    }
+  },
+  "long": [
+    {
+      "length": 13,
+      "left": "D",
+      "matrix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "result": {
+        "degree": 2,
+        "sectors": 8,
+        "bits": 16,
+        "dimensions": [
+          1,
+          4,
+          7
+        ],
+        "status": "dark"
+      }
+    },
+    {
+      "length": 300,
+      "left": "D",
+      "matrix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "result": {
+        "degree": 2,
+        "sectors": 8,
+        "bits": 16,
+        "dimensions": [
+          1,
+          4,
+          7
+        ],
+        "status": "dark"
+      }
+    },
+    {
+      "length": 13,
+      "left": "C",
+      "matrix": [
+        0,
+        0,
+        0,
+        128,
+        0,
+        0,
+        0,
+        8
+      ],
+      "result": {
+        "degree": 2,
+        "sectors": 12,
+        "bits": 32,
+        "dimensions": [
+          1,
+          7,
+          14
+        ],
+        "status": "one",
+        "dots": [
+          27,
+          225
+        ]
+      }
+    },
+    {
+      "length": 300,
+      "left": "C",
+      "matrix": [
+        0,
+        0,
+        0,
+        128,
+        0,
+        0,
+        0,
+        8
+      ],
+      "result": {
+        "degree": 2,
+        "sectors": 12,
+        "bits": 32,
+        "dimensions": [
+          1,
+          7,
+          14
+        ],
+        "status": "one",
+        "dots": [
+          27,
+          3669
+        ]
+      }
+    },
+    {
+      "length": 13,
+      "left": "S",
+      "matrix": [
+        0,
+        0,
+        128,
+        128,
+        0,
+        0,
+        0,
+        12
+      ],
+      "result": {
+        "degree": 2,
+        "sectors": 8,
+        "bits": 32,
+        "dimensions": [
+          1,
+          8,
+          16
+        ],
+        "status": "one",
+        "dots": [
+          27,
+          225
+        ]
+      }
+    },
+    {
+      "length": 300,
+      "left": "S",
+      "matrix": [
+        0,
+        0,
+        128,
+        128,
+        0,
+        0,
+        0,
+        12
+      ],
+      "result": {
+        "degree": 2,
+        "sectors": 8,
+        "bits": 32,
+        "dimensions": [
+          1,
+          8,
+          16
+        ],
+        "status": "one",
+        "dots": [
+          27,
+          3669
+        ]
+      }
+    }
+  ]
+}

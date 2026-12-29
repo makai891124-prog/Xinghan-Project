@@ -99,6 +99,7 @@ import FifteenPathResult
 import FifteenReachHidden
 import FifteenJetColor
 import FifteenResidueTransport
+import FifteenSectorPairs
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
