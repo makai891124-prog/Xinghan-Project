@@ -102,6 +102,8 @@ Xinghan Project · Observation and Construction
 
 **我们听到同一道题了吗？**　[试换预算](four-color/marked/aim.html) · [八种题意](four-color/marked/aim.md) · [证明和复算](four-color/marked/aim-proof.md)。26 问 60 点时两人都说能认出来。把预算换成 12 问 23 点，能分开四种不同的预算响应。Lean 给出全部 217 对的精确范围，并用两份真表说明同判的任务仍要核对交付目标。
 
+**亲眼看见和推算出来，差几问？**　[自己选一份](four-color/marked/mean.html) · [手算](four-color/marked/mean.md) · [完整证明](four-color/marked/mean-proof.md)。同样的立方体，已知旧点总数除以三余二，单点题最坏都要五问。把 81 种记忆各试一次，保证见亮、恢复答卷、两者兼顾分别最少 143、399、405 问。
+
 五个位置上，每一对允许同色的点都能分别找到一份合适的着色。能否找到一份着色，同时兑现两次复用？这次尝试从边界观察出发，用 Lean 4 推出边数界和一般五色定理，证明一般四色与五邻点复用条件等价。**绕开构型分类的四色证明仍未完成。**
 
 **从最初的标价问题重读四色**　[简明导读](four-color/valuation-atlas.md) · [五点互动页](four-color/kernel.html) · [已排除的十二项分支](four-color/twelve-defect.md) · [核计数和四比一](four-color/kernel-field.md) · [能先指出一条边吗](four-color/shared-edge.md) · [互补两侧](four-color/outer-classes.md) · [动手换簇](four-color/paired-rim.html) · [至少三处](four-color/weak-sides.md) · [长奇环](four-color/weak-gap.md) · [升到高维](four-color/higher-view.md) · [两面四方向](four-color/four-directions.html)

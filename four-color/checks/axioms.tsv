@@ -2335,6 +2335,10 @@ Xinghan.Marked.Listen.Hear.Floor.one_left	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Listen.Hear.Floor.many	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Listen.Hear.Floor.two_sixes	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Listen.Hear.Floor.anchor	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.as_wall	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.form_four	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.form_join	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Floor.form_three	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Listen.Hear.Floor.holes_on_four	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Listen.Hear.Floor.one_join	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Listen.Hear.Floor.triple_ask	Classical.choice, Quot.sound, propext
@@ -2953,6 +2957,83 @@ Xinghan.Marked.Listen.unit	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Listen.write	Classical.choice, propext
 Xinghan.Marked.Listen.assembly	Classical.choice, propext
 Xinghan.Marked.Listen.saved	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Mean.same_fee	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.three_prices	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.five_everywhere	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.last_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.both_steps	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.waits	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.dim_cons	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.dim_append	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.dim_face	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.dim_list	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.next_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.hit	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.hit_count	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.fastest	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.field	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.initial	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.beginning	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.after_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.after_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.at_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.chosen_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.tied_size	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.positive	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.dot_disjoint	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.pair_count	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.disjoint_pair	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.joined	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.five_left	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.at_three	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.bound_three	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.fourth_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.four_bound	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.own	propext
+Xinghan.Marked.Listen.Hear.Mean.last_lamp	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.enough	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.no_light	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Mean.four_needed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.early_iff	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Mean.early_same	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.subset_word	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.up_to_six	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.roads	propext
+Xinghan.Marked.Listen.Hear.Mean.relay_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.relayed	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.sleeping	propext
+Xinghan.Marked.Listen.Hear.Mean.sleep_log	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.capped	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.saved_six	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.route	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.twin	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.short_dark	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.first_four	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.hunt_min	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.finish	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.instant	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Mean.stop_count	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.one_per_stop	none
+Xinghan.Marked.Listen.Hear.Mean.heard	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.still_out	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.joined_count	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.cost_min	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.standard	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.individual	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.allowance	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.relay_min	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.both_min	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.fits_both	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.only_single	propext
+Xinghan.Marked.Listen.Hear.Mean.log_append	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Mean.shortcut	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Mean.recover	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.resume	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.grounded	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.none_here	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.first_only	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.second_only	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Mean.joint	Classical.choice, Quot.sound, propext
 Xinghan.Marked.Meeting.zero	none
 Xinghan.Marked.Meeting.one	none
 Xinghan.Marked.Meeting.alike	propext

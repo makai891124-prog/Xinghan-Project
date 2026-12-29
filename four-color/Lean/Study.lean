@@ -125,6 +125,7 @@ import FifteenTradePay
 import FifteenFacesHunt
 import FifteenFloorReal
 import FifteenTaskScope
+import FifteenMeanBest
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
@@ -386,6 +387,7 @@ Listen.Hear.Trade.exchange 则构造十三问、至多二十三点的真实方�
 Listen.Hear.Faces 在余二的 81 份记忆上用六个面还原单点题全部读数。证明每份非常值面表都能实现，给出各自重数。任一组单点题保证见亮、恢复整张单点答卷、连通六面三者等价。即使逐题选择，最坏也要五问才见亮。
 Listen.Hear.Floor 在同一张立方体的可重复试验里证明，不限提问次数时，辨认旧记忆的最坏新增点数恰为 23。两项最坏预算同时可达，当且仅当至少容纳十二问二十四点或十三问二十三点。
 Listen.Hear.Task 在八种明确的立方体实验上证明四种预算判词的充要条件。十二问二十三点一次即可分出全部四类预算响应，预算相同不保证做法可通用。题意清单中若有两种判词则返回一对实际分歧。
+Listen.Hear.Mean 分开见亮、恢复单点答卷与同时完成两者。对第 2 组所有 81 份记忆各提问一次完整流程，最少总问数为 143、399 与 405。三种结果都由明确提问树达到。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

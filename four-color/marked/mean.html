@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 · 亲眼看见和推算出来，差几问？</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+header,nav,.row,.bar,.note,.status{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;color:var(--mute);font-size:14px}
+nav{gap:18px}h1{font:700 clamp(29px,4vw,44px)/1.3 var(--serif);margin:28px 0 10px}
+h2{font:700 22px/1.5 var(--serif);margin:0 0 8px}
+.lead{max-width:53em}button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 12px;min-height:44px;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea0);border-color:var(--sea);box-shadow:inset 0 -3px var(--sea)}
+.bar{margin:20px 0 15px}.bar>span{font-size:14px;color:var(--mute);margin-right:6px}
+.work{display:grid;grid-template-columns:minmax(300px,.98fr) minmax(368px,1.2fr);gap:23px;align-items:start}
+.chart,.choices{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.mute,small{font-size:14px;color:var(--mute)}
+svg{width:min(100%,375px);display:block;margin:3px auto 8px}svg text{font:600 15px var(--mono);text-anchor:middle;fill:var(--ink)}
+.aa{color:var(--sea)}.bb{color:var(--rust)}
+.status{padding:8px 0;border-top:1px solid var(--line);gap:6px 12px;font-size:15px}.status strong{min-width:1em}
+
+.work{grid-template-columns:minmax(300px,0.9fr) minmax(355px,1.1fr);gap:19px}
+.form{display:flex;flex-wrap:wrap;align-items:center;gap:8px 15px;padding:10px 0}
+label{display:flex;align-items:center;gap:8px}
+h3{font-size:16px}
+.level{border-top:1px solid var(--line);padding:11px 0 4px}
+.level strong{font-family:var(--mono);color:var(--sea);font-size:23px;white-space:nowrap}
+.level h3{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.rail{height:15px;background:var(--bg);margin:6px 0;overflow:hidden;border-radius:3px}
+.rail div{height:100%;background:var(--sea)}
+.level:nth-child(2) .rail div{background:var(--blue)}.level:nth-child(2) strong{color:var(--blue)}
+.level:nth-child(3) .rail div{background:var(--rust)}.level:nth-child(3) strong{color:var(--rust)}
+.small{font-size:14px;color:var(--mute)}
+.large{font:700 20px/1.5 var(--serif);padding-top:4px}
+.note{background:var(--sea0);border-left:4px solid var(--sea);padding:13px 15px;margin:12px 0;border-radius:5px;font-size:15px}
+.order{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0}
+.order span{background:var(--bg);border-radius:6px;display:grid;text-align:center;color:var(--mute);padding:5px 2px;font-size:13px}
+.order b{font-size:15px}.order .bright{background:var(--rust0);color:var(--rust)}.order .off{background:var(--sea0);color:var(--sea)}.order .skip{color:var(--blue);background:var(--blue0)}
+#steps{font-size:15px;gap:7px}
+#control{gap:5px}#control button{font-size:14px}
+#tot{margin-top:14px}
+#message,#result{font-size:15px}
+#word{font:600 15px var(--mono);letter-spacing:.11em}
+aside,footer{border-top:1px solid var(--line);padding-top:19px;margin-top:23px}
+summary{font-weight:bold;color:var(--sea);cursor:pointer;min-height:44px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:6px;text-align:center;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+#sides{font-size:14px}
+@media(max-width:820px){.work{grid-template-columns:1fr}body{padding:19px}.chart,.choices{padding:14px}.bar{margin-bottom:12px}}
+@media(max-width:449px){body{padding:15px 12px 33px}h1{font-size:26px}.bar button{font-size:14px;padding:5px 8px}h2{font-size:20px}.order{gap:4px}.order b{font-size:14px}#control button{padding:5px 7px}td,th{font-size:14px;padding:5px 1px}.order span{font-size:12px}header nav{gap:12px}}
+</style>
+</head>
+<body>
+<header><b>星汉计划　·　立方体上的提问</b><nav><a href="aim.html">八种题意</a><a href="faces.html">六面读法</a><a href="mean.md">手算</a></nav></header>
+<main>
+<h1>亲眼看见和推算出来，差几问？</h1>
+<p class="lead">三个人拿到相同的纸。每次在一张新副本上添一点，听灯亮不亮。甲想亲眼看到亮，乙想把十二个回答都推回来，丙两件事都想做。最坏都要问五次。让他们各做 81 遍，会发生什么？</p>
+<div class="bar">
+<label>记忆编号<select id="which"></select></label>
+<button id="fast">第一问就亮</button><button id="omit">没亮也能交卷</button><button id="slow">一直听到第五问</button>
+</div>
+<div class="work">
+<section class="chart">
+<h2 id="name"></h2>
+<div id="control" class="row"></div>
+<svg viewBox="0 0 334 332" id="cube" role="img" aria-label="立方体上的十二条实边"></svg>
+<div id="steps" class="row"><button id="prev">退一步</button><button id="step">问下一条</button><button id="end">走到底</button></div>
+<div id="panel" aria-live="polite">
+<div id="boxes" class="order"></div>
+<p id="message"></p><div id="sides" class="mute"></div>
+</div>
+</section>
+<section class="choices">
+<h2>让他们各走一轮</h2>
+<div class="row" id="all"><button id="each">81 种记忆</button><button id="words">31 张答卷</button></div>
+<div class="form">
+<label>所选这一份再多做<select id="bonus"></select>次</label>
+</div>
+<div aria-live="polite">
+<p class="small" id="unit"></p>
+<div id="tot"></div>
+<div class="note" id="explain"></div>
+</div>
+<table>
+<thead><tr><th>用几问</th><th>见亮</th><th>交卷</th><th>兼顾</th></tr></thead>
+<tbody id="counts"></tbody>
+</table>
+<p class="small">每格是正好用了这么多问的份数。横条都以每一份问满五次为满格。对照会保持三套原有做法。</p>
+</section>
+</div>
+<aside>
+<details><summary>这 81 种记忆从哪里来？</summary>
+<p>立方体的九条内边各藏零、一或两个旧点。只看合计除以 3 余 2 的旧表。未来怎么问都给相同读数的表归成一种记忆，一共 81 种。单点题的十二个读数又只能看出其中 31 种答卷。本页用四元素域直接合计共享边相容的记录，按编号 0 到 11 排好答卷。</p>
+<p class="large" id="word"></p><p id="cohort" class="mute"></p></details>
+<details><summary>第 14 号能提前停吗？</summary>
+<p>乙先试 0、1、6、9 号，四次全灭。0、1、6、9、3 这五条边在六个面之间连成一棵树，至少有一次亮。3 号一定是亮，乙就可以交卷了。丙仍要真的看见一盏亮灯。甲问的次序又不同，可以自己换一换。</p>
+</details>
+</aside>
+</main>
+<footer><nav><a href="mean-proof.md">为什么都已最少</a><a href="mean.py">核算程序</a><a href="../Lean/FifteenMeanBest.lean">Lean 证明</a><a href="floor.html">再试两种预算</a></nav></footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),seq=n=>Array.from({length:n},(_,i)=>i)
+const edges=[[0,1],[0,3],[0,4],[1,2],[2,3],[1,5],[2,6],[3,7],[4,5],[5,6],[6,7],[4,7]]
+const coords=[[24,22],[310,22],[310,308],[24,308],[113,111],[221,111],[221,219],[113,219]]
+const P=[0,1,2]
+const mod=x=>(x%3+3)%3,sum=a=>a.reduce((s,t)=>s+t,0),key=d=>d.join('')
+const tern=(i,n)=>seq(n).map(k=>Math.floor(i/3**k)%3)
+const cubes=[]
+function extend(c,at){
+  if(c.length===12){cubes.push(c);return}
+  const [a,b]=edges[c.length]
+  for(const x of P){
+    if((at[a]|at[b])&(1<<x))continue
+    at[a]|=1<<x;at[b]|=1<<x
+    extend([...c,x],at)
+    at[a]^=1<<x;at[b]^=1<<x
+  }
+}
+extend([],Array(8).fill(0))
+function root(i,j,k){return cubes.find(c=>key(c.slice(0,3))==='012'&&c[3]===i&&c[4]===j&&c[8]===k).slice(3)}
+const roots=[root(1,0,0),root(2,0,0),root(1,2,0),root(1,0,1)]
+function state(d){return [sum(d),...roots.map(c=>sum(d.map((v,i)=>v*c[i])))].map(mod)}
+function rank(x){return sum(x.map((v,i)=>v*3**i))}
+function write(n){
+  const [r,h,a,b,c]=tern(n,5),g=a-h,y=h+a,v=g-b,t=c-h,s=r-y-v-t
+  return [-s-g,v,g-s,0,y,t,0,0,0].map(mod)
+}
+function ask(d,p){
+  const a=p.map((v,j)=>v+(j<3?0:d[j-3]))
+  let r=0
+  for(const c of cubes)r^=1+mod(sum(a.map((v,j)=>v*c[j])))
+  if(r!==0&&r!==1)throw Error('closed value')
+  return r
+}
+function graphic(a){
+  const svg=$('cube')
+  let s=''
+  for(const [i,[u,v]] of edges.entries()){
+    const [x,y]=coords[u],[X,Y]=coords[v],dx=X-x,dy=Y-y,r=Math.hypot(dx,dy)
+    const cx=(x+X)/2,cy=(y+Y)/2
+    const live=a[i]>0
+    const tone=live?'rust':i<3?'blue':'wire'
+    s+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="var(--'+tone+')" stroke-width="'+(live?4:2.4)+'" '+(i<3?'stroke-dasharray="5 4"':'')+'/>'
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="13" fill="var(--'+(live?'rust0':'paper')+')" stroke="var(--'+tone+')"/><text x="'+cx+'" y="'+(cy+5)+'">'+i+'</text>'
+    for(let j=0;j<a[i];j++){
+      const px=cx+dx/r*(23+13*j),py=cy+dy/r*(23+13*j)
+      s+='<path d="M-5 0H5M0 -5V5" transform="translate('+px+' '+py+')" stroke="var(--rust)" stroke-width="3.5"/>'
+    }
+  }
+  svg.innerHTML=s+coords.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="6" fill="var(--'+(i?'ink':'blue')+')"/>').join('')
+}
+const moves=(a,start)=>a.flatMap((v,i)=>v?[String(start+i)+' 号'+(v===2?'两点':'一点')]:[]).join('，')||'无'
+
+const parties=['甲 · 见亮就停','乙 · 交整张答卷','丙 · 两件都做']
+const plans=[[0,4,8,1,3],[0,1,6,9,3],[1,2,3,7,11]]
+const deck=seq(81).map(j=>{
+ const i=3*j+2,d=write(i),word=seq(12).map(e=>ask(d,seq(12).map(t=>+(e===t))))
+ const rows=plans.map(l=>l.map(e=>word[e]))
+ const times=[rows[0].indexOf(1)+1,rows[1].slice(0,4).some(Boolean)?5:4,5]
+ if(times[0]===0||times[1]===4&&rows[1][4]!==1)throw Error('not covered')
+ return {i,word,rows,times}
+})
+const unique=Array.from(new Map(deck.map(q=>[key(q.word),q])).values())
+let curr=deck[4],who=1,seen=4,all=true
+function paint(){
+ const l=plans[who],spent=curr.times[who],done=seen===spent
+ $('which').value=String(curr.i)
+ $('name').textContent=curr.i+' 号 · 走过 '+seen+' 问'
+ for(const i of seq(3))$('party'+i).setAttribute('aria-pressed',i===who)
+ const probe=seq(12).map(i=>+(seen>0&&l[seen-1]===i))
+ graphic(probe)
+ $('cube').setAttribute('aria-label',seen?'最近一问在 '+l[seen-1]+' 号边添一点':'还没有提问')
+ $('boxes').innerHTML=l.map((e,i)=>{
+   const v=curr.rows[who][i],predict=done&&who===1&&i===4&&spent===4
+   const token=i<seen?(v?'亮':'灭'):predict?'推知亮':done?'未问':'？'
+   return '<span class="'+(i<seen?(v?'bright':'off'):predict?'skip':'')+'">'+e+' 号<b>'+token+'</b></span>'
+ }).join('')
+ $('step').disabled=$('end').disabled=done;$('prev').disabled=seen===0
+ const possible=deck.filter(r=>r.rows[who].slice(0,seen).join('')===curr.rows[who].slice(0,seen).join(''))
+ const q=new Set(possible.map(t=>key(t.word))).size
+ $('message').textContent=done?(who===0?'已亲眼见亮，甲到这里就能停。':who===1&&spent===4?'前四次都灭。3 号必亮，直接交卷，省下一问。':'问满五条，十二条边的答案都有了。'):'下一份副本在 '+l[seen]+' 号边添一点。'
+ $('sides').textContent='仍符合记录的有 '+possible.length+' 种记忆，'+q+' 张答卷。'
+ $('word').textContent=key(curr.word)
+ $('cohort').textContent='每个 1 代表亮。会交出同一张答卷的记忆编号有 '+deck.filter(q=>key(q.word)===key(curr.word)).map(r=>r.i).join('、')+'。'
+}
+function totals(){
+ const bonus=Number($('bonus').value),group=(all?deck:unique).concat(Array(bonus).fill(curr))
+ const counts=seq(3).map(k=>seq(5).map(i=>group.filter(d=>d.times[k]===i+1).length))
+ const sums=counts.map(a=>sum(a.map((v,i)=>v*(i+1))))
+ $('each').setAttribute('aria-pressed',all);$('words').setAttribute('aria-pressed',!all)
+ $('unit').textContent=(all?'每种记忆一次':'每张答卷一次')+'，另加 '+bonus+' 次 '+curr.i+' 号。共 '+group.length+' 份。'
+ $('tot').innerHTML=sums.map((n,i)=>'<div class="level"><h3>'+parties[i]+'<strong>'+n+' 问</strong></h3><div class="rail"><div style="width:'+100*n/(5*group.length)+'%"></div></div><p class="small">每份平均 '+(n/group.length).toFixed(3)+' 问</p></div>').join('')
+ $('explain').textContent='乙比丙少问 '+(sums[2]-sums[1])+' 次。'+(all&&!bonus?'这三项总问数都已由 Lean 证明最少。换成每张答卷一次，看乙还能省多少。':'这里显示固定三套办法在新分布上的开销。最少总问数的 143、399、405 针对每种记忆各一次。')
+ $('counts').innerHTML=seq(5).map(i=>'<tr><th scope="row">'+(i+1)+' 问</th>'+counts.map(a=>'<td>'+a[i]+'</td>').join('')+'</tr>').join('')
+ return sums
+}
+function choose(i,k){
+ curr=deck.find(q=>q.i===i);who=k;seen=curr.times[who];paint();totals()
+}
+$('which').innerHTML=deck.map(c=>'<option>'+c.i+'</option>').join('')
+$('bonus').innerHTML=[0,1,2,5,10,20,40,81].map(n=>'<option>'+n+'</option>').join('')
+$('control').innerHTML=['甲 · 见亮','乙 · 交卷','丙 · 兼顾'].map((s,i)=>'<button id="party'+i+'">'+s+'</button>').join('')
+for(const k of seq(3))$('party'+k).onclick=()=>choose(curr.i,k)
+$('which').onchange=()=>choose(Number($('which').value),who)
+$('prev').onclick=()=>{seen=Math.max(0,seen-1);paint()}
+$('step').onclick=()=>{seen=Math.min(curr.times[who],seen+1);paint()}
+$('end').onclick=()=>{seen=curr.times[who];paint()}
+$('fast').onclick=()=>choose(8,0)
+$('slow').onclick=()=>choose(152,0)
+$('omit').onclick=()=>choose(14,1)
+$('each').onclick=()=>{all=true;totals()};$('words').onclick=()=>{all=false;totals()}
+$('bonus').onchange=totals
+paint();totals()
+</script>
+</body>
+</html>
