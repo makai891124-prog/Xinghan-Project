@@ -36,6 +36,7 @@ def main():
     p.add_argument("--full", action="store_true", help="also replay the search studies and pre-move tests")
     p.add_argument("--lean", action="store_true", help="check all markings, pre-move forecasts and 11 contact types after lake build")
     p.add_argument("--quantum", action="store_true", help="offline Qiskit and NumPy checks")
+    p.add_argument("--disk", action="store_true", help="also rebuild DAS crossover and run solo policies (NumPy), combine with --lean for 1095 additional checks")
     args = p.parse_args()
     if sys.version_info < (3, 10):
         raise SystemExit("need Python 3.10+")
@@ -61,6 +62,11 @@ def main():
         for stage in ("guard_result", "guard_extra", "guard_atlas", "cut_certificates"):
             output = run(stage+".py", *(["--lean"] if args.lean else []))
             print(output.strip().splitlines()[-1])
+    if args.disk:
+        run("disk_trial.py", "replay")
+        run("disk_181.py")
+        output = run("disk_verify.py", *(["--lean"] if args.lean else []))
+        print(output.strip().splitlines()[-1])
     print("PASS requested replay")
 
 if __name__ == "__main__":

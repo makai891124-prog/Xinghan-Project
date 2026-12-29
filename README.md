@@ -62,6 +62,8 @@ Xinghan Project · Observation and Construction
 
 **空盘不动，还能救吗**　[实验 17](four-color/marked/football.html) · [读十二面体](four-color/marked/pivot.md) · [满行秩证明](four-color/marked/pivot-proof.md) · [复核](four-color/marked/pivot-checks.md)。只要依次处理空盘时每步至多碰三行，余下的点数就能用二元消元确定。足球上挪一次点的 163 种情形中有 38 种能保留空盘补救。
 
+**两次失手，原来是同一张图**　[事前计划](four-color/marked/disk-plan.md) · [对照与纸笔例子](four-color/marked/disk-results.md) · [单独重放](four-color/marked/disk_verify.py)。用 DAS 的两段决策树选择留空的圆盘。较大的 96 张新图中，固定组合 90 张换四次名字都能通过，其中只有一张四次交出同一份实物点表。
+
 五个位置上，每一对允许同色的点都能分别找到一份合适的着色。能否找到一份着色，同时兑现两次复用？这次尝试从边界观察出发，用 Lean 4 推出边数界和一般五色定理，证明一般四色与五邻点复用条件等价。**绕开构型分类的四色证明仍未完成。**
 
 **从最初的标价问题重读四色**　[简明导读](four-color/valuation-atlas.md) · [五点互动页](four-color/kernel.html) · [已排除的十二项分支](four-color/twelve-defect.md) · [核计数和四比一](four-color/kernel-field.md) · [能先指出一条边吗](four-color/shared-edge.md) · [互补两侧](four-color/outer-classes.md) · [动手换簇](four-color/paired-rim.html) · [至少三处](four-color/weak-sides.md) · [长奇环](four-color/weak-gap.md) · [升到高维](four-color/higher-view.md) · [两面四方向](four-color/four-directions.html)

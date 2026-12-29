@@ -46,6 +46,8 @@
 
 **空盘不动，还能救吗**　[实验 17](marked/football.html) · [读十二面体](marked/pivot.md) · [满行秩证明](marked/pivot-proof.md) · [复核](marked/pivot-checks.md)。只要依次处理空盘时每步至多碰三行，余下的点数就能用二元消元确定。足球上挪一次点的 163 种情形中有 38 种能保留空盘补救。
 
+**两次失手，原来是同一张图**　[事前计划](marked/disk-plan.md) · [对照与纸笔例子](marked/disk-results.md) · [单独重放](marked/disk_verify.py)。用 DAS 的两段决策树选择留空的圆盘。较大的 96 张新图中，固定组合 90 张换四次名字都能通过，其中只有一张四次交出同一份实物点表。
+
 [读数学推导](proof.md) · [读观测与迁移](observer.md) · [看 Lean 源码](Lean/Study.lean) · [查验每条定理](checks/proofs.tsv) · [回到年末对谈](../reflections/2026/README.md)
 
 > **研究进度**　这次尝试没有得到绕开构型分类的一般四色证明。Lean 已验证一般五色定理、四色有时必要、若干情形的四色延拓，以及一般四色与一个五邻点命题的双向等价。后者仍需独立证明。这里的缺口属于本路线，经典四色定理已有证明。
