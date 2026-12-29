@@ -322,6 +322,7 @@ struct Search {
   }
 };
 
+#ifndef XINGHAN_SURVEY_LIBRARY
 // Optional arguments are the input limit, maximum diagnostics per category
 // and pivot trials. Missing candidates need further study.
 int main(int argc, char **argv) {
@@ -365,3 +366,4 @@ int main(int argc, char **argv) {
        << " longest " << longest << " total " << total << " small " << empty
        << " missing " << failed << "\n";
 }
+#endif

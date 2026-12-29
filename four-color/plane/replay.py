@@ -25,7 +25,9 @@ ORDER = """
 Fibre Orbits Atlas TaitAtlas Heawood Target Splitting Defects Branching Frames
 Rotation Pins Balance Polar Growth Spanning Trace Forest Begin
 Mixed Slices Leading Minor Switches Response Reach Families
-Echo Playback Sight AuditRoute
+Echo Playback Sight
+Closed Coherence Pieces Windows Payment OrderChain Ladder BuildProbe
+Reanchor PatchGrow OriginChoice AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

@@ -26,9 +26,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("plantri", type=Path)
     p.add_argument("survey", type=Path)
+    p.add_argument("--staircase", action="store_true", help="compare against staircase.csv")
     p.add_argument("--through", type=int, default=28, choices=range(12, 29))
     args = p.parse_args()
-    with (HERE / "survey.csv").open(encoding="ascii", newline="") as data:
+    expected = "staircase.csv" if args.staircase else "survey.csv"
+    with (HERE / expected).open(encoding="ascii", newline="") as data:
         rows = [{key: int(v) for key, v in r.items()} for r in csv.DictReader(data)]
     if [r["n"] for r in rows] != list(range(12, 29)):
         raise ValueError("missing size")

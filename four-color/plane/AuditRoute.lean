@@ -1,4 +1,4 @@
-import Sight
+import OriginChoice
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -217,9 +217,70 @@ import Sight
 #print axioms Xinghan.Plane.unique_dual
 #print axioms Xinghan.Plane.dual_prescribe
 #print axioms Xinghan.Plane.dual_colour
+#print axioms Xinghan.Plane.dot_reciprocity
+#print axioms Xinghan.Plane.closed_echo
+#print axioms Xinghan.Plane.closed_balance
+#print axioms Xinghan.Plane.phase_live
+#print axioms Xinghan.Plane.seen_iff
+#print axioms Xinghan.Plane.phase_flip
+#print axioms Xinghan.Plane.relative_sign
+#print axioms Xinghan.Plane.coherent_total
+#print axioms Xinghan.Plane.digit_split
+#print axioms Xinghan.Plane.digit_join
+#print axioms Xinghan.Plane.digit_disagree
+#print axioms Xinghan.Plane.digit_ternary
+#print axioms Xinghan.Plane.probes_sub
+#print axioms Xinghan.Plane.probes_neg
+#print axioms Xinghan.Plane.parity_reform
+#print axioms Xinghan.Plane.parity_total
+#print axioms Xinghan.Plane.parity_balance
+#print axioms Xinghan.Plane.in_window
+#print axioms Xinghan.Plane.extend_window
+#print axioms Xinghan.Plane.forced_odd
+#print axioms Xinghan.Plane.parity_colour
+#print axioms Xinghan.Plane.choose_pair
+#print axioms Xinghan.Plane.make_live
+#print axioms Xinghan.Plane.view_response
+#print axioms Xinghan.Plane.one_payment
+#print axioms Xinghan.Plane.affix
+#print axioms Xinghan.Plane.pair_payment
+#print axioms Xinghan.Plane.pay_all
+#print axioms Xinghan.Plane.pay_frozen
+#print axioms Xinghan.Plane.low_line
+#print axioms Xinghan.Plane.low_pair
+#print axioms Xinghan.Plane.ladder_size
+#print axioms Xinghan.Plane.ladder_pay
+#print axioms Xinghan.Plane.staircase_prescribe
+#print axioms Xinghan.Plane.staircase_colour
+#print axioms Xinghan.Plane.early_reading
+#print axioms Xinghan.Plane.ladder_persists
+#print axioms Xinghan.Plane.force_next_digit
+#print axioms Xinghan.Plane.dot_pulse
+#print axioms Xinghan.Plane.add_pair
+#print axioms Xinghan.Plane.swap_inj
+#print axioms Xinghan.Plane.cross_swap
+#print axioms Xinghan.Plane.inside_along
+#print axioms Xinghan.Plane.separate_zero
+#print axioms Xinghan.Plane.outside_colouring
+#print axioms Xinghan.Plane.maintain_inside
+#print axioms Xinghan.Plane.keep_swap
+#print axioms Xinghan.Plane.new_inside
+#print axioms Xinghan.Plane.in_patch
+#print axioms Xinghan.Plane.all_inside
+#print axioms Xinghan.Plane.anchored_patch
+#print axioms Xinghan.Plane.basic_origins
+#print axioms Xinghan.Plane.spanning_iff
+#print axioms Xinghan.Plane.face_origins
+#print axioms Xinghan.Plane.chosen_origin
+#print axioms Xinghan.Plane.pinned_iff
+#print axioms Xinghan.Plane.forest_goal
+#print axioms Xinghan.Plane.real_plane_of_forest
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
 #check Xinghan.Plane.first_placement
 #check Xinghan.Plane.isolated_errors
 #check Xinghan.Plane.real_plane_of_balance
+#print Xinghan.Plane.ForestGoal
+#check Xinghan.Plane.pinned_iff
+#check Xinghan.Plane.real_plane_of_forest

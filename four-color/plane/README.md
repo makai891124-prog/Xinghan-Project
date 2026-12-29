@@ -4,7 +4,7 @@
 
 **进度**　已经从一张没有预着色的地图出发，证明可以让所有有偏移的面彼此不共边。还没有证明能消去全部偏移。这是寻找免大规模构型分类证明的一项阶段结果。四色定理已有计算机辅助证明。
 
-[数学推导](PROOF.md) · [怎样让所有开关共同满足读数](COEFFICIENTS.md) · [有限实验](SURVEY.md) · [文献与核查](SOURCES.md) · [最终命题](Begin.lean) · [公理审计](AuditRoute.lean) · [第一次接触四色问题](../guide/)
+[数学推导](PROOF.md) · [怎样让所有开关共同满足读数](COEFFICIENTS.md) · [有限实验](SURVEY.md) · [文献与核查](SOURCES.md) · [两列配对逐行补色](PAIRING.md) · [奇偶拆分](PARITY.md) · [指定一个原点与最终命题](ORIGINS.md) · [公理审计](AuditRoute.lean) · [第一次接触四色问题](../guide/)
 
 ## 先试一张有 15 个面的地图
 
@@ -52,7 +52,7 @@
 
 在第一步，我们先让所有面能通过接触标记的边相互到达，分离的地图逐个连通块处理。然后任意给剩余边指定两端的二进制关系。平面性保证这些关系能同时满足。选择每一条都反向，就能放好前面用的箭头。只剩标记面可能有偏移。这一部分包含对任意有限无桥平面三价网的证明，没有预先索取任何着色。
 
-在第二步，给定一个标记方案，箭头往往成簇地变化。一个符号决定一整列读数，不能只修改一行。上面的失败例子说明有时还得更换标记的位置。**缺口就在这里**。还需要证明，针对每一张图，总有某种标记和相容的箭头使余数同时为零。最终目标允许改变标记，甚至允许不满足第一步用来方便构造的连通条件。
+在第二步，给定一个标记方案，箭头往往成簇地变化。一个符号决定一整列读数，不能只修改一行。上面的失败例子说明有时还得更换标记的位置。**缺口就在这里**。还需要证明，针对每一张图，总有某种标记和相容的箭头使余数同时为零。最终目标允许改变标记。现在已证明，若存在一份四色解，就存在兼有第一步连通性的解，而且可以事先指定一个标记面。[从已有着色扩大可达区域](ORIGINS.md)给出证明。
 
 这给“双控制”一个能检验的具体含义。地图限制哪些箭头能够一起翻转，所选箭头又决定哪些标记能够留在原点。这里允许变化的是离散的选择。普通直角坐标里旋转两根轴能做到同一件事，仍需要另外的证明。
 
@@ -60,7 +60,7 @@
 
 把一簇箭头的翻转看作一个开关。只需选取一部分开关，就有机会控制所有标记面的独立读数。我们找到了两种先看矩阵、再决定箭头的办法。[读数与容斥](COEFFICIENTS.md)解释两种非零判据和逐步反推的过程。文中一张 27 面地图有 18 个开关。先选出 14 个开关，剩下 4 个随便拨，都能靠前 14 个补出着色。换一组标记，连全零读数也达不到。
 
-[有限实验](SURVEY.md)展示了怎样寻找这种选择，以及为什么几十万张甚至上百万张图上的成功仍留下一个没有证明的全称命题。
+[两列配对](PAIRING.md)先沿行序算出一个线性读数，再倒着操作，同一对开关负责消掉本行偏移并保护这个读数。[整数拆分](PARITY.md)则从看得见哪些列出发，解释为什么模 3 变成零的 −6 仍能帮助我们补色。[有限实验](SURVEY.md)记录了对两个方法的检查范围。
 
 ## 从三层读数看全图
 
@@ -85,17 +85,18 @@ $$
 
 ## 复核
 
-在本目录用 Python 3.10 或更高版本运行。前三条命令只调用标准库，无需联网。
+在本目录用 Python 3.10 或更高版本运行。前四条命令只调用标准库，无需联网。
 
 ```console
 python -B pin_example.py
 python -B kempe17.py
 python -B prescribe.py
+python -B pairing.py
 python -B replay.py ../../../../plane-check
 ```
 
-第四条命令需要 Git、Elan、Lake、网络和足够的磁盘。也可把最后一个参数改成仓库外的新目录。脚本会在新目录准备锁定版本的 Lean 4 和 Mathlib 依赖，核对上游文件 SHA-256，从源码编译 26 个上游模块，再依次核验本目录的 Lean 文件。缓存只加速 Mathlib 及其依赖。希望本地构建它们时加 `--no-cache`。已有上游 Git 镜像时可加 `--source 路径`。准备完成后如需在自己的可信目录重跑，加 `--resume`。
+第五条命令需要 Git、Elan、Lake、网络和足够的磁盘。也可把最后一个参数改成仓库外的新目录。脚本会在新目录准备锁定版本的 Lean 4 和 Mathlib 依赖，核对上游文件 SHA-256，从源码编译 26 个上游模块，再依次核验本目录的 Lean 文件。缓存只加速 Mathlib 及其依赖。希望本地构建它们时加 `--no-cache`。已有上游 Git 镜像时可加 `--source 路径`。准备完成后如需在自己的可信目录重跑，加 `--resume`。
 
-本地声明及依赖的公理记录写到工作目录的 `axioms.log`。请同时看最后打印的定理类型。通过公理检查仍可能有数学前提，`real_plane_of_balance` 的参数 `solution : BalanceGoal` 正是未完成的一步。
+本地声明及依赖的公理记录写到工作目录的 `axioms.log`。请同时看最后打印的定理类型。通过公理检查仍可能有数学前提，`real_plane_of_forest` 的参数 `solution : ForestGoal` 和 `real_plane_of_balance` 的参数 `solution : BalanceGoal` 是等价的缺口。
 
 **English summary.** We prove a finite transport lemma using Euler characteristic, a three-sheeted branching identity and a construction of a nonvanishing Heawood sign field whose defects lie on independent faces. The construction works on every finite bridgeless plain cubic planar hypermap. The missing step is simultaneous ternary balance after choosing the marked faces and orientations. The real-plane implication keeps that premise explicit. No configuration list or previously proved four-colour theorem is used in this route.
