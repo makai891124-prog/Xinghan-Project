@@ -1,4 +1,4 @@
-import FiveGoal
+import Locked
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -443,6 +443,96 @@ import FiveGoal
 #print axioms Xinghan.Plane.even_five_goal
 #print axioms Xinghan.Plane.real_plane_of_five
 #print axioms Xinghan.Plane.bad_passage
+#print axioms Xinghan.Plane.tag_injective
+#print axioms Xinghan.Plane.cyclic_flat
+#print axioms Xinghan.Plane.colour_cyclic
+#print axioms Xinghan.Plane.long_neg
+#print axioms Xinghan.Plane.shrink_live
+#print axioms Xinghan.Plane.shrink_edge
+#print axioms Xinghan.Plane.shrink_pair
+#print axioms Xinghan.Plane.repeat_balance
+#print axioms Xinghan.Plane.at_long_or_short
+#print axioms Xinghan.Plane.half_flow
+#print axioms Xinghan.Plane.half_colour
+#print axioms Xinghan.Plane.forced_start
+#print axioms Xinghan.Plane.rhythm_pair
+#print axioms Xinghan.Plane.rhythm_pass
+#print axioms Xinghan.Plane.long_match
+#print axioms Xinghan.Plane.long_colour
+#print axioms Xinghan.Plane.small_arc_live
+#print axioms Xinghan.Plane.reduce_four
+#print axioms Xinghan.Plane.unwrap_clock
+#print axioms Xinghan.Plane.no_local_wrap
+#print axioms Xinghan.Plane.on_clock
+#print axioms Xinghan.Plane.slot4_diff
+#print axioms Xinghan.Plane.clock_iff
+#print axioms Xinghan.Plane.tick_residue
+#print axioms Xinghan.Plane.tick_bit
+#print axioms Xinghan.Plane.tick_full
+#print axioms Xinghan.Plane.far5
+#print axioms Xinghan.Plane.tick_near
+#print axioms Xinghan.Plane.ten_join
+#print axioms Xinghan.Plane.ten_split
+#print axioms Xinghan.Plane.split_short_iff
+#print axioms Xinghan.Plane.long_companion
+#print axioms Xinghan.Plane.long_minority
+#print axioms Xinghan.Plane.off_repeat
+#print axioms Xinghan.Plane.swap_edge
+#print axioms Xinghan.Plane.swap_node
+#print axioms Xinghan.Plane.swap_short
+#print axioms Xinghan.Plane.swap_lone
+#print axioms Xinghan.Plane.swap_partner
+#print axioms Xinghan.Plane.port_value
+#print axioms Xinghan.Plane.entry_closed
+#print axioms Xinghan.Plane.long_trace
+#print axioms Xinghan.Plane.split_long
+#print axioms Xinghan.Plane.short_lit
+#print axioms Xinghan.Plane.half_split
+#print axioms Xinghan.Plane.same_five
+#print axioms Xinghan.Plane.short_goal
+#print axioms Xinghan.Plane.clock_goal
+#print axioms Xinghan.Plane.real_plane_of_clock
+#print axioms Xinghan.Plane.bad_long
+#print axioms Xinghan.Plane.separated_cast
+#print axioms Xinghan.Plane.flat_dial
+#print axioms Xinghan.Plane.integral_potential
+#print axioms Xinghan.Plane.lift_clock
+#print axioms Xinghan.Plane.exact_short
+#print axioms Xinghan.Plane.join_journey
+#print axioms Xinghan.Plane.journey_bound
+#print axioms Xinghan.Plane.bounded_journeys
+#print axioms Xinghan.Plane.unweight_both
+#print axioms Xinghan.Plane.journey_exists
+#print axioms Xinghan.Plane.journey_potential
+#print axioms Xinghan.Plane.street_bound
+#print axioms Xinghan.Plane.street_paths
+#print axioms Xinghan.Plane.unit_cases
+#print axioms Xinghan.Plane.unit_permits
+#print axioms Xinghan.Plane.short_return
+#print axioms Xinghan.Plane.increasing_iff
+#print axioms Xinghan.Plane.minty_iff
+#print axioms Xinghan.Plane.minty_colour
+#print axioms Xinghan.Plane.minty_goal_iff
+#print axioms Xinghan.Plane.tariff_shift
+#print axioms Xinghan.Plane.rescale_minty
+#print axioms Xinghan.Plane.arc_progress
+#print axioms Xinghan.Plane.short_to_minty
+#print axioms Xinghan.Plane.into_step
+#print axioms Xinghan.Plane.into_face
+#print axioms Xinghan.Plane.at_one
+#print axioms Xinghan.Plane.not_at_four
+#print axioms Xinghan.Plane.rising_rule
+#print axioms Xinghan.Plane.no_pass_minty
+#print axioms Xinghan.Plane.direct_slope
+#print axioms Xinghan.Plane.passage_rise
+#print axioms Xinghan.Plane.fixed_zero
+#print axioms Xinghan.Plane.reaches_zero
+#print axioms Xinghan.Plane.one_side
+#print axioms Xinghan.Plane.zeros_after
+#print axioms Xinghan.Plane.discharge_zero
+#print axioms Xinghan.Plane.least_zero
+#print axioms Xinghan.Plane.self_passage
+#print axioms Xinghan.Plane.relabel_passage
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -454,3 +544,8 @@ import FiveGoal
 #check Xinghan.Plane.real_plane_of_forest
 #print Xinghan.Plane.EvenFiveGoal
 #check Xinghan.Plane.real_plane_of_five
+#print Xinghan.Plane.ClockGoal
+#check Xinghan.Plane.same_five
+#check Xinghan.Plane.real_plane_of_clock
+#check Xinghan.Plane.minty_goal_iff
+#check Xinghan.Plane.relabel_passage

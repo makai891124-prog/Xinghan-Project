@@ -31,7 +31,9 @@ Reanchor PatchGrow OriginChoice
 FreeForest Erasure Mobile Choices Census Capacity
 Frames3 Projections FourCorners Offsets Bills FrameMap SameReading ThreePins
 FiveFlow FiveGradient Lanes LanePick LaneParity FiveLanes FivePair FiveParity
-Intensity CutLaw FiveCuts FiveGoal AuditRoute
+Intensity CutLaw FiveCuts FiveGoal
+Cyclic HalfMatch LongEven ClockFace TenTicks BitTransport ShortLong TenGoal
+Integral TallClock Journeys Street Minty Tolls Tight Passage DropZero Locked AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
