@@ -107,6 +107,7 @@ import FifteenCutBoth
 import FifteenTwigDart
 import FifteenPivotGraph
 import FifteenWideDark
+import FifteenExchangeSignal
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
@@ -333,6 +334,8 @@ Cut.key_complete、Cut.fixed_width、Cut.three_bits 与 Cut.nine_bits 区分确�
 Cut.real_quota、Cut.real_swap 与 Cut.real_both 把列内换位、整列调序及其组合的充要条件接到实边图上。
 Twig.tree_exists、Twig.possible、Twig.criterion 和 Twig.expanded_live 核对最大度三的简单圆盘图、选点和三价端口。
 Pivot.exact_rank、Pivot.control_no、Pivot.control_yes、Pivot.test_iff 和 Pivot.graph_setup 核对留空表与二元消元。
+Exchange.forecast、Exchange.shortest 核对一次换位的预报和任意二元交替表的最短分解。
+Exchange.Sixteen 的 no_order、shared 与 indistinguishable 核对同图异序、共同亮点与不可预报的一格。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

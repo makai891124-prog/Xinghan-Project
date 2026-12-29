@@ -1487,6 +1487,76 @@ Xinghan.Marked.Site.third	propext
 Xinghan.Marked.diag_away	propext
 Xinghan.Marked.tilt_away	propext
 Xinghan.Marked.Site.permute	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.Sixteen.first	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.Sixteen.second	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.Sixteen.observations	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.Sixteen.at_left	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.Sixteen.at_right	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.tilt_self	Quot.sound, propext
+Xinghan.Marked.Exchange.cut_one	Quot.sound, propext
+Xinghan.Marked.Exchange.deflate	Quot.sound, propext
+Xinghan.Marked.Exchange.xcancel	none
+Xinghan.Marked.Exchange.identity	propext
+Xinghan.Marked.Exchange.pair_diag	none
+Xinghan.Marked.Exchange.pair_symm	none
+Xinghan.Marked.Exchange.measured	none
+Xinghan.Marked.Exchange.local_law	propext
+Xinghan.Marked.Exchange.forecast	propext
+Xinghan.Marked.Exchange.boundary_iff	propext
+Xinghan.Marked.Exchange.no_chain	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.coeff_order	Quot.sound, propext
+Xinghan.Marked.Exchange.light_order	Quot.sound, propext
+Xinghan.Marked.Exchange.transfer_rows	propext
+Xinghan.Marked.Exchange.excluded	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.Alt.clear_pair	none
+Xinghan.Marked.Exchange.left_off	propext
+Xinghan.Marked.Exchange.right_off	propext
+Xinghan.Marked.Exchange.sum_symm	none
+Xinghan.Marked.Exchange.alt_read	Quot.sound, propext
+Xinghan.Marked.Exchange.Sixteen.window_of_code	Quot.sound, propext
+Xinghan.Marked.Exchange.Sixteen.agree	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.Sixteen.not_two	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.Sixteen.no_order	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.minimum	Quot.sound, propext
+Xinghan.Marked.Exchange.shortest	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.marking_shortest	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.at_most_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.symm_light	Quot.sound, propext
+Xinghan.Marked.Exchange.positive	propext
+Xinghan.Marked.Exchange.zeroes	Quot.sound, propext
+Xinghan.Marked.Exchange.raised_pair	propext
+Xinghan.Marked.Exchange.full_weight	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.mark_total	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.two_slots	Quot.sound, propext
+Xinghan.Marked.Exchange.found	Quot.sound, propext
+Xinghan.Marked.Exchange.dark	Quot.sound, propext
+Xinghan.Marked.Exchange.cut_size	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.stays_off	propext
+Xinghan.Marked.Exchange.restore	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.build_ok	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.flag_xor	none
+Xinghan.Marked.Exchange.flag_and	Classical.choice, propext
+Xinghan.Marked.Exchange.flag_inj	none
+Xinghan.Marked.Exchange.at_slot	Classical.choice, propext
+Xinghan.Marked.Exchange.second	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.two_rows	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.link	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.two_of_exact	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.remaining	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.equal_from_window	propext
+Xinghan.Marked.Exchange.compare_contracted	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.extension_forbidden	propext
+Xinghan.Marked.Exchange.pair_tilt	propext
+Xinghan.Marked.Exchange.trim_add	propext
+Xinghan.Marked.Exchange.sum_change	propext
+Xinghan.Marked.Exchange.trim_collapse	Quot.sound, propext
+Xinghan.Marked.Exchange.Realizes.shift	propext
+Xinghan.Marked.Exchange.Sixteen.certify	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.Sixteen.shared	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.Sixteen.indistinguishable	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.Sixteen.frame	Classical.choice, propext
+Xinghan.Marked.Exchange.Sixteen.left_exact	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Exchange.Sixteen.left_two	Classical.choice, Quot.sound, propext
 Xinghan.Marked.names_three	propext
 Xinghan.Marked.rename_three	propext
 Xinghan.Marked.three_inj	Quot.sound, propext

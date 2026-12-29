@@ -66,6 +66,8 @@ Xinghan Project · Observation and Construction
 
 **再空一张，能走通吗**　[实验 18](four-color/marked/wide.html) · [九行纸笔题](four-color/marked/wide.md) · [等式](four-color/marked/wide-proof.md) · [复核](four-color/marked/wide-checks.md)。一组相加为零的行若只碰一张待空盘，就能消去它，无论它总共碰多少行。多步可以交错。第 181 张图上再空一张有三种成功、五种不可能，各有 Lean 核验。
 
+**第六次，猜得准吗**　[实验 19](four-color/marked/exchange.html) · [逐项手算](four-color/marked/exchange.md) · [定理](four-color/marked/exchange-proof.md) · [复核](four-color/marked/exchange-checks.md)。同一张 16 顶点平面网、四条固定实边，两种拆法在起点和一次换位上都报 1，挪两次才读到 0 和 1。证明何时一圈足够，给出任意两两读数表的最短分解。
+
 五个位置上，每一对允许同色的点都能分别找到一份合适的着色。能否找到一份着色，同时兑现两次复用？这次尝试从边界观察出发，用 Lean 4 推出边数界和一般五色定理，证明一般四色与五邻点复用条件等价。**绕开构型分类的四色证明仍未完成。**
 
 **从最初的标价问题重读四色**　[简明导读](four-color/valuation-atlas.md) · [五点互动页](four-color/kernel.html) · [已排除的十二项分支](four-color/twelve-defect.md) · [核计数和四比一](four-color/kernel-field.md) · [能先指出一条边吗](four-color/shared-edge.md) · [互补两侧](four-color/outer-classes.md) · [动手换簇](four-color/paired-rim.html) · [至少三处](four-color/weak-sides.md) · [长奇环](four-color/weak-gap.md) · [升到高维](four-color/higher-view.md) · [两面四方向](four-color/four-directions.html)
