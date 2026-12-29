@@ -23,7 +23,9 @@ URL = "https://github.com/RBarish-UTokyo/FourColorTheorem-Lean4.git"
 ROOTS = "Discretize Finitize Coloring Cube Jordan".split()
 ORDER = """
 Fibre Orbits Atlas TaitAtlas Heawood Target Splitting Defects Branching Frames
-Rotation Pins Balance Polar Growth Spanning Trace Forest Begin AuditRoute
+Rotation Pins Balance Polar Growth Spanning Trace Forest Begin
+Mixed Slices Leading Minor Switches Response Reach Families
+Echo Playback Sight AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
