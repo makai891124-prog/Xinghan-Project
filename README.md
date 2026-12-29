@@ -213,11 +213,11 @@ python -X utf8 arithmetic/r27swap.py
 
 新辑从[低次插值](arithmetic/interpolation.md)出发，研究[奇偶判定](arithmetic/r27red.md)、[平行四边形的局部合流](arithmetic/r27hard.md)和[算术张量几何](arithmetic/r26atg.md)，另附[偶数中心带归约](arithmetic/even-band/README.md)及[第 28 轮阶段性引理](arithmetic/r28.md)。**窗口筛权的全权统一下界与平行四边形的逆向蕴含仍未解决。** 原九册共 279 页，新辑 250 页，共 34 份中文报告、529 页。原始文稿另计。
 
-## 归约与构造附录 · [连通边界、谱窗口、伽罗瓦扭转与奇偶菱形](reductions/2026/README.md)
+## 归约与构造附录 · [观测工具箱、连通边界、谱窗口、伽罗瓦扭转与奇偶菱形](reductions/2026/README.md)
 
-衔接“观测与四色”和“算术与观测”两条主线，收录经 Lean 4.36.0 校验（零 `sorry`、标准三公理）的独立形式化定理、条件归约与精确有理数复算程序：有限树的 $2/3$ 连通边界多项式、均匀有根积与双色 Kempe 交替轨道边集唯一划分；局部 Weil–Deligne 酉自对偶单值块的 $q^{1/2}$ Frobenius 谱窗口界与二次对偶 Hilbert 偶次奇偶折叠支配；`BlockRebuildTheoryFixed → ¬ BlockInitialTheoryFixed` 伽罗瓦扭转条件归约；以及 $N=16814$ 前 166 素数的 $\mathbb{F}_2$ 四维零空间与三色菱形 `L1` 管线。独立数学定理与开放原题的平台验收状态严格区分，不含未验收题面源码或私密回执。
+衔接“观测与四色”和“算术与观测”两条主线，收录经 Lean 4.36.0 校验（零 `sorry`、标准三公理）的独立形式化定理、开源库技术图谱、条件归约与精确有理数/整数矩阵复算程序：从 `makai891124-prog/gln` 提取的无预设度量幂次比较对数标定、Brooks 颜色跳变群拟同态、四角网络 `RowCut` 横纵双切口恒等、`CatZeroCone` 平坦子锥刚性与精确整数 Jordan–Wigner 费米子反对易算子；有限树的 $2/3$ 连通边界多项式、均匀有根积与双色 Kempe 交替轨道边集唯一划分；局部 Weil–Deligne 酉自对偶单值块的 $q^{1/2}$ Frobenius 谱窗口界与二次对偶 Hilbert 偶次奇偶折叠支配；`BlockRebuildTheoryFixed → ¬ BlockInitialTheoryFixed` 伽罗瓦扭转条件归约；以及 $N=16814$ 前 166 素数的 $\mathbb{F}_2$ 四维零空间与三色菱形 `L1` 管线。独立数学定理与开放原题的平台验收状态严格区分，不含未验收题面源码或私密回执。
 
-[连通边界多项式与双色交替配对](reductions/2026/chromatic_boundary_kempe/README.md) · [局部 Frobenius 谱窗口与偶次折叠](reductions/2026/frobenius_spectral_window/README.md) · [伽罗瓦扭转条件归约](reductions/2026/bsd_galois_twist/README.md) · [四比特奇偶菱形与构造管线](reductions/2026/triangle_f2_diamonds/README.md) · [统一复算脚本](reductions/2026/check.py)
+[`gln` 观测工具箱与技术图谱](reductions/2026/gln_observation_toolkit/README.md) · [连通边界多项式与双色交替配对](reductions/2026/chromatic_boundary_kempe/README.md) · [局部 Frobenius 谱窗口与偶次折叠](reductions/2026/frobenius_spectral_window/README.md) · [伽罗瓦扭转条件归约](reductions/2026/bsd_galois_twist/README.md) · [四比特奇偶菱形与构造管线](reductions/2026/triangle_f2_diamonds/README.md) · [统一复算脚本](reductions/2026/check.py)
 
 ## 九册报告
 

@@ -1,17 +1,18 @@
 # 2026 年末归约与构造附录
 
-**星汉计划 · 连通边界与双色交替、Frobenius 谱窗口、伽罗瓦扭转与四比特奇偶菱形**
+**星汉计划 · 连通边界与双色交替、Frobenius 谱窗口、伽罗瓦扭转、四比特奇偶菱形与 `gln` 观测工具箱**
 
 马凯发起研究方向 · Antigravity（Gemini 3.1 Pro）协助形式化证明、条件归约、构造搜索与复算核验 · 2026 年 12 月
 
-[回到星汉计划](../../README.md) · [复算四项附录](check.py) · [许可证与署名](../../LICENSE-DOCS.md)
+[回到星汉计划](../../README.md) · [复算五项附录](check.py) · [许可证与署名](../../LICENSE-DOCS.md)
 
-本附录收录 2026 年 12 月围绕冷门结构专题与开放形式化任务完成的**独立形式化定理**、**已核验条件归约**及**精确复算程序**。四项模块分别与星汉计划的两条主线——“[观测与四色](../../four-color/README.md)”中的边界耦合权重与双色交替闭环，以及“[算术与观测](../../arithmetic/README.md)”中的局部谱预算、换轴参照不对称与奇偶折叠——直接衔接。
+本附录收录 2026 年 12 月围绕冷门结构专题、开源形式化库提取与开放形式化任务完成的**独立形式化定理**、**已核验条件归约**及**精确复算程序**。五项模块分别与星汉计划的两条主线——“[观测与四色](../../four-color/README.md)”中的边界耦合权重、切口端口表分解与双色交替闭环，以及“[算术与观测](../../arithmetic/README.md)”中的无预设度量标定、局部谱预算、换轴参照不对称与奇偶折叠——直接衔接。
 
-## 四个子附录
+## 五个子附录
 
 | 目录 | 衔接主线与课题 | 核心结论 | 状态与边界 | 复核脚本 |
 |---|---|---|---|---|
+| [gln_observation_toolkit/](gln_observation_toolkit/README.md) | `星汉全谱系` · `gln` 观测工具箱与超大规模 Lean 4 技术图谱 | 对 `makai891124-prog/gln`（129,497 个 `.lean` 文件、3,858 条定理、证明层零 `sorry`）完成全仓审计，提取并在 Lean 4.36.0（纯 `Mathlib`）中独立形式化五大核心定理：无预设度量幂次比较对数标定（`mul_log_eq_mul_log_of_pow_le_pow`）与张量幂技巧、群拟同态换位子/共轭缺陷界与 `PlaneNet` 颜色跳变上界、四角平面方形网络横纵双切口配分恒等（`rowCut_horizontal_eq_vertical`）、超可加 `CatZeroCone` 的 Gram 范数饱和欧氏平坦子锥刚性（`exists_isFlat_of_norm_sq_le`），以及精确整数矩阵 Jordan–Wigner 费米子反对易（CAR）；附 18+ 开源项目对接矩阵与 5 项超大规模 Lean 4 工程技术 | 独立 `Mathlib` 定理零 `sorry`、零警告编译通过（标准三公理）；5 项精确有理数/整数矩阵复算全部通过 | [check_gln_toolkit.py](gln_observation_toolkit/check_gln_toolkit.py) |
 | [chromatic_boundary_kempe/](chromatic_boundary_kempe/README.md) | `观测与四色` · 树色对称归约与双色 Kempe 链 | 在 Lean 4.36.0（纯 `Mathlib`）中形式化双色交替连通迫使无不动点对合唯一划分全图边集（`kempe_alternating_unique_edge_partition`）、跨边界取补对称性（`frontier_compl`）、$2/3$ 连通边界多项式（`connectedBoundaryPoly`）与均匀有根积同构提升（`rootedProductLiftIso`）；配套穷举 $2 \le n \le 8$ 全部 47 棵非同构树、$b=2,3$ 等分印记反演与 Kotzig 循环完美一因子分解 | 独立 `Mathlib` 定理零 `sorry` 编译通过（标准三公理 `[propext, Classical.choice, Quot.sound]`）；关联平台任务提交独立维护，不含私密回执 | [check_chromatic_boundary.py](chromatic_boundary_kempe/check_chromatic_boundary.py) |
 | [frobenius_spectral_window/](frobenius_spectral_window/README.md) | `算术与观测` · 局部谱预算与奇偶折叠级数 | 在 Lean 4.36.0（纯 `Mathlib`）中证明等距特征值单位模（`isometry_eigenvalue_norm_one`）、局部 Weil–Deligne 酉自对偶单值块两端权消去与 $q^{1/2}$ 谱窗口上界（`unitary_self_dual_spectral_bound`、`unramified_strict_spectral_gap`），以及二次对偶形式幂级数的奇偶 Euler 因子消去与偶次折叠系数支配（`koszul_even_fold_coeff_ge`） | 独立 `Mathlib` 定理零 `sorry` 编译通过（标准三公理）；复算涵盖前 10 个素数局部单值块与 $E_8$ 极小幂零锥前缀 | [check_frobenius_spectrum.py](frobenius_spectral_window/check_frobenius_spectrum.py) |
 | [bsd_galois_twist/](bsd_galois_twist/README.md) | `算术与观测` · `bsd` 伽罗瓦扭转换轴分析 | 在 Lean 4.36.0 中完整证明条件归约 `BlockRebuildTheoryFixed → ¬ BlockInitialTheoryFixed`（揭示 `scriptBopIntegralAt` 与 `guardFixed` 的伽罗瓦扭转错位） | 完整 Lean 条件归约（零 `sorry`，标准三公理）；不构成任一方的无条件证伪或平台裁决 | [check_d4_twist.py](bsd_galois_twist/check_d4_twist.py) |
@@ -33,10 +34,10 @@ g++ -O3 -std=c++20 -Wall -Wextra -pthread reductions/2026/triangle_f2_diamonds/d
 rm -f /tmp/diamond_l1_solver
 ```
 
-各独立 Lean 4.36.0 模块（`ChromaticBoundaryKempe.lean`、`FrobeniusSpectralBound.lean`、`ImpliesNotInitialFixed.lean`）的依赖配置与 `lake env lean` 复编说明见对应子目录 `README.md`。
+各独立 Lean 4.36.0 模块（`GlnObservationToolkit.lean`、`ChromaticBoundaryKempe.lean`、`FrobeniusSpectralBound.lean`、`ImpliesNotInitialFixed.lean`）的依赖配置与 `lake env lean` 复编说明见对应子目录 `README.md`。
 
 ## 证据边界与许可
 
 - 本附录**不包含**任何未获平台正式验收的 `Conjectures.*` 题目提交源码、**不包含** `sorry` 占位文件、也**不包含**任何平台私密回执、令牌或上传地址。
 - 原创 Lean 证明、Python/C++ 程序与导出脚本按仓库根目录 [MIT License](../../LICENSE) 开源；原创说明文档按 [CC BY 4.0](../../LICENSE-DOCS.md) 开源。
-- 第三方结构理论与上游命题定义按各自原始许可注明出处（包括 Shuhao Yan 树色对称归约理论 MIT License，以及 [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs) Apache License 2.0），详见各子目录说明与文件头注释。
+- 第三方结构理论与上游命题定义按各自原始许可注明出处（包括 [`makai891124-prog/gln`](https://github.com/makai891124-prog/gln) / `constantterm/gln` Apache License 2.0、Shuhao Yan 树色对称归约理论 MIT License，以及 [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs) Apache License 2.0），详见各子目录说明与文件头注释。

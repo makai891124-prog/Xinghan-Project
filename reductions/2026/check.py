@@ -12,6 +12,7 @@ def main() -> None:
         HERE / "triangle_f2_diamonds" / "check_f2_diamonds.py",
         HERE / "chromatic_boundary_kempe" / "check_chromatic_boundary.py",
         HERE / "frobenius_spectral_window" / "check_frobenius_spectrum.py",
+        HERE / "gln_observation_toolkit" / "check_gln_toolkit.py",
     ]
     for script in scripts:
         print(f"=== 运行 {script.relative_to(HERE)} ===", flush=True)
