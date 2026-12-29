@@ -106,6 +106,8 @@ Xinghan Project · Observation and Construction
 
 **出现最多的一份，一定最值得等吗？**　[自己改次数](four-color/marked/prior.html) · [手算](four-color/marked/prior.md) · [最小性与复核](four-color/marked/prior-proof.md)。在同一立方体上，完整填卷最少花五倍总人次减去最大可早交组的人次。137、140、143 号始终得问到第五次。只求一次亮时，任何办法都能压到五条边逐一试，每人都不会更慢。
 
+**八轮之后，丢了哪一位？**　[切换两组人](four-color/marked/census.html) · [手算](four-color/marked/census.md) · [证明与复核](four-color/marked/census-proof.md)。同一批立方体答卷反复试，每轮见亮即停，只记匿名人数。恢复 31 格实际人数最坏恰需八轮，恢复奇偶恰需九轮。给出的前八轮只丢一位，它管着四格。还给出一人换卷却看似从未换卷的反例。
+
 五个位置上，每一对允许同色的点都能分别找到一份合适的着色。能否找到一份着色，同时兑现两次复用？这次尝试从边界观察出发，用 Lean 4 推出边数界和一般五色定理，证明一般四色与五邻点复用条件等价。**绕开构型分类的四色证明仍未完成。**
 
 **从最初的标价问题重读四色**　[简明导读](four-color/valuation-atlas.md) · [五点互动页](four-color/kernel.html) · [已排除的十二项分支](four-color/twelve-defect.md) · [核计数和四比一](four-color/kernel-field.md) · [能先指出一条边吗](four-color/shared-edge.md) · [互补两侧](four-color/outer-classes.md) · [动手换簇](four-color/paired-rim.html) · [至少三处](four-color/weak-sides.md) · [长奇环](four-color/weak-gap.md) · [升到高维](four-color/higher-view.md) · [两面四方向](four-color/four-directions.html)

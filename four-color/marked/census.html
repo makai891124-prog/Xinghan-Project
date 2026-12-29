@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 · 八轮之后，丢了哪一位？</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+header,nav,.row,.bar,.note,.status{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;color:var(--mute);font-size:14px}
+nav{gap:18px}h1{font:700 clamp(29px,4vw,44px)/1.3 var(--serif);margin:28px 0 10px}
+h2{font:700 22px/1.5 var(--serif);margin:0 0 8px}
+.lead{max-width:53em}button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 12px;min-height:44px;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea0);border-color:var(--sea);box-shadow:inset 0 -3px var(--sea)}
+.bar{margin:20px 0 15px}.bar>span{font-size:14px;color:var(--mute);margin-right:6px}
+.work{display:grid;grid-template-columns:minmax(300px,.98fr) minmax(368px,1.2fr);gap:23px;align-items:start}
+.chart,.choices{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.mute,small{font-size:14px;color:var(--mute)}
+svg{width:min(100%,375px);display:block;margin:3px auto 8px}svg text{font:600 15px var(--mono);text-anchor:middle;fill:var(--ink)}
+.aa{color:var(--sea)}.bb{color:var(--rust)}
+.status{padding:8px 0;border-top:1px solid var(--line);gap:6px 12px;font-size:15px}.status strong{min-width:1em}
+
+
+main{padding-top:6px}
+.work{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.work .chart{display:flex;flex-direction:column;gap:12px}
+.callout{background:var(--sea0);padding:11px 15px;border-radius:9px;font-size:15px;color:var(--sea)}
+#decision{font:700 23px/1.4 var(--serif)}
+#extra{width:100%;padding:11px 7px;text-align:center}
+#extra[aria-pressed=false]{border-color:var(--sea);color:var(--paper);background:var(--sea)}
+#more{border-left:3px solid var(--sea);padding:4px 10px;font-size:15px}
+#table{font-size:15px;border-collapse:collapse;width:100%}
+#table tr:not(:last-child){border-bottom:1px solid var(--line)}
+td,th{text-align:center;line-height:1.6;padding:6px 1px}
+td:first-child,th:first-child{text-align:left}
+td:nth-child(2){font:14px/1.6 var(--mono)}
+tr:last-child.special{background:var(--sea0)}
+.card4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pip{background:var(--bg);border-radius:9px;display:grid;gap:2px;justify-items:center;padding:10px 2px;font-size:14px}
+.pip strong{font:600 23px/1.2 var(--mono)}
+.pip small{font-size:13px}
+.pip.a{background:var(--blue0);color:var(--blue)}
+.pip.b{background:var(--rust0);color:var(--rust)}
+#either{display:grid;gap:10px}
+#either h3{font-size:15px;margin:0 0 6px;font-weight:600}
+.hint{font-size:14px;color:var(--mute);margin-top:2px}
+#notice:empty{display:none}
+details{margin-top:16px;border-block:1px solid var(--line);padding:8px 0}
+summary{font-weight:600;cursor:pointer;padding:7px}
+#classes{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:8px}
+.cell{padding:8px 12px;background:var(--paper);border-radius:9px;border:1px solid var(--line);display:grid;grid-template-columns:auto 70px;column-gap:4px;align-items:center}
+.cell input{min-width:0;width:100%;padding:5px 6px;font-size:16px;min-height:44px;color:inherit;background:var(--bg);border:1px solid var(--wire);border-radius:6px}
+.cell small,.cell b{grid-column:span 2;font-weight:500;font-size:14px}
+.cell small{font-family:var(--mono)}
+.cell.w{border-color:var(--blue)}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:23px}
+.bottom p{margin-top:7px}
+.bottom a{overflow-wrap:anywhere}
+#notice{font-weight:600;color:var(--rust)}
+@media(max-width:815px){.work,.bottom{grid-template-columns:1fr}body{padding:18px 16px 46px}}
+@media(max-width:450px){.chart,.choices{padding:13px}body{padding:12px 10px 34px}td:nth-child(2){font-size:12px}#table{font-size:13px}td,th{padding:5px 1px}.bar>span{width:100%}.bar{gap:7px;margin:16px 0 12px}.bar button,.bar select{padding:6px 9px;font-size:15px}.pip{font-size:13px}.card4{gap:4px}.pip strong{font-size:20px}}
+</style></head><body>
+<header><span>星汉计划　/　观测与四色</span><nav><a href="census.md">试着手算</a><a href="census-proof.md">证明</a><a href="prior.html">上一个实验</a></nav></header>
+<main>
+<h1>八轮之后，丢了哪一位？</h1>
+<p class="lead">同一批人，每人带一张十二格答卷。每轮按指定次序问，谁先亮谁就停。我们记下每一步还有多少人没亮。所有名字都擦掉，换个次序再来一次。</p>
+<div class="bar" role="group" aria-label="人群">
+<span>先切换两组人</span>
+<button id="a" onclick="choose('A')">甲组 · 四种卷</button>
+<button id="b" onclick="choose('B')">乙组 · 同一卷</button>
+<button id="all" onclick="choose('C')">81 份记忆</button>
+<button id="shuffle" onclick="choose('D')">换一批人</button>
+</div>
+<div class="bar">
+<label for="rule">只记</label>
+<select id="rule" onchange="refresh()">
+<option value="2">奇偶</option><option value="0">完整人数</option><option value="3">除以 3 的余数</option><option value="4">除以 4 的余数</option><option value="5">除以 5 的余数</option><option value="6">除以 6 的余数</option>
+</select>
+<button id="twice" onclick="doubleIt()">每人再带一份</button>
+</div>
+<div class="work">
+<section class="chart">
+<div><h2>只给解题人看这张表</h2><p id="summary" class="mute"></p></div>
+<table id="table"><thead><tr><th>轮</th><th>问过的边号</th><th>问一</th><th>问二</th><th>问三</th><th>问四</th></tr></thead><tbody id="body"></tbody></table>
+<p class="mute">每格记这一问结束后仍全灭的人数或其余数。第五问之后一定是零。表中“0”若只计奇偶，也可以是 2、4、6……</p>
+<button id="extra" aria-pressed="false" onclick="addOne()"></button>
+<p id="more"></p>
+</section>
+<section class="chart">
+<div><h2>从表里能推回什么</h2><p id="decision" class="aa" role="status"></p></div>
+<div id="either"></div>
+<p id="fixed" class="hint"></p>
+<div id="contrast" class="callout"></div>
+<div><h2>揭开四格，看看原来的人</h2>
+<div id="truth" class="card4"></div>
+<p class="hint" id="actual"></p></div>
+<p id="notice" role="alert"></p>
+<div class="row"><button id="download" onclick="save()">导出匿名记录</button><span class="mute">只含匿名表的读数</span></div>
+</section>
+</div>
+<details id="drawer">
+<summary>展开 31 种答卷，逐格改人数、核对推回的结果</summary>
+<p>卷号按左面固定后其余五个面的符号编号，和记忆号不同。每张卷从边 0 排到 11，1 表示亮。每格可填 0 到 999 人。蓝框标出特殊的四张卷。所有改动只在本页有效。</p>
+<div id="classes"></div>
+</details>
+<div class="bottom">
+<section><h2>一个开关，四格一起变</h2>
+<p>先选甲组，记奇偶，暂时收起第九轮。切换乙组，前八轮有哪一格变了？再试一次“补一格”。这一格数的是同时答复 11 号边灭和 4 号边灭的人。第八轮的首问本来就是 11 号边。</p>
+<p>收起第九轮，换成除以 4 的余数，甲乙两组分得开了。把两组各翻一倍再比较，那个看不见的区别又回来了。</p>
+</section>
+<section><h2>一个人也不能换</h2>
+<p>每轮使用同一批卷，谁带了几张必须保持不变。每一轮的顺序也要由所有人共用。若只是每天人数差不多，拼成的表可能连一组解都没有。这个试验没有测量误差。</p>
+<p><a href="census-proof.md">为什么是八轮与九轮</a> · <a href="faces.html">卷号和立方体</a> · <a href="census.py">核对导出文件</a></p>
+</section>
+</div></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), seq=n=>Array.from({length:n},(_,i)=>i)
+const {O,W,L,Q}={"O":[[7,2,5,0,8],[0,4,11,9,1],[3,1,10,8,0],[3,9,1,4,0],[5,2,4,10,0],[4,10,0,1,3],[8,0,6,7,1],[11,1,6,5,0],[11,4,9,0,1]],"W":["000101100100","101001001000","101100101100","000010110010","000111010110","101011111010","101110011110","110110000000","110011100100","011111001000","011010101100","110100110010","110001010110","011101111010","011000011110","000000001111","000101101011","101001000111","101100100011","000010111101","000111011001","101011110101","101110010001","110110001111","110011101011","011111000111","011010100011","110100111101","110001011001","011101110101","011000010001"],"L":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-2,2,0,0,0,0,0,0,0,-2,0,0,0,0,0,2,-2,0],[0,0,0,-2,2,0,0,0,0,0,0,-2,2,0,0,0,2,0,2,-2,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,-2],[0,0,0,2,-2,0,0,0,0,0,0,2,-2,0,0,2,-4,0,-2,2,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2],[-2,0,0,2,-2,2,0,0,0,0,0,0,0,0,2,-2,-2,0,0,0,2,0,0,2,-2,2,-4,-2,4,0,2,2,-2],[0,0,2,0,0,0,-2,2,0,0,0,2,-2,0,-2,4,-2,0,-2,2,-2,0,2,-2,-2,0,2,2,-4,0,-2,-2,4],[2,0,0,-2,4,-2,0,0,-2,0,2,0,0,-2,0,0,2,0,0,-2,0,0,0,-2,2,-2,4,2,-4,2,-4,-2,2],[-1,0,0,0,-2,1,0,-2,2,0,0,-2,2,1,0,0,-2,1,0,0,0,0,0,2,2,0,-2,-2,4,0,0,4,-4],[0,0,0,0,-2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,-2,0,0,0,0,0,0,0,0,0,0,0,0],[1,0,-2,0,2,-1,2,-2,0,0,-2,0,0,1,0,-2,4,-1,2,-2,2,0,-2,0,2,0,0,0,0,0,2,-2,0],[0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,2,-2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-2,0,0,0,0,0,0,0,0],[0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,-2,0,2,-2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-2,2,0,0,0,0,0,0,0,0],[0,0,0,0,-2,0,0,0,0,0,2,-2,0,0,0,-2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[-1,0,2,0,2,1,-4,2,0,0,0,2,0,-1,0,4,-6,1,-2,0,0,2,0,2,-2,0,0,0,0,0,-2,2,0],[0,0,0,0,0,0,0,0,0,0,0,2,-2,0,0,0,-2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[-1,0,0,2,-2,3,-2,2,0,0,-2,0,0,1,0,0,2,-1,0,2,0,0,0,2,-4,2,-4,0,0,-2,4,-2,2],[0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[2,0,-2,-2,2,-2,4,-2,0,0,0,-2,0,0,0,-2,4,0,2,-2,0,-2,0,-2,4,0,0,0,0,0,0,0,-2],[2,0,0,0,0,-2,0,0,0,0,0,0,0,0,-2,2,2,0,0,0,-2,0,0,-2,2,-2,4,2,-4,0,-2,-2,2],[0,0,0,-2,2,0,0,0,0,0,0,-2,2,0,2,-4,2,0,2,-2,2,0,-2,4,-2,0,-2,-2,4,0,2,2,-4],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0],[0,0,0,2,-2,0,0,0,0,0,0,2,-2,0,0,0,0,0,-2,2,0,0,0,-2,0,0,2,0,-2,0,0,-2,2],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,-4,0,0,0,-2,0,2,-2,2,0,0,0,0,0,-2,2,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-2,0,0,0,0,0,0,2,-2,0,0,-2,2,0,0,2,-2],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,2,-2,0,0,-2,2]],"Q":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,1,0,0,0,0,0,0,0,-1,0,0,0,0,0,1,-1,0,0,0,0,0],[0,0,0,-1,1,0,0,0,0,0,0,-1,1,0,0,0,1,0,1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,-1,0,0,0,0],[0,0,0,1,-1,0,0,0,0,0,0,1,-1,0,0,1,-2,0,-1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0],[-1,0,0,1,-1,1,0,0,0,0,0,0,0,0,1,-1,-1,0,0,0,1,0,0,1,-1,1,-2,-1,2,0,1,1,-1,0,0,0,0],[0,0,1,0,0,0,-1,1,0,0,0,1,-1,0,-1,2,-1,0,-1,1,-1,0,1,-1,-1,0,1,1,-2,0,-1,-1,2,0,0,0,0],[1,0,0,-1,2,-1,0,0,-1,0,1,0,0,-1,0,0,1,0,0,-1,0,0,0,-1,1,-1,2,1,-2,1,-2,-1,1,0,0,0,0],[0,0,-1,0,-1,0,1,-1,1,0,-1,-1,1,1,0,-2,3,0,1,0,0,0,-1,1,1,0,-1,-1,2,0,2,0,-2,0,-1,0,0],[0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,-1,0,0,0,0,0,0,0,1,-2,0,0,-1,1,0,0,0,1,0,0,0,0,0,-1,1,0,0,1,0,0],[0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,-1,0,1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,1,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,-1,0,0,0,0,0,1,-1,0,0,0,-1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,1,0,-1,1,0,0,-1,1,0,0,0,0,1,0,0,0,0,1,-1,1,-1,0,0,0,0,0,1,-1,0,0,-1,0,0],[0,0,0,0,0,0,0,0,0,0,0,1,-1,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[-1,0,1,1,-1,2,-2,1,0,0,0,0,0,0,0,2,-3,0,-1,1,0,0,1,1,-2,1,-2,0,0,-1,0,1,1,0,1,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,0,-1,-1,1,-1,2,-1,0,0,0,-1,0,0,0,-1,2,0,1,-1,0,-1,0,-1,2,0,0,0,0,0,0,0,-1,0,0,0,0],[1,0,0,0,0,-1,0,0,0,0,0,0,0,0,-1,1,1,0,0,0,-1,0,0,-1,1,-1,2,1,-2,0,-1,-1,1,0,0,0,0],[0,0,0,-1,1,0,0,0,0,0,0,-1,1,0,1,-2,1,0,1,-1,1,0,-1,2,-1,0,-1,-1,2,0,1,1,-2,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0],[0,0,0,1,-1,0,0,0,0,0,0,1,-1,0,0,0,0,0,-1,1,0,0,0,-1,0,0,1,0,-1,0,0,-1,1,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,-2,0,0,0,-1,0,1,-1,1,0,0,0,0,0,-1,1,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,1,-1,0,0,-1,1,0,0,1,-1,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,-1,0,0,-1,1,0,0,0,0]]}
+const N=[2,2,3,2,3,1,1,2,3,3,6,3,6,1,3,2,3,3,6,3,6,1,3,1,1,1,3,1,3,1,2]
+const sum=a=>a.reduce((s,w)=>s+w,0), prod=(a,b)=>sum(a.map((x,i)=>x*b[i])), special=[11,13,19,21]
+const unit=W.map(w=>Number(w[11]+w[4]==='00'))
+const keep=(n,d)=>d?(n%d+d)%d:n
+let population=[],pick='A',extra=false,random=123924,record=null
+function makeRecord(X,d,add){
+ const a=O.slice(0,8).map(l=>seq(4).map(i=>keep(sum(W.map((w,j)=>l.slice(0,i+1).some(e=>w[e]==='1')?0:X[j])),d)))
+ const rec={modulus:d,total:keep(sum(X),d),still:a}
+ if(add)rec.extra=keep(prod(X,unit),d)
+ return rec
+}
+function infer(rec){
+ const d=rec.modulus,y=[rec.total,...rec.still.flat()]
+ const T=keep(prod(unit,L.map(l=>prod(l,y))),d)
+ const seeds=rec.extra!==undefined?[rec.extra]:d%2?[keep(T*(d+1)/2,d)]:T%2?[]:d?[T/2,(T+d)/2]:[T/2]
+ return seeds.map(k=>Q.map(c=>keep(prod(c,[...y,0,k,0,0]),d))).filter(r=>r.every(v=>v>=0&&Number.isSafeInteger(v))&&JSON.stringify(makeRecord(r,d,rec.extra!==undefined))===JSON.stringify(rec))
+}
+function choose(label){
+ pick=label
+ population=seq(31).map(i=>{
+  if(pick==='A')return Number(special.includes(i+1))
+  if(pick==='B')return Number(i===10)*4
+  if(pick==='C')return N[i]
+  random=(Math.imul(random,1664525)+1013904223)>>>0;return (random>>>16)%12
+ })
+ refresh(true)
+}
+function doubleIt(){if(population.some(v=>v>=500))return;population=population.map(v=>v*2);pick='';refresh(true)}
+function addOne(){extra=!extra;refresh()}
+function cells(x,style){
+ return special.map(i=>'<div class="pip '+style+'"><span>卷 '+i+'</span><strong>'+x[i-1]+'</strong></div>').join('')
+}
+function inputField(i){
+ const label='卷 '+(i+1)
+ return '<div class="cell '+(special.includes(i+1)?'w':'')+'"><label for="p'+i+'">'+label+' 人数</label><input min="0" max="999" step="1" type="number" value="0" id="p'+i+'" onchange="updateField('+i+')"><small>'+W[i]+'</small><b id="v'+i+'"></b></div>'
+}
+$('classes').innerHTML=seq(31).map(inputField).join('')
+function updateField(i){
+ const input=$('p'+i),n=input.valueAsNumber
+ if(!Number.isInteger(n)||n<0||n>999){
+  input.value=population[i]
+  input.setCustomValidity('请填 0 到 999 的整数，已保留原值。')
+  input.reportValidity();input.oninput=()=>input.setCustomValidity('')
+  return
+ }
+ input.setCustomValidity('');population[i]=n;pick='';refresh()
+}
+function refresh(fill=false){
+ const d=Number($('rule').value)
+ record=makeRecord(population,d,extra)
+ const v=infer(record), both=v.length===2
+ for(const [i,l] of ['a','b','all','shuffle'].entries())$(l).setAttribute('aria-pressed',pick==='ABCD'[i])
+ $('twice').disabled=population.some(v=>v>=500)
+ $('summary').textContent=(d?'总人数除以 '+d+' 余 ':'总人数为 ')+record.total+(d?'，下面各格也只记余数。':'，每格都记实际人数。')
+ $('body').innerHTML=record.still.map((row,i)=>'<tr><th>'+(i+1)+'</th><td>'+O[i].join('·')+'</td>'+row.map(n=>'<td>'+n+'</td>').join('')+'</tr>').join('')+(extra?'<tr class="special"><th>9</th><td>11·4</td><td>—</td><td><strong>'+record.extra+'</strong></td><td>—</td><td>—</td></tr>':'')
+ $('decision').textContent=both?'还剩两种可能':'31 格都能确定'
+ $('decision').className=both?'bb':'aa'
+ $('either').innerHTML=v.map((g,i)=>'<div><h3>'+(both?'可能 '+(i+1)+' · ':'')+(d?'人数除以 '+d+' 的余数':'人数')+'</h3><div class="card4">'+cells(g,i?'b':'a')+'</div></div>').join('')
+ $('fixed').textContent=(both?'另外 27 格在两个答案里完全相同。':'上面只展示了最容易混淆的四格。')+'展开下面的表，可以查看全部 31 格。'
+ $('truth').innerHTML=cells(population,'')
+ $('actual').textContent='本次合计 '+sum(population)+' 人。这里是实际人数，解题人没有看到。'
+ $('notice').textContent=v.some(g=>g.every((n,i)=>n===keep(population[i],d)))?'':'核对失败，请重新检查。'
+ $('extra').textContent=extra?'收起第九轮，看前八轮':'第九轮只补一格　11 → 4'
+ $('extra').setAttribute('aria-pressed',extra)
+ $('more').textContent=extra?'新记下的数是 '+record.extra+'。第八轮已经给出 11 号边的首问。':'已问的八轮，每轮达到 81 份基准上最低的 143 问。'
+ $('contrast').textContent=both?'四格可以同时加 '+d/2+' 再取余。旧表中没有一格能告诉你发生了这次改动。':extra?'两次都灭的人数把最后的共同变化读了出来。只要这个数，就不用读第九轮余下三问。':!d?'只用前八轮就能算出每一格的两倍。知道完整数值，除以二便可。':'余数有 '+d+' 种。先加倍再取余，会把它们换一个次序，每一种仍然可以分清。'
+ seq(31).forEach(i=>{
+  if(fill){$('p'+i).value=population[i];$('p'+i).setCustomValidity('')}
+  const choices=[...new Set(v.map(r=>r[i]))]
+  $('v'+i).textContent=(d?'推得余数 ':'推得人数 ')+choices.join(' 或 ')
+ })
+}
+function save(){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'})),a=document.createElement('a')
+ a.href=url;a.download='census.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+choose('A')
+</script></body></html>

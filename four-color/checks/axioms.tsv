@@ -979,6 +979,118 @@ Xinghan.Marked.sense_lower	Classical.choice, Quot.sound, propext
 Xinghan.Marked.sense_top_bit	Classical.choice, Quot.sound, propext
 Xinghan.Marked.sense_miss	Classical.choice, Quot.sound, propext
 Xinghan.Marked.top_read	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.floor	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.scarce	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.rec_step	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.linear	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.origin	propext
+Xinghan.Marked.Listen.Hear.Census.combine	propext
+Xinghan.Marked.Listen.Hear.Census.new_bill	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Census.base_cost	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.extra_cost	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.even_bill_floor	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.units_sum	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.flanks	propext
+Xinghan.Marked.Listen.Hear.Census.pick_color	propext
+Xinghan.Marked.Listen.Hear.Census.on_opp	propext
+Xinghan.Marked.Listen.Hear.Census.pass	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.extracts	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.consequence	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.twice	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.unit	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.certify	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.common_past	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.fixed_path	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.path_time	propext
+Xinghan.Marked.Listen.Hear.Census.adaptive_sharp	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.small_digit	none
+Xinghan.Marked.Listen.Hear.Census.uncode	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.space	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.unpack	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.capacity	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.line	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.exact_width	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.exact_lower	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.seven_fail	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.extra_ok	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Census.first_ok	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Census.person	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.join	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.four_left	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.halves	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.none_left	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.blind	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.always_even	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.always_same	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.exceptional	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.break_even	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.count_lower	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.expand_group	propext
+Xinghan.Marked.Listen.Hear.Census.scaled	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Census.reduce_mod	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Census.double_mod	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.odd_case	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.reduced	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.tiny	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.nine_lower	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.eight_fail	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.if_cheap	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.omittedAxis	propext
+Xinghan.Marked.Listen.Hear.Census.near	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.all_dark	none
+Xinghan.Marked.Listen.Hear.Census.step_parity	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.along_edge	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.edge_eq	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.five_bits	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.figures	none
+Xinghan.Marked.Listen.Hear.Census.prices	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.first_prices	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.totals	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.complete	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Census.top_eight	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.joint_prices	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.also	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.change_exact	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.adaptive_exact	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.worst_path	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.shortened	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.row_size	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.part	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.outline	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.real_check	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.real_eight	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.real_nine	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.exact_eight	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.odd_eight	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.even_nine	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.trivial_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.simultaneous	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.dark_iff	Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.actual	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.distinct	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.reached	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.same_tally	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.cover	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.empty_at_five	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.partial_ok	Classical.choice, propext
+Xinghan.Marked.Listen.Hear.Census.spare	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.cheap	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.indistinguishable	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.mod_cancel	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.cancel_right	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.translate	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.change	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.anywhere	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.at_every	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.adaptive_even	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.adaptive_mod	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.trim_aux	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.quiet_end	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.trim	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.added	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.twins	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.separate	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Listen.Hear.Census.at_most_one_bit	Classical.choice, Quot.sound, propext
 Xinghan.Marked.complement_size	none
 Xinghan.Marked.sumCube_add	none
 Xinghan.Marked.sumCube_scale	Classical.choice, propext
