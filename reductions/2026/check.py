@@ -13,6 +13,8 @@ def main() -> None:
         HERE / "chromatic_boundary_kempe" / "check_chromatic_boundary.py",
         HERE / "frobenius_spectral_window" / "check_frobenius_spectrum.py",
         HERE / "gln_observation_toolkit" / "check_gln_toolkit.py",
+        HERE / "hc_cocharacter_apartment" / "check_hc_apartment.py",
+        HERE / "ring_threshold_zero_sum" / "check_ring_zero_sum.py",
     ]
     for script in scripts:
         print(f"=== 运行 {script.relative_to(HERE)} ===", flush=True)
