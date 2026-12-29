@@ -117,6 +117,7 @@ import FifteenMirrorMean
 import FifteenBranchFast
 import FifteenDiamondAll
 import FifteenTripleSolve
+import FifteenListenTotal
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
@@ -369,6 +370,8 @@ Diamond.replace、port_value、criterion 把菱形段的两个方向分开。非
 Diamond.exact_minimum、recover、complete、unique_code 给出任意正段数的最少点数与全部非零点表的无重编码。
 Triple.formula、glue、existence 验证三线切口的精确外部读数、复合方式与非零性分解。
 Triple.report_spec、two_enough、cutSolve、solves 与 verified 每边只传一至两份最低费用原始点表，拼接得到全局最优或判定全灭。
+Listen.sealed_iff、threshold 证明通用三线读出，Listen.only_outside、open_inside、short_iff 给出立方体切口的 10 类和 243 类精确记忆。
+Listen.double_minimum 对同一旧表的独立副本，证明所有预定亮灭提问中 24 问、54 个新增点同时最少。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/
