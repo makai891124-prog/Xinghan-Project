@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 · 出现最多的一份，一定最值得等吗？</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+header,nav,.row,.bar,.note,.status{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;color:var(--mute);font-size:14px}
+nav{gap:18px}h1{font:700 clamp(29px,4vw,44px)/1.3 var(--serif);margin:28px 0 10px}
+h2{font:700 22px/1.5 var(--serif);margin:0 0 8px}
+.lead{max-width:53em}button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 12px;min-height:44px;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea0);border-color:var(--sea);box-shadow:inset 0 -3px var(--sea)}
+.bar{margin:20px 0 15px}.bar>span{font-size:14px;color:var(--mute);margin-right:6px}
+.work{display:grid;grid-template-columns:minmax(300px,.98fr) minmax(368px,1.2fr);gap:23px;align-items:start}
+.chart,.choices{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.mute,small{font-size:14px;color:var(--mute)}
+svg{width:min(100%,375px);display:block;margin:3px auto 8px}svg text{font:600 15px var(--mono);text-anchor:middle;fill:var(--ink)}
+.aa{color:var(--sea)}.bb{color:var(--rust)}
+.status{padding:8px 0;border-top:1px solid var(--line);gap:6px 12px;font-size:15px}.status strong{min-width:1em}
+
+body{max-width:1120px}.work{grid-template-columns:minmax(290px,0.85fr) minmax(345px,1.14fr);gap:20px}
+input{font:inherit;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:5px 7px;min-height:44px;color:inherit;width:96px}
+input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.form{display:flex;gap:7px 13px;align-items:end;flex-wrap:wrap}
+label{font-size:14px;color:var(--mute)}select,input{display:block;font-size:16px;color:var(--ink);margin-top:4px}
+#group{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+#group button{font-family:var(--mono);font-size:15px}.bar button,.small{font-size:14px}
+#case{color:var(--rust)}.note{background:var(--sea0);border-left:4px solid var(--sea);border-radius:4px 10px 10px 4px;font-size:15px;padding:13px 15px;margin:13px 0}
+#costs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 13px;margin-top:12px}
+#costs span{display:block}#costs strong{font:700 clamp(22px,2.3vw,30px) var(--mono);color:var(--sea)}
+#costs code,#strip{font-family:var(--mono);font-size:15px}
+.line{border-top:1px solid var(--line);padding-top:12px;margin-top:15px}
+.crowd{display:grid;grid-template-columns:minmax(80px,1.1fr) minmax(83px,1fr) 60px;gap:5px 12px;align-items:center;font-size:14px;padding:8px 0}
+.crowd i{display:block;background:var(--sea);height:13px;border-radius:2px}
+.crowd.bad i{background:var(--rust)}.bad{color:var(--rust)}
+.crowd b{text-align:right}.crowd .id{font:600 14px var(--mono)}
+#note{font-size:15px}#guard{margin:9px 0}
+.full{margin:22px 0}.full h2{margin-bottom:4px}
+#pager{display:flex;gap:8px;flex-wrap:wrap}
+#pager button{font-size:14px}
+#picks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:12px 0}
+#picks button{font-size:14px;text-align:left;padding:7px 10px}
+#picks b,#picks span{display:block}
+#picks .tight{color:var(--sea);background:var(--sea0)}
+#picks .left{color:var(--rust)}
+#trace{font:600 16px/1.55 var(--mono)}
+#eq{font:600 21px/1.55 var(--mono);color:var(--sea)}
+#walk{background:var(--paper);border-top:1px solid var(--line);padding:16px 0}
+#save{margin:10px 0}summary{cursor:pointer;color:var(--sea);font-weight:600;min-height:44px}
+details p{margin:0 0 15px}footer{border-top:1px solid var(--line);padding:18px 0}
+@media(max-width:840px){body{padding:18px}.work{grid-template-columns:1fr}.chart,.choices{padding:15px}#picks{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:605px){#picks{grid-template-columns:repeat(3,1fr)}#costs{gap:4px}}
+@media(max-width:430px){body{padding:14px 12px 30px}h1{font-size:28px}h2{font-size:21px}.chart,.choices{padding:12px}.bar button{padding:5px 8px}#picks{grid-template-columns:repeat(2,1fr)}#costs{grid-template-columns:1fr}#costs div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:7px;padding:6px 0;border-top:1px solid var(--line)}#costs strong{font-size:20px}.crowd{grid-template-columns:minmax(70px,1.2fr) minmax(50px,.7fr) 45px;gap:6px;font-size:13px}.form{gap:6px}.form button{padding:6px 9px}nav{gap:11px}#eq{font-size:18px}}
+</style>
+</head><body>
+<header><b>星汉计划　·　同一张图，不同出现次数</b><nav><a href="mean.html">三种任务</a><a href="faces.html">六个面</a><a href="prior.md">手算</a></nav></header>
+<main>
+<h1>出现最多的一份，一定最值得等吗？</h1>
+<p class="lead">立方体第 2 组共有 81 种记忆。每次在一张新副本上添一点，灯会亮或灭。任务仍然要对每种记忆都完成。只改变一件事，让有些记忆多来几回。程序会重新找最省的提问次序。</p>
+<div class="bar" id="presets"><span>换一批来客</span><button id="mix">谁能省最多</button><button id="each">每种记忆一次</button><button id="words">每张答卷一次</button><button id="rare">137 号多来</button><button id="none">从零开始</button></div>
+<div class="work">
+<section class="choices">
+<h2>改一个次数</h2>
+<div class="form">
+<label>记忆编号<select id="which"></select></label><label>出现次数<input type="number" id="freq" min="0" max="9999" step="1" required></label>
+<button id="update">重新核算</button></div>
+<p id="guard" role="alert" class="bb"></p>
+<div id="group"></div>
+<p class="mute">点编号查看。每次可填 0 到 9999。零次也要能正确处理。</p>
+<div class="line">
+<p id="case"></p><p id="strip"></p><p class="mute" id="detail"></p>
+</div>
+<div class="line"><p>按相同答卷合计，排在前面的五组</p>
+<div id="ranked"></div><p class="mute">横条与出现次数成正比。“需五问”表示不能提前交卷。</p></div>
+</section>
+<section class="chart" aria-live="polite">
+<h2 id="population"></h2>
+<p class="mute">每问用一点。下方是最少总问数和提问顺序。</p>
+<div id="costs"></div>
+<p id="target" class="note"></p><p id="note"></p>
+<div class="line">
+<h3>为什么是这张答卷？</h3><p id="explain"></p>
+<p id="witness" class="mute"></p>
+</div>
+<div class="line">
+<h3>一次也不用提前知道是哪份</h3>
+<p class="small">见亮的办法在第一次亮后停。交卷的办法只在前四次全灭时省掉第五问，把末项补成亮。兼顾的办法五问全问。整批试验共用各自的次序。</p>
+</div>
+</section></div>
+<section class="full chart">
+<h2>亲手查一条见亮费用的不等式</h2>
+<p>当前所有没见亮的份数都要先付一问。若这一问是灭，余下的份数还要再付多少？选任意一条边，试试没选最便宜的那条会怎样。</p>
+<div id="walk" aria-live="polite">
+<p id="trace"></p><div id="eq"></div><p id="why"></p>
+</div>
+<div id="picks"></div>
+<div id="pager"><button id="go">沿全灭分支走一步</button><button id="back">退一步</button><button id="start">回到开头</button></div>
+<div class="line">
+<p id="certificate"></p>
+<button id="save">取走本批次数、策略和下界表</button>
+<p class="mute">下载的 JSON 可用随附的 <a href="check_prior.py">独立程序</a> 复核。改动只在本页内存里，关页后不保留。检查表的原理见 <a href="prior-proof.md">下界证明</a>。</p></div>
+</section>
+<details><summary>为什么有些答卷永远不能四问交卷？</summary>
+<p>把六面分成两组，如果一组只有互相正对的两个面，任何同组提问都碰不到它们，四问无法把组内接通。恰有 137、140、143 号属于这种情况。余下 78 个编号各有使它提前交卷的方法，但同一套方法一次只能照顾一张答卷。</p></details>
+</main>
+<footer><nav><a href="prior-proof.md">推导与复核</a><a href="prior.py">寻找次序的程序</a><a href="../Lean/FifteenPriorDual.lean">见亮证书</a><a href="../Lean/FifteenPriorFormula.lean">交卷最优值</a></nav></footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),seq=n=>Array.from({length:n},(_,i)=>i)
+const edges=[[0,1],[0,3],[0,4],[1,2],[2,3],[1,5],[2,6],[3,7],[4,5],[5,6],[6,7],[4,7]]
+const coords=[[24,22],[310,22],[310,308],[24,308],[113,111],[221,111],[221,219],[113,219]]
+const P=[0,1,2]
+const mod=x=>(x%3+3)%3,sum=a=>a.reduce((s,t)=>s+t,0),key=d=>d.join('')
+const tern=(i,n)=>seq(n).map(k=>Math.floor(i/3**k)%3)
+const cubes=[]
+function extend(c,at){
+  if(c.length===12){cubes.push(c);return}
+  const [a,b]=edges[c.length]
+  for(const x of P){
+    if((at[a]|at[b])&(1<<x))continue
+    at[a]|=1<<x;at[b]|=1<<x
+    extend([...c,x],at)
+    at[a]^=1<<x;at[b]^=1<<x
+  }
+}
+extend([],Array(8).fill(0))
+function root(i,j,k){return cubes.find(c=>key(c.slice(0,3))==='012'&&c[3]===i&&c[4]===j&&c[8]===k).slice(3)}
+const roots=[root(1,0,0),root(2,0,0),root(1,2,0),root(1,0,1)]
+function state(d){return [sum(d),...roots.map(c=>sum(d.map((v,i)=>v*c[i])))].map(mod)}
+function rank(x){return sum(x.map((v,i)=>v*3**i))}
+function write(n){
+  const [r,h,a,b,c]=tern(n,5),g=a-h,y=h+a,v=g-b,t=c-h,s=r-y-v-t
+  return [-s-g,v,g-s,0,y,t,0,0,0].map(mod)
+}
+function ask(d,p){
+  const a=p.map((v,j)=>v+(j<3?0:d[j-3]))
+  let r=0
+  for(const c of cubes)r^=1+mod(sum(a.map((v,j)=>v*c[j])))
+  if(r!==0&&r!==1)throw Error('closed value')
+  return r
+}
+const facePairs=[[2,4],[4,0],[0,2],[4,1],[3,4],[1,2],[1,3],[0,3],[2,5],[5,1],[3,5],[5,0]]
+const memory=seq(81).map(i=>2+3*i),tags={},by={}
+for(const i of memory){
+ const d=write(i)
+ const w=key(seq(12).map(e=>ask(d,seq(12).map(n=>+(e===n)))))
+ tags[i]=w;(by[w]??=[]).push(i)
+}
+const answers=Object.keys(by).sort()
+const full=2147483647
+const dark=seq(12).map(e=>sum(answers.map((w,i)=>w[e]==='0'?2**i:0)))
+function getOrder(w){
+ const pick=[]
+ let parts=seq(6)
+ for(const [e,[a,b]] of facePairs.entries()){
+   const u=parts[a],v=parts[b]
+   if(w[e]==='0'&&u!==v){parts=parts.map(x=>x===u?v:x);pick.push(e)}
+ }
+ if(pick.length!==4)return null
+ return pick.concat(w.indexOf('1'))
+}
+const orders=Object.fromEntries(answers.map(w=>[w,getOrder(w)]))
+let freq={},kind='mix',id=137,path=[],choice=0,book,pop,bestMove,sorted,groups
+function compute(){
+ groups=answers.map((w,i)=>({w,i,n:sum(by[w].map(k=>freq[k])),ok:!!orders[w]}))
+ sorted=groups.slice().sort((a,b)=>b.n-a.n||a.i-b.i)
+ const champ=sorted.find(t=>t.ok)
+ const potential={}
+ pop={};bestMove={}
+ const act=u=>{
+   if(u in potential)return potential[u]
+   const fee=pop[u]=sum(groups.map(t=>u&(1<<t.i)?t.n:0))
+   if(u===0)return potential[u]=0
+   let min=Infinity
+   for(const e of seq(12)){
+     const v=u&dark[e]
+     if(v===u)continue
+     const score=fee+act(v)
+     if(score<min){min=score;bestMove[u]=e}
+   }
+   return potential[u]=min
+ }
+ const price=act(full),light=[]
+ for(let u=full;u;u&=dark[bestMove[u]])light.push(bestMove[u])
+ if(light.length!==5||Object.keys(potential).length!==163)throw Error('schedule')
+ const counts=memory.map(t=>freq[t]),total=sum(counts)
+ book={counts,total,costs:[price,5*total-champ.n,5*total],light,answers:orders[champ.w],both:[1,2,3,7,11],early:by[champ.w],word:champ.w,rebate:champ.n,potential}
+}
+function select(n){
+ id=n;$('which').value=String(id);$('freq').value=freq[id];$('guard').textContent=''
+ for(const e of [137,8,152,158])$('id'+e).setAttribute('aria-pressed',e===id)
+ const w=tags[id],ns=by[w],g=groups.find(g=>g.w===w)
+ $('case').textContent=n+' 号 · '+(g.ok?'能争取四问交卷':'无论怎样安排，至少五问')
+ $('strip').textContent='答卷 '+w
+ $('detail').textContent='共同交出这张卷子的编号有 '+ns.join('、')+'。出现次数合计 '+g.n+'。'
+}
+function row(target){
+ const high=sorted[0].n
+ const names=by[target.w].join('、')
+ return '<div class="crowd '+(target.ok?'':'bad')+'"><span class="id">'+names+(target.ok?'':' · 需五问')+'</span><span><i style="width:'+(high?100*target.n/high:0)+'%"></i></span><b>'+target.n+' 次</b></div>'
+}
+function repaint(){
+ compute()
+ path=[];choice=bestMove[full]
+ for(const k of ['each','words','mix','rare','none'])$(k).setAttribute('aria-pressed',k===kind)
+ select(id)
+ $('ranked').innerHTML=sorted.slice(0,5).map(row).join('')
+ $('population').textContent='这一轮共 '+book.total+' 份'
+ $('costs').innerHTML=['light','answers','both'].map((t,i)=>'<div><span>'+['见亮','交卷','兼顾'][i]+'</span><strong>'+book.costs[i]+'</strong><span><code>'+book[t].join(' · ')+'</code></span></div>').join('')
+ $('target').textContent='每份都问五次要用 '+book.costs[2]+' 问。让 '+book.early.join('、')+' 号在全灭时提前交卷，共省 '+book.rebate+' 问。'
+ $('note').textContent='选择的答卷是 '+book.word+'。'+(sorted.filter(t=>t.ok&&t.n===book.rebate).length>1?'有并列，按十二个答案从小到大取第一张。':'这一张在能早交的答卷中出现次数最多。')
+ const rivals=sorted.filter(t=>!t.ok&&t.n>book.rebate)
+ $('explain').textContent=rivals.length?'虽然 '+rivals.map(t=>by[t.w][0]).join('、')+' 号更常见，相邻的同号面只能连成三块，不能省下这一问。':'每个能早交的组内部，四次都灭。其他组至少在其中一条边上会亮。'
+ $('witness').textContent='这 '+book.early.length+' 个编号的出现次数依次为 '+book.early.map(n=>freq[n]).join('、')+'，加在一起是 '+book.rebate+'。'
+ $('certificate').textContent='163 个可能的全灭候选集，每个核对 12 条边，共 1,956 条不等式。见亮的五条边给出一条取等路线。'
+ peek()
+}
+function current(){return path.reduce((u,e)=>u&dark[e],full)}
+function peek(){
+ const u=current(),v=u&dark[choice],f=pop[u],w=book.potential
+ $('trace').textContent=(path.length?'前面都灭 · '+path.join(' → '):'还没有提问')+'　余 '+groups.filter(t=>u&(1<<t.i)).length+' 张答卷'
+ $('eq').textContent=u?'下界 '+w[u]+' ≤ 本问 '+f+' ＋ 余下 '+w[v]:'已没有全灭的可能，剩余费用为 0'
+ $('why').textContent=!u?'最后一问一定亮，不能把这条全灭路线当成实际发生的输入。':v===u?'这道题一定灭，重复它不会缩小候选集。':f+w[v]===w[u]?'选 '+choice+' 号能取等。即使这一组只含出现次数为零的候选，也要继续保证成功。':'选 '+choice+' 号至少多花 '+(f+w[v]-w[u])+' 问。'
+ $('go').disabled=!u||u===v;$('back').disabled=!path.length;$('start').disabled=!path.length
+ const block=$('picks')
+ if(!block.children.length){
+  block.innerHTML=seq(12).map(i=>'<button id="e'+i+'"></button>').join('')
+  for(const i of seq(12))$('e'+i).onclick=()=>{choice=i;peek()}
+ }
+ for(const i of seq(12)){
+   const t=u&dark[i],q=$('e'+i),m=f+w[t]
+   q.disabled=!u;q.className=t===u?'':m===w[u]?'tight':'left'
+   q.innerHTML='<b>'+i+' 号边</b><span>'+(!u?'结束':t===u?'一定灭':m===w[u]?'取等 · '+m:'至少 '+m)+'</span>'
+   q.setAttribute('aria-pressed',u!==0&&choice===i)
+ }
+}
+function jump(){choice=bestMove[current()]??0;peek()}
+function preset(k){
+ kind=k;id=k==='mix'||k==='rare'?137:14
+ for(const i of memory)freq[i]=k==='none'?0:k==='words'?+(by[tags[i]][0]===i):1
+ if(k==='rare')freq[137]+=20
+ if(k==='mix'){freq[137]+=60;freq[152]+=11;freq[158]+=11;freq[8]+=20}
+ repaint()
+}
+$('which').innerHTML=memory.map(i=>'<option>'+i+'</option>').join('')
+$('group').innerHTML=[137,8,152,158].map(i=>'<button id="id'+i+'">'+i+' 号</button>').join('')
+for(const i of [137,8,152,158])$('id'+i).onclick=()=>select(i)
+$('which').onchange=()=>select(Number($('which').value))
+for(const k of ['each','words','mix','rare','none'])$(k).onclick=()=>preset(k)
+$('update').onclick=()=>{
+ const a=$('freq').valueAsNumber
+ if(!Number.isInteger(a)||a<0||a>9999){$('guard').textContent='请填 0 至 9999 的整数。';return}
+ freq[id]=a;kind='custom';repaint()
+}
+$('freq').onkeydown=e=>{if(e.key==='Enter')$('update').click()}
+$('go').onclick=()=>{if(current()!==(current()&dark[choice]))path.push(choice);jump()}
+$('back').onclick=()=>{path.pop();jump()}
+$('start').onclick=()=>{path=[];jump()}
+$('save').onclick=()=>{
+ const s=new Blob([JSON.stringify(book,null,2)],{type:'application/json'}),url=URL.createObjectURL(s)
+ const link=document.createElement('a');link.href=url;link.download='cube-'+book.total+'-checks.json';link.click()
+ setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+preset('mix')
+</script>
+</body></html>
