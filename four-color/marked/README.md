@@ -52,6 +52,7 @@
 |空格也传递信息吗？|[筛选两条路](selector.html) · [先走六步](selector.md) · [公式](selector-proof.md) · [复核](selector-checks.md)|两段过去可永远有相同筛选记录，给复原灯的答案却能相反。仅在两种预报重合时补一位|
 |匹配留下好几条环时，点放在哪？|[立方体](ribbon.html) · [手算](ribbon.md) · [一般证明](ribbon-proof.md) · [核验](ribbon-checks.md)|判定一组补法的奇偶，最少每环一条实线。所有匹配的票可重新拼回单次读数|
 |虚线留下奇环，怎样继续？|[两圈](mirror.html) · [五问](questions.html) · [入门](mirror.md) · [推导](mirror-proof.md) · [复核](mirror-checks.md)|固定任意匹配，奇环可预留空。共享读数须让每条环位移为零且漏掉一个值|
+|删掉的前段还需要吗？|[改动立方体的后半段](branch.html) · [最低总点数](branch.md) · [推导](branch-proof.md) · [核验](branch-checks.md)|任意后续线性读数都保留原来的最低费用，返回的仍是原始点表|
 |一段过去需要记住多少？|[八元数基元左乘](action.md)|固定观察范围后，位置、相对符号、全部带号作用分别恰需 3、6、7 位|
 |实际机器会保留什么？|[离线量子信道模型](hardware/README.md)|三步回返与两比特 Pauli 模型。只含线路与合成对照，不涉及硬件提交|
 
@@ -84,7 +85,7 @@ cd ../marked
 python -B -X utf8 replay.py --full --lean
 ```
 
-主工程 [Study](../Lean/Study.lean) 和[声明索引](../checks/proofs.tsv)中的 `Fifteen` 系列有 510 个模块、3494 条定理和辅助引理。工程共 12,112 条，按[公理依赖表](../checks/axioms.tsv)和 `leanchecker --fresh` 复核。[新的 14 份正反核验](wide-checks.md)与[调度比较中去重的 1,095 份](disk-results.md)单独计。[65 份留空判别输入](pivot-checks.md)涉及同一批旧题的重新选点与一张足球。另 76 份具体图的 Lean 输入由 [certificates.py](certificates.py) 临时生成，单独核验。[这次对照](guard-results.md)另有 46 份首轮标记、2 份追加标记和 10 份逐边预报。加上旧例共 124 份选点证书，预报单列。另有[新对照](cuts-results.md)的 162 份首轮和 3 份追加实边点表。另有 [11 种接合类型的共同见证](contact-checks.md)。可选 `--quantum` 增加 [NumPy 和 Qiskit 的离线测试](hardware/README.md)。
+主工程 [Study](../Lean/Study.lean) 和[声明索引](../checks/proofs.tsv)中的 `Fifteen` 系列有 525 个模块、3564 条定理和辅助引理。工程共 12,182 条，按[公理依赖表](../checks/axioms.tsv)和 `leanchecker --fresh` 复核。[新的 14 份正反核验](wide-checks.md)与[调度比较中去重的 1,095 份](disk-results.md)单独计。[65 份留空判别输入](pivot-checks.md)涉及同一批旧题的重新选点与一张足球。另 76 份具体图的 Lean 输入由 [certificates.py](certificates.py) 临时生成，单独核验。[这次对照](guard-results.md)另有 46 份首轮标记、2 份追加标记和 10 份逐边预报。加上旧例共 124 份选点证书，预报单列。另有[新对照](cuts-results.md)的 162 份首轮和 3 份追加实边点表。另有 [11 种接合类型的共同见证](contact-checks.md)。可选 `--quantum` 增加 [NumPy 和 Qiskit 的离线测试](hardware/README.md)。
 
 [扩张复核](future.py)已包含在上述重放中。也可以单独用 `python -B future.py` 检查。浏览器直接打开 [future.html](future.html)，在同一张图上比较两条边。两行点位读数全同，就能决定这次指定的共同接入会失去原点信号。允许改动单侧历史时需要重新计算。
 

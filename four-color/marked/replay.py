@@ -59,6 +59,7 @@ def main():
         run("check_latitude.py", "--full")
         run("check_ribbon.py", "--full")
         run("check_mirror.py", "--full")
+    print(run("check_branch.py", *(["--full"] if args.full else []), *(["--lean"] if args.lean else [])).strip().splitlines()[-1])
     report = run("contact_lean.py", *(["--lean"] if args.lean else []))
     print(report.strip().splitlines()[-1], flush=True)
     compare(args.lean)

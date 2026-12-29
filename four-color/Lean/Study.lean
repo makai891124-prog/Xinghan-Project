@@ -114,6 +114,7 @@ import FifteenSelectorLamps
 import FifteenRibbonSum
 import FifteenMirrorSearch
 import FifteenMirrorMean
+import FifteenBranchFast
 import FifteenBipartite
 import FifteenEighty
 import FifteenMixed0
@@ -360,6 +361,8 @@ Ribbon.parity、bridge 把全部匹配异或还原成单次形变读数，并标
 Mirror.closed、all_seventeen、minimum 与 nine_min 给出移动原点的漏点判据、最少十七种作用及自适应五问和固定九问的下界。
 Mirror.forward_formula、window、preserve_all 与 solves_exactly 允许任意匹配、共享虚线和奇环，只在偶环各预放一点就保留非零存在性。
 Mirror.joint 证明任意后续能自由选择时，十七种作用各测一次，最少共问七十二次。
+Branch.preserve、future、width_bound 验证同一批前缀标记对所有后续线性问题都保留最低费用。
+Branch.agrees、optimal、all_zero 与 fast_iff 从星表直接构造全局最少圆点的非零方案或判定所有读数为零。
 独立的 coord_action、seven_needed 与 short_minimum 核对八元数基元左乘历史的精确位数和最短重写。
 尚未排除三块中的 BC 控制分支及更多分组，一般四色证明未完成。
 -/

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>星汉 · 谁能回答下一问</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ee;--ink:#173237;--mute:#516260;--paper:#fffef9;--line:#bdcbc4;--wire:#829590;--sea:#106961;--sea0:#ddede6;--rust:#963e1c;--rust0:#f9e7d9;--blue:#355489;--blue0:#e5ecfa;--serif:Georgia,"Songti SC",SimSun,serif;--mono:Consolas,"SFMono-Regular",monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#131e1f;--ink:#ecf1e9;--mute:#b8c7c2;--paper:#1b2a2b;--line:#46605e;--wire:#92a6a0;--sea:#86dacf;--sea0:#214743;--rust:#ffb98d;--rust0:#492d28;--blue:#b5cbfe;--blue0:#283456}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1096px;padding:24px 34px 58px;background:var(--bg);color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-underline-offset:4px}p,h1,h2,h3{margin:0}
+nav,footer,.row{display:flex;gap:7px 14px;align-items:center;flex-wrap:wrap}
+nav,footer{justify-content:space-between;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line);padding:0 0 10px}
+footer{border:0;border-top:1px solid var(--line);padding:14px 0;margin-top:32px}
+header{max-width:800px;margin:25px 0 21px}
+h1,h2{font-family:var(--serif);letter-spacing:-.02em}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.3;margin-bottom:11px}
+h2{font-size:23px}h3{font-weight:650;font-size:17px}
+button{border:1px solid var(--line);color:var(--ink);background:var(--paper);font:inherit;border-radius:9px;padding:6px 13px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--sea)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.grid{display:grid;grid-template-columns: minmax(0,.95fr) minmax(0,1.08fr);gap:22px;align-items:start}
+section,figure{min-width:0}
+figure{margin:0;border:1px solid var(--line);border-radius:17px;background:var(--paper);padding:14px 18px}
+figcaption,.hint{color:var(--mute);font-size:14px}figcaption{display:flex;gap:8px 18px;flex-wrap:wrap;justify-content:center}
+#graph{max-width:398px;display:block;margin:auto;width:100%;font-family:var(--mono);font-size:14px;text-anchor:middle;fill:var(--ink)}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+button[aria-pressed=true],button.go{color:var(--paper);border-color:var(--sea);background:var(--sea)}
+#steps{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px 0}
+#steps button{padding:6px 2px}
+#size{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.sea,strong{color:var(--sea)}.rust{color:var(--rust)}.blue{color:var(--blue)}
+#suffix{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+#suffix button{padding:6px 10px;min-width:55px;line-height:1.4}
+#suffix button.active{background:var(--rust0);color:var(--rust);border-color:var(--rust)}
+#current{padding:15px;background:var(--sea0);border-radius:12px;line-height:1.6}
+#current.dark{background:var(--rust0)}
+#current b{font-family:var(--serif);font-size:22px;display:block}
+#marks{margin-top:12px;line-height:1.65}
+#keep{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+#keep code{font:16px var(--mono);padding:6px 9px;border-radius:6px;border:1px solid var(--line);color:var(--mute)}
+#keep .ok{color:var(--sea);background:var(--sea0);border-color:var(--sea)}
+#keep .best{background:var(--sea);color:var(--paper)}
+article{margin-top:23px;padding-top:15px;border-top:1px solid var(--line)}
+article p{max-width:57em;margin-top:6px}
+#proof{margin:12px 0 6px;color:var(--blue)}
+@media(max-width:780px){body{padding:17px 18px 42px}.grid{grid-template-columns:1fr;gap:14px}figure{padding:14px}#graph{max-width:320px}}
+@media(max-width:440px){body{padding:14px}#steps{grid-template-columns:repeat(4,1fr)}figure{padding:9px}}
+</style></head><body>
+<nav><a href="mirror.html">← 移动原点</a><span>星汉计划　/　四元素域　/　精确保留</span><a href="branch.md">读文字版</a></nav>
+<header><h1>删掉一些过去，还能回答未来吗？</h1>
+<p>立方体有 12 条边，每条都可以放零、一、两个圆点。现在你决定后半段怎样放，让前半段来配合。先改一条边的点数，看最低总点数，再把切口移到别处。</p></header>
+<main>
+<div class="grid">
+<figure>
+<svg id="graph" viewBox="0 0 310 310" role="img" aria-label="立方体的平面图。边上方框里是边号。圆圈标顶点的处理顺序。"></svg>
+<figcaption><span class="sea">━ 已完成</span><span class="rust">┄ 只接了一头</span><span>··· 还没接</span><span class="blue">● 圆点</span></figcaption>
+<p id="marks"></p>
+<div id="size"></div>
+</figure>
+<section>
+<h2>先走过几个顶点？</h2>
+<div id="steps" role="group" aria-label="已处理的顶点个数"></div>
+<p id="past" class="hint"></p>
+<h2 style="margin-top:18px">把后面的圆点固定下来</h2>
+<p class="hint">每个按钮左侧是边号，右侧是点数。按一下加一点，两点后回到零。换切口会清空这次的选择。</p>
+<div id="suffix" role="group" aria-label="未完成边上的点数"></div>
+<div class="controls"><button id="blank">后面全空</button><button id="three" class="go">试一个最省的接法</button><button id="trap">找一次接不上</button></div>
+<div id="current" aria-live="polite"></div>
+</section></div>
+<article><h2>留下的方案，哪几份还会亮？</h2>
+<p id="code"></p><div id="keep"></div>
+<p class="hint">✓ 能亮　★ 本次采用　· 这次无法点亮。每个数字表示这条边上有几个点。今天答不上的那份，下一个问题也许正好用得上。</p>
+<p id="proof"></p>
+</article>
+<article>
+<h2>为什么能删？</h2>
+<p>一份过去在切口留下整排读数。如果它恰好能用两份更便宜的读数相加得到，接上同样的未来后，加法关系还在。两份都灭了，相加也只能灭。只要这份能亮，便至少有一份更便宜的会亮。一般情形还允许先乘一个四元素域里的数，零乘什么仍是零。</p>
+<p>选中要留下的行后，带走它原来的圆点位置。消元时临时加出来的那一行，未必能用一组真实圆点做出来。</p>
+<p>本页回放程序留下的候选，并在浏览器按八个顶点的约束另算全部点表。全表只用来核对这一个例子。任意大小的证明见 <a href="branch-proof.md">线性读数的证明</a>。这条路线尚未独立证明每张无桥平面三价网都能点亮。</p>
+</article>
+</main>
+<footer><a href="branch-checks.md">复算记录</a><a href="ribbon.html">立方体的九组虚线</a><a href="README.md">回到标记实验</a></footer>
+<script>
+'use strict'
+const [stars,log]=[[[0,3,4],[0,1,5],[1,2,6],[2,3,7],[4,8,11],[5,8,9],[6,9,10],[7,10,11]],[[0,1,["000000000000"]],[1,3,["000000000000","100000000000","200000000000"]],[3,9,["000000000000","000100000000","100000000000","000200000000","100100000000","100200000000"]],[2,54,["001000000000","000000000000","010000000000","000100000000","002000000000","100000000000","001100000000","010100000000","011000000000","002100000000","110000000000","012000000000","011100000000","102000000000","012100000000"]],[4,45,["001000000000","000000000000","000010000000","010000000000","001010000000","000100000000","000020000000","000110000000","010010000000","001020000000","002000000000","010020000000","000120000000","002010000000","002020000000"]],[5,135,["001000000000","000000000000","000000001000","000010000000","001000001000","000001000000","001001000000","000000002000","000001001000","001000002000","000011000000","001001001000","000001002000","000010002000","001001002000"]],[7,135,["001000000000","000000000001","001000010000","000000000002","001000000002","000000010002"]],[6,162,["001000000020"]]]]
+const $=s=>document.getElementById(s), pow=Array.from({length:12},(_,i)=>3**i)
+const B=[0,2,3,1],C=[0,3,1,2]
+const size=3**12, all=new Uint8Array(size), weights=new Uint8Array(size)
+const digit=(n,e)=>Math.floor(n/pow[e])%3, asInt=v=>v.reduce((n,x,j)=>n+pow[j]*x,0)
+const names=pow.map((_,i)=>i)
+function check(ok,s){if(!ok)throw new Error(s)}
+let legal=0
+for(let n=0;n<size;n++){
+  weights[n]=n%3+weights[Math.floor(n/3)]
+  let ok=true
+  for(const [x,y,z] of stars){
+    const a=digit(n,x),b=digit(n,y),c=digit(n,z)
+    if(a===b||b===c||c===a){ok=false;break}
+  }
+  if(ok){legal++;all[n]=1}
+}
+for(const k of pow)for(let j=0;j<size;j+=3*k)for(let a=j;a<j+k;a++){
+  const u=all[a],v=all[a+k],w=all[a+2*k]
+  all[a]=u^v^w
+  all[a+k]=u^B[v]^C[w]
+  all[a+2*k]=u^C[v]^B[w]
+}
+const live=Array.from(all.keys()).filter(i=>all[i])
+check(legal===24&&live.length===87480&&live.every(i=>all[i]===1),'full transform')
+const optimum=live.reduce((a,b)=>weights[a]<=weights[b]?a:b)
+const ends=names.map(e=>stars.flatMap((s,i)=>s.includes(e)?[i]:[]))
+const order=log.map(t=>t[0]), rank=stars.map((_,i)=>order.indexOf(i)+1)
+const layout=[[32,32],[278,32],[278,278],[32,278],[100,100],[210,100],[210,210],[100,210]]
+const fmt=n=>n.toLocaleString('en-US')
+function plan(k){
+  let done=names.filter(e=>ends[e].every(v=>rank[v]<=k)), rest=names.filter(e=>!done.includes(e))
+  const cross=rest.filter(e=>ends[e].some(v=>rank[v]<=k))
+  const [_,tried,list]=log[k-1]
+  const saved=list.map(t=>asInt([...t].map(Number)))
+  const old=n=>done.reduce((s,i)=>s+pow[i]*digit(n,i),0)
+  const later=n=>n-old(n)
+  const low=new Map(),small=new Map(),qty=new Map()
+  for(const n of live){
+    const t=later(n)
+    qty.set(t,(qty.get(t)||0)+1)
+    if(!low.has(t)||weights[low.get(t)]>weights[n])low.set(t,n)
+  }
+  for(const [s,n] of low){
+    const good=saved.map(a=>a+s).filter(t=>all[t])
+    check(good.length,'lost')
+    const best=good.reduce((a,b)=>weights[a]<=weights[b]?a:b)
+    check(weights[n]===weights[best],'cost')
+    small.set(s,best)
+  }
+  let trap=null
+  if(low.size<3**rest.length){
+    for(let n=0;n<size;n++)if(!low.has(later(n))){trap=later(n);break}
+  }
+  return {k,done,rest,cross,tried,saved,old,later,low,small,qty,trap}
+}
+let state,choice
+const launch=k=>{state=plan(k);choice=0;paint()}
+
+function draw(n,answered){
+  const {k,cross,done}=state
+  let lines='',labels='',points=''
+  ends.forEach(([a,b],e)=>{
+    const [x,y]=layout[a],[u,v]=layout[b],l=Math.hypot(u-x,v-y)
+    const midX=(x+u)/2,midY=(y+v)/2
+    const old=done.includes(e),half=cross.includes(e)
+    const color=old?'sea':half?'rust':'wire'
+    lines+='<path d="M'+x+' '+y+' L'+u+' '+v+'" fill="none" stroke="var(--'+color+')" stroke-width="3" stroke-dasharray="'+(old?'none':half?'8 5':'2 4')+'"/>'
+    const dx=u-x,dy=v-y
+    labels+='<g transform="translate('+midX+','+midY+')"><rect x="-12.5" y="-10" width="25" height="20" rx="5" fill="var(--paper)" stroke="var(--'+color+')"/><text y="5">'+e+'</text></g>'
+    const count=old&&!answered?0:digit(n,e)
+    for(let i=0;i<count;i++){
+      let d=i===0?-21:21
+      const cx=midX+d*dx/l,cy=midY+d*dy/l
+      points+='<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="var(--blue)" stroke="var(--paper)" stroke-width="1.5"/>'
+    }
+  })
+  const dots=layout.map(([x,y],i)=>'<g transform="translate('+x+','+y+')"><circle r="12" stroke="var(--sea)" stroke-width="2" fill="var(--'+(rank[i]<=k?'sea':'paper')+')"/><text font-weight="700" fill="var(--'+(rank[i]<=k?'paper':'sea')+')" y="5">'+rank[i]+'</text></g>').join('')
+  $('graph').innerHTML=lines+points+labels+dots
+  const say=names.filter(e=>digit(n,e)).map(e=>e+' 号边放 '+digit(n,e)+' 点')
+  $('marks').textContent=(answered?'采用的整张点表':'只画出你固定的部分')+'　'+(say.join('，')||'全部留空')+'。'
+}
+function paint(){
+  const {k,done,rest,cross,tried,saved,low,small,qty,trap}=state
+  const best=small.get(choice),available=qty.get(choice)||0
+  draw(best??choice,available>0)
+  $('past').textContent='圆圈里的数字是处理顺序。此时有 '+done.length+' 条边完成，另有 '+cross.length+' 条只接了一头。'
+  $('size').innerHTML='前面原有 <b>'+fmt(3**done.length)+'</b> 种放法。这一步从上一步扩成 '+tried+' 份，再留下 <strong>'+saved.length+' 份</strong>。'
+  $('code').textContent=done.length?'按边号 '+done.join('、')+' 的顺序读数字。':'还没有完成边。前半段暂时只有一个空方案。'
+  $('keep').innerHTML=saved.map(a=>{
+    const b=a+choice,hit=!!all[b],win=b===best
+    return '<code class="'+(win?'best':hit?'ok':'')+'">'+(win?'★ ':hit?'✓ ':'· ')+(done.map(e=>digit(a,e)).join('')||'空')+'</code>'
+  }).join('')
+  $('current').className=available?'':'dark'
+  $('current').innerHTML=available?'<b>两边都算出最少 '+weights[best]+' 点</b>固定部分占 '+weights[choice]+' 点。全部前段有 '+fmt(available)+' 份能亮，留下的有 '+saved.filter(a=>all[a+choice]).length+' 份能亮。':'<b>这次接不上</b>固定后半段以后，连所有前段都试过也找不到亮点。换一下你放的圆点就有机会。'
+  $('proof').textContent='切到这里，后半段有 '+fmt(3**rest.length)+' 种放法，能配上的有 '+fmt(low.size)+' 种。本页逐种核对，两边的最低总点数与接不上的判断全都相同。'
+  Array.from($('steps').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===k)))
+  const list=$('suffix')
+  if(list.dataset.key!==String(k)){
+    list.replaceChildren()
+    list.dataset.key=k
+    if(!rest.length)list.textContent='已经处理完全部边。'
+    for(const e of rest){
+      const b=document.createElement('button')
+      b.onclick=()=>{choice+=pow[e]*(digit(choice,e)===2?-2:1);paint()}
+      list.append(b)
+    }
+  }
+  rest.forEach((e,i)=>{
+    const b=list.children[i],n=digit(choice,e)
+    b.textContent=e+'　'+(n===2?'●●':n===1?'●':'○')
+    b.className=n?'active':''
+    b.setAttribute('aria-label',e+' 号边有 '+n+' 点，点击改成 '+(n+1)%3+' 点')
+  })
+  $('trap').hidden=trap===null
+  $('blank').hidden=$('three').hidden=!rest.length
+}
+for(let i=1;i<=8;i++){
+  const b=document.createElement('button')
+  b.textContent=i
+  b.onclick=()=>launch(i)
+  $('steps').append(b)
+}
+$('blank').onclick=()=>{choice=0;paint()}
+$('three').onclick=()=>{
+  const k=live.find(n=>weights[n]===3&&state.later(n)!==choice)
+  choice=state.later(k??optimum)
+  paint()
+}
+$('trap').onclick=()=>{if(state.trap!==null){choice=state.trap;paint()}}
+launch(4)
+</script></body></html>

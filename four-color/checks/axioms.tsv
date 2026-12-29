@@ -853,6 +853,76 @@ Xinghan.Marked.port_good	propext
 Xinghan.Marked.bipartite_proper	Classical.choice, Quot.sound, propext
 Xinghan.Marked.bipartite_build	Classical.choice, Quot.sound, propext
 Xinghan.Marked.bipartite_one	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.child_eq	Quot.sound, propext
+Xinghan.Marked.Branch.entry_eq	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.birth_eq	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.move_cut	propext
+Xinghan.Marked.Branch.advance_eq	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.lookup	Quot.sound, propext
+Xinghan.Marked.Branch.exact_cache	Quot.sound, propext
+Xinghan.Marked.Branch.local_reduction	Classical.choice, propext
+Xinghan.Marked.Branch.frozen_cache	none
+Xinghan.Marked.Branch.sub_eq	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.merge	Quot.sound, propext
+Xinghan.Marked.Branch.expanded	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.next_enough	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.through_all	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.exact_stream	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.exact_launch	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.agrees	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.optimal	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.all_zero	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.fast_iff	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.single	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.through	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.locality	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.all_columns	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.length_pool	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.width_bound	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.pull	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.get_linear	Classical.choice, propext
+Xinghan.Marked.Branch.future	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.chain	Classical.choice, propext
+Xinghan.Marked.Branch.run_agree	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.pivot_spec	Quot.sound, propext
+Xinghan.Marked.Branch.pivot_none	Quot.sound, propext
+Xinghan.Marked.Branch.pivot_ready	Quot.sound, propext
+Xinghan.Marked.Branch.Linear.zero	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.record	Classical.choice, propext
+Xinghan.Marked.Branch.preserve	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.exact_compress	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.exact_trim	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.inverse	Classical.choice, propext
+Xinghan.Marked.Branch.clears	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.skip	Quot.sound, propext
+Xinghan.Marked.Branch.clear	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.small	Classical.choice, propext
+Xinghan.Marked.Branch.origin	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.retained	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.keep_tag	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.initial	Classical.choice, propext
+Xinghan.Marked.Branch.to_right	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.cost_right	propext
+Xinghan.Marked.Branch.cost_same	none
+Xinghan.Marked.Branch.now	Classical.choice, propext
+Xinghan.Marked.Branch.closed_append	propext
+Xinghan.Marked.Branch.Valid.covers	Quot.sound, propext
+Xinghan.Marked.Branch.Valid.shut	propext
+Xinghan.Marked.Branch.gate_shut	propext
+Xinghan.Marked.Branch.shut_name	propext
+Xinghan.Marked.Branch.schedule	propext
+Xinghan.Marked.Branch.multiply	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.off	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.unpack	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.exact_score	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.guarantee	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.witness	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.fail	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.cheapest	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.solves_exactly	Classical.choice, Quot.sound, propext
+Xinghan.Marked.Branch.pivot_name	propext
+Xinghan.Marked.Branch.reduce_name	Classical.choice, propext
+Xinghan.Marked.Branch.prune_name	Classical.choice, propext
 Xinghan.Marked.cost_range	Classical.choice, Quot.sound, propext
 Xinghan.Marked.energy_range	Classical.choice, Quot.sound, propext
 Xinghan.Marked.mass_zero	none
