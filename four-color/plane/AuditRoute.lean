@@ -1,4 +1,4 @@
-import ThreePins
+import FiveGoal
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -354,6 +354,95 @@ import ThreePins
 #print axioms Xinghan.Plane.six_no_live
 #print axioms Xinghan.Plane.pay_except
 #print axioms Xinghan.Plane.three_pins
+#print axioms Xinghan.Plane.hue_neg
+#print axioms Xinghan.Plane.paint_live
+#print axioms Xinghan.Plane.flow_triple
+#print axioms Xinghan.Plane.third_hue
+#print axioms Xinghan.Plane.first_hue
+#print axioms Xinghan.Plane.rotate_sum
+#print axioms Xinghan.Plane.paint_balance
+#print axioms Xinghan.Plane.paint_tait
+#print axioms Xinghan.Plane.from_five
+#print axioms Xinghan.Plane.exclude_zero
+#print axioms Xinghan.Plane.inject_four
+#print axioms Xinghan.Plane.three_of_four
+#print axioms Xinghan.Plane.slope_opposite
+#print axioms Xinghan.Plane.Five.back
+#print axioms Xinghan.Plane.Five.third
+#print axioms Xinghan.Plane.Five.next
+#print axioms Xinghan.Plane.flow_gradient
+#print axioms Xinghan.Plane.opposite_match
+#print axioms Xinghan.Plane.five_iff
+#print axioms Xinghan.Plane.last_step
+#print axioms Xinghan.Plane.extend_steps
+#print axioms Xinghan.Plane.paths_count
+#print axioms Xinghan.Plane.as_path
+#print axioms Xinghan.Plane.backward
+#print axioms Xinghan.Plane.unroll_steps
+#print axioms Xinghan.Plane.never_reversed
+#print axioms Xinghan.Plane.forward_compare
+#print axioms Xinghan.Plane.reverse_same
+#print axioms Xinghan.Plane.along_join
+#print axioms Xinghan.Plane.lane_refl
+#print axioms Xinghan.Plane.lane_apart
+#print axioms Xinghan.Plane.lane_mem
+#print axioms Xinghan.Plane.lane_same
+#print axioms Xinghan.Plane.lane_turn
+#print axioms Xinghan.Plane.start_eq
+#print axioms Xinghan.Plane.start_forward
+#print axioms Xinghan.Plane.prefer_exists
+#print axioms Xinghan.Plane.reference_mem
+#print axioms Xinghan.Plane.reference_eq
+#print axioms Xinghan.Plane.gate_same
+#print axioms Xinghan.Plane.gate_turn
+#print axioms Xinghan.Plane.gate_start
+#print axioms Xinghan.Plane.choose_ports
+#print axioms Xinghan.Plane.ports_agree
+#print axioms Xinghan.Plane.parity_reading
+#print axioms Xinghan.Plane.parity_ports
+#print axioms Xinghan.Plane.partner_value
+#print axioms Xinghan.Plane.linked_pair
+#print axioms Xinghan.Plane.partner_repeats
+#print axioms Xinghan.Plane.port_turn
+#print axioms Xinghan.Plane.port_diff
+#print axioms Xinghan.Plane.five_lanes
+#print axioms Xinghan.Plane.flips5
+#print axioms Xinghan.Plane.five_rhythm
+#print axioms Xinghan.Plane.one_cycle
+#print axioms Xinghan.Plane.partner_picked
+#print axioms Xinghan.Plane.at_pair
+#print axioms Xinghan.Plane.exactly_one
+#print axioms Xinghan.Plane.closed_port
+#print axioms Xinghan.Plane.keep_yes
+#print axioms Xinghan.Plane.keep_only
+#print axioms Xinghan.Plane.port_recover
+#print axioms Xinghan.Plane.port_from_match
+#print axioms Xinghan.Plane.matched_iff
+#print axioms Xinghan.Plane.lanes_iff
+#print axioms Xinghan.Plane.hit_flip
+#print axioms Xinghan.Plane.intensity_flip
+#print axioms Xinghan.Plane.local_transfer
+#print axioms Xinghan.Plane.frequent_rotate
+#print axioms Xinghan.Plane.two_equal_transfer
+#print axioms Xinghan.Plane.voice_turn
+#print axioms Xinghan.Plane.voice_hit
+#print axioms Xinghan.Plane.node_transfer
+#print axioms Xinghan.Plane.at_site
+#print axioms Xinghan.Plane.cubic_flags
+#print axioms Xinghan.Plane.cubic_sum
+#print axioms Xinghan.Plane.sum_divergence
+#print axioms Xinghan.Plane.internal_cancel
+#print axioms Xinghan.Plane.cut_formula
+#print axioms Xinghan.Plane.count_hits
+#print axioms Xinghan.Plane.five_cut
+#print axioms Xinghan.Plane.all_balanced
+#print axioms Xinghan.Plane.one_two_weights
+#print axioms Xinghan.Plane.two_one_weights
+#print axioms Xinghan.Plane.border_one
+#print axioms Xinghan.Plane.border_two
+#print axioms Xinghan.Plane.even_five_goal
+#print axioms Xinghan.Plane.real_plane_of_five
+#print axioms Xinghan.Plane.bad_passage
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -363,3 +452,5 @@ import ThreePins
 #print Xinghan.Plane.ForestGoal
 #check Xinghan.Plane.pinned_iff
 #check Xinghan.Plane.real_plane_of_forest
+#print Xinghan.Plane.EvenFiveGoal
+#check Xinghan.Plane.real_plane_of_five

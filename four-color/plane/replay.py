@@ -29,7 +29,9 @@ Echo Playback Sight
 Closed Coherence Pieces Windows Payment OrderChain Ladder BuildProbe
 Reanchor PatchGrow OriginChoice
 FreeForest Erasure Mobile Choices Census Capacity
-Frames3 Projections FourCorners Offsets Bills FrameMap SameReading ThreePins AuditRoute
+Frames3 Projections FourCorners Offsets Bills FrameMap SameReading ThreePins
+FiveFlow FiveGradient Lanes LanePick LaneParity FiveLanes FivePair FiveParity
+Intensity CutLaw FiveCuts FiveGoal AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
