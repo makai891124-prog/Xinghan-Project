@@ -10,11 +10,13 @@ def main() -> None:
     scripts = [
         HERE / "bsd_galois_twist" / "check_d4_twist.py",
         HERE / "triangle_f2_diamonds" / "check_f2_diamonds.py",
+        HERE / "chromatic_boundary_kempe" / "check_chromatic_boundary.py",
+        HERE / "frobenius_spectral_window" / "check_frobenius_spectrum.py",
     ]
     for script in scripts:
         print(f"=== 运行 {script.relative_to(HERE)} ===", flush=True)
         subprocess.run([sys.executable, "-B", "-X", "utf8", str(script)], check=True)
-    print("全部两项 2026 年末归约与构造附录复算通过。")
+    print(f"全部 {len(scripts)} 项 2026 年末归约与构造附录复算通过。")
 
 
 if __name__ == "__main__":
