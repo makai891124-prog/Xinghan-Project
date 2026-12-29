@@ -24,3 +24,16 @@ lake env python -B "$here/row_slice.py" build --jobs 2
 提取命令要求输出目录尚未存在。若用 PowerShell，先记下 `row_slice.py` 的绝对路径，最后一行传入该路径。构建前核对编译器提交、Lake 清单、每个依赖的 Git 提交以及 51 份源文件。编译按导入层次推进。最后一行会核对本地生成的 JSON 和随附的语义结果。警告与详细输出在工作目录的 `row-logs`。如上游服务器不支持部分克隆，可在完整裸仓库运行同一提取命令。
 
 [constantterm/gln](https://github.com/constantterm/gln) 保留上游署名和 [Apache 2.0 许可](https://github.com/makai891124-prog/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/LICENSE)。这里验证的是有限网络的求和恒等式及其前置依赖。由此不能推出上游其他数学主张成立。
+
+## 在另一套工具中核对 M39
+
+[das-mathpy-universal-toolkit 的固定提交](https://github.com/makai891124-prog/das-mathpy-universal-toolkit/tree/b65b0017274ef5c3ad89be543668510ed07f7b2f) 中，M39 用三阶 Hankel 行列式检测二色树自旋的限制。这里仅复核它的主 Lean 文件及对应 Python 基准，不导入工具库的其他模块。上游为 MIT 许可。
+
+先检查固定的 [Lean 源码](https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/b65b0017274ef5c3ad89be543668510ed07f7b2f/lean/M39_ChromaticTreeSpinHankelAndDescentCore.lean) 与 [Python 程序](https://github.com/makai891124-prog/das-mathpy-universal-toolkit/blob/b65b0017274ef5c3ad89be543668510ed07f7b2f/das_math_toolkit/m39_chromatic_tree_spin_hankel_descent.py)。以下命令会从指定的本地仓库读取三个锁定对象，核对摘要，在临时目录运行这两份源码。Python 使用隔离导入，仍应按运行第三方代码的方式评估许可与信任。
+
+```sh
+git clone --bare --filter=blob:none https://github.com/makai891124-prog/das-mathpy-universal-toolkit.git /tmp/das-math.git
+python -B spin.py /tmp/das-math.git
+```
+
+在 Lean 4.36.0 复编，8 个名称以 `_core` 结尾的声明都不依赖任何公理。Python 与固定提交的基准一致。整数域中出现的行列式 4 在特征二中会消失。[星汉的推导](../CLOCK.md) 从四元素域上的字符矩阵开始，得到保留秩所需的两个可逆变换。

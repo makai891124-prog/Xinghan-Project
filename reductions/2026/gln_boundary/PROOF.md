@@ -1,6 +1,6 @@
 # 证明路线与尚缺的平面输入
 
-[初学者入口](README.md) · [声明与公理审计](SeamAudit.lean) · [实例](results.json) · [相关的旧读数](../../../four-color/marked/signals.md)
+[初学者入口](README.md) · [续篇，时刻与秩](CLOCK.md) · [声明与公理审计](SeamAudit.lean) · [实例](results.json) · [相关的旧读数](../../../four-color/marked/signals.md)
 
 ## 1　两种加法与同一张表
 

@@ -8,6 +8,9 @@ from random import Random
 import json
 import sys
 
+from operators import test as test_operators
+from pulses import test as test_pulses
+from spins import test as test_spins
 from transport import check as check_translations
 from currents import blind, clean, count_layouts, incidences, tetrahedron, twisted
 from seam import (COLOURS, INV, MUL, charge, digits, first, interpolate, keep, layer_counts,
@@ -211,7 +214,8 @@ def xinghan_probe(large):
 def run(large=False, prior=False):
     return dict(large=large, levels=algebra(large), shapes=controls(large),
                 orientation=cycle_and_tets(large), masks=bad_gluing(),
-                translations=check_translations(large),
+                translations=check_translations(large), operators=test_operators(large),
+                pulses=test_pulses(large), spins=test_spins(large,prior),
                 legacy_checks=xinghan_probe(large) if prior else 0)
 
 

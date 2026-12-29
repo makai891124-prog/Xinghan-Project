@@ -1,4 +1,7 @@
 import SeamGraph
+import SeamClock
+import SeamSpin
+import SeamEcho
 import SeamTransport
 import SeamFeedback
 import SeamClean
@@ -93,3 +96,43 @@ open Xinghan.Boundary
 #print axioms Xinghan.Boundary.supported_rank
 #print axioms Xinghan.Boundary.Side.forest_forces
 #print axioms Xinghan.Boundary.Side.potential
+#print axioms Xinghan.Boundary.Palette.forward_inverse
+#print axioms Xinghan.Boundary.Palette.conv_factor
+#print axioms Xinghan.Boundary.Palette.conv_rank
+#print axioms Xinghan.Boundary.Palette.hankel_rank
+#print axioms Xinghan.Boundary.Palette.conv_mul
+#print axioms Xinghan.Boundary.Palette.test_inter
+#print axioms Xinghan.Boundary.Palette.test_rank
+#print axioms Xinghan.Boundary.Palette.test_idem
+#print axioms Xinghan.Boundary.Palette.test_charpoly
+#print axioms Xinghan.Boundary.Palette.return_rank
+#print axioms Xinghan.Boundary.Palette.return_projector
+#print axioms Xinghan.Boundary.Palette.compatibility_rank
+#print axioms Xinghan.Boundary.Palette.local_convolution
+#print axioms Xinghan.Boundary.Palette.local_commute
+#print axioms Xinghan.Boundary.Palette.local_idem
+#print axioms Xinghan.Boundary.Palette.sweep_all
+#print axioms Xinghan.Boundary.Palette.sweep_rank
+#print axioms Xinghan.Boundary.Palette.sample_decoder
+#print axioms Xinghan.Boundary.Palette.sample_factor
+#print axioms Xinghan.Boundary.Palette.small_rank
+#print axioms Xinghan.Boundary.Palette.action_rank
+#print axioms Xinghan.Boundary.Palette.correct
+#print axioms Xinghan.Boundary.Palette.corrected_product
+#print axioms Xinghan.Boundary.Palette.record_op
+#print axioms Xinghan.Boundary.Palette.scan_pair
+#print axioms Xinghan.Boundary.Palette.synchronized_rank
+#print axioms Xinghan.Boundary.Palette.clock_exit
+#print axioms Xinghan.Boundary.Palette.clock_face
+#print axioms Xinghan.Boundary.Palette.clock_on_graph
+#print axioms Xinghan.Boundary.Palette.rung_formula
+#print axioms Xinghan.Boundary.Palette.pentagon_mask
+#print axioms Xinghan.Boundary.Palette.bit_odd
+#print axioms Xinghan.Boundary.Palette.sum_five
+#print axioms Xinghan.Boundary.Palette.panel_value
+#print axioms Xinghan.Boundary.Palette.joined_value
+#print axioms Xinghan.Boundary.Palette.silent_zero_sum
+#print axioms Xinghan.Boundary.Palette.silent_flat
+#print axioms Xinghan.Boundary.Palette.residual_value
+#print axioms Xinghan.Boundary.Palette.echo_value
+#print axioms Xinghan.Boundary.Palette.stagger_exit

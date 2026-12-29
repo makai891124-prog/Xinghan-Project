@@ -943,5 +943,277 @@
     ],
     "translations": 48
   },
+  "operators": {
+    "five": {
+      "states": 243,
+      "channels": 60,
+      "left": 30,
+      "right": 30,
+      "parallel": 30,
+      "star": 0,
+      "uncorrected_product": 21,
+      "union": 60
+    },
+    "random_pairs": 24
+  },
+  "pulses": {
+    "web": {
+      "vertices": 26,
+      "edges": 39,
+      "faces": 15,
+      "simple": true,
+      "connected": true,
+      "orientable_genus": 0,
+      "bridges": 0
+    },
+    "labelled_colourings": 144,
+    "unweighted_common": 30,
+    "positive_counts": [
+      42,
+      42
+    ],
+    "weighted": [
+      [
+        18,
+        18,
+        18
+      ],
+      [
+        18,
+        18,
+        18
+      ]
+    ],
+    "layers": {
+      "00": {
+        "common": 0,
+        "lit": 0,
+        "degrees": {},
+        "first": null
+      },
+      "01": {
+        "common": 6,
+        "lit": 54,
+        "degrees": {
+          "2": 11,
+          "5": 32,
+          "8": 11
+        },
+        "first": [
+          2,
+          [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          1
+        ]
+      },
+      "02": {
+        "common": 6,
+        "lit": 54,
+        "degrees": {
+          "1": 4,
+          "4": 29,
+          "7": 20,
+          "10": 1
+        },
+        "first": [
+          1,
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          1
+        ]
+      },
+      "10": {
+        "common": 6,
+        "lit": 54,
+        "degrees": {
+          "2": 11,
+          "5": 32,
+          "8": 11
+        },
+        "first": [
+          2,
+          [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          1
+        ]
+      },
+      "11": {
+        "common": 0,
+        "lit": 0,
+        "degrees": {},
+        "first": null
+      },
+      "12": {
+        "common": 0,
+        "lit": 0,
+        "degrees": {},
+        "first": null
+      },
+      "20": {
+        "common": 6,
+        "lit": 54,
+        "degrees": {
+          "1": 4,
+          "4": 29,
+          "7": 20,
+          "10": 1
+        },
+        "first": [
+          1,
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          1
+        ]
+      },
+      "21": {
+        "common": 0,
+        "lit": 0,
+        "degrees": {},
+        "first": null
+      },
+      "22": {
+        "common": 0,
+        "lit": 0,
+        "degrees": {},
+        "first": null
+      }
+    },
+    "clocks": {
+      "separate_times": 12,
+      "clocks": {
+        "0": {
+          "lit_times": 0,
+          "rank": 0
+        },
+        "1": {
+          "lit_times": 2,
+          "rank": 12
+        },
+        "2": {
+          "lit_times": 4,
+          "rank": 12
+        },
+        "3": {
+          "lit_times": 6,
+          "rank": 12
+        },
+        "4": {
+          "lit_times": 8,
+          "rank": 12
+        },
+        "5": {
+          "lit_times": 10,
+          "rank": 12
+        },
+        "6": {
+          "lit_times": 8,
+          "rank": 12
+        },
+        "7": {
+          "lit_times": 6,
+          "rank": 12
+        },
+        "8": {
+          "lit_times": 4,
+          "rank": 12
+        },
+        "9": {
+          "lit_times": 2,
+          "rank": 12
+        }
+      }
+    },
+    "vertex_checks": 2187
+  },
+  "spins": {
+    "theta": {
+      "natural": 6,
+      "full_rank": 6,
+      "width": 2,
+      "active": 1,
+      "support": 2,
+      "rank": 2,
+      "restored": 6
+    },
+    "tetra": {
+      "natural": 6,
+      "full_rank": 6,
+      "width": 2,
+      "active": 1,
+      "support": 2,
+      "rank": 2,
+      "restored": 6
+    },
+    "bridge": {
+      "natural": 0,
+      "full_rank": 0,
+      "width": 3,
+      "active": 2,
+      "support": 0,
+      "rank": 0,
+      "restored": 0
+    },
+    "prism": {
+      "natural": 6,
+      "full_rank": 6,
+      "width": 3,
+      "active": 2,
+      "support": 6,
+      "rank": 2,
+      "restored": 6
+    },
+    "cube": {
+      "natural": 24,
+      "width": 5,
+      "active": 4,
+      "support": 40,
+      "rank": 8,
+      "restored": 24
+    },
+    "petersen": {
+      "natural": 0,
+      "width": 5,
+      "active": 4,
+      "support": 0,
+      "rank": 0,
+      "restored": 0
+    },
+    "dodecahedron": {
+      "natural": 60,
+      "width": 10,
+      "active": 9,
+      "support": 9180,
+      "rank": 20,
+      "restored": 60
+    },
+    "pulse": {
+      "natural": 144,
+      "width": 13,
+      "active": 12,
+      "support": 266560,
+      "rank": 48,
+      "restored": 144
+    }
+  },
   "legacy_checks": 24
 }

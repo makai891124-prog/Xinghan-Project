@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>错开一步 · 星汉计划</title>
+<style>
+:root{--bg:#f5f4ed;--page:#fffefa;--ink:#182f32;--faint:#52696a;--rule:#ccd6ce;--accent:#006960;--tint:#d8efe7;--sun:#a74722;--warm:#fee4c9;--link:#50696d;--v1:#b63141;--v2:#00796f;--v3:#6649b2}
+@media(prefers-color-scheme:dark){:root{--bg:#101c1e;--page:#15272b;--ink:#ebf3ef;--faint:#b1c4c6;--rule:#395154;--accent:#90ebcf;--tint:#1a433f;--sun:#ffb079;--warm:#503122;--link:#99b4b8;--v1:#ff7c81;--v2:#64ddc3;--v3:#c8a9fd}}
+*{box-sizing:border-box}
+body{max-width:1080px;margin:auto;padding:20px clamp(12px,3vw,36px) 46px;line-height:1.7;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--accent);text-underline-offset:4px}
+nav,footer,.row,.readout{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav,footer{justify-content:space-between;font-size:14px;color:var(--faint)}
+nav{padding-bottom:11px;border-bottom:1px solid var(--rule)}
+h1,h2,p{margin:0}h1{margin:20px 0 4px;line-height:1.26;font-size:clamp(29px,4vw,46px);font-family:"Songti SC",STSong,serif;letter-spacing:.02em}
+h2{font-size:20px;font-weight:650;margin-bottom:7px}
+.lead{max-width:46em;color:var(--faint);margin-bottom:18px}
+section{margin:16px 0;padding:clamp(13px,2vw,23px);background:var(--page);border:1px solid var(--rule);border-radius:18px}
+.lab{display:grid;grid-template-columns:1fr 300px;align-items:center;gap:16px}
+figure{margin:0;min-width:0;position:relative}
+svg{display:block;width:100%;overflow:visible}
+.edge{fill:none;stroke-width:3;stroke-linejoin:round;stroke:var(--link)}
+.spoke{stroke:var(--sun);stroke-width:4}
+.seam{stroke:var(--accent)}
+.seg1{stroke:var(--v1);stroke-dasharray:1 0}
+.seg2{stroke:var(--v2);stroke-dasharray:8 3}
+.seg3{stroke:var(--v3);stroke-dasharray:3 3}
+.node{fill:var(--page);stroke-width:2.4;stroke:var(--ink)}
+.dot{fill:var(--sun);stroke:var(--page);stroke-width:2}
+.badge{fill:var(--page);stroke:var(--rule);stroke-width:1.2}
+.num{fill:var(--ink);font-size:19px;font-weight:600;text-anchor:middle}
+figcaption,.small,details{font-size:14px;color:var(--faint)}
+figcaption{margin-top:8px}
+button,select{appearance:auto;font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--rule);border-radius:9px;min-height:42px;padding:6px 11px;cursor:pointer;font-variant-numeric:tabular-nums}
+button:hover,select:hover{background:var(--tint)}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button[aria-pressed=true],button.primary{background:var(--tint);border-color:var(--accent);color:var(--accent);font-weight:700}
+.marks{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:8px 0 14px}
+.marks button{padding:3px;min-width:0;line-height:1.4}
+.marks span{display:block;font-size:13px;color:var(--faint)}
+.inputs{display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap;margin:10px 0 12px}
+.inputs label{display:flex;align-items:center;gap:7px}
+.inputs select{color:var(--sun);background:var(--warm);font-weight:650}
+.readout{column-gap:14px;border-top:1px solid var(--rule);margin-top:18px;padding-top:16px;align-items:baseline}
+.readout span{display:flex;gap:9px;align-items:baseline;color:var(--faint)}
+.readout b{color:var(--ink);font-size:22px;font-variant-numeric:tabular-nums}
+#read{font-size:34px;color:var(--sun)}
+#read.on{color:var(--accent)}
+#story{margin-top:5px}
+#time{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:14px 0}
+#time button{font-size:14px;padding:6px 2px;line-height:1.6}
+#time b{display:block;font-size:16px}
+.hit{background:var(--tint);border-color:var(--accent)}
+#shift{width:clamp(85px,20vw,208px);accent-color:var(--accent)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0}
+details{margin-top:12px}
+summary{color:var(--accent);cursor:pointer}
+details p{margin-top:6px}code{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+label input{accent-color:var(--accent)}
+.swatch{font-size:14px;display:inline-flex;gap:5px;align-items:center;flex-wrap:wrap}
+.swatch span:nth-child(1){color:var(--v1)}.swatch span:nth-child(2){color:var(--v2)}.swatch span:nth-child(3){color:var(--v3)}
+#example{margin-top:8px}
+#example[hidden]{display:none}
+#colors{width:115px}
+@media(max-width:825px){.lab{grid-template-columns:1fr}.inputs{justify-content:flex-start;column-gap:20px}.marks{max-width:480px}figure{max-width:610px;margin:auto;width:100%}.inputs select{min-height:44px}button{min-height:44px}}
+@media(max-width:520px){#time{grid-template-columns:repeat(5,1fr)}.row button{flex:1}.num{font-size:25px}.inputs{column-gap:10px}.inputs label{gap:5px}button,select{padding:5px 8px}.readout{column-gap:15px;font-size:14px}.readout b{font-size:19px}body{font-size:15px}}
+</style>
+<nav><span>星汉计划　/　观测与四色</span><a href="CLOCK.md">公式与证明</a></nav>
+<header><h1>同一张网，错开一步</h1>
+<p class="lead">26 个顶点，每个顶点接三条边。三条边须用齐三种颜色。只挪圆点，看看为什么明明有 <strong id="ordinary">…</strong> 种着色，仪器却可能一直读到零。</p></header>
+<section>
+<div class="lab"><figure>
+<svg id="net" viewBox="0 0 640 320" role="img" aria-label="两片各十三个顶点的平面网，中间由五条横线相接"></svg>
+<figcaption>中间五条线从上到下编号 1 到 5。两片各有一条可放点的内边。圆点会改变计分，接线始终相同。</figcaption>
+<div class="row small"><label><input type="checkbox" id="peek"> 看一份合法着色</label>
+<div class="row" id="example" hidden><input type="range" id="colors" min="1" value="1" aria-label="第几份着色"><output id="idx"></output><span class="swatch"><span>━ 甲</span><span>┅ 乙</span><span>┄ 丙</span></span></div></div></figure>
+<div><h2>在两条内边上放点</h2>
+<div class="inputs">
+<label>左边<select id="left"><option value="0">0 点</option><option value="1">1 点</option><option value="2">2 点</option></select></label>
+<label>右边<select id="right"><option value="0">0 点</option><option value="1">1 点</option><option value="2">2 点</option></select></label>
+</div>
+<fieldset><legend>点一下接缝，循环换 0、1、2 点</legend><div id="marks" class="marks"></div></fieldset>
+<div class="row"><button id="same">两边同步</button><button class="primary" id="offset">让右边多一点</button></div>
+</div></div>
+<div role="status" aria-live="polite">
+<div class="readout"><span>本次读数<b id="read"></b></span><span>共同非零排列<b id="joint"></b></span><span>能读到 1 的放法<b id="lit"></b> / 243</span></div>
+<p id="story"></p></div>
+<details><summary>零代表什么，怎么从三种颜色算出它？</summary>
+<p>把甲、乙、丙写成 1、ω、ω²。相同相加得零，不同非零数相加得剩下那个。相乘时指数相加，满 3 就回到 0 次方。零点给 1，一个点给边色，两个点给边色的平方。</p>
+<p>每份合法着色把所有边的计分相乘，然后把所有着色的分数相加。空着时偶数个 1 正好抵消。若先在接缝处剪开，只有左右都未抵消的同一排列，才有机会留下信号。这叫共同非零排列。它的数量也等于校正后两个矩阵乘积的秩。</p>
+<p>普通整数计数下，左右各能实现 42 种排列，有 30 种重合。换用这里的加法后，每侧有 18 种留下。哪些能碰在一起取决于两边的标记。</p>
+</details>
+</section>
+<section>
+<h2>让两套动作按十拍循环</h2>
+<p>每边前五拍不放点，后五拍放一点。下表固定第 5 条接缝放两点，其余留空。移动右边的起拍位置，再点任一拍，把当时的设置带回上图。</p>
+<div class="row" style="margin-top:12px"><label for="shift">右边提前 <b id="delay">0</b> 拍</label><input id="shift" type="range" min="0" max="9" value="0"><button id="half">提前五拍</button></div>
+<div id="time" role="group" aria-label="十拍的左右点数与总读数"></div>
+<p id="summary" aria-live="polite"></p>
+<p class="small">这里的时间由我们给内边安排。肯普链换色的十步回返另有约束，本实验没有把两者等同。</p>
+<details><summary>打开核对方法</summary>
+<p>页面从 26 行三边记录出发，逐个顶点接线，不读外部数据。每次计算都对照整图逐份加分与左右合并结果。在同一时刻对齐两边再合并。若先忘记时间，各自把两种状态合起来，始终会看见 12 个共同排列，连完全同步时也一样。</p>
+<p>只有这一张图被画在这里。任意无桥平面三价网是否能从图本身直接选出非零读数，仍是我们的研究问题。</p></details></section>
+<footer><span>马凯 · 星汉计划　/　可离线复算</span><span><a href="pulses.py">逐顶点复算</a>　<a href="SeamEcho.lean">Lean 核验</a>　<a href="README.md">目录</a></span></footer>
+<script>
+'use strict'
+const el=id=>document.getElementById(id)
+const points=[[48,49],[111,93],[130,161],[111,226],[48,267],[220,32],[188,72],[227,98],[198,133],[241,162],[197,194],[227,223],[215,280],[478,113],[524,76],[562,157],[520,223],[476,186],[404,98],[448,66],[417,32],[611,157],[407,280],[453,250],[405,223],[413,162]], links=[[9,5,10],[5,6,11],[6,7,12],[7,8,13],[8,9,14],[10,15,0],[11,16,15],[16,17,1],[12,18,17],[18,19,2],[13,20,19],[20,21,3],[14,4,21],[26,22,27],[22,23,28],[23,24,29],[24,25,30],[25,26,31],[27,32,1],[28,33,32],[33,34,0],[29,35,34],[35,36,4],[30,37,36],[37,38,3],[31,2,38]]
+const bends={"34":[[566,8],[611,61]],"35":[[611,246],[545,305]]}
+const dots=[0,0,0,0,2], product=(a,b)=>a&&b?1+((a+b-2)%3):0
+const pow=(x,d)=>1+((x-1)*d)%3
+const choices=[[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]
+function ensure(ok){if(!ok)throw Error('两种计算结果不一致')}
+function visit(rows){
+  const x=new Array(39).fill(0), paths=[]
+  function step(i){
+    if(i===rows.length){paths.push(x.slice());return}
+    const es=rows[i],old=es.map(e=>x[e])
+    for(const p of choices)if(old.every((v,j)=>!v||v===p[j])){
+      es.forEach((e,j)=>{x[e]=p[j]})
+      step(i+1)
+      es.forEach((e,j)=>{x[e]=old[j]})
+    }
+  }
+  step(0)
+  return paths
+}
+const solutions=visit(links), leftHalf=visit(links.slice(0,13)), rightHalf=visit(links.slice(13))
+ensure(solutions.length===144)
+el('ordinary').textContent=solutions.length
+el('colors').max=solutions.length
+function cut(rows,e,p){
+  const tab=new Map()
+  for(const x of rows){
+    const key=x.slice(0,5).join('')
+    tab.set(key,(tab.get(key)||0)^pow(x[e],p))
+  }
+  return tab
+}
+function entry(l,r,d){
+  let sum=0
+  for(const x of solutions){
+    let v=product(pow(x[11],l),pow(x[28],r))
+    d.forEach((m,i)=>{v=product(v,pow(x[i],m))})
+    sum^=v
+  }
+  return sum
+}
+function layer(l,r){
+  const L=cut(leftHalf,11,l),R=cut(rightHalf,28,r), pairs=[], all=new Map()
+  for(const [key,v] of L)if(v&&R.get(key)){
+    pairs.push({key,val:product(v,R.get(key))})
+  }
+  let lit=0,cheap=11,best
+  for(let i=0;i<243;i++){
+    const d=[81,27,9,3,1].map(k=>Math.floor(i/k)%3)
+    let s=0
+    for(const p of pairs){
+      let v=p.val
+      d.forEach((m,j)=>{v=product(v,pow(Number(p.key[j]),m))})
+      s^=v
+    }
+    ensure(s===entry(l,r,d) && s<2)
+    all.set(d.join(''),s)
+    if(s){
+      lit++
+      const cost=d.reduce((a,b)=>a+b)
+      if(cost<cheap){cheap=cost;best=d}
+    }
+  }
+  return {all,pairs,lit,cheap,best}
+}
+const layers=[0,1,2].map(l=>[0,1,2].map(r=>layer(l,r)))
+const endpoints=Array.from({length:39},(_,e)=>links.flatMap((row,i)=>row.includes(e)?[i]:[]))
+function draw(l,r){
+  const x=el('peek').checked?solutions[Number(el('colors').value)-1]:null
+  el('example').hidden=!x
+  el('idx').textContent=el('colors').value+' / '+solutions.length
+  let html='',labels=''
+  const circle=(pt,r,cls)=>'<circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="'+r+'" class="'+cls+'"/>'
+  endpoints.forEach(([i,j],e)=>{
+    const pts=[points[i],...(bends[e]||[]),points[j]]
+    const cls=(e===11||e===28?' spoke':e<5?' seam':'')+(x?' seg'+x[e]:'')
+    html+='<polyline class="edge'+cls+'" points="'+pts.map(v=>v.join(',')).join(' ')+'"/>'
+    const count=e<5?dots[e]:e===11?l:e===28?r:0
+    let mx=(points[i][0]+points[j][0])/2, my=(points[i][1]+points[j][1])/2
+    if(e<5){
+      labels+=circle([292,my],16,'badge')+'<text x="292" y="'+(my+7)+'" class="num">'+(e+1)+'</text>'
+      mx=345
+    }
+    const angle=Math.atan2(points[j][1]-points[i][1],points[j][0]-points[i][0])
+    for(let k=0;k<count;k++){
+      const h=18*(k-(count-1)/2)
+      labels+=circle([mx+h*Math.cos(angle),my+h*Math.sin(angle)],8,'dot')
+    }
+  })
+  el('net').innerHTML=html+points.map(q=>circle(q,6,'node')).join('')+labels
+}
+for(let i=0;i<5;i++){
+  const b=document.createElement('button')
+  b.onclick=()=>{dots[i]=(dots[i]+1)%3;render()}
+  el('marks').append(b)
+}
+function render(){
+  const l=Number(el('left').value),r=Number(el('right').value)
+  const t=layers[l][r],z=t.all.get(dots.join(''))
+  draw(l,r)
+  Array.from(el('marks').children).forEach((b,i)=>{
+    b.innerHTML='<span>第 '+(i+1)+' 条</span>'+dots[i]+' 点'
+    b.setAttribute('aria-label','第 '+(i+1)+' 条，当前 '+dots[i]+' 点，点击换下一种')
+    b.style.background=dots[i]?'var(--tint)':'var(--page)'
+  })
+  el('read').textContent=z
+  el('read').className=z?'on':''
+  el('joint').textContent=t.pairs.length
+  el('lit').textContent=t.lit
+  el('story').textContent=!t.lit?
+    '两边留下的 18 种排列没有一个相同。只在五条接缝上改点，试遍所有放法也读不到 1。':
+    (z?'有一份信号留下了。':'已经对上 6 种排列，这次计分仍然抵消。')+'在这组内边设置下，最少用 '+t.cheap+' 个接缝点就够了，放在第 5 条即可。'
+}
+function loadState(l,r){
+  el('left').value=l;el('right').value=r
+  dots.splice(0,5,0,0,0,0,2)
+  render()
+}
+for(const id of ['left','right','peek','colors'])el(id).oninput=render
+el('same').onclick=()=>loadState(0,0)
+el('offset').onclick=()=>loadState(0,1)
+function ticks(){
+  const delay=Number(el('shift').value)
+  el('delay').textContent=delay
+  const seen=new Set()
+  let hits=0
+  el('time').replaceChildren()
+  for(let i=0;i<10;i++){
+    const l=Number(i>=5),r=Number((i+delay)%10>=5),t=layers[l][r],s=t.all.get('00002')
+    for(const p of t.pairs)seen.add(p.key)
+    hits+=s
+    const b=document.createElement('button')
+    b.className=s?'hit':''
+    b.innerHTML='第'+(i+1)+'拍<b>'+l+' · '+r+'</b>读 '+s
+    b.setAttribute('aria-label','第 '+(i+1)+' 拍，左 '+l+' 点，右 '+r+' 点，读数 '+s)
+    b.onclick=()=>{loadState(l,r);el('net').scrollIntoView({block:'center'})}
+    el('time').append(b)
+  }
+  el('summary').textContent='十拍中有 '+hits+' 拍读到 1。同一拍左右都能留下的排列，去掉重复后共有 '+seen.size+' 种。'+(delay===0?'如果忘记时间，这个数会被错算成 12。':'')
+}
+el('shift').oninput=ticks
+el('half').onclick=()=>{el('shift').value=5;ticks()}
+render()
+ticks()
+</script>
+</html>
