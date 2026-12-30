@@ -180,7 +180,15 @@ RimProbeSixSector
 RimProbeTripleMass
 RimProbeShortGap RimProbeTriplePositive RimProbeSixRoutes RimProbeHookChord RimProbeExchangeEdge RimProbeExtraLink RimProbeNestedPairs
 RimProbeForceTriple
-RimProbeForceNested AuditRoute
+RimProbeForceNested
+RimProbeTwistTurn
+RimProbePrefixLaw RimProbeTriangleDisk RimProbeSevenPrefix RimProbeAcrossA RimProbeAcrossB RimProbeAcrossC RimProbeAcrossD
+RimProbeTriangleZero
+RimProbeTriangleLace
+RimProbeOuterRing
+RimProbeOuterEnds RimProbeOuterFive RimProbeOuterBridge RimProbePairOnSix RimProbeSevenAround RimProbeThreePaints RimProbePairDisk
+RimProbePairBlocks
+RimProbeFourStarts AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

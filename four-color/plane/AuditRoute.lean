@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeForceNested
+import RimProbeFourStarts
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3195,6 +3195,63 @@ import RimProbeForceNested
 #print axioms Xinghan.Plane.Frontier.FullFan.force_triple
 #print axioms Xinghan.Plane.Frontier.FullFan.force_nested
 #print axioms Xinghan.Plane.Frontier.FullFan.two_of_three
+#print axioms Xinghan.Plane.Frontier.undo_read
+#print axioms Xinghan.Plane.Frontier.turn_twist
+#print axioms Xinghan.Plane.Frontier.request_turn
+#print axioms Xinghan.Plane.Frontier.request_weight
+#print axioms Xinghan.Plane.Frontier.batch_request
+#print axioms Xinghan.Plane.Frontier.all_requests
+#print axioms Xinghan.Plane.Frontier.prefix_conservation
+#print axioms Xinghan.Plane.Frontier.seven_ext
+#print axioms Xinghan.Plane.Frontier.TriangleDisk.vacant
+#print axioms Xinghan.Plane.Frontier.TriangleDisk.rename_eq
+#print axioms Xinghan.Plane.Frontier.TriangleDisk.relabel
+#print axioms Xinghan.Plane.Frontier.prefix7_eq
+#print axioms Xinghan.Plane.Frontier.TriangleDisk.gate
+#print axioms Xinghan.Plane.Frontier.TriangleDisk.cut
+#print axioms Xinghan.Plane.Frontier.TriangleDisk.at0101202
+#print axioms Xinghan.Plane.Frontier.TriangleDisk.at0121212
+#print axioms Xinghan.Plane.Frontier.TriangleDisk.at0203013
+#print axioms Xinghan.Plane.Frontier.TriangleDisk.at0202123
+#print axioms Xinghan.Plane.Frontier.TriangleDisk.at0212132
+#print axioms Xinghan.Plane.Frontier.TriangleDisk.at0202313
+#print axioms Xinghan.Plane.Frontier.TriangleDisk.at0232302
+#print axioms Xinghan.Plane.Frontier.TriangleDisk.at0203030
+#print axioms Xinghan.Plane.Frontier.seven_nonnegative
+#print axioms Xinghan.Plane.Frontier.TriangleDisk.pair_zero
+#print axioms Xinghan.Plane.Frontier.TriangleDisk.excluded
+#print axioms Xinghan.Plane.Frontier.seven_pos
+#print axioms Xinghan.Plane.Frontier.TriangleDisk.no_lace
+#print axioms Xinghan.Plane.Frontier.ring_step_index
+#print axioms Xinghan.Plane.Frontier.ring_distinct
+#print axioms Xinghan.Plane.Frontier.FullFan.forward
+#print axioms Xinghan.Plane.Frontier.FullFan.backward
+#print axioms Xinghan.Plane.Frontier.outerVertex.outside
+#print axioms Xinghan.Plane.Frontier.FullFan.outer_ring
+#print axioms Xinghan.Plane.Frontier.outer_next
+#print axioms Xinghan.Plane.Frontier.outerVertex.separate
+#print axioms Xinghan.Plane.Frontier.outerVertex.ends
+#print axioms Xinghan.Plane.Frontier.outer_injective
+#print axioms Xinghan.Plane.Frontier.outer_five
+#print axioms Xinghan.Plane.Frontier.outer_bridge
+#print axioms Xinghan.Plane.Frontier.in_three
+#print axioms Xinghan.Plane.Frontier.PairOnSix.joined
+#print axioms Xinghan.Plane.Frontier.PairOnSix.unique
+#print axioms Xinghan.Plane.Frontier.PairOnSix.far
+#print axioms Xinghan.Plane.Frontier.PairOnSix.sees
+#print axioms Xinghan.Plane.Frontier.PairOnSix.links
+#print axioms Xinghan.Plane.Frontier.PairOnSix.around
+#print axioms Xinghan.Plane.Frontier.PairOnSix.patch
+#print axioms Xinghan.Plane.Frontier.PairOnSix.internal
+#print axioms Xinghan.Plane.Frontier.PairOnSix.shut
+#print axioms Xinghan.Plane.Frontier.PairOnSix.as_disk
+#print axioms Xinghan.Plane.Frontier.PairOnSix.disc
+#print axioms Xinghan.Plane.Frontier.erase_three
+#print axioms Xinghan.Plane.Frontier.PairOnSix.no_read
+#print axioms Xinghan.Plane.Frontier.FullFan.pair_blocks
+#print axioms Xinghan.Plane.Frontier.FullFan.four_starts
+#print axioms Xinghan.Plane.Frontier.FullFan.no_three
+#print axioms Xinghan.Plane.Frontier.FullFan.no_three_at
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -3722,3 +3779,13 @@ import RimProbeForceNested
 #check Xinghan.Plane.Frontier.MaximalNet.two_pairs
 #check Xinghan.Plane.Frontier.FullFan.force_triple
 #check Xinghan.Plane.Frontier.FullFan.two_of_three
+#check Xinghan.Plane.Frontier.prefix_conservation
+#check Xinghan.Plane.Frontier.TriangleDisk.pair_zero
+#check Xinghan.Plane.Frontier.TriangleDisk.excluded
+#check Xinghan.Plane.Frontier.TriangleDisk.no_lace
+#check Xinghan.Plane.Frontier.outer_five
+#check Xinghan.Plane.Frontier.outer_bridge
+#check Xinghan.Plane.Frontier.PairOnSix.around
+#check Xinghan.Plane.Frontier.FullFan.pair_blocks
+#check Xinghan.Plane.Frontier.FullFan.four_starts
+#check Xinghan.Plane.Frontier.FullFan.no_three_at
