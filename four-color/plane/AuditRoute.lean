@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeSwingAll
+import RimProbeEvenGap
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -4003,6 +4003,72 @@ import RimProbeSwingAll
 #print axioms Xinghan.Plane.Frontier.two_reversed
 #print axioms Xinghan.Plane.Frontier.only_pair_trade
 #print axioms Xinghan.Plane.Frontier.FullFan.free_exact
+#print axioms Xinghan.Plane.Frontier.across_node
+#print axioms Xinghan.Plane.Frontier.both_even
+#print axioms Xinghan.Plane.Frontier.darts_even
+#print axioms Xinghan.Plane.Frontier.vertexMass.count
+#print axioms Xinghan.Plane.Frontier.cuts.per_edge
+#print axioms Xinghan.Plane.Frontier.faceCut.two
+#print axioms Xinghan.Plane.Frontier.MaximalNet.cut_count
+#print axioms Xinghan.Plane.Frontier.MaximalNet.even_mass
+#print axioms Xinghan.Plane.Frontier.rimMinor.off
+#print axioms Xinghan.Plane.Frontier.inner_mix
+#print axioms Xinghan.Plane.Frontier.FullFan.rim_mix
+#print axioms Xinghan.Plane.Frontier.FullFan.minor_cut
+#print axioms Xinghan.Plane.Frontier.shadeLoad.eq
+#print axioms Xinghan.Plane.Frontier.shadeLoad.go
+#print axioms Xinghan.Plane.Frontier.sum_one_site
+#print axioms Xinghan.Plane.Frontier.rimMinor.mass
+#print axioms Xinghan.Plane.Frontier.all_load
+#print axioms Xinghan.Plane.Frontier.MaximalNet.total_even
+#print axioms Xinghan.Plane.Frontier.FullFan.odd_pair
+#print axioms Xinghan.Plane.Frontier.FullFan.phase_change
+#print axioms Xinghan.Plane.Frontier.FullFan.phase_same
+#print axioms Xinghan.Plane.Frontier.FullFan.phase_next
+#print axioms Xinghan.Plane.Frontier.FullFan.phase_five
+#print axioms Xinghan.Plane.Frontier.FullFan.phase_ten
+#print axioms Xinghan.Plane.Frontier.FullFan.no_hue_after_five
+#print axioms Xinghan.Plane.Frontier.FullFan.two_same_phase
+#print axioms Xinghan.Plane.Frontier.shade_mem
+#print axioms Xinghan.Plane.Frontier.FullFan.chronicle_run
+#print axioms Xinghan.Plane.Frontier.clock_five
+#print axioms Xinghan.Plane.Frontier.clock_ten
+#print axioms Xinghan.Plane.Frontier.FullFan.shade_five
+#print axioms Xinghan.Plane.Frontier.FullFan.shade_ten
+#print axioms Xinghan.Plane.Frontier.shade_sum
+#print axioms Xinghan.Plane.Frontier.FullFan.shade_le
+#print axioms Xinghan.Plane.Frontier.FullFan.shade_symm
+#print axioms Xinghan.Plane.Frontier.FullFan.shade_two
+#print axioms Xinghan.Plane.Frontier.FullFan.shade_unique
+#print axioms Xinghan.Plane.Frontier.shadeLoad.odd_site
+#print axioms Xinghan.Plane.Frontier.FullFan.all_phase
+#print axioms Xinghan.Plane.Frontier.FullFan.odd_after_five
+#print axioms Xinghan.Plane.Frontier.shield.moved
+#print axioms Xinghan.Plane.Frontier.FullFan.shielded_move
+#print axioms Xinghan.Plane.Frontier.FullFan.shielded_pair
+#print axioms Xinghan.Plane.Frontier.FullFan.holds_pair
+#print axioms Xinghan.Plane.Frontier.FullFan.bound_sides
+#print axioms Xinghan.Plane.Frontier.FullFan.bound_middle
+#print axioms Xinghan.Plane.Frontier.pairCost.rename
+#print axioms Xinghan.Plane.Frontier.FullFan.pulse_inequality
+#print axioms Xinghan.Plane.Frontier.pairCost.reverse
+#print axioms Xinghan.Plane.Frontier.FullFan.costs_tight
+#print axioms Xinghan.Plane.Frontier.turn_neighbours
+#print axioms Xinghan.Plane.Frontier.three_sides
+#print axioms Xinghan.Plane.Frontier.three_links
+#print axioms Xinghan.Plane.Frontier.volTwo.count
+#print axioms Xinghan.Plane.Frontier.pulse.pair_equal
+#print axioms Xinghan.Plane.Frontier.FullFan.vol_at
+#print axioms Xinghan.Plane.Frontier.FullFan.vol_same
+#print axioms Xinghan.Plane.Frontier.FullFan.vol_adjacent
+#print axioms Xinghan.Plane.Frontier.lostTwo.diff
+#print axioms Xinghan.Plane.Frontier.FullFan.branch_same
+#print axioms Xinghan.Plane.Frontier.FullFan.branch_sync
+#print axioms Xinghan.Plane.Frontier.FullFan.branch_five
+#print axioms Xinghan.Plane.Frontier.branchLoad.minimal
+#print axioms Xinghan.Plane.Frontier.FullFan.five_both
+#print axioms Xinghan.Plane.Frontier.FullFan.five_primitive
+#print axioms Xinghan.Plane.Frontier.FullFan.equal_moved
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -4711,3 +4777,17 @@ import RimProbeSwingAll
 #check Xinghan.Plane.Frontier.FullFan.rest_anchored
 #check Xinghan.Plane.Frontier.FullFan.move_single
 #check Xinghan.Plane.Frontier.FullFan.free_exact
+#check Xinghan.Plane.Frontier.MaximalNet.even_mass
+#check Xinghan.Plane.Frontier.FullFan.odd_pair
+#check Xinghan.Plane.Frontier.FullFan.shade_symm
+#check Xinghan.Plane.Frontier.FullFan.shade_two
+#check Xinghan.Plane.Frontier.FullFan.all_phase
+#check Xinghan.Plane.Frontier.FullFan.odd_after_five
+#check Xinghan.Plane.Frontier.FullFan.costs_tight
+#check Xinghan.Plane.Frontier.FullFan.vol_at
+#check Xinghan.Plane.Frontier.FullFan.vol_same
+#check Xinghan.Plane.Frontier.FullFan.branch_sync
+#check Xinghan.Plane.Frontier.FullFan.branch_five
+#check Xinghan.Plane.Frontier.FullFan.five_both
+#check Xinghan.Plane.Frontier.FullFan.five_primitive
+#check Xinghan.Plane.Frontier.FullFan.equal_moved

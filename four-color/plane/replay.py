@@ -309,7 +309,15 @@ RimProbeDecadeReturn
 RimProbeSwing
 RimProbeSwingStar RimProbeSwingTime RimProbeSwingPath RimProbeSwingBand
 RimProbeSwingOne
-RimProbeSwingAll AuditRoute
+RimProbeSwingAll
+RimProbeMassDart
+RimProbeMassCut RimProbeMassMinor RimProbeMassInk RimProbeMassPhase RimProbeMassTime RimProbeMassSheet
+RimProbeMassSplit
+RimProbeMassWitness
+RimProbeEvenShield
+RimProbeEvenAnchor RimProbeEvenBound RimProbeEvenExact RimProbeEvenVolume RimProbeEvenLoad
+RimProbeEvenBranch
+RimProbeEvenGap AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
