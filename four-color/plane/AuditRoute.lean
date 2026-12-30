@@ -1,4 +1,4 @@
-import MatchExact
+import SpinReach
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -1473,6 +1473,71 @@ import MatchExact
 #print axioms Xinghan.Plane.replace_both
 #print axioms Xinghan.Plane.extend_mismatch
 #print axioms Xinghan.Plane.fits_iff_three
+#print axioms Xinghan.Plane.Spin.x_eval
+#print axioms Xinghan.Plane.Spin.y_eval
+#print axioms Xinghan.Plane.Spin.q_eval
+#print axioms Xinghan.Plane.Spin.compose
+#print axioms Xinghan.Plane.Spin.next_odd
+#print axioms Xinghan.Plane.Spin.prev_odd
+#print axioms Xinghan.Plane.Spin.left_zero
+#print axioms Xinghan.Plane.Spin.invert_twice
+#print axioms Xinghan.Plane.Spin.lane_invert
+#print axioms Xinghan.Plane.Spin.op_ext
+#print axioms Xinghan.Plane.Spin.sub_eval
+#print axioms Xinghan.Plane.Spin.neg_eval
+#print axioms Xinghan.Plane.Spin.pass_X
+#print axioms Xinghan.Plane.Spin.pass_Y
+#print axioms Xinghan.Plane.Spin.pass
+#print axioms Xinghan.Plane.Spin.tile_pass
+#print axioms Xinghan.Plane.Spin.line_cons
+#print axioms Xinghan.Plane.Spin.twist_right
+#print axioms Xinghan.Plane.Spin.twist_left
+#print axioms Xinghan.Plane.Spin.line_congr
+#print axioms Xinghan.Plane.Spin.initial_change
+#print axioms Xinghan.Plane.Spin.later_change
+#print axioms Xinghan.Plane.Spin.telescope
+#print axioms Xinghan.Plane.Spin.inverse_until
+#print axioms Xinghan.Plane.Spin.move_stays
+#print axioms Xinghan.Plane.Spin.moves_here
+#print axioms Xinghan.Plane.Spin.moves_lane
+#print axioms Xinghan.Plane.Spin.flip_total
+#print axioms Xinghan.Plane.Spin.bridge_blocks
+#print axioms Xinghan.Plane.Spin.turn_sum_eq
+#print axioms Xinghan.Plane.Spin.slide_sum
+#print axioms Xinghan.Plane.Spin.tag_cast
+#print axioms Xinghan.Plane.Spin.entry_injective
+#print axioms Xinghan.Plane.Spin.unit_value
+#print axioms Xinghan.Plane.Spin.value_int
+#print axioms Xinghan.Plane.Spin.divide_column
+#print axioms Xinghan.Plane.Spin.off_diag
+#print axioms Xinghan.Plane.Spin.diag
+#print axioms Xinghan.Plane.Spin.minus_fixed
+#print axioms Xinghan.Plane.Spin.line_fixed
+#print axioms Xinghan.Plane.Spin.add_eval
+#print axioms Xinghan.Plane.Spin.sum_eval
+#print axioms Xinghan.Plane.Spin.base_value
+#print axioms Xinghan.Plane.Spin.at_zero
+#print axioms Xinghan.Plane.Spin.by_lane
+#print axioms Xinghan.Plane.Spin.commutes
+#print axioms Xinghan.Plane.Spin.sum_weight
+#print axioms Xinghan.Plane.Spin.inactive
+#print axioms Xinghan.Plane.Spin.line_split
+#print axioms Xinghan.Plane.Spin.start_zero
+#print axioms Xinghan.Plane.Spin.front_batch
+#print axioms Xinghan.Plane.Spin.read_tail
+#print axioms Xinghan.Plane.Spin.lost_before
+#print axioms Xinghan.Plane.Spin.missing_link
+#print axioms Xinghan.Plane.Spin.only_linked
+#print axioms Xinghan.Plane.Spin.plane_pair
+#print axioms Xinghan.Plane.Spin.exchange_pair
+#print axioms Xinghan.Plane.Spin.single_link
+#print axioms Xinghan.Plane.Spin.single_switch_eq
+#print axioms Xinghan.Plane.Spin.lane_unchanged
+#print axioms Xinghan.Plane.Spin.any_union
+#print axioms Xinghan.Plane.Spin.orbit_flexible
+#print axioms Xinghan.Plane.Spin.keeps_proper
+#print axioms Xinghan.Plane.Spin.linked_in
+#print axioms Xinghan.Plane.Spin.from_given
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -1603,3 +1668,14 @@ import MatchExact
 #check Xinghan.Plane.replace_both
 #check Xinghan.Plane.extend_mismatch
 #check Xinghan.Plane.fits_iff_three
+#print Xinghan.Plane.Spin.Flexible
+#print Xinghan.Plane.Spin.swapStep
+#check Xinghan.Plane.Spin.pass
+#check Xinghan.Plane.Spin.telescope
+#check Xinghan.Plane.Spin.slide_sum
+#check Xinghan.Plane.Spin.at_zero
+#check Xinghan.Plane.Spin.sum_weight
+#check Xinghan.Plane.Spin.lost_before
+#check Xinghan.Plane.Spin.only_linked
+#check Xinghan.Plane.Spin.any_union
+#check Xinghan.Plane.Spin.from_given

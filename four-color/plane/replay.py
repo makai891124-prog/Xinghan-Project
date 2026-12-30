@@ -53,7 +53,9 @@ ThirdContact CountContacts IsolatedFive ThreeSix LightEdges
 ParityTest SectorSignal TestTriangle SingleSector FourSites WheelTest
 SmallerJoin DoubleJoin TwinSides ForcedPair FarSlots ChooseSides
 PairSignal PairComplement CollisionTest ExactThree ExteriorCount SideTestGoal
-MatchSides MatchExact AuditRoute
+MatchSides MatchExact
+SpinOperators SpinPass SpinLine SpinBatch SpinTurns SpinDiagonal SpinValue
+SpinAverage SpinCut SpinFront SpinLinked SpinOne SpinMoves SpinReach AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
