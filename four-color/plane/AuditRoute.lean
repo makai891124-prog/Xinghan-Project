@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeCrown
+import RimProbeRestore
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -2804,6 +2804,63 @@ import RimProbeCrown
 #print axioms Xinghan.Plane.Frontier.anchored_exit
 #print axioms Xinghan.Plane.Frontier.anchor_return
 #print axioms Xinghan.Plane.Frontier.anchored_rim
+#print axioms Xinghan.Plane.Frontier.root_start
+#print axioms Xinghan.Plane.Frontier.quotient_step
+#print axioms Xinghan.Plane.Frontier.RootedMap.extend
+#print axioms Xinghan.Plane.Frontier.roots_mem
+#print axioms Xinghan.Plane.Frontier.all_roots
+#print axioms Xinghan.Plane.Frontier.level_same
+#print axioms Xinghan.Plane.Frontier.draw_fibres
+#print axioms Xinghan.Plane.Frontier.four_idem
+#print axioms Xinghan.Plane.Frontier.four_in
+#print axioms Xinghan.Plane.Frontier.onRim_eq
+#print axioms Xinghan.Plane.Frontier.offRim_eq
+#print axioms Xinghan.Plane.Frontier.along_indices
+#print axioms Xinghan.Plane.Frontier.same_forward
+#print axioms Xinghan.Plane.Frontier.four_drawn
+#print axioms Xinghan.Plane.Frontier.no_apex_on_rim
+#print axioms Xinghan.Plane.Frontier.rim_lift
+#print axioms Xinghan.Plane.Frontier.no_chords
+#print axioms Xinghan.Plane.Frontier.order_break
+#print axioms Xinghan.Plane.Frontier.interlace_order
+#print axioms Xinghan.Plane.Frontier.chord_path
+#print axioms Xinghan.Plane.Frontier.path_chord
+#print axioms Xinghan.Plane.Frontier.apex_fixed
+#print axioms Xinghan.Plane.Frontier.apex_image
+#print axioms Xinghan.Plane.Frontier.apex_order
+#print axioms Xinghan.Plane.Frontier.apex_disk
+#print axioms Xinghan.Plane.Frontier.still_on
+#print axioms Xinghan.Plane.Frontier.unchanged
+#print axioms Xinghan.Plane.Frontier.consecutive
+#print axioms Xinghan.Plane.Frontier.apex_split
+#print axioms Xinghan.Plane.Frontier.apex_arc
+#print axioms Xinghan.Plane.Frontier.JoinedCore.expand
+#print axioms Xinghan.Plane.Frontier.JoinedCore.gathered
+#print axioms Xinghan.Plane.Frontier.outside_gather
+#print axioms Xinghan.Plane.Frontier.JoinedCore.drawing
+#print axioms Xinghan.Plane.Frontier.Surrounds.apex
+#print axioms Xinghan.Plane.Frontier.Surrounds.arc
+#print axioms Xinghan.Plane.Frontier.Surrounds.hexagon
+#print axioms Xinghan.Plane.Frontier.gather_avoids
+#print axioms Xinghan.Plane.Frontier.gather_different
+#print axioms Xinghan.Plane.Frontier.JoinedCore.smaller
+#print axioms Xinghan.Plane.Frontier.outside_same
+#print axioms Xinghan.Plane.Frontier.even_hit
+#print axioms Xinghan.Plane.Frontier.fill_surround
+#print axioms Xinghan.Plane.Frontier.petal_mem
+#print axioms Xinghan.Plane.Frontier.Petals.radial
+#print axioms Xinghan.Plane.Frontier.petals_have
+#print axioms Xinghan.Plane.Frontier.Petals.core
+#print axioms Xinghan.Plane.Frontier.Petals.surround
+#print axioms Xinghan.Plane.Frontier.five_ind
+#print axioms Xinghan.Plane.Frontier.fill_pattern
+#print axioms Xinghan.Plane.Frontier.insert_x
+#print axioms Xinghan.Plane.Frontier.insert_p
+#print axioms Xinghan.Plane.Frontier.insert_far
+#print axioms Xinghan.Plane.Frontier.side_fits
+#print axioms Xinghan.Plane.Frontier.internal_fits
+#print axioms Xinghan.Plane.Frontier.restore_all
+#print axioms Xinghan.Plane.Frontier.no_free_petals
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -3212,3 +3269,17 @@ import RimProbeCrown
 #check Xinghan.Plane.Frontier.anchored_exit
 #check Xinghan.Plane.Frontier.anchor_return
 #check Xinghan.Plane.Frontier.anchored_rim
+#check Xinghan.Plane.Frontier.all_roots
+#check Xinghan.Plane.Frontier.draw_fibres
+#check Xinghan.Plane.Frontier.no_chords
+#check Xinghan.Plane.Frontier.interlace_order
+#check Xinghan.Plane.Frontier.apex_order
+#check Xinghan.Plane.Frontier.apex_disk
+#check Xinghan.Plane.Frontier.apex_split
+#check Xinghan.Plane.Frontier.apex_arc
+#check Xinghan.Plane.Frontier.Surrounds.arc
+#check Xinghan.Plane.Frontier.Surrounds.hexagon
+#check Xinghan.Plane.Frontier.outside_same
+#check Xinghan.Plane.Frontier.fill_surround
+#check Xinghan.Plane.Frontier.restore_all
+#check Xinghan.Plane.Frontier.no_free_petals

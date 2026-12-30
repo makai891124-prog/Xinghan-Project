@@ -120,7 +120,15 @@ RimProbeDiamond RimProbeCorner
 RimProbeSlice RimProbeTen RimProbeDihedral RimProbeArc
 RimProbeRuns RimProbePivot RimProbePairs
 RimProbeOdd RimProbeStripes
-RimProbeCrown AuditRoute
+RimProbeCrown
+RimProbeRooted RimProbeRoots RimProbeFanArc
+RimProbeFibres RimProbeChords RimProbeInterlace
+RimProbeWalk RimProbeFolds
+RimProbeCutPath
+RimProbeInside RimProbeSurround RimProbeGather
+RimProbeAnchors RimProbePetal
+RimProbePattern
+RimProbeRestore AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

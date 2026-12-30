@@ -1,6 +1,6 @@
 # 十点外圈怎样让中间的五边形重新着色
 
-[返回](README.md) · [Lean 结论](RimProbeCrown.lean) · [逐笔验算](crown.py)
+[返回](README.md) · [从原图得到起点和分离条件](APEX-DISK.md) · [Lean 结论](RimProbeCrown.lean) · [逐笔验算](crown.py)
 
 把外圈的十个位置顺次记成 0 到 9，颜色用 0、1、2、3。中间要补一个五边形和它的中心。中心看见五边形的每个顶点。第 i 个顶点还看见外圈的 2i、2i+1、2i+2 三处，位置超过 9 就从 0 继续。具体约束见 [Crown](RimProbeTen.lean)。
 
