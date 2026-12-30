@@ -232,7 +232,11 @@ RimProbeSpotFour
 RimProbeTwinPair
 RimProbeTwinBalance RimProbeTwinBlank RimProbeTwinOne RimProbeTwinRecognise
 RimProbeTwinLink
-RimProbeTwinAll AuditRoute
+RimProbeTwinAll
+RimProbeLoadEdges
+RimProbeLoadGrow RimProbeLoadPair RimProbeLoadSite RimProbeLoadMix RimProbeLoadSum RimProbeLoadCap RimProbeLoadRoots RimProbeLoadNear RimProbeLoadSeven RimProbeLoadShift RimProbeLoadChoice RimProbeLoadWatch
+RimProbeLoadOverlap
+RimProbeLoadThirty AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

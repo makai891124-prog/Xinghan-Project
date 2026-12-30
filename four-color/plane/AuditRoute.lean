@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeTwinAll
+import RimProbeLoadThirty
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3557,6 +3557,34 @@ import RimProbeTwinAll
 #print axioms Xinghan.Plane.Frontier.link_blank
 #print axioms Xinghan.Plane.Frontier.FullFan.twin_link
 #print axioms Xinghan.Plane.Frontier.FullFan.touch_boundary
+#print axioms Xinghan.Plane.Frontier.edgeEnds_insert
+#print axioms Xinghan.Plane.Frontier.FullFan.edge_cap
+#print axioms Xinghan.Plane.Frontier.edgeEnds_grow
+#print axioms Xinghan.Plane.Frontier.pair_bound_by
+#print axioms Xinghan.Plane.Frontier.tax_sites
+#print axioms Xinghan.Plane.Frontier.tax_links
+#print axioms Xinghan.Plane.Frontier.six_marks
+#print axioms Xinghan.Plane.Frontier.six_links
+#print axioms Xinghan.Plane.Frontier.pair_mix
+#print axioms Xinghan.Plane.Frontier.off_pair
+#print axioms Xinghan.Plane.Frontier.FullFan.seven_short
+#print axioms Xinghan.Plane.Frontier.FullFan.rim_uses
+#print axioms Xinghan.Plane.Frontier.FullFan.two_unique
+#print axioms Xinghan.Plane.Frontier.FullFan.near_link
+#print axioms Xinghan.Plane.Frontier.FullFan.root_step
+#print axioms Xinghan.Plane.Frontier.FullFan.one_root
+#print axioms Xinghan.Plane.Frontier.FullFan.first_two
+#print axioms Xinghan.Plane.Frontier.FullFan.six_obstruction
+#print axioms Xinghan.Plane.Frontier.SealedDisk.preserve_two
+#print axioms Xinghan.Plane.Frontier.noFloat.meets
+#print axioms Xinghan.Plane.Frontier.FullFan.some_step
+#print axioms Xinghan.Plane.Frontier.FullFan.float_choice
+#print axioms Xinghan.Plane.Frontier.FullFan.away
+#print axioms Xinghan.Plane.Frontier.FullFan.detect
+#print axioms Xinghan.Plane.Frontier.FullFan.paired_watch
+#print axioms Xinghan.Plane.Frontier.FullFan.forbid_readers
+#print axioms Xinghan.Plane.Frontier.FullFan.read_at_six
+#print axioms Xinghan.Plane.Frontier.FullFan.separated_sixes
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -4167,3 +4195,10 @@ import RimProbeTwinAll
 #check Xinghan.Plane.Frontier.FullFan.recognise
 #check Xinghan.Plane.Frontier.FullFan.twin_link
 #check Xinghan.Plane.Frontier.FullFan.touch_boundary
+#check Xinghan.Plane.Frontier.FullFan.edge_cap
+#check Xinghan.Plane.Frontier.pair_bound_by
+#check Xinghan.Plane.Frontier.pair_mix
+#check Xinghan.Plane.Frontier.FullFan.six_obstruction
+#check Xinghan.Plane.Frontier.FullFan.float_choice
+#check Xinghan.Plane.Frontier.FullFan.forbid_readers
+#check Xinghan.Plane.Frontier.FullFan.separated_sixes
