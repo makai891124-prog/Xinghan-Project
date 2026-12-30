@@ -1,4 +1,4 @@
-import TreeRules
+import TreePower
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -1713,6 +1713,103 @@ import TreeRules
 #print axioms Xinghan.Plane.Canopy.rules_nonzero
 #print axioms Xinghan.Plane.Canopy.tree_iff_ternary
 #print axioms Xinghan.Plane.Canopy.bits_suffice
+#print axioms Xinghan.Plane.Canopy.positions
+#print axioms Xinghan.Plane.Canopy.draw
+#print axioms Xinghan.Plane.Canopy.split_strip
+#print axioms Xinghan.Plane.Canopy.respects_join
+#print axioms Xinghan.Plane.Canopy.check_layout
+#print axioms Xinghan.Plane.Canopy.stays_rev
+#print axioms Xinghan.Plane.Canopy.fee_rev
+#print axioms Xinghan.Plane.Canopy.zero_triangle
+#print axioms Xinghan.Plane.Canopy.complete_join
+#print axioms Xinghan.Plane.Canopy.complete_split
+#print axioms Xinghan.Plane.Canopy.root_edge
+#print axioms Xinghan.Plane.Canopy.flux_join
+#print axioms Xinghan.Plane.Canopy.flux_layout
+#print axioms Xinghan.Plane.Canopy.ordered_split
+#print axioms Xinghan.Plane.Canopy.all_inside
+#print axioms Xinghan.Plane.Canopy.no_cross
+#print axioms Xinghan.Plane.Canopy.places_sorted
+#print axioms Xinghan.Plane.Canopy.layout_frame
+#print axioms Xinghan.Plane.Canopy.flat_zero
+#print axioms Xinghan.Plane.Canopy.flat_arc
+#print axioms Xinghan.Plane.Canopy.link_self
+#print axioms Xinghan.Plane.Canopy.link_reverse
+#print axioms Xinghan.Plane.Canopy.link_add
+#print axioms Xinghan.Plane.Canopy.dark_arc
+#print axioms Xinghan.Plane.Canopy.dark_move
+#print axioms Xinghan.Plane.Canopy.light_move
+#print axioms Xinghan.Plane.Canopy.one_corner
+#print axioms Xinghan.Plane.Canopy.at_four
+#print axioms Xinghan.Plane.Canopy.at_inner
+#print axioms Xinghan.Plane.Canopy.signs_low
+#print axioms Xinghan.Plane.Canopy.twin_layout
+#print axioms Xinghan.Plane.Canopy.over_over
+#print axioms Xinghan.Plane.Canopy.signs_toggle
+#print axioms Xinghan.Plane.Canopy.page_switch
+#print axioms Xinghan.Plane.Canopy.fixed_switch
+#print axioms Xinghan.Plane.Canopy.stripe
+#print axioms Xinghan.Plane.Canopy.stripe_law
+#print axioms Xinghan.Plane.Canopy.weighted_law
+#print axioms Xinghan.Plane.Canopy.totals_law
+#print axioms Xinghan.Plane.Canopy.shade_new
+#print axioms Xinghan.Plane.Canopy.shade_old
+#print axioms Xinghan.Plane.Canopy.four_labels
+#print axioms Xinghan.Plane.Canopy.strip_perm
+#print axioms Xinghan.Plane.Canopy.move_meet
+#print axioms Xinghan.Plane.Canopy.meet_same
+#print axioms Xinghan.Plane.Canopy.exchange_meet
+#print axioms Xinghan.Plane.Canopy.ribbon_all
+#print axioms Xinghan.Plane.Canopy.positive_iff
+#print axioms Xinghan.Plane.Canopy.under_total
+#print axioms Xinghan.Plane.Canopy.totals_iff
+#print axioms Xinghan.Plane.Canopy.apart_rev
+#print axioms Xinghan.Plane.Canopy.bar_zero
+#print axioms Xinghan.Plane.Canopy.bar_one
+#print axioms Xinghan.Plane.Canopy.bar_symm
+#print axioms Xinghan.Plane.Canopy.same_apart
+#print axioms Xinghan.Plane.Canopy.tabulate
+#print axioms Xinghan.Plane.Canopy.add_ends
+#print axioms Xinghan.Plane.Canopy.cast_off_left
+#print axioms Xinghan.Plane.Canopy.cast_off_right
+#print axioms Xinghan.Plane.Canopy.around_deg
+#print axioms Xinghan.Plane.Canopy.around_strip
+#print axioms Xinghan.Plane.Canopy.last_entry
+#print axioms Xinghan.Plane.Canopy.together
+#print axioms Xinghan.Plane.Canopy.same_ends
+#print axioms Xinghan.Plane.Canopy.same_first
+#print axioms Xinghan.Plane.Canopy.same_last
+#print axioms Xinghan.Plane.Canopy.project_zero
+#print axioms Xinghan.Plane.Canopy.project_one
+#print axioms Xinghan.Plane.Canopy.row_exit
+#print axioms Xinghan.Plane.Canopy.col_exit
+#print axioms Xinghan.Plane.Canopy.unique_miss
+#print axioms Xinghan.Plane.Canopy.make_bits
+#print axioms Xinghan.Plane.Canopy.tracks_caps
+#print axioms Xinghan.Plane.Canopy.projects_caps
+#print axioms Xinghan.Plane.Canopy.two_more
+#print axioms Xinghan.Plane.Canopy.tree_iff_bits
+#print axioms Xinghan.Plane.Canopy.pair_iff
+#print axioms Xinghan.Plane.Canopy.append_steps
+#print axioms Xinghan.Plane.Canopy.steps_valid
+#print axioms Xinghan.Plane.Canopy.zero_start
+#print axioms Xinghan.Plane.Canopy.zero_end
+#print axioms Xinghan.Plane.Canopy.fee_balance
+#print axioms Xinghan.Plane.Canopy.marks_conflict
+#print axioms Xinghan.Plane.Canopy.two_paints
+#print axioms Xinghan.Plane.Canopy.check_bits
+#print axioms Xinghan.Plane.Canopy.no_opposite
+#print axioms Xinghan.Plane.Canopy.census_opposite
+#print axioms Xinghan.Plane.Canopy.one_strand
+#print axioms Xinghan.Plane.Canopy.strand_square
+#print axioms Xinghan.Plane.Canopy.supported_by_neighbor
+#print axioms Xinghan.Plane.Canopy.closed_off
+#print axioms Xinghan.Plane.Canopy.halve
+#print axioms Xinghan.Plane.Canopy.closed_power
+#print axioms Xinghan.Plane.Canopy.over_sheet
+#print axioms Xinghan.Plane.Canopy.triple_bits
+#print axioms Xinghan.Plane.Canopy.triple_twin
+#print axioms Xinghan.Plane.Canopy.cell_power
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -1894,3 +1991,24 @@ import TreeRules
 #check Xinghan.Plane.Canopy.tree_iff_ternary
 #print Xinghan.Plane.Canopy.TwoBitsGoal
 #check Xinghan.Plane.Canopy.bits_suffice
+#check Xinghan.Plane.Canopy.check_layout
+#check Xinghan.Plane.Canopy.flux_layout
+#check Xinghan.Plane.Canopy.no_cross
+#check Xinghan.Plane.Canopy.one_corner
+#check Xinghan.Plane.Canopy.fixed_switch
+#check Xinghan.Plane.Canopy.stripe
+#check Xinghan.Plane.Canopy.weighted_law
+#check Xinghan.Plane.Canopy.totals_law
+#check Xinghan.Plane.Canopy.tabulate
+#check Xinghan.Plane.Canopy.around_strip
+#check Xinghan.Plane.Canopy.make_bits
+#check Xinghan.Plane.Canopy.two_more
+#check Xinghan.Plane.Canopy.tree_iff_bits
+#check Xinghan.Plane.Canopy.pair_iff
+#check Xinghan.Plane.Canopy.fee_balance
+#check Xinghan.Plane.Canopy.no_opposite
+#check Xinghan.Plane.Canopy.one_strand
+#check Xinghan.Plane.Canopy.strand_square
+#check Xinghan.Plane.Canopy.supported_by_neighbor
+#check Xinghan.Plane.Canopy.closed_power
+#check Xinghan.Plane.Canopy.cell_power

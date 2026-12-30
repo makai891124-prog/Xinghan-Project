@@ -61,7 +61,11 @@ SpinAxes SpinHalves SpinParity SpinExtra SpinDiagonals SpinWheel SpinGap
 TreeShape TreeTriangular TreeTape TreeTransition TreeWord TreeRead TreeRun
 TreeQuaternion TreeRigid TreeJam TreeExample TreeCrossed TreeStrip TreeCurve
 TreeFans TreeGuard TreeAttach TreeTwoFans
-TreeBoundary TreeEdgeBlock TreeTurn TreeRules AuditRoute
+TreeBoundary TreeEdgeBlock TreeTurn TreeRules
+TreeLayout TreeFlux TreeOrder TreeDistance TreeSeparate
+TreeRibbon TreeSwitch TreeStripes TreePalette TreeTable
+TreeRotate TreeCaps TreeRows TreeLift
+TreeTrace TreeOpposite TreeStrand TreeHalve TreePower AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

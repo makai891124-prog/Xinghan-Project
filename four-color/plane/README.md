@@ -4,7 +4,7 @@
 
 **进度**　已经从一张没有预着色的地图出发，证明可以让所有有偏移的面彼此不共边。还没有证明能消去全部偏移。这是寻找免大规模构型分类证明的一项阶段结果。四色定理已有计算机辅助证明。
 
-[数学推导](PROOF.md) · [怎样让所有开关共同满足读数](COEFFICIENTS.md) · [有限实验](SURVEY.md) · [文献与核查](SOURCES.md) · [数开关，检查同一份记录](CAPACITY.md) · [从三份有空白的记录补回四色](FRAMES.md) · [两列配对逐行补色](PAIRING.md) · [奇偶拆分](PARITY.md) · [指定一个原点与最终命题](ORIGINS.md) · [五色记录里的奇路径](LANES.md) · [十格钟与整数提升](TEN.md) · [按方向计分与消去第五色](MINTY.md) · [五色归纳与两份记录的拼接](FIVE.md) · [五个邻居的两次投影](PROJECTION.md) · [回返与跨空位的计数](HEX.md) · [从一条错边修好原图](SPANNING.md) · [加边检验余数抵消](EXTRA.md) · [三条边上至少九分之一](NINTH.md) · [三步翻倍与换色步数](DOUBLING.md) · [任意长度的边界与双色路](DISK.md) · [只数连通的行怎样数出全体](KERNEL.md) · [保留位置看清被抵消的信号](MASKS.md) · [图的奇偶检验](SIGNALS.md) · [两处挖空再补回](SIDES.md) · [指定一份着色，从这里找到双色路](SPIN.md) · [双色路的奇偶怎样读回整幅地图](SIGNED.md) · [两棵树与方向开关](TREES.md) · [公理审计](AuditRoute.lean) · [第一次接触四色问题](../guide/)
+[数学推导](PROOF.md) · [怎样让所有开关共同满足读数](COEFFICIENTS.md) · [有限实验](SURVEY.md) · [文献与核查](SOURCES.md) · [数开关，检查同一份记录](CAPACITY.md) · [从三份有空白的记录补回四色](FRAMES.md) · [两列配对逐行补色](PAIRING.md) · [奇偶拆分](PARITY.md) · [指定一个原点与最终命题](ORIGINS.md) · [五色记录里的奇路径](LANES.md) · [十格钟与整数提升](TEN.md) · [按方向计分与消去第五色](MINTY.md) · [五色归纳与两份记录的拼接](FIVE.md) · [五个邻居的两次投影](PROJECTION.md) · [回返与跨空位的计数](HEX.md) · [从一条错边修好原图](SPANNING.md) · [加边检验余数抵消](EXTRA.md) · [三条边上至少九分之一](NINTH.md) · [三步翻倍与换色步数](DOUBLING.md) · [任意长度的边界与双色路](DISK.md) · [只数连通的行怎样数出全体](KERNEL.md) · [保留位置看清被抵消的信号](MASKS.md) · [图的奇偶检验](SIGNALS.md) · [两处挖空再补回](SIDES.md) · [指定一份着色，从这里找到双色路](SPIN.md) · [双色路的奇偶怎样读回整幅地图](SIGNED.md) · [两棵树与方向开关](TREES.md) · [四格读数与两位分离](LAYERS.md) · [公理审计](AuditRoute.lean) · [第一次接触四色问题](../guide/)
 
 ## 先试一张有 15 个面的地图
 
