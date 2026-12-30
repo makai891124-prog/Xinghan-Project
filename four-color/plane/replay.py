@@ -73,7 +73,13 @@ TreeSocket TreeOutside TreeCounts TreeCouple TreeFactor
 TreeWeight TreeIsolate TreeBills TreeSplit TreeBillMean TreeBillCost
 TreeTuned TreeProbeCost TreeLoss TreeBarrier
 TreeFourBlocks TreePermutation TreeWide TreeFees
-TreeMean TreeMeter TreeBias TreeProfile TreeResolution TreeMemory AuditRoute
+TreeMean TreeMeter TreeBias TreeProfile TreeResolution TreeMemory
+TreeGraft TreeMount TreeSeam TreeInterface TreeCapping TreeRename TreeStem TreeTwoSeam
+TreeVary TreeDual TreePulses TreeDerivation TreeDerivative TreeForestSignal
+TreeInsideCount TreeFlanks TreeTransfer TreeOutsideCount TreeTwoFlanks TreePortLaw TreeThreeForms TreeThreeSeam
+TreeFiveCycle TreeWheelMeet TreeFiveCodes TreeFiveCurrent TreeReroot
+TreeRotatePorts TreeCapAtOne TreeSpokes TreeOneSpoke TreeInnerWheel
+TreeWheelInsert TreeOuterWheel TreeComplementary TreeTightSeam TreeRigidGoal AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
