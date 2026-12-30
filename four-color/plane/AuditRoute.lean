@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import MixCritical
+import MixSix
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -2389,6 +2389,94 @@ import MixCritical
 #print axioms Xinghan.Plane.Marginal.critical_family
 #print axioms Xinghan.Plane.Marginal.signed_family
 #print axioms Xinghan.Plane.Marginal.six_fives
+#print axioms Xinghan.Plane.Marginal.Incompatible.swap
+#print axioms Xinghan.Plane.Marginal.Leg.flip
+#print axioms Xinghan.Plane.Marginal.leg_forced
+#print axioms Xinghan.Plane.Marginal.no_repeat
+#print axioms Xinghan.Plane.Marginal.two_routes
+#print axioms Xinghan.Plane.Marginal.one_route
+#print axioms Xinghan.Plane.Marginal.common_pair
+#print axioms Xinghan.Plane.Marginal.Bank.reverse
+#print axioms Xinghan.Plane.Marginal.Bank.reindex
+#print axioms Xinghan.Plane.Marginal.Bank.tally
+#print axioms Xinghan.Plane.Marginal.Bank.count
+#print axioms Xinghan.Plane.Marginal.bank_five
+#print axioms Xinghan.Plane.Marginal.avg_below
+#print axioms Xinghan.Plane.Marginal.has_wide
+#print axioms Xinghan.Plane.Marginal.Wide.rev
+#print axioms Xinghan.Plane.Marginal.Narrow.rev
+#print axioms Xinghan.Plane.Marginal.Bank.inlet
+#print axioms Xinghan.Plane.Marginal.has_narrow
+#print axioms Xinghan.Plane.Marginal.idle_even
+#print axioms Xinghan.Plane.Marginal.idle_sum
+#print axioms Xinghan.Plane.Marginal.idle_zero
+#print axioms Xinghan.Plane.Marginal.idle_split
+#print axioms Xinghan.Plane.Marginal.same_bank
+#print axioms Xinghan.Plane.Marginal.tight_le_two
+#print axioms Xinghan.Plane.Marginal.one_source
+#print axioms Xinghan.Plane.Marginal.preserve
+#print axioms Xinghan.Plane.Marginal.between_swap
+#print axioms Xinghan.Plane.Marginal.cut_union
+#print axioms Xinghan.Plane.Marginal.add_site
+#print axioms Xinghan.Plane.Marginal.enclose
+#print axioms Xinghan.Plane.Marginal.Shut.other
+#print axioms Xinghan.Plane.Marginal.bank_part
+#print axioms Xinghan.Plane.Marginal.wide_slots
+#print axioms Xinghan.Plane.Marginal.narrow_slots
+#print axioms Xinghan.Plane.Marginal.total_even
+#print axioms Xinghan.Plane.Marginal.exactly_two
+#print axioms Xinghan.Plane.Marginal.find_pair
+#print axioms Xinghan.Plane.Marginal.Segment.flip
+#print axioms Xinghan.Plane.Marginal.marks_single
+#print axioms Xinghan.Plane.Marginal.twin_of_set
+#print axioms Xinghan.Plane.Marginal.remaining
+#print axioms Xinghan.Plane.Marginal.three_ways
+#print axioms Xinghan.Plane.Marginal.Segment.local_eq
+#print axioms Xinghan.Plane.Marginal.Segment.out_value
+#print axioms Xinghan.Plane.Marginal.Integral.regular_all
+#print axioms Xinghan.Plane.Marginal.regular.pieces
+#print axioms Xinghan.Plane.Marginal.regular.whole
+#print axioms Xinghan.Plane.Marginal.compatible
+#print axioms Xinghan.Plane.Marginal.joining
+#print axioms Xinghan.Plane.Marginal.two_out
+#print axioms Xinghan.Plane.Marginal.common_middle
+#print axioms Xinghan.Plane.Marginal.integrate_bits
+#print axioms Xinghan.Plane.Marginal.turn_sum
+#print axioms Xinghan.Plane.Marginal.delta_turn
+#print axioms Xinghan.Plane.Marginal.constantFace.product
+#print axioms Xinghan.Plane.Marginal.signal_reverse
+#print axioms Xinghan.Plane.Marginal.constantFace.all
+#print axioms Xinghan.Plane.Marginal.constantFace.flux
+#print axioms Xinghan.Plane.Marginal.sum_pairbit
+#print axioms Xinghan.Plane.Marginal.bit_zero
+#print axioms Xinghan.Plane.Marginal.product_rule
+#print axioms Xinghan.Plane.Marginal.crossing
+#print axioms Xinghan.Plane.Marginal.independent
+#print axioms Xinghan.Plane.Marginal.TracePair.rev
+#print axioms Xinghan.Plane.Marginal.TracePair.equal
+#print axioms Xinghan.Plane.Marginal.shared
+#print axioms Xinghan.Plane.Marginal.trace_triangle
+#print axioms Xinghan.Plane.Marginal.delta_rev
+#print axioms Xinghan.Plane.Marginal.narrow_bit
+#print axioms Xinghan.Plane.Marginal.trace_exists
+#print axioms Xinghan.Plane.Marginal.even_patch
+#print axioms Xinghan.Plane.Marginal.delta_regular
+#print axioms Xinghan.Plane.Marginal.Segment.port
+#print axioms Xinghan.Plane.Marginal.Segment.even_local
+#print axioms Xinghan.Plane.Marginal.Segment.rev_local
+#print axioms Xinghan.Plane.Marginal.Segment.lift
+#print axioms Xinghan.Plane.Marginal.Realizes.off
+#print axioms Xinghan.Plane.Marginal.Realizes.inside
+#print axioms Xinghan.Plane.Marginal.flux_restrict
+#print axioms Xinghan.Plane.Marginal.separated
+#print axioms Xinghan.Plane.Marginal.Twin.valid
+#print axioms Xinghan.Plane.Marginal.get_routes
+#print axioms Xinghan.Plane.Marginal.routes_other
+#print axioms Xinghan.Plane.Marginal.no_polar_five
+#print axioms Xinghan.Plane.Marginal.range_five
+#print axioms Xinghan.Plane.Marginal.middle_five
+#print axioms Xinghan.Plane.Marginal.critical_five
+#print axioms Xinghan.Plane.Marginal.six_together
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -2708,3 +2796,15 @@ import MixCritical
 #check Xinghan.Plane.Marginal.critical_family
 #check Xinghan.Plane.Marginal.signed_family
 #check Xinghan.Plane.Marginal.six_fives
+#check Xinghan.Plane.Marginal.common_pair
+#check Xinghan.Plane.Marginal.preserve
+#check Xinghan.Plane.Marginal.find_pair
+#check Xinghan.Plane.Marginal.common_middle
+#check Xinghan.Plane.Marginal.integrate_bits
+#check Xinghan.Plane.Marginal.crossing
+#check Xinghan.Plane.Marginal.trace_triangle
+#check Xinghan.Plane.Marginal.separated
+#check Xinghan.Plane.Marginal.no_polar_five
+#check Xinghan.Plane.Marginal.middle_five
+#check Xinghan.Plane.Marginal.critical_five
+#check Xinghan.Plane.Marginal.six_together

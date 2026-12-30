@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五条出口的中间值 · 星汉计划</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#142f34;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1100px;margin:auto;padding:32px 24px}header{border-top:3px solid #143942;padding:18px 0}
+b{font-weight:700}small,footer{font-size:14px;color:#406068}small{letter-spacing:.08em}
+h1{text-wrap:balance;font-size:clamp(27px,4vw,42px);line-height:1.3;letter-spacing:-.03em;margin:10px 0}p{margin:.3em 0}
+button{font:inherit;color:inherit;background:#fff;border:1px solid #b2c3bf;border-radius:7px;min-height:45px;padding:7px 15px;cursor:pointer}
+button[aria-pressed=true]{background:#12454b;color:#fff;border-color:#12454b}button:focus-visible{outline:3px solid #cf6613;outline-offset:3px}
+button:hover{border-color:#12454b}button:disabled{background:#e2e6e3;color:#5b6a6c;border-color:#d2d7d3;cursor:default}
+.group{display:flex;gap:6px;flex-wrap:wrap}.group button{flex:1;padding-inline:8px}
+section{display:grid;grid-template-columns:1.18fr 1fr;gap:26px;align-items:start}article,.board{border:1px solid #d4ded9;background:white;border-radius:16px}
+.board{position:relative;overflow:hidden;background:#fffefa}article{padding:22px 24px}
+svg{display:block;width:100%;max-height:57vh;min-height:310px}
+.panel{padding:12px 18px;border-top:1px solid #e1e8e4;display:flex;justify-content:space-between;align-items:center;gap:6px}
+#count{font-size:32px;font-weight:700;color:#a94517;font-variant-numeric:tabular-nums}#result{font-weight:600}
+label,h2{display:block;font-size:16px;font-weight:700;margin:18px 0 8px}h2{margin-top:0}
+#pairbox{margin:18px 0;background:#f0f6f5;padding:14px;border-radius:8px;line-height:1.8}
+#pairbox p{display:flex;justify-content:space-between;align-items:center}
+#note{min-height:6.6em;padding:15px 2px 0;color:#304e55;font-size:15px}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;padding:13px 16px}
+i{display:inline-block;width:24px;height:4px;vertical-align:middle;margin-right:5px}
+footer{padding:19px 0}a{color:#145c60}line{stroke-linecap:round}
+@media (max-width:720px){main{padding:15px}section{grid-template-columns:1fr;gap:12px}svg{max-height:48vh}article{padding:16px}label{margin:12px 0 6px}.panel{padding:6px 14px}#note{min-height:auto}}
+</style>
+<main>
+<header><small>星汉计划　/　观测与四色　·　互动笔记</small>
+<h1>选五条、选一条，能不能选三条？</h1>
+<p>每个小圆点恰好要碰到一条橙色的边，这叫完美匹配。数字标出五条连接内外的出口。</p></header>
+<section><div class="board">
+<div class="key"><span><i style="background:#cb541e"></i>入选的边</span><span><i style="background:#607e83"></i>未选的边</span><span>虚线圆表示分界</span></div>
+<svg id="net" viewBox="0 0 440 435" role="img" aria-label="五个出口的匹配图"></svg>
+<div class="panel" aria-live="polite"><span>入选出口　<span id="count">5</span> / 5</span><span id="result"></span></div>
+</div>
+<article>
+<h2>1　选一张图</h2>
+<div class="group" id="kind"><button>五棱柱</button><button>彼得森图</button></div>
+<label>2　指定单选时留下的出口</label>
+<div class="group" id="slot"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+<div id="pairbox"><p>外圈能配出 <b id="red"></b></p><p>内圈能配出 <b id="blue"></b></p></div>
+<label>3　比较同一张图上的匹配</label>
+<div class="group" id="mode"><button>全选</button><button>单选</button><button>换一对</button></div>
+<div class="group" id="options" style="margin-top:8px"></div>
+<p id="note" aria-live="polite"></p>
+</article></section>
+<footer>小圆点是交会处，数字圈只标位置。彼得森图中星形线段的内部交叉不算交会处。这一页只演示两张图。一般结论及其边界见
+<a href="https://github.com/makai891124-prog/Xinghan-Project/blob/main/four-color/plane/FIVE_PORTS.md">五条出口的数学推导</a>。</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), list=[0,1,2,3,4], range=[...list,5,6,7,8,9];
+let kind=0,slot=0,mode=0,select=0;
+function pair(x,y){return x<y?[x,y]:[y,x]}
+function pairs(s,t){let a=[1,2,3,4].map(i=>(s+i*t)%5);return [pair(a[0],a[1]),pair(a[2],a[3])]}
+function label(x){return (x[0]+1)+" ↔ "+(x[1]+1)}
+function add(name,atts,t){let e=document.createElementNS("http://www.w3.org/2000/svg",name);
+ for(let k in atts)e.setAttribute(k,atts[k]);if(t!==undefined)e.textContent=t;$("net").appendChild(e)}
+function pt(i,r){let a=2*Math.PI*(i%5)/5;return [220+r*Math.sin(a),226-r*Math.cos(a)]}
+function press(group,x){Array.from($(group).children).forEach((b,i)=>b.setAttribute("aria-pressed",i===x))}
+function render(){
+ let step=kind+1, outer=pairs(slot,1), inner=pairs(slot,step), shared=outer.filter(u=>inner.some(v=>u.join()==v.join()));
+ if(!shared.length&&mode===2)mode=1;
+ $("mode").children[2].disabled=!shared.length;
+ press("kind",kind);press("slot",slot);press("mode",mode);
+ $("red").textContent=outer.map(label).join("　");$("blue").textContent=inner.map(label).join("　");
+ let extra=$("options");extra.replaceChildren();
+ if(mode===2){shared.forEach((u,i)=>{let b=document.createElement("button");b.textContent="换掉 "+label(u);b.onclick=()=>{select=i;render()};extra.appendChild(b)});press("options",select)}
+ let edges=[],on=new Set(),key=(x,y)=>pair(x,y).join("/");
+ for(let i of list)edges.push([i,(i+1)%5],[5+i,5+(i+step)%5],[i,i+5]);
+ let chosen=(x,y)=>on.add(key(x,y));
+ if(mode===0)list.forEach(i=>chosen(i,i+5));
+ if(mode===1){chosen(slot,slot+5);outer.forEach(a=>chosen(...a));inner.forEach(([x,y])=>chosen(x+5,y+5))}
+ if(mode===2){let [a,b]=shared[select];list.filter(i=>i!==a&&i!==b).forEach(i=>chosen(i,i+5));chosen(a,b);chosen(a+5,b+5)}
+ let degree=range.map(()=>0),out=0;for(let [x,y] of edges)if(on.has(key(x,y))){degree[x]++;degree[y]++;if(y-x===5)out++}
+ if(!degree.every(x=>x===1)||out!==[5,1,3][mode])throw Error("invalid matching");
+ $("count").textContent=out;$("result").textContent="10 个点均恰好选中一次";
+ $("note").textContent=kind?"内圈改为每隔一个点相连。外圈只配相邻位置，内圈只配相隔两个位置。换到任何单选记录都找不到共同的一对。这里无法换一对。":
+ ["开始时，五条出口全部入选。点一个数字，看看只留下它时另外四个位置怎样配对。",
+ "外圈与内圈各自用两条边完成配对。回到全选状态，仅把其中一对出口换成内外两条边，试试能留下几条出口。",
+ "从全选状态出发，只换掉指定的一对。每个点仍恰好选中一次，五条出口留下三条。你也可以换另一对。"][mode];
+ let g=$("net");g.replaceChildren();g.setAttribute("aria-label",(kind?"彼得森图":"五棱柱")+"，入选 "+out+" 条出口，所有点恰好选中一次");
+ add("circle",{cx:220,cy:226,r:145,fill:"#f0f6f3",stroke:"#99aba9","stroke-width":1.8,"stroke-dasharray":"6 6"});
+ for(let live of [false,true])for(let [x,y] of edges)if(on.has(key(x,y))===live){
+  let [x1,y1]=pt(x,x<5?201:94),[x2,y2]=pt(y,y<5?201:94);
+  add("line",{x1,y1,x2,y2,stroke:"#fffefa","stroke-width":live?11:6});
+  add("line",{x1,y1,x2,y2,stroke:live?"#cb541e":"#607e83","stroke-width":live?7:2.6})
+ }
+ for(let i of range){let [cx,cy]=pt(i,i<5?201:94);
+  add("circle",{cx,cy,r:8,fill:"#fffefa",stroke:"#153e44","stroke-width":3})}
+ for(let i of list){let [cx,cy]=pt(i,145);
+  add("circle",{cx,cy,r:15,fill:i===slot?"#12454b":"#fffefa",stroke:"#12454b","stroke-width":1.5});
+  add("text",{x:cx,y:cy+6,"text-anchor":"middle","font-weight":700,"font-size":18,fill:i===slot?"white":"#12454b"},i+1)}
+}
+for(let id of ["kind","slot","mode"])Array.from($(id).children).forEach((b,i)=>b.onclick=()=>{
+ if(id==="kind"){kind=i;mode=1}
+ if(id==="slot"){slot=i;mode=1}
+ if(id==="mode")mode=i;
+ select=0;render()
+});
+render();
+</script></html>

@@ -94,7 +94,11 @@ MixContract MixPick MixJoint MixMarginals MixGlue
 MixDecompose MixCount MixPlane MixThirds
 MixCharge MixPressure MixBill MixMany MixThree
 MixSixth MixEqual MixExtreme
-MixSigned MixCritical AuditRoute
+MixSigned MixCritical
+MixQuartet MixRepeated MixBank MixPolar MixNarrow MixIdle MixSide
+MixPreserve MixGrowth MixEnclose MixSlots MixTwoSlots MixSegment MixTwin MixPiece MixRegular
+MixJoining MixBits MixFlux MixCrossing MixTriangleLaw
+MixTracePair MixSideTrace MixSeparate MixRoutes MixMiddle MixSix AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
