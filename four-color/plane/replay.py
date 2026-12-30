@@ -317,7 +317,11 @@ RimProbeMassWitness
 RimProbeEvenShield
 RimProbeEvenAnchor RimProbeEvenBound RimProbeEvenExact RimProbeEvenVolume RimProbeEvenLoad
 RimProbeEvenBranch
-RimProbeEvenGap AuditRoute
+RimProbeEvenGap
+RimProbeExactPart
+RimProbeExactEuler RimProbeExactCount RimProbeExactCuts RimProbeExactRim RimProbeExactPulse RimProbeExactMarch RimProbeExactFamily RimProbeExactTrace RimProbeExactSite
+RimProbeExactResponse
+RimProbeExactTally AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

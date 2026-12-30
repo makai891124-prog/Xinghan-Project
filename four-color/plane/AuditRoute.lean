@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeEvenGap
+import RimProbeExactTally
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -4069,6 +4069,36 @@ import RimProbeEvenGap
 #print axioms Xinghan.Plane.Frontier.FullFan.five_both
 #print axioms Xinghan.Plane.Frontier.FullFan.five_primitive
 #print axioms Xinghan.Plane.Frontier.FullFan.equal_moved
+#print axioms Xinghan.Plane.Frontier.region_part
+#print axioms Xinghan.Plane.Frontier.MaximalNet.one_part
+#print axioms Xinghan.Plane.Frontier.all_faces
+#print axioms Xinghan.Plane.Frontier.MaximalNet.small_nodes
+#print axioms Xinghan.Plane.Frontier.MaximalNet.dart_count
+#print axioms Xinghan.Plane.Frontier.face_neighbours
+#print axioms Xinghan.Plane.Frontier.MaximalNet.cut_edges
+#print axioms Xinghan.Plane.Frontier.FullFan.cross_at
+#print axioms Xinghan.Plane.Frontier.FullFan.cross_exact
+#print axioms Xinghan.Plane.Frontier.FullFan.pulse_exact
+#print axioms Xinghan.Plane.Frontier.FullFan.volume_step
+#print axioms Xinghan.Plane.Frontier.FullFan.volume_dial
+#print axioms Xinghan.Plane.Frontier.FullFan.signed_sum
+#print axioms Xinghan.Plane.Frontier.FullFan.signed_ten
+#print axioms Xinghan.Plane.Frontier.FullFan.signed_high
+#print axioms Xinghan.Plane.Frontier.FullFan.return_permute
+#print axioms Xinghan.Plane.Frontier.FullFan.return_sum
+#print axioms Xinghan.Plane.Frontier.FullFan.return_cross
+#print axioms Xinghan.Plane.Frontier.FullFan.trace_diff
+#print axioms Xinghan.Plane.Frontier.FullFan.trace_zero
+#print axioms Xinghan.Plane.Frontier.FullFan.trace_square
+#print axioms Xinghan.Plane.Frontier.FullFan.trace_rigid
+#print axioms Xinghan.Plane.Frontier.FullFan.change_on_net
+#print axioms Xinghan.Plane.Frontier.FullFan.deep_change
+#print axioms Xinghan.Plane.Frontier.siteDelta.zero
+#print axioms Xinghan.Plane.Frontier.signedSite.nonneg
+#print axioms Xinghan.Plane.Frontier.FullFan.site_score
+#print axioms Xinghan.Plane.Frontier.FullFan.site_witness
+#print axioms Xinghan.Plane.Frontier.FullFan.tally_lb
+#print axioms Xinghan.Plane.Frontier.FullFan.tally_pos
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -4791,3 +4821,15 @@ import RimProbeEvenGap
 #check Xinghan.Plane.Frontier.FullFan.five_both
 #check Xinghan.Plane.Frontier.FullFan.five_primitive
 #check Xinghan.Plane.Frontier.FullFan.equal_moved
+#check Xinghan.Plane.Frontier.MaximalNet.dart_count
+#check Xinghan.Plane.Frontier.MaximalNet.cut_edges
+#check Xinghan.Plane.Frontier.FullFan.volume_step
+#check Xinghan.Plane.Frontier.FullFan.signed_sum
+#check Xinghan.Plane.Frontier.FullFan.signed_ten
+#check Xinghan.Plane.Frontier.FullFan.return_cross
+#check Xinghan.Plane.Frontier.FullFan.trace_zero
+#check Xinghan.Plane.Frontier.FullFan.trace_square
+#check Xinghan.Plane.Frontier.FullFan.trace_rigid
+#check Xinghan.Plane.Frontier.FullFan.deep_change
+#check Xinghan.Plane.Frontier.FullFan.tally_lb
+#check Xinghan.Plane.Frontier.FullFan.tally_pos
