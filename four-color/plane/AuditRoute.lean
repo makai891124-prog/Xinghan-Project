@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbePentSurvival
+import RimProbeGapTrade
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3369,6 +3369,28 @@ import RimProbePentSurvival
 #print axioms Xinghan.Plane.Frontier.FiveCap.no_empty_iff
 #print axioms Xinghan.Plane.Frontier.FullFan.exit_total
 #print axioms Xinghan.Plane.Frontier.FullFan.deck_exit
+#print axioms Xinghan.Plane.Frontier.chordCode.iff_pin
+#print axioms Xinghan.Plane.Frontier.first_chord
+#print axioms Xinghan.Plane.Frontier.middle_chord
+#print axioms Xinghan.Plane.Frontier.last_chord
+#print axioms Xinghan.Plane.Frontier.mem_chord
+#print axioms Xinghan.Plane.Frontier.chord_vote
+#print axioms Xinghan.Plane.Frontier.FiveBand.three_votes
+#print axioms Xinghan.Plane.Frontier.FiveBand.gap_vote
+#print axioms Xinghan.Plane.Frontier.never_both
+#print axioms Xinghan.Plane.Frontier.coupled_gaps
+#print axioms Xinghan.Plane.Frontier.coupled_floor
+#print axioms Xinghan.Plane.Frontier.paint_with_edge
+#print axioms Xinghan.Plane.Frontier.ear_rows
+#print axioms Xinghan.Plane.Frontier.FiveCap.coupled
+#print axioms Xinghan.Plane.Frontier.FiveCap.alternative
+#print axioms Xinghan.Plane.Frontier.FiveCap.reverse_surplus
+#print axioms Xinghan.Plane.Frontier.none_of_pent_zero
+#print axioms Xinghan.Plane.Frontier.FiveBand.neighbour_counts
+#print axioms Xinghan.Plane.Frontier.FiveCap.two_levels
+#print axioms Xinghan.Plane.Frontier.ear_distinct
+#print axioms Xinghan.Plane.Frontier.ear_trade
+#print axioms Xinghan.Plane.Frontier.ear_double
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -3941,3 +3963,8 @@ import RimProbePentSurvival
 #check Xinghan.Plane.Frontier.PentDeck.minimal
 #check Xinghan.Plane.Frontier.FiveCap.no_empty_iff
 #check Xinghan.Plane.Frontier.FullFan.deck_exit
+#check Xinghan.Plane.Frontier.coupled_gaps
+#check Xinghan.Plane.Frontier.FiveCap.alternative
+#check Xinghan.Plane.Frontier.FiveCap.two_levels
+#check Xinghan.Plane.Frontier.ear_trade
+#check Xinghan.Plane.Frontier.ear_double

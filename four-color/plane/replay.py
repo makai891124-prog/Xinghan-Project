@@ -208,7 +208,11 @@ RimProbeSoloCertificate
 RimProbePentLevel
 RimProbePentGap RimProbePentBudget RimProbePentPeel RimProbePentDomino RimProbePentShort RimProbePentPack RimProbePentOptimal RimProbePentRebuild
 RimProbePentDecode
-RimProbePentSurvival AuditRoute
+RimProbePentSurvival
+RimProbeGapCode
+RimProbeGapTable RimProbeGapCouple RimProbeGapEars RimProbeGapTransfer
+RimProbeGapDark
+RimProbeGapTrade AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
