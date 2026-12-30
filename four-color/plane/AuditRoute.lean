@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeCorner
+import RimProbeCrown
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -2762,6 +2762,48 @@ import RimProbeCorner
 #print axioms Xinghan.Plane.Frontier.pin_after
 #print axioms Xinghan.Plane.Frontier.pin_before
 #print axioms Xinghan.Plane.Frontier.Patch.rigid_corner
+#print axioms Xinghan.Plane.Frontier.Lines.inside
+#print axioms Xinghan.Plane.Frontier.closed_union
+#print axioms Xinghan.Plane.Frontier.closed_complement
+#print axioms Xinghan.Plane.Frontier.Lines.whole_colour
+#print axioms Xinghan.Plane.Frontier.union_whole
+#print axioms Xinghan.Plane.Frontier.line_space
+#print axioms Xinghan.Plane.Frontier.ten_ext
+#print axioms Xinghan.Plane.Frontier.right_wedge
+#print axioms Xinghan.Plane.Frontier.fill_turn
+#print axioms Xinghan.Plane.Frontier.fill_reverse
+#print axioms Xinghan.Plane.Frontier.circle_rule
+#print axioms Xinghan.Plane.Frontier.disk_two
+#print axioms Xinghan.Plane.Frontier.disk_mirror
+#print axioms Xinghan.Plane.Frontier.Stalled.turn
+#print axioms Xinghan.Plane.Frontier.Stalled.reverse
+#print axioms Xinghan.Plane.Frontier.Stalled.renamed
+#print axioms Xinghan.Plane.Frontier.Stalled.obstruction
+#print axioms Xinghan.Plane.Frontier.Stalled.lines
+#print axioms Xinghan.Plane.Frontier.Stalled.snag
+#print axioms Xinghan.Plane.Frontier.Lines.protected
+#print axioms Xinghan.Plane.Frontier.Snag.escape
+#print axioms Xinghan.Plane.Frontier.Snag.halt
+#print axioms Xinghan.Plane.Frontier.pivot_run
+#print axioms Xinghan.Plane.Frontier.Stalled.change_ten
+#print axioms Xinghan.Plane.Frontier.pass0102010212
+#print axioms Xinghan.Plane.Frontier.pass0101021212
+#print axioms Xinghan.Plane.Frontier.Snag.single
+#print axioms Xinghan.Plane.Frontier.pass0202021213
+#print axioms Xinghan.Plane.Frontier.pass0101213132
+#print axioms Xinghan.Plane.Frontier.Lines.named_arc
+#print axioms Xinghan.Plane.Frontier.whole_three
+#print axioms Xinghan.Plane.Frontier.pass0202121232
+#print axioms Xinghan.Plane.Frontier.pass0202023232
+#print axioms Xinghan.Plane.Frontier.first_distinct
+#print axioms Xinghan.Plane.Frontier.Stalled.nearby
+#print axioms Xinghan.Plane.Frontier.next_anchor
+#print axioms Xinghan.Plane.Frontier.Stalled.same_odds
+#print axioms Xinghan.Plane.Frontier.stripes_join
+#print axioms Xinghan.Plane.Frontier.striped_exit
+#print axioms Xinghan.Plane.Frontier.anchored_exit
+#print axioms Xinghan.Plane.Frontier.anchor_return
+#print axioms Xinghan.Plane.Frontier.anchored_rim
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -3157,3 +3199,16 @@ import RimProbeCorner
 #check Xinghan.Plane.Frontier.ink_mono
 #check Xinghan.Plane.Frontier.exterior_return
 #check Xinghan.Plane.Frontier.Patch.rigid_corner
+#check Xinghan.Plane.Frontier.Lines.inside
+#check Xinghan.Plane.Frontier.line_space
+#check Xinghan.Plane.Frontier.Stalled.lines
+#check Xinghan.Plane.Frontier.Lines.protected
+#check Xinghan.Plane.Frontier.pivot_run
+#check Xinghan.Plane.Frontier.pass0202021213
+#check Xinghan.Plane.Frontier.pass0202121232
+#check Xinghan.Plane.Frontier.pass0202023232
+#check Xinghan.Plane.Frontier.Stalled.same_odds
+#check Xinghan.Plane.Frontier.striped_exit
+#check Xinghan.Plane.Frontier.anchored_exit
+#check Xinghan.Plane.Frontier.anchor_return
+#check Xinghan.Plane.Frontier.anchored_rim

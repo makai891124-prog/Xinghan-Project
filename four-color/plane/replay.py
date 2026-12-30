@@ -116,7 +116,11 @@ RimProbeOrbit RimProbeDouble RimProbeCriterion
 RimProbeMatrix RimProbeSites RimProbeFreeze RimProbeFactors
 RimProbePressure RimProbeThin RimProbeExchange RimProbeFreedom
 RimProbeRestricted RimProbeSurplus RimProbeSubgraph
-RimProbeDiamond RimProbeCorner AuditRoute
+RimProbeDiamond RimProbeCorner
+RimProbeSlice RimProbeTen RimProbeDihedral RimProbeArc
+RimProbeRuns RimProbePivot RimProbePairs
+RimProbeOdd RimProbeStripes
+RimProbeCrown AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
