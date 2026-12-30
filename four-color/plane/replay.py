@@ -236,7 +236,15 @@ RimProbeTwinAll
 RimProbeLoadEdges
 RimProbeLoadGrow RimProbeLoadPair RimProbeLoadSite RimProbeLoadMix RimProbeLoadSum RimProbeLoadCap RimProbeLoadRoots RimProbeLoadNear RimProbeLoadSeven RimProbeLoadShift RimProbeLoadChoice RimProbeLoadWatch
 RimProbeLoadOverlap
-RimProbeLoadThirty AuditRoute
+RimProbeLoadThirty
+RimProbeCrossCore
+RimProbeCrossEuler RimProbeCrossStrip RimProbeCrossCap RimProbeCrossFour RimProbeCrossSum RimProbeCrossChoice RimProbeCrossNext RimProbeCrossFree RimProbeCrossAvoid RimProbeNearTransfer RimProbeNearLabels RimProbeNearFirst RimProbeNearSingle
+RimProbeNearChange
+RimProbeNearTwo
+RimProbeMassHalf
+RimProbeMassCube
+RimProbeMassTiny
+RimProbeMassForty AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

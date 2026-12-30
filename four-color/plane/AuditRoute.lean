@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeLoadThirty
+import RimProbeMassForty
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3585,6 +3585,47 @@ import RimProbeLoadThirty
 #print axioms Xinghan.Plane.Frontier.FullFan.forbid_readers
 #print axioms Xinghan.Plane.Frontier.FullFan.read_at_six
 #print axioms Xinghan.Plane.Frontier.FullFan.separated_sixes
+#print axioms Xinghan.Plane.Frontier.no_three_core
+#print axioms Xinghan.Plane.Frontier.few_edges
+#print axioms Xinghan.Plane.Frontier.no_three_planar
+#print axioms Xinghan.Plane.Frontier.cross_simple
+#print axioms Xinghan.Plane.Frontier.cross_no_three
+#print axioms Xinghan.Plane.Frontier.FullFan.cross_three
+#print axioms Xinghan.Plane.Frontier.FullFan.cross_bound
+#print axioms Xinghan.Plane.Frontier.four_marks
+#print axioms Xinghan.Plane.Frontier.four_links
+#print axioms Xinghan.Plane.Frontier.cross_ends
+#print axioms Xinghan.Plane.Frontier.cross_mix
+#print axioms Xinghan.Plane.Frontier.FullFan.cross_choice
+#print axioms Xinghan.Plane.Frontier.FullFan.first_readers
+#print axioms Xinghan.Plane.Frontier.FullFan.neighbour_sixes
+#print axioms Xinghan.Plane.Frontier.FullFan.any_two_sixes
+#print axioms Xinghan.Plane.Frontier.FullFan.free_site
+#print axioms Xinghan.Plane.Frontier.FullFan.avoid_first
+#print axioms Xinghan.Plane.Frontier.joint_shift
+#print axioms Xinghan.Plane.Frontier.oneAway.shift
+#print axioms Xinghan.Plane.Frontier.oneAway.rename
+#print axioms Xinghan.Plane.Frontier.step_bit
+#print axioms Xinghan.Plane.Frontier.FiveViews.step_bits
+#print axioms Xinghan.Plane.Frontier.FullFan.nearby_except
+#print axioms Xinghan.Plane.Frontier.FullFan.single_label
+#print axioms Xinghan.Plane.Frontier.FullFan.single_same
+#print axioms Xinghan.Plane.Frontier.changeBit_opp
+#print axioms Xinghan.Plane.Frontier.changeBit_only
+#print axioms Xinghan.Plane.Frontier.FullFan.one_step_bit
+#print axioms Xinghan.Plane.Frontier.FullFan.directions
+#print axioms Xinghan.Plane.Frontier.FullFan.even_labels
+#print axioms Xinghan.Plane.Frontier.evenRead.half
+#print axioms Xinghan.Plane.Frontier.apart_change
+#print axioms Xinghan.Plane.Frontier.change_index
+#print axioms Xinghan.Plane.Frontier.double_other
+#print axioms Xinghan.Plane.Frontier.double_start
+#print axioms Xinghan.Plane.Frontier.evenRead.three
+#print axioms Xinghan.Plane.Frontier.evenRead.four
+#print axioms Xinghan.Plane.Frontier.twoDirections.large
+#print axioms Xinghan.Plane.Frontier.evenRead.tiny
+#print axioms Xinghan.Plane.Frontier.FiveViews.large_side
+#print axioms Xinghan.Plane.Frontier.FullFan.forty
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -4202,3 +4243,12 @@ import RimProbeLoadThirty
 #check Xinghan.Plane.Frontier.FullFan.float_choice
 #check Xinghan.Plane.Frontier.FullFan.forbid_readers
 #check Xinghan.Plane.Frontier.FullFan.separated_sixes
+#check Xinghan.Plane.Frontier.no_three_planar
+#check Xinghan.Plane.Frontier.FullFan.cross_bound
+#check Xinghan.Plane.Frontier.FullFan.cross_choice
+#check Xinghan.Plane.Frontier.FullFan.any_two_sixes
+#check Xinghan.Plane.Frontier.FullFan.avoid_first
+#check Xinghan.Plane.Frontier.FullFan.nearby_except
+#check Xinghan.Plane.Frontier.FullFan.directions
+#check Xinghan.Plane.Frontier.twoDirections.large
+#check Xinghan.Plane.Frontier.FullFan.forty
