@@ -83,7 +83,11 @@ TreeWheelInsert TreeOuterWheel TreeComplementary TreeTightSeam TreeRigidGoal
 JoinBoundary JoinTwoCuts JoinPhase JoinRead JoinWrite
 JoinInverse JoinFreedom JoinCount JoinPulse
 JoinCarry JoinTest JoinHome JoinSelect
-JoinEncode JoinBlocks JoinMatchingGoal AuditRoute
+JoinEncode JoinBlocks JoinMatchingGoal
+JoinMass JoinOddPart JoinTriple JoinCost
+JoinTutte JoinAgreed JoinLift JoinFirst
+JoinOddTest JoinSimultaneous JoinFootprint
+JoinOddFoot JoinSpokes AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
@@ -232,7 +236,8 @@ def build(root, skip_cache):
     ensure("version 4.35.0-rc2" in version, "Lean version mismatch")
     if not skip_cache:
         call("lake", "exe", "cache", "get", *libs, cwd=root)
-    call("lake", "build", *["FourColor." + t for t in ROOTS], cwd=root)
+    # Local proofs can use Mathlib modules not pulled in by the map frontend.
+    call("lake", "build", *libs, *["FourColor." + t for t in ROOTS], cwd=root)
     env = os.environ.copy()
     dep = call("lake", "env", sys.executable, "-c",
                "import os;print(os.environ['LEAN_PATH'])", cwd=root, capture=True).decode().strip()

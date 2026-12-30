@@ -92,4 +92,4 @@ a 的度数为 6，其余六点都是奇数度。每条边只有两个端点，�
 
 [JoinMatchingGoal](JoinMatchingGoal.lean) 的 `matching_iff` 把“每张有限无桥平面三价网都能选出通过奇偶检验的匹配”与原有的 `SignGoal` 互相推出。`real_plane_of_matching` 仍有显式前提 `MatchingGoal`。已经知道给定匹配时怎样判定和还原。还要让匹配本身的选择与所有面块同时相容。
 
-[回到主路线](README.md) · [公理审计](AuditRoute.lean)
+[继续看怎样避开两条边](TWO_TESTS.md) · [回到主路线](README.md) · [公理审计](AuditRoute.lean)

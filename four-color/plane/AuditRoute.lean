@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import JoinMatchingGoal
+import JoinSpokes
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -2216,6 +2216,56 @@ import JoinMatchingGoal
 #print axioms Xinghan.Plane.Pairing.mate_iff
 #print axioms Xinghan.Plane.Pairing.matching_iff
 #print axioms Xinghan.Plane.Pairing.real_plane_of_matching
+#print axioms Xinghan.Plane.Pairing.total_mass
+#print axioms Xinghan.Plane.Pairing.pair_split
+#print axioms Xinghan.Plane.Pairing.members_odd
+#print axioms Xinghan.Plane.Pairing.outside
+#print axioms Xinghan.Plane.Pairing.no_share
+#print axioms Xinghan.Plane.Pairing.adjacent_mem
+#print axioms Xinghan.Plane.Pairing.part_count
+#print axioms Xinghan.Plane.Pairing.part_parity
+#print axioms Xinghan.Plane.Pairing.budget
+#print axioms Xinghan.Plane.Pairing.no_single_exit
+#print axioms Xinghan.Plane.Pairing.three_out
+#print axioms Xinghan.Plane.Pairing.even_sites
+#print axioms Xinghan.Plane.Pairing.use_back
+#print axioms Xinghan.Plane.Pairing.costs_one
+#print axioms Xinghan.Plane.Pairing.one_source
+#print axioms Xinghan.Plane.Pairing.sum_cost
+#print axioms Xinghan.Plane.Pairing.counting
+#print axioms Xinghan.Plane.Pairing.get_simple
+#print axioms Xinghan.Plane.Pairing.options_nonempty
+#print axioms Xinghan.Plane.Pairing.back_option
+#print axioms Xinghan.Plane.Pairing.agreed_same
+#print axioms Xinghan.Plane.Pairing.use_agreed
+#print axioms Xinghan.Plane.Pairing.accepted_iff
+#print axioms Xinghan.Plane.Pairing.accept_back
+#print axioms Xinghan.Plane.Pairing.accept_both
+#print axioms Xinghan.Plane.Pairing.at_most_one
+#print axioms Xinghan.Plane.Pairing.at_least_one
+#print axioms Xinghan.Plane.Pairing.avoid_next
+#print axioms Xinghan.Plane.Pairing.lift_match
+#print axioms Xinghan.Plane.Pairing.avoid_two
+#print axioms Xinghan.Plane.Pairing.first_match
+#print axioms Xinghan.Plane.Pairing.through_edge
+#print axioms Xinghan.Plane.Pairing.cancels
+#print axioms Xinghan.Plane.Pairing.OddTest.changes
+#print axioms Xinghan.Plane.Pairing.OddTest.previous
+#print axioms Xinghan.Plane.Pairing.OddTest.has_gate
+#print axioms Xinghan.Plane.Pairing.blocks_all
+#print axioms Xinghan.Plane.Pairing.veto
+#print axioms Xinghan.Plane.Pairing.two_tests
+#print axioms Xinghan.Plane.Pairing.two_gates
+#print axioms Xinghan.Plane.Pairing.touches
+#print axioms Xinghan.Plane.Pairing.OddTest.endpoints
+#print axioms Xinghan.Plane.Pairing.OddTest.exit_forces
+#print axioms Xinghan.Plane.Pairing.OddTest.saturated
+#print axioms Xinghan.Plane.Pairing.downward
+#print axioms Xinghan.Plane.Pairing.foot_sum
+#print axioms Xinghan.Plane.Pairing.OddTest.odd_foot
+#print axioms Xinghan.Plane.Pairing.OddTest.three_spokes
+#print axioms Xinghan.Plane.Pairing.one_missed
+#print axioms Xinghan.Plane.Pairing.avoid_saturation
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -2503,3 +2553,16 @@ import JoinMatchingGoal
 #print Xinghan.Plane.Pairing.MatchingGoal
 #check Xinghan.Plane.Pairing.matching_iff
 #check Xinghan.Plane.Pairing.real_plane_of_matching
+#check Xinghan.Plane.Pairing.three_out
+#check Xinghan.Plane.Pairing.counting
+#check Xinghan.Plane.Pairing.get_simple
+#check Xinghan.Plane.Pairing.avoid_two
+#check Xinghan.Plane.Pairing.through_edge
+#check Xinghan.Plane.Pairing.first_match
+#print Xinghan.Plane.Pairing.OddTest
+#check Xinghan.Plane.Pairing.two_tests
+#check Xinghan.Plane.Pairing.blocks_all
+#check Xinghan.Plane.Pairing.OddTest.odd_foot
+#check Xinghan.Plane.Pairing.OddTest.saturated
+#check Xinghan.Plane.Pairing.one_missed
+#check Xinghan.Plane.Pairing.avoid_saturation
