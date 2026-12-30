@@ -107,7 +107,12 @@ RimProbeWord RimProbeDefinition RimProbeSpare RimProbeRich
 RimProbeFan RimProbeTurn RimProbeHub RimProbeImages
 RimProbeChange RimProbeShorten RimProbeFour RimProbeSafe
 RimProbeTests RimProbeExact RimProbeRows RimProbeRotate
-RimProbeWheel RimProbeGoal AuditRoute
+RimProbeWheel RimProbeGoal
+RimProbeAlternate RimProbeMoment RimProbePin RimProbeGrid
+RimProbeSix RimProbePalette RimProbeIsolate RimProbeFrame
+RimProbeReadA RimProbeReadB RimProbeReadC RimProbeReadD RimProbeReadE RimProbeReadAll
+RimProbeRigid RimProbeCommon RimProbeNamed RimProbePaths RimProbeUniversal RimProbePositive
+RimProbeOrbit RimProbeDouble RimProbeCriterion AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

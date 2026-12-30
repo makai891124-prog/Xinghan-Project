@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeGoal
+import RimProbeCriterion
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -2604,6 +2604,99 @@ import RimProbeGoal
 #print axioms Xinghan.Plane.Frontier.one_step
 #print axioms Xinghan.Plane.Frontier.one_step_iff
 #print axioms Xinghan.Plane.Frontier.real_plane_of_step
+#print axioms Xinghan.Plane.Frontier.swap_whole
+#print axioms Xinghan.Plane.Frontier.swap_one
+#print axioms Xinghan.Plane.Frontier.act_first
+#print axioms Xinghan.Plane.Frontier.cancel_act
+#print axioms Xinghan.Plane.Frontier.parity_flip
+#print axioms Xinghan.Plane.Frontier.opposite
+#print axioms Xinghan.Plane.Frontier.moment_zero
+#print axioms Xinghan.Plane.Frontier.swap_far
+#print axioms Xinghan.Plane.Frontier.pinned_flip
+#print axioms Xinghan.Plane.Frontier.pinned_zero
+#print axioms Xinghan.Plane.Frontier.weight_sum
+#print axioms Xinghan.Plane.Frontier.on_grid
+#print axioms Xinghan.Plane.Frontier.grid_zero
+#print axioms Xinghan.Plane.Frontier.six_ext
+#print axioms Xinghan.Plane.Frontier.Patch.rename_eq
+#print axioms Xinghan.Plane.Frontier.Patch.blank
+#print axioms Xinghan.Plane.Frontier.Patch.relabel
+#print axioms Xinghan.Plane.Frontier.hue_ext
+#print axioms Xinghan.Plane.Frontier.opposite_bit
+#print axioms Xinghan.Plane.Frontier.opposite_again
+#print axioms Xinghan.Plane.Frontier.clean_grid
+#print axioms Xinghan.Plane.Frontier.Patch.partner
+#print axioms Xinghan.Plane.Frontier.Patch.trapped
+#print axioms Xinghan.Plane.Frontier.Patch.eliminate
+#print axioms Xinghan.Plane.Frontier.weave_eq
+#print axioms Xinghan.Plane.Frontier.forced
+#print axioms Xinghan.Plane.Frontier.read_grid
+#print axioms Xinghan.Plane.Frontier.width_grid
+#print axioms Xinghan.Plane.Frontier.woven
+#print axioms Xinghan.Plane.Frontier.Patch.test000101
+#print axioms Xinghan.Plane.Frontier.Patch.test001001
+#print axioms Xinghan.Plane.Frontier.Patch.test001010
+#print axioms Xinghan.Plane.Frontier.Patch.test001011
+#print axioms Xinghan.Plane.Frontier.Patch.test001101
+#print axioms Xinghan.Plane.Frontier.Patch.test010001
+#print axioms Xinghan.Plane.Frontier.Patch.test010010
+#print axioms Xinghan.Plane.Frontier.Patch.test010011
+#print axioms Xinghan.Plane.Frontier.Patch.test010100
+#print axioms Xinghan.Plane.Frontier.Patch.test010110
+#print axioms Xinghan.Plane.Frontier.Patch.test010111
+#print axioms Xinghan.Plane.Frontier.Patch.test011001
+#print axioms Xinghan.Plane.Frontier.Patch.test011010
+#print axioms Xinghan.Plane.Frontier.Patch.test011011
+#print axioms Xinghan.Plane.Frontier.Patch.test011101
+#print axioms Xinghan.Plane.Frontier.Patch.test010101
+#print axioms Xinghan.Plane.Frontier.Patch.rigid
+#print axioms Xinghan.Plane.Frontier.shared_relabel
+#print axioms Xinghan.Plane.Frontier.Patch.lift
+#print axioms Xinghan.Plane.Frontier.near_relabel
+#print axioms Xinghan.Plane.Frontier.name_two
+#print axioms Xinghan.Plane.Frontier.palette_exhaust
+#print axioms Xinghan.Plane.Frontier.third_either
+#print axioms Xinghan.Plane.Frontier.shift_third
+#print axioms Xinghan.Plane.Frontier.make0
+#print axioms Xinghan.Plane.Frontier.make1
+#print axioms Xinghan.Plane.Frontier.make2
+#print axioms Xinghan.Plane.Frontier.Patch.named
+#print axioms Xinghan.Plane.Frontier.next0
+#print axioms Xinghan.Plane.Frontier.next1
+#print axioms Xinghan.Plane.Frontier.next2
+#print axioms Xinghan.Plane.Frontier.next3
+#print axioms Xinghan.Plane.Frontier.last0
+#print axioms Xinghan.Plane.Frontier.last1
+#print axioms Xinghan.Plane.Frontier.last2
+#print axioms Xinghan.Plane.Frontier.last3
+#print axioms Xinghan.Plane.Frontier.suffix_of_named
+#print axioms Xinghan.Plane.Frontier.six_map
+#print axioms Xinghan.Plane.Frontier.start_edge
+#print axioms Xinghan.Plane.Frontier.all_of_named
+#print axioms Xinghan.Plane.Frontier.Patch.intersection
+#print axioms Xinghan.Plane.Frontier.weight_nonneg
+#print axioms Xinghan.Plane.Frontier.weight_positive
+#print axioms Xinghan.Plane.Frontier.Patch.positive
+#print axioms Xinghan.Plane.Frontier.Patch.support
+#print axioms Xinghan.Plane.Frontier.Patch.all_shared
+#print axioms Xinghan.Plane.Frontier.Patch.characterize
+#print axioms Xinghan.Plane.Frontier.Hex.near
+#print axioms Xinghan.Plane.Frontier.turn_keeps
+#print axioms Xinghan.Plane.Frontier.turns_keep
+#print axioms Xinghan.Plane.Frontier.Hex.to_patch
+#print axioms Xinghan.Plane.Frontier.sector_mem
+#print axioms Xinghan.Plane.Frontier.sector_stable
+#print axioms Xinghan.Plane.Frontier.table_stable
+#print axioms Xinghan.Plane.Frontier.sector_profile
+#print axioms Xinghan.Plane.Frontier.fits
+#print axioms Xinghan.Plane.Frontier.fill
+#print axioms Xinghan.Plane.Frontier.cut_both
+#print axioms Xinghan.Plane.Frontier.two_iff
+#print axioms Xinghan.Plane.Frontier.gap_small
+#print axioms Xinghan.Plane.Frontier.law_criterion
+#print axioms Xinghan.Plane.Frontier.sector_exit
+#print axioms Xinghan.Plane.Frontier.double_profile
+#print axioms Xinghan.Plane.Frontier.double_shared
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -2975,3 +3068,17 @@ import RimProbeGoal
 #check Xinghan.Plane.Frontier.one_step
 #check Xinghan.Plane.Frontier.one_step_iff
 #check Xinghan.Plane.Frontier.real_plane_of_step
+#check Xinghan.Plane.Frontier.swap_one
+#check Xinghan.Plane.Frontier.moment_zero
+#check Xinghan.Plane.Frontier.pinned_zero
+#check Xinghan.Plane.Frontier.grid_zero
+#check Xinghan.Plane.Frontier.Patch.partner
+#check Xinghan.Plane.Frontier.Patch.eliminate
+#check Xinghan.Plane.Frontier.Patch.rigid
+#check Xinghan.Plane.Frontier.Patch.intersection
+#check Xinghan.Plane.Frontier.Patch.characterize
+#check Xinghan.Plane.Frontier.sector_profile
+#check Xinghan.Plane.Frontier.sector_exit
+#check Xinghan.Plane.Frontier.two_iff
+#check Xinghan.Plane.Frontier.double_profile
+#check Xinghan.Plane.Frontier.double_shared
