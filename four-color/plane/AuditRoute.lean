@@ -1,4 +1,5 @@
 import TreeRigidGoal
+import JoinMatchingGoal
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -2152,6 +2153,69 @@ import TreeRigidGoal
 #print axioms Xinghan.Plane.Canopy.all_stiff
 #print axioms Xinghan.Plane.Canopy.rigid_suffices
 #print axioms Xinghan.Plane.Canopy.rigid_iff
+#print axioms Xinghan.Plane.Pairing.run_count
+#print axioms Xinghan.Plane.Pairing.lap_iff
+#print axioms Xinghan.Plane.Pairing.twice
+#print axioms Xinghan.Plane.Pairing.Perfect.flat
+#print axioms Xinghan.Plane.Pairing.Parity.flat
+#print axioms Xinghan.Plane.Pairing.Sheet.around
+#print axioms Xinghan.Plane.Pairing.Cover.sheet
+#print axioms Xinghan.Plane.Pairing.paint_cross
+#print axioms Xinghan.Plane.Pairing.paint_rule
+#print axioms Xinghan.Plane.Pairing.Cover.tait
+#print axioms Xinghan.Plane.Pairing.read_paint
+#print axioms Xinghan.Plane.Pairing.read_rule
+#print axioms Xinghan.Plane.Pairing.read_cross
+#print axioms Xinghan.Plane.Pairing.selected_perfect
+#print axioms Xinghan.Plane.Pairing.extract
+#print axioms Xinghan.Plane.Pairing.recover_edges
+#print axioms Xinghan.Plane.Pairing.Sheet.parity
+#print axioms Xinghan.Plane.Pairing.write_cover
+#print axioms Xinghan.Plane.Pairing.selected_colors
+#print axioms Xinghan.Plane.Pairing.phase_rule
+#print axioms Xinghan.Plane.Pairing.phase_colors
+#print axioms Xinghan.Plane.Pairing.bits_rule
+#print axioms Xinghan.Plane.Pairing.bits_colors
+#print axioms Xinghan.Plane.Pairing.origin_part
+#print axioms Xinghan.Plane.Pairing.jump
+#print axioms Xinghan.Plane.Pairing.Sheet.slide
+#print axioms Xinghan.Plane.Pairing.Sheet.agree
+#print axioms Xinghan.Plane.Pairing.Sheet.unique
+#print axioms Xinghan.Plane.Pairing.Cover.prescribe
+#print axioms Xinghan.Plane.Pairing.record_inj
+#print axioms Xinghan.Plane.Pairing.record_surj
+#print axioms Xinghan.Plane.Pairing.count_exact
+#print axioms Xinghan.Plane.Pairing.double
+#print axioms Xinghan.Plane.Pairing.Sent.zero
+#print axioms Xinghan.Plane.Pairing.Sent.add
+#print axioms Xinghan.Plane.Pairing.Sent.mul
+#print axioms Xinghan.Plane.Pairing.Sent.sum
+#print axioms Xinghan.Plane.Pairing.adj_sym
+#print axioms Xinghan.Plane.Pairing.pair_flip
+#print axioms Xinghan.Plane.Pairing.face_pair
+#print axioms Xinghan.Plane.Pairing.edge_pair
+#print axioms Xinghan.Plane.Pairing.hop_pair
+#print axioms Xinghan.Plane.Pairing.along
+#print axioms Xinghan.Plane.Pairing.Sent.vanish
+#print axioms Xinghan.Plane.Pairing.to_home
+#print axioms Xinghan.Plane.Pairing.home_eq
+#print axioms Xinghan.Plane.Pairing.home_probe
+#print axioms Xinghan.Plane.Pairing.concentrate
+#print axioms Xinghan.Plane.Pairing.sent_iff
+#print axioms Xinghan.Plane.Pairing.lit_bit
+#print axioms Xinghan.Plane.Pairing.use_eq
+#print axioms Xinghan.Plane.Pairing.Sent.select
+#print axioms Xinghan.Plane.Pairing.end_sum
+#print axioms Xinghan.Plane.Pairing.node_mark
+#print axioms Xinghan.Plane.Pairing.Cover.send
+#print axioms Xinghan.Plane.Pairing.fixed_iff
+#print axioms Xinghan.Plane.Pairing.as_home
+#print axioms Xinghan.Plane.Pairing.card_at
+#print axioms Xinghan.Plane.Pairing.blocks_iff
+#print axioms Xinghan.Plane.Pairing.match_iff
+#print axioms Xinghan.Plane.Pairing.mate_iff
+#print axioms Xinghan.Plane.Pairing.matching_iff
+#print axioms Xinghan.Plane.Pairing.real_plane_of_matching
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -2424,3 +2488,18 @@ import TreeRigidGoal
 #print Xinghan.Plane.Canopy.EveryOrigin
 #print Xinghan.Plane.Canopy.RigidGoal
 #check Xinghan.Plane.Canopy.rigid_iff
+#print Xinghan.Plane.Pairing.Perfect
+#print Xinghan.Plane.Pairing.Parity
+#print Xinghan.Plane.Pairing.Cover
+#check Xinghan.Plane.Pairing.Cover.tait
+#check Xinghan.Plane.Pairing.write_cover
+#check Xinghan.Plane.Pairing.exactRecord
+#check Xinghan.Plane.Pairing.count_exact
+#check Xinghan.Plane.Pairing.concentrate
+#check Xinghan.Plane.Pairing.sent_iff
+#print Xinghan.Plane.Pairing.EvenBlocks
+#check Xinghan.Plane.Pairing.match_iff
+#check Xinghan.Plane.Pairing.mate_iff
+#print Xinghan.Plane.Pairing.MatchingGoal
+#check Xinghan.Plane.Pairing.matching_iff
+#check Xinghan.Plane.Pairing.real_plane_of_matching

@@ -79,7 +79,11 @@ TreeVary TreeDual TreePulses TreeDerivation TreeDerivative TreeForestSignal
 TreeInsideCount TreeFlanks TreeTransfer TreeOutsideCount TreeTwoFlanks TreePortLaw TreeThreeForms TreeThreeSeam
 TreeFiveCycle TreeWheelMeet TreeFiveCodes TreeFiveCurrent TreeReroot
 TreeRotatePorts TreeCapAtOne TreeSpokes TreeOneSpoke TreeInnerWheel
-TreeWheelInsert TreeOuterWheel TreeComplementary TreeTightSeam TreeRigidGoal AuditRoute
+TreeWheelInsert TreeOuterWheel TreeComplementary TreeTightSeam TreeRigidGoal
+JoinBoundary JoinTwoCuts JoinPhase JoinRead JoinWrite
+JoinInverse JoinFreedom JoinCount JoinPulse
+JoinCarry JoinTest JoinHome JoinSelect
+JoinEncode JoinBlocks JoinMatchingGoal AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
