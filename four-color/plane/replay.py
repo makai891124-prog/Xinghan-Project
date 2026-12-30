@@ -41,7 +41,10 @@ Shrink Apex PentagonCross Change Oblong ThreeEach MinorBridge OldCritical Seats 
 Twins ReadPairs ComplementPair AcrossPair FreeCount FiveTotals Quarter AllTables ProjectionGoal OppositePair OneError SharedWeight SixWheel OuterWeights Catalogue PentWeight AdjacentFive FourAcross
 Fences SidePaint SmallCut TrailSets SplitTrail TwoGathers TwoContacts EdgeBarrier FreeFlanks ChangeSide ThreeSides FrozenTriple
 EdgeInclusion CutAreas TintArea SpanningCount OnePair SpanningGoal
-ColourPair RouteCount ColourRoutes LiftRoute RepairFault Sheltered DiscardTests TestedGoal AuditRoute
+ColourPair RouteCount ColourRoutes LiftRoute RepairFault Sheltered DiscardTests TestedGoal
+EndFamily SquareBalance NineCells SilentBins ReachBins FixedNinth EndConnection
+EndLocks CellNumbers ReachLocked FullFive ThreeFifths WheelFraction
+MovesAt FirstSweep ThreeMoves LevelDouble ShortConnection FractionGoal AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

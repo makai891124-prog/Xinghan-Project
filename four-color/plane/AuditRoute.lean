@@ -1,4 +1,4 @@
-import TestedGoal
+import FractionGoal
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -1091,6 +1091,94 @@ import TestedGoal
 #print axioms Xinghan.Plane.colour_from_tests
 #print axioms Xinghan.Plane.signs_of_tests
 #print axioms Xinghan.Plane.real_plane_of_tests
+#print axioms Xinghan.Plane.adj_tone
+#print axioms Xinghan.Plane.keep_off
+#print axioms Xinghan.Plane.keep_far
+#print axioms Xinghan.Plane.no_two_pairs
+#print axioms Xinghan.Plane.left_bins
+#print axioms Xinghan.Plane.right_bins
+#print axioms Xinghan.Plane.split_bins
+#print axioms Xinghan.Plane.square_balance
+#print axioms Xinghan.Plane.choose_names
+#print axioms Xinghan.Plane.four_cover
+#print axioms Xinghan.Plane.unit_row
+#print axioms Xinghan.Plane.nine_cells
+#print axioms Xinghan.Plane.grid_identity
+#print axioms Xinghan.Plane.has_sym
+#print axioms Xinghan.Plane.entries_reflect
+#print axioms Xinghan.Plane.mute_reflect
+#print axioms Xinghan.Plane.end_reflect
+#print axioms Xinghan.Plane.silent_switch
+#print axioms Xinghan.Plane.switch_equal
+#print axioms Xinghan.Plane.switch_different
+#print axioms Xinghan.Plane.full_arc
+#print axioms Xinghan.Plane.silent_account
+#print axioms Xinghan.Plane.entries_le
+#print axioms Xinghan.Plane.switch_other_end
+#print axioms Xinghan.Plane.silent_lower
+#print axioms Xinghan.Plane.silent_upper
+#print axioms Xinghan.Plane.limited_silence
+#print axioms Xinghan.Plane.reach_budget
+#print axioms Xinghan.Plane.ninth_budget
+#print axioms Xinghan.Plane.fixed_ninth
+#print axioms Xinghan.Plane.fixed_route
+#print axioms Xinghan.Plane.slice_ends
+#print axioms Xinghan.Plane.all_slices
+#print axioms Xinghan.Plane.one_ninth
+#print axioms Xinghan.Plane.end_connection
+#print axioms Xinghan.Plane.unlock_left
+#print axioms Xinghan.Plane.unlock_right
+#print axioms Xinghan.Plane.reverse_names
+#print axioms Xinghan.Plane.join_sides
+#print axioms Xinghan.Plane.off_empty
+#print axioms Xinghan.Plane.ten_cells
+#print axioms Xinghan.Plane.ten_size
+#print axioms Xinghan.Plane.four_link
+#print axioms Xinghan.Plane.different_names
+#print axioms Xinghan.Plane.no_mixed_first
+#print axioms Xinghan.Plane.no_mixed_last
+#print axioms Xinghan.Plane.in_reach
+#print axioms Xinghan.Plane.reach_locked
+#print axioms Xinghan.Plane.force_separate
+#print axioms Xinghan.Plane.other_fifth
+#print axioms Xinghan.Plane.five_locks
+#print axioms Xinghan.Plane.ten_or_zero
+#print axioms Xinghan.Plane.three_fifths
+#print axioms Xinghan.Plane.crosses_at_wheel
+#print axioms Xinghan.Plane.wheel_arc
+#print axioms Xinghan.Plane.full_at_wheel
+#print axioms Xinghan.Plane.wheel_ends
+#print axioms Xinghan.Plane.ninth_wheel
+#print axioms Xinghan.Plane.fraction_wheel
+#print axioms Xinghan.Plane.MovesAt.extend
+#print axioms Xinghan.Plane.MovesAt.valid
+#print axioms Xinghan.Plane.MovesAt.swapEnds
+#print axioms Xinghan.Plane.noArrival.before
+#print axioms Xinghan.Plane.noArrival.same_from_back
+#print axioms Xinghan.Plane.arc_reverse
+#print axioms Xinghan.Plane.any_alternating
+#print axioms Xinghan.Plane.join_start
+#print axioms Xinghan.Plane.equal_first
+#print axioms Xinghan.Plane.at_inj
+#print axioms Xinghan.Plane.sweep_inj
+#print axioms Xinghan.Plane.first_pivot
+#print axioms Xinghan.Plane.middle_required
+#print axioms Xinghan.Plane.first_sweep
+#print axioms Xinghan.Plane.equal_palette
+#print axioms Xinghan.Plane.trace_spread
+#print axioms Xinghan.Plane.spread_distinct
+#print axioms Xinghan.Plane.three_moves
+#print axioms Xinghan.Plane.at_level
+#print axioms Xinghan.Plane.level_grows
+#print axioms Xinghan.Plane.few_sites
+#print axioms Xinghan.Plane.level_double
+#print axioms Xinghan.Plane.level_exponential
+#print axioms Xinghan.Plane.bound_moves
+#print axioms Xinghan.Plane.short_connection
+#print axioms Xinghan.Plane.bounded_wheel
+#print axioms Xinghan.Plane.wheel_exception
+#print axioms Xinghan.Plane.signs_of_fractions
+#print axioms Xinghan.Plane.real_plane_of_fractions
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -1145,3 +1233,15 @@ import TestedGoal
 #check Xinghan.Plane.repair_with_tests
 #print Xinghan.Plane.TestedGoal
 #check Xinghan.Plane.real_plane_of_tests
+#check Xinghan.Plane.square_balance
+#check Xinghan.Plane.fixed_ninth
+#check Xinghan.Plane.end_connection
+#check Xinghan.Plane.one_ninth
+#check Xinghan.Plane.ten_cells
+#check Xinghan.Plane.fraction_wheel
+#check Xinghan.Plane.trace_spread
+#check Xinghan.Plane.level_double
+#check Xinghan.Plane.short_connection
+#check Xinghan.Plane.wheel_exception
+#print Xinghan.Plane.FractionGoal
+#check Xinghan.Plane.real_plane_of_fractions
