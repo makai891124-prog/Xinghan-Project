@@ -22,6 +22,12 @@ SHA = "20fa34599f5189dd569d96dd22f306c94ab1c446"
 URL = "https://github.com/RBarish-UTokyo/FourColorTheorem-Lean4.git"
 ROOTS = "Discretize Finitize Coloring Cube Jordan".split()
 PRIOR = "Kempe Transport Shadow Double Boundary Reduction Euler Bridge Cross Hub Fixed OrbitCount Orbit Return".split()
+PRIOR += """
+Lock Cuts Interior Realize Circuit Roles Residue Overlap Names ClockBalance
+LowerCount Consequence Fiber Sieve CycleBound Reroute LaneHall SwitchSieve BitFiber
+FiberSize LaneWeight BitMove ThreeReadings TwinOrbit ClauseSurgery FiberTest FiberJam Matched FiberGlue
+EarlyRun TenCycle SignCube TenClock TenLocal TenWeight TenParts TenPatch TenLift
+""".split()
 ORDER = """
 Fibre Orbits Atlas TaitAtlas Heawood Target Splitting Defects Branching Frames
 Rotation Pins Balance Polar Growth Spanning Trace Forest Begin
@@ -244,7 +250,11 @@ RimProbeNearTwo
 RimProbeMassHalf
 RimProbeMassCube
 RimProbeMassTiny
-RimProbeMassForty AuditRoute
+RimProbeMassForty
+RimProbeDartClique
+RimProbeDartTurn RimProbeDartThird RimProbeDartFaces RimProbeDartHole RimProbeDartOdd RimProbeDartDisk RimProbeDialWrap RimProbeDialSignal RimProbeDialRing RimProbeDialPass RimProbeDialRun
+RimProbeDialEnd
+RimProbeDialTwice AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
@@ -328,6 +338,17 @@ def dependency(root, p):
     print("dependency", name, rev, flush=True)
 
 
+def prior_bytes(name):
+    # Both historical subprojects use the module name Balance. Only change the
+    # older module's file name and its one direct import in this replay directory.
+    src = "Balance" if name == "ClockBalance" else name
+    data = (HERE.parent / "Lean" / (src + ".lean")).read_bytes()
+    if name == "LowerCount":
+        assert data.count(b"import Balance") == 1
+        data = data.replace(b"import Balance", b"import ClockBalance")
+    return data
+
+
 def prepare(root, repo):
     fetch = repo is None
     if fetch:
@@ -336,7 +357,7 @@ def prepare(root, repo):
     export(repo, root, fetch)
     for m in PRIOR:
         name = m + ".lean"
-        shutil.copyfile(HERE.parent / "Lean" / name, root / name)
+        (root / name).write_bytes(prior_bytes(m))
     for m in ORDER:
         name = m + ".lean"
         shutil.copyfile(HERE / name, root / name)
@@ -358,8 +379,8 @@ def sources(root):
         src = f.read_text(encoding="utf-8")
         ensure(not re.search(r"\b(sorry|admit|native_decide|unsafe)\b|(?m:^\s*(?:protected\s+|private\s+)?axiom\s)", src), f.name)
         if f.parent == root:
-            folder = (HERE.parent / "Lean") if f.stem in PRIOR else HERE
-            ensure(f.read_bytes() == (folder / f.name).read_bytes(), f.name)
+            ref = prior_bytes(f.stem) if f.stem in PRIOR else (HERE / f.name).read_bytes()
+            ensure(f.read_bytes() == ref, f.name)
         for m in re.findall(r"^import\s+([\w.]+)", src, re.M):
             if f.stem in PRIOR:
                 ensure(m == "Std" or m in PRIOR[:PRIOR.index(f.stem)], f"{f.name} imports {m}")

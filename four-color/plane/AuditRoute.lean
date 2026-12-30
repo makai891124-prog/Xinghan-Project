@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeMassForty
+import RimProbeDialTwice
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3626,6 +3626,39 @@ import RimProbeMassForty
 #print axioms Xinghan.Plane.Frontier.evenRead.tiny
 #print axioms Xinghan.Plane.Frontier.FiveViews.large_side
 #print axioms Xinghan.Plane.Frontier.FullFan.forty
+#print axioms Xinghan.Plane.Frontier.three_closed
+#print axioms Xinghan.Plane.Frontier.MaximalNet.no_three_friends
+#print axioms Xinghan.Plane.Frontier.MaximalNet.no_four
+#print axioms Xinghan.Plane.Frontier.corner_repeat
+#print axioms Xinghan.Plane.Frontier.corner_step
+#print axioms Xinghan.Plane.Frontier.MaximalNet.node_back
+#print axioms Xinghan.Plane.Frontier.MaximalNet.node_three
+#print axioms Xinghan.Plane.Frontier.line_cycle
+#print axioms Xinghan.Plane.Frontier.node_sum
+#print axioms Xinghan.Plane.Frontier.count_line
+#print axioms Xinghan.Plane.Frontier.MaximalNet.cancel_faces
+#print axioms Xinghan.Plane.Frontier.MaximalNet.cancel_outside
+#print axioms Xinghan.Plane.Frontier.five_mod_four
+#print axioms Xinghan.Plane.Frontier.label_count
+#print axioms Xinghan.Plane.Frontier.FullFan.odd_line
+#print axioms Xinghan.Plane.Frontier.tickSeat_prev
+#print axioms Xinghan.Plane.Frontier.FullFan.ban_stamps
+#print axioms Xinghan.Plane.Frontier.tick_lookup
+#print axioms Xinghan.Plane.Frontier.ticks_are_spaced
+#print axioms Xinghan.Plane.Frontier.tick_missing
+#print axioms Xinghan.Plane.Frontier.tight_pair
+#print axioms Xinghan.Plane.Frontier.FullFan.no_ten_loop
+#print axioms Xinghan.Plane.Frontier.tick_step
+#print axioms Xinghan.Plane.Frontier.beat_step
+#print axioms Xinghan.Plane.Frontier.FiveViews.pass_tick
+#print axioms Xinghan.Plane.Frontier.tick_succ
+#print axioms Xinghan.Plane.Frontier.FiveViews.run_start
+#print axioms Xinghan.Plane.Frontier.pulse_end
+#print axioms Xinghan.Plane.Frontier.FullFan.no_return_two
+#print axioms Xinghan.Plane.Frontier.FullFan.two_witnesses
+#print axioms Xinghan.Plane.Frontier.FullFan.reset_label
+#print axioms Xinghan.Plane.Frontier.FullFan.no_unique_label
+#print axioms Xinghan.Plane.Frontier.FullFan.at_least_twice
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -4252,3 +4285,11 @@ import RimProbeMassForty
 #check Xinghan.Plane.Frontier.FullFan.directions
 #check Xinghan.Plane.Frontier.twoDirections.large
 #check Xinghan.Plane.Frontier.FullFan.forty
+#check Xinghan.Plane.Frontier.MaximalNet.node_three
+#check Xinghan.Plane.Frontier.MaximalNet.cancel_outside
+#check Xinghan.Plane.Frontier.FullFan.odd_line
+#check Xinghan.Plane.Frontier.FullFan.ban_stamps
+#check Xinghan.Plane.Frontier.FullFan.no_ten_loop
+#check Xinghan.Plane.Frontier.FullFan.no_return_two
+#check Xinghan.Plane.Frontier.FullFan.two_witnesses
+#check Xinghan.Plane.Frontier.FullFan.at_least_twice
