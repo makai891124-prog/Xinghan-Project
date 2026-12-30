@@ -68,7 +68,12 @@ TreeRotate TreeCaps TreeRows TreeLift
 TreeTrace TreeOpposite TreeStrand TreeHalve TreePower
 TreePrefix TreeSubword TreeWindows TreeChips TreePool TreeOmit
 TreeDensity TreeSites TreeSprout TreeGarden TreeGrowth TreeCompare
-TreeReadings TreeMenu TreeCommon TreeIncidence TreeFloor AuditRoute
+TreeReadings TreeMenu TreeCommon TreeIncidence TreeFloor
+TreeSocket TreeOutside TreeCounts TreeCouple TreeFactor
+TreeWeight TreeIsolate TreeBills TreeSplit TreeBillMean TreeBillCost
+TreeTuned TreeProbeCost TreeLoss TreeBarrier
+TreeFourBlocks TreePermutation TreeWide TreeFees
+TreeMean TreeMeter TreeBias TreeProfile TreeResolution TreeMemory AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

@@ -1,4 +1,4 @@
-import TreeFloor
+import TreeMemory
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -1893,6 +1893,108 @@ import TreeFloor
 #print axioms Xinghan.Plane.Canopy.second_upper
 #print axioms Xinghan.Plane.Canopy.fraction_floor
 #print axioms Xinghan.Plane.Canopy.unconditional
+#print axioms Xinghan.Plane.Canopy.fit_deg
+#print axioms Xinghan.Plane.Canopy.earlier_le
+#print axioms Xinghan.Plane.Canopy.up_append
+#print axioms Xinghan.Plane.Canopy.up_length
+#print axioms Xinghan.Plane.Canopy.up_print
+#print axioms Xinghan.Plane.Canopy.expose
+#print axioms Xinghan.Plane.Canopy.locate
+#print axioms Xinghan.Plane.Canopy.unplug
+#print axioms Xinghan.Plane.Canopy.compare_parts
+#print axioms Xinghan.Plane.Canopy.fill_run
+#print axioms Xinghan.Plane.Canopy.both_runs
+#print axioms Xinghan.Plane.Canopy.rotate_digit
+#print axioms Xinghan.Plane.Canopy.atRoot_card
+#print axioms Xinghan.Plane.Canopy.common_witness
+#print axioms Xinghan.Plane.Canopy.overlap_ways
+#print axioms Xinghan.Plane.Canopy.ways_positive
+#print axioms Xinghan.Plane.Canopy.cut_parts
+#print axioms Xinghan.Plane.Canopy.ext_parts
+#print axioms Xinghan.Plane.Canopy.couple
+#print axioms Xinghan.Plane.Canopy.uncouple
+#print axioms Xinghan.Plane.Canopy.splice_unique
+#print axioms Xinghan.Plane.Canopy.joined_count
+#print axioms Xinghan.Plane.Canopy.factor_ways
+#print axioms Xinghan.Plane.Canopy.factor_iff
+#print axioms Xinghan.Plane.Canopy.print_weight
+#print axioms Xinghan.Plane.Canopy.found_print
+#print axioms Xinghan.Plane.Canopy.amount_iff
+#print axioms Xinghan.Plane.Canopy.pair_equal
+#print axioms Xinghan.Plane.Canopy.as_pair
+#print axioms Xinghan.Plane.Canopy.print_socket
+#print axioms Xinghan.Plane.Canopy.isolate
+#print axioms Xinghan.Plane.Canopy.same_ways
+#print axioms Xinghan.Plane.Canopy.triple_ways
+#print axioms Xinghan.Plane.Canopy.twice_local
+#print axioms Xinghan.Plane.Canopy.block_length
+#print axioms Xinghan.Plane.Canopy.block_distinct
+#print axioms Xinghan.Plane.Canopy.in_both
+#print axioms Xinghan.Plane.Canopy.pool_join
+#print axioms Xinghan.Plane.Canopy.divide_pool
+#print axioms Xinghan.Plane.Canopy.bill_cons
+#print axioms Xinghan.Plane.Canopy.sum_triple
+#print axioms Xinghan.Plane.Canopy.price_triple
+#print axioms Xinghan.Plane.Canopy.price_one
+#print axioms Xinghan.Plane.Canopy.price_le
+#print axioms Xinghan.Plane.Canopy.price_square
+#print axioms Xinghan.Plane.Canopy.bill_square
+#print axioms Xinghan.Plane.Canopy.unroll
+#print axioms Xinghan.Plane.Canopy.price_exact
+#print axioms Xinghan.Plane.Canopy.price_cap
+#print axioms Xinghan.Plane.Canopy.bill_pos
+#print axioms Xinghan.Plane.Canopy.tuned_iff
+#print axioms Xinghan.Plane.Canopy.tuned_sum
+#print axioms Xinghan.Plane.Canopy.probe_sum
+#print axioms Xinghan.Plane.Canopy.tuned_cost
+#print axioms Xinghan.Plane.Canopy.small_prices
+#print axioms Xinghan.Plane.Canopy.probe_loss
+#print axioms Xinghan.Plane.Canopy.repeated_cost
+#print axioms Xinghan.Plane.Canopy.stored_cost
+#print axioms Xinghan.Plane.Canopy.valid_stake
+#print axioms Xinghan.Plane.Canopy.probe_budget
+#print axioms Xinghan.Plane.Canopy.count_only
+#print axioms Xinghan.Plane.Canopy.unavoidable_loss
+#print axioms Xinghan.Plane.Canopy.sufficient_ratio
+#print axioms Xinghan.Plane.Canopy.six_barrier
+#print axioms Xinghan.Plane.Canopy.raw_impossible
+#print axioms Xinghan.Plane.Canopy.four_lengths
+#print axioms Xinghan.Plane.Canopy.small_four
+#print axioms Xinghan.Plane.Canopy.four_swap
+#print axioms Xinghan.Plane.Canopy.tile_len
+#print axioms Xinghan.Plane.Canopy.four_codes
+#print axioms Xinghan.Plane.Canopy.pair_diff
+#print axioms Xinghan.Plane.Canopy.unequal_local
+#print axioms Xinghan.Plane.Canopy.one_zip
+#print axioms Xinghan.Plane.Canopy.tile_tail
+#print axioms Xinghan.Plane.Canopy.tile_state
+#print axioms Xinghan.Plane.Canopy.locally_equal
+#print axioms Xinghan.Plane.Canopy.bundle_cons
+#print axioms Xinghan.Plane.Canopy.in_both_tiles
+#print axioms Xinghan.Plane.Canopy.sum_tiles
+#print axioms Xinghan.Plane.Canopy.price_tiles
+#print axioms Xinghan.Plane.Canopy.price_tile
+#print axioms Xinghan.Plane.Canopy.unroll_tile
+#print axioms Xinghan.Plane.Canopy.exact_tile_fee
+#print axioms Xinghan.Plane.Canopy.meter_mean
+#print axioms Xinghan.Plane.Canopy.tile_square
+#print axioms Xinghan.Plane.Canopy.bundle_square
+#print axioms Xinghan.Plane.Canopy.tile_coins
+#print axioms Xinghan.Plane.Canopy.meter_loss
+#print axioms Xinghan.Plane.Canopy.tiles_cost
+#print axioms Xinghan.Plane.Canopy.meter_cost
+#print axioms Xinghan.Plane.Canopy.meter_budget
+#print axioms Xinghan.Plane.Canopy.bias
+#print axioms Xinghan.Plane.Canopy.trace_step
+#print axioms Xinghan.Plane.Canopy.scan_append
+#print axioms Xinghan.Plane.Canopy.statistics_append
+#print axioms Xinghan.Plane.Canopy.same_observation
+#print axioms Xinghan.Plane.Canopy.ratio_arith
+#print axioms Xinghan.Plane.Canopy.ratio_power
+#print axioms Xinghan.Plane.Canopy.blind_barrier
+#print axioms Xinghan.Plane.Canopy.observation_blind
+#print axioms Xinghan.Plane.Canopy.memory_limit
+#print axioms Xinghan.Plane.Canopy.no_fixed_window
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -2112,3 +2214,27 @@ import TreeFloor
 #check Xinghan.Plane.Canopy.second_lower
 #check Xinghan.Plane.Canopy.fraction_floor
 #check Xinghan.Plane.Canopy.unconditional
+#check Xinghan.Plane.Canopy.unplug
+#check Xinghan.Plane.Canopy.overlap_ways
+#check Xinghan.Plane.Canopy.factor_ways
+#check Xinghan.Plane.Canopy.factor_iff
+#check Xinghan.Plane.Canopy.isolate
+#check Xinghan.Plane.Canopy.twice_local
+#check Xinghan.Plane.Canopy.tuned_iff
+#check Xinghan.Plane.Canopy.tuned_sum
+#check Xinghan.Plane.Canopy.tuned_cost
+#check Xinghan.Plane.Canopy.unavoidable_loss
+#print Xinghan.Plane.Canopy.RawGoal
+#check Xinghan.Plane.Canopy.sufficient_ratio
+#check Xinghan.Plane.Canopy.six_barrier
+#check Xinghan.Plane.Canopy.raw_impossible
+#check Xinghan.Plane.Canopy.four_swap
+#check Xinghan.Plane.Canopy.unequal_local
+#check Xinghan.Plane.Canopy.locally_equal
+#check Xinghan.Plane.Canopy.meter_mean
+#check Xinghan.Plane.Canopy.bias
+#check Xinghan.Plane.Canopy.same_observation
+#check Xinghan.Plane.Canopy.blind_barrier
+#print Xinghan.Plane.Canopy.UsesWindows
+#check Xinghan.Plane.Canopy.memory_limit
+#check Xinghan.Plane.Canopy.no_fixed_window
