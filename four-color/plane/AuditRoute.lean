@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeDialTwice
+import RimProbeClockSite
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3659,6 +3659,45 @@ import RimProbeDialTwice
 #print axioms Xinghan.Plane.Frontier.FullFan.reset_label
 #print axioms Xinghan.Plane.Frontier.FullFan.no_unique_label
 #print axioms Xinghan.Plane.Frontier.FullFan.at_least_twice
+#print axioms Xinghan.Plane.Frontier.loop_ten
+#print axioms Xinghan.Plane.Frontier.tick_translate
+#print axioms Xinghan.Plane.Frontier.FullFan.no_ten_offset
+#print axioms Xinghan.Plane.Frontier.FiveViews.beat_mass
+#print axioms Xinghan.Plane.Frontier.FullFan.two_rows
+#print axioms Xinghan.Plane.Frontier.two_cover
+#print axioms Xinghan.Plane.Frontier.reset_implies
+#print axioms Xinghan.Plane.Frontier.sameAway.same_two
+#print axioms Xinghan.Plane.Frontier.FullFan.column
+#print axioms Xinghan.Plane.Frontier.FullFan.twenty
+#print axioms Xinghan.Plane.Frontier.FullFan.guard_site
+#print axioms Xinghan.Plane.Frontier.guarded.shift
+#print axioms Xinghan.Plane.Frontier.guarded.rename
+#print axioms Xinghan.Plane.Frontier.FullFan.guard_pair
+#print axioms Xinghan.Plane.Frontier.FiveViews.closed_beat
+#print axioms Xinghan.Plane.Frontier.FiveViews.unchanged
+#print axioms Xinghan.Plane.Frontier.agree_move
+#print axioms Xinghan.Plane.Frontier.FullFan.guarded_step
+#print axioms Xinghan.Plane.Frontier.FullFan.force_move
+#print axioms Xinghan.Plane.Frontier.dialRun.follows
+#print axioms Xinghan.Plane.Frontier.FullFan.guard_fixed
+#print axioms Xinghan.Plane.Frontier.FullFan.rests_one
+#print axioms Xinghan.Plane.Frontier.FullFan.rests_alternate
+#print axioms Xinghan.Plane.Frontier.FullFan.same_sides
+#print axioms Xinghan.Plane.Frontier.vertex_at
+#print axioms Xinghan.Plane.Frontier.one_of_three
+#print axioms Xinghan.Plane.Frontier.joint_protect
+#print axioms Xinghan.Plane.Frontier.one_near
+#print axioms Xinghan.Plane.Frontier.ExtraAt.agree_if_sides
+#print axioms Xinghan.Plane.Frontier.ExtraAt.same_marks
+#print axioms Xinghan.Plane.Frontier.dialRun.three_marks
+#print axioms Xinghan.Plane.Frontier.ExtraAt.ten_fixed
+#print axioms Xinghan.Plane.Frontier.dialRun.ten_rim
+#print axioms Xinghan.Plane.Frontier.FullFan.low_fixed
+#print axioms Xinghan.Plane.Frontier.FullFan.five_opposite
+#print axioms Xinghan.Plane.Frontier.nonrest_index
+#print axioms Xinghan.Plane.Frontier.FullFan.changes_at
+#print axioms Xinghan.Plane.Frontier.FullFan.difference_site
+#print axioms Xinghan.Plane.Frontier.FullFan.deep_only
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -4293,3 +4332,12 @@ import RimProbeDialTwice
 #check Xinghan.Plane.Frontier.FullFan.no_return_two
 #check Xinghan.Plane.Frontier.FullFan.two_witnesses
 #check Xinghan.Plane.Frontier.FullFan.at_least_twice
+#check Xinghan.Plane.Frontier.FullFan.no_ten_offset
+#check Xinghan.Plane.Frontier.FullFan.twenty
+#check Xinghan.Plane.Frontier.FullFan.force_move
+#check Xinghan.Plane.Frontier.FullFan.rests_alternate
+#check Xinghan.Plane.Frontier.FullFan.same_sides
+#check Xinghan.Plane.Frontier.ExtraAt.ten_fixed
+#check Xinghan.Plane.Frontier.FullFan.low_fixed
+#check Xinghan.Plane.Frontier.FullFan.difference_site
+#check Xinghan.Plane.Frontier.FullFan.deep_only

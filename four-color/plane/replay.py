@@ -254,7 +254,15 @@ RimProbeMassForty
 RimProbeDartClique
 RimProbeDartTurn RimProbeDartThird RimProbeDartFaces RimProbeDartHole RimProbeDartOdd RimProbeDartDisk RimProbeDialWrap RimProbeDialSignal RimProbeDialRing RimProbeDialPass RimProbeDialRun
 RimProbeDialEnd
-RimProbeDialTwice AuditRoute
+RimProbeDialTwice
+RimProbeClockShift
+RimProbeClockTwo RimProbeClockColumn RimProbeClockGuard RimProbeClockPair RimProbeClockInside RimProbeClockStep
+RimProbeClockRest
+RimProbeClockAlternate
+RimProbeClockEdge
+RimProbeClockExtra RimProbeClockMarks RimProbeClockStable RimProbeClockLow
+RimProbeClockStart
+RimProbeClockSite AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
