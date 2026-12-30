@@ -353,7 +353,11 @@ RimProbeThinFrame
 RimProbeQuartetFourth
 RimProbeQuartetTurn RimProbeQuartetBlock RimProbeQuartetFace RimProbeQuartetWalk RimProbeQuartetCross RimProbeQuartetSpace RimProbeQuartetWide RimProbeQuartetTotal RimProbeGapLast RimProbeGapFinal RimProbeGapTravel RimProbeGapInside
 RimProbeGapTwo
-RimProbeGapCount AuditRoute
+RimProbeGapCount
+RimProbeFoldFlag
+RimProbeFoldClose RimProbeFoldPick RimProbeFoldCount RimProbeFoldEven RimProbeFoldTriangle RimProbeFoldSeats RimProbeFoldWindow RimProbeFoldRound RimProbeFoldMap RimProbeFoldDisk RimProbeFoldLine RimProbeFoldBoard RimProbeFoldOverlap RimProbeFoldRun RimProbeFoldLate RimProbeFoldTwice RimProbeFoldTrack
+RimProbeFoldWindowTen
+RimProbeFoldWeight AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

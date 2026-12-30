@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeGapCount
+import RimProbeFoldWeight
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -4359,6 +4359,68 @@ import RimProbeGapCount
 #print axioms Xinghan.Plane.Frontier.passesEdge.cut_size
 #print axioms Xinghan.Plane.Frontier.FullFan.sixty_four
 #print axioms Xinghan.Plane.Frontier.FullFan.small_cut_sum
+#print axioms Xinghan.Plane.Frontier.loopTick.val
+#print axioms Xinghan.Plane.Frontier.flagWalk.constant
+#print axioms Xinghan.Plane.Frontier.flagWalk.count
+#print axioms Xinghan.Plane.Frontier.flagWalk.close
+#print axioms Xinghan.Plane.Frontier.readyFlag.exists_flag
+#print axioms Xinghan.Plane.Frontier.readyFlag.thin
+#print axioms Xinghan.Plane.Frontier.thinning_exists
+#print axioms Xinghan.Plane.Frontier.hits.sum
+#print axioms Xinghan.Plane.Frontier.hits.shift
+#print axioms Xinghan.Plane.Frontier.noRunThree.bound
+#print axioms Xinghan.Plane.Frontier.hits.low
+#print axioms Xinghan.Plane.Frontier.hits.adjacent
+#print axioms Xinghan.Plane.Frontier.alternatesAll.step
+#print axioms Xinghan.Plane.Frontier.MarkTriangle.swap
+#print axioms Xinghan.Plane.Frontier.recent.none
+#print axioms Xinghan.Plane.Frontier.MarkTriangle.free
+#print axioms Xinghan.Plane.Frontier.plusThree
+#print axioms Xinghan.Plane.Frontier.plusStep
+#print axioms Xinghan.Plane.Frontier.plusFour
+#print axioms Xinghan.Plane.Frontier.MarkTriangle.next_seat
+#print axioms Xinghan.Plane.Frontier.MarkTriangle.turn
+#print axioms Xinghan.Plane.Frontier.MarkTriangle.five_switches
+#print axioms Xinghan.Plane.Frontier.MarkTriangle.picks
+#print axioms Xinghan.Plane.Frontier.Thinning.window
+#print axioms Xinghan.Plane.Frontier.Thinning.advance
+#print axioms Xinghan.Plane.Frontier.MarkTriangle.early
+#print axioms Xinghan.Plane.Frontier.MarkTriangle.empty
+#print axioms Xinghan.Plane.Frontier.MarkTriangle.round
+#print axioms Xinghan.Plane.Frontier.trimStamp.fixed
+#print axioms Xinghan.Plane.Frontier.trimStamp.sparse
+#print axioms Xinghan.Plane.Frontier.trimStamp.thin
+#print axioms Xinghan.Plane.Frontier.MarkTriangle.trim
+#print axioms Xinghan.Plane.Frontier.trimStamp.outside
+#print axioms Xinghan.Plane.Frontier.DiskSum.no_stamped
+#print axioms Xinghan.Plane.Frontier.FullFan.no_stamped
+#print axioms Xinghan.Plane.Frontier.loopJump
+#print axioms Xinghan.Plane.Frontier.markRun.sparse
+#print axioms Xinghan.Plane.Frontier.markRun.zero
+#print axioms Xinghan.Plane.Frontier.markRun.meet
+#print axioms Xinghan.Plane.Frontier.soonAt.fold
+#print axioms Xinghan.Plane.Frontier.secondMark.catches_all
+#print axioms Xinghan.Plane.Frontier.markRun.atlas
+#print axioms Xinghan.Plane.Frontier.catches.recent
+#print axioms Xinghan.Plane.Frontier.seenAtlas.side
+#print axioms Xinghan.Plane.Frontier.seenAtlas.stamp
+#print axioms Xinghan.Plane.Frontier.DiskSum.mark_overlap
+#print axioms Xinghan.Plane.Frontier.FullFan.mark_overlap
+#print axioms Xinghan.Plane.Frontier.dialRun.mark_run
+#print axioms Xinghan.Plane.Frontier.dialRun.mark_border
+#print axioms Xinghan.Plane.Frontier.FullFan.second_overlap
+#print axioms Xinghan.Plane.Frontier.markRun.extend
+#print axioms Xinghan.Plane.Frontier.dialRun.ten_tail
+#print axioms Xinghan.Plane.Frontier.FullFan.late_transfer
+#print axioms Xinghan.Plane.Frontier.recursTwenty.mod
+#print axioms Xinghan.Plane.Frontier.recursTwenty.same
+#print axioms Xinghan.Plane.Frontier.passesTwo.at_offset
+#print axioms Xinghan.Plane.Frontier.passesThree.pass
+#print axioms Xinghan.Plane.Frontier.FullFan.three_frames
+#print axioms Xinghan.Plane.Frontier.FullFan.three_small
+#print axioms Xinghan.Plane.Frontier.recursTwenty.inside
+#print axioms Xinghan.Plane.Frontier.passesThree.window
+#print axioms Xinghan.Plane.Frontier.FullFan.sixty_six
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -5179,3 +5241,19 @@ import RimProbeGapCount
 #check Xinghan.Plane.Frontier.FullFan.two_passes
 #check Xinghan.Plane.Frontier.FullFan.sixty_four
 #check Xinghan.Plane.Frontier.FullFan.small_cut_sum
+#check Xinghan.Plane.Frontier.readyFlag.exists_flag
+#check Xinghan.Plane.Frontier.thinning_exists
+#check Xinghan.Plane.Frontier.hits.adjacent
+#check Xinghan.Plane.Frontier.MarkTriangle.picks
+#check Xinghan.Plane.Frontier.MarkTriangle.round
+#check Xinghan.Plane.Frontier.MarkTriangle.trim
+#check Xinghan.Plane.Frontier.DiskSum.no_stamped
+#check Xinghan.Plane.Frontier.FullFan.no_stamped
+#check Xinghan.Plane.Frontier.seenAtlas.side
+#check Xinghan.Plane.Frontier.DiskSum.mark_overlap
+#check Xinghan.Plane.Frontier.FullFan.mark_overlap
+#check Xinghan.Plane.Frontier.FullFan.second_overlap
+#check Xinghan.Plane.Frontier.FullFan.late_transfer
+#check Xinghan.Plane.Frontier.FullFan.three_frames
+#check Xinghan.Plane.Frontier.FullFan.three_small
+#check Xinghan.Plane.Frontier.FullFan.sixty_six
