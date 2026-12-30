@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeTreeWhole
+import RimProbeFieldFive
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -4486,6 +4486,169 @@ import RimProbeTreeWhole
 #print axioms Xinghan.Plane.Frontier.nearby_ten
 #print axioms Xinghan.Plane.Frontier.FullFan.pass_slots
 #print axioms Xinghan.Plane.Frontier.FullFan.pass_identity
+#print axioms Xinghan.Plane.Frontier.pairCloud.flat
+#print axioms Xinghan.Plane.Frontier.flipOne.here
+#print axioms Xinghan.Plane.Frontier.flipOne.there
+#print axioms Xinghan.Plane.Frontier.flipOne.same
+#print axioms Xinghan.Plane.Frontier.merge_one
+#print axioms Xinghan.Plane.Frontier.cloudSum.merge
+#print axioms Xinghan.Plane.Frontier.splitsAt.merged
+#print axioms Xinghan.Plane.Frontier.cloudSum.once
+#print axioms Xinghan.Plane.Frontier.cloudSum.divisible
+#print axioms Xinghan.Plane.Frontier.splitsAt.times
+#print axioms Xinghan.Plane.Frontier.plant.splits
+#print axioms Xinghan.Plane.Frontier.siteWeight.plant_at
+#print axioms Xinghan.Plane.Frontier.edgeReading.illegal
+#print axioms Xinghan.Plane.Frontier.probeSum.edge_step
+#print axioms Xinghan.Plane.Frontier.probeSum.divisible
+#print axioms Xinghan.Plane.Frontier.SwapFamily.panel
+#print axioms Xinghan.Plane.Frontier.SwapFamily.divisible
+#print axioms Xinghan.Plane.Frontier.huePairs.ne
+#print axioms Xinghan.Plane.Frontier.huePairs.size
+#print axioms Xinghan.Plane.Frontier.hueMinor.away
+#print axioms Xinghan.Plane.Frontier.hueMinor.total
+#print axioms Xinghan.Plane.Frontier.hueMinor.splits
+#print axioms Xinghan.Plane.Frontier.pinWeight.splits
+#print axioms Xinghan.Plane.Frontier.SwapFamily.pair_power
+#print axioms Xinghan.Plane.Frontier.legalPanel.closed
+#print axioms Xinghan.Plane.Frontier.hueMinor.denominator
+#print axioms Xinghan.Plane.Frontier.hueMinor.size
+#print axioms Xinghan.Plane.Frontier.hueDelta.shift
+#print axioms Xinghan.Plane.Frontier.hueMinor.shift
+#print axioms Xinghan.Plane.Frontier.apartOver.flip
+#print axioms Xinghan.Plane.Frontier.apartOver.unitL
+#print axioms Xinghan.Plane.Frontier.apartOver.pair
+#print axioms Xinghan.Plane.Frontier.apartOver.powerL
+#print axioms Xinghan.Plane.Frontier.apartOver.power
+#print axioms Xinghan.Plane.Frontier.dividesOver.multiply
+#print axioms Xinghan.Plane.Frontier.apartOver.product
+#print axioms Xinghan.Plane.Frontier.dividesOver.product
+#print axioms Xinghan.Plane.Frontier.dividesOver.bound
+#print axioms Xinghan.Plane.Frontier.poly_sum_bound
+#print axioms Xinghan.Plane.Frontier.poly_product_bound
+#print axioms Xinghan.Plane.Frontier.poly_product_small
+#print axioms Xinghan.Plane.Frontier.poly_product_linear
+#print axioms Xinghan.Plane.Frontier.hueMinor.bound
+#print axioms Xinghan.Plane.Frontier.pinWeight.bound
+#print axioms Xinghan.Plane.Frontier.edgeReading.bound
+#print axioms Xinghan.Plane.Frontier.colourMoment.bound
+#print axioms Xinghan.Plane.Frontier.splitLines.degree
+#print axioms Xinghan.Plane.Frontier.SwapFamily.many
+#print axioms Xinghan.Plane.Frontier.SwapFamily.short
+#print axioms Xinghan.Plane.Frontier.dividesOver.endpoints
+#print axioms Xinghan.Plane.Frontier.SwapFamily.endpoints
+#print axioms Xinghan.Plane.Frontier.hueDelta.mapped
+#print axioms Xinghan.Plane.Frontier.hueMinor.mapped
+#print axioms Xinghan.Plane.Frontier.colourMoment.mapped
+#print axioms Xinghan.Plane.Frontier.hueDelta.regular
+#print axioms Xinghan.Plane.Frontier.fromTo.left
+#print axioms Xinghan.Plane.Frontier.fromTo.right
+#print axioms Xinghan.Plane.Frontier.fromTo.line
+#print axioms Xinghan.Plane.Frontier.fromTo.lines
+#print axioms Xinghan.Plane.Frontier.swatch.positive
+#print axioms Xinghan.Plane.Frontier.swatch.inj
+#print axioms Xinghan.Plane.Frontier.sampleHue.inj
+#print axioms Xinghan.Plane.Frontier.sampleHue.slot
+#print axioms Xinghan.Plane.Frontier.huePairs.exclusive
+#print axioms Xinghan.Plane.Frontier.sampleHue.different
+#print axioms Xinghan.Plane.Frontier.sampleHue.distinct
+#print axioms Xinghan.Plane.Frontier.sampleHue.available
+#print axioms Xinghan.Plane.Frontier.independentSlopes.vanish
+#print axioms Xinghan.Plane.Frontier.independentSlopes.compare
+#print axioms Xinghan.Plane.Frontier.SwapFamily.vanish
+#print axioms Xinghan.Plane.Frontier.SwapFamily.same_weight
+#print axioms Xinghan.Plane.Frontier.SwapFamily.below_eight
+#print axioms Xinghan.Plane.Frontier.SwapFamily.at_eight
+#print axioms Xinghan.Plane.Frontier.smallPalette.push
+#print axioms Xinghan.Plane.Frontier.smallPalette.same
+#print axioms Xinghan.Plane.Frontier.smallPalette.nonzero
+#print axioms Xinghan.Plane.Frontier.hueMinor.constant
+#print axioms Xinghan.Plane.Frontier.hueMinor.regular
+#print axioms Xinghan.Plane.Frontier.colourMoment.recover
+#print axioms Xinghan.Plane.Frontier.SwapFamily.field_vanish
+#print axioms Xinghan.Plane.Frontier.SwapFamily.field_seven
+#print axioms Xinghan.Plane.Frontier.recordDots.mem
+#print axioms Xinghan.Plane.Frontier.recordDots.size
+#print axioms Xinghan.Plane.Frontier.arcPorts.mem
+#print axioms Xinghan.Plane.Frontier.arcPorts.covers
+#print axioms Xinghan.Plane.Frontier.arcPorts.size
+#print axioms Xinghan.Plane.Frontier.arcPorts.proper
+#print axioms Xinghan.Plane.Frontier.FullFan.port_size
+#print axioms Xinghan.Plane.Frontier.FullFan.seven_dots
+#print axioms Xinghan.Plane.Frontier.FullFan.eight_dots
+#print axioms Xinghan.Plane.Frontier.hueSize
+#print axioms Xinghan.Plane.Frontier.huePower.silent
+#print axioms Xinghan.Plane.Frontier.huePower.four
+#print axioms Xinghan.Plane.Frontier.huePower.two
+#print axioms Xinghan.Plane.Frontier.huePower.plus
+#print axioms Xinghan.Plane.Frontier.huePower.minus
+#print axioms Xinghan.Plane.Frontier.huePower.cube
+#print axioms Xinghan.Plane.Frontier.huePower.frobenius
+#print axioms Xinghan.Plane.Frontier.huePower.three
+#print axioms Xinghan.Plane.Frontier.huePower.high
+#print axioms Xinghan.Plane.Frontier.huePower.silent4
+#print axioms Xinghan.Plane.Frontier.huePower.silent5
+#print axioms Xinghan.Plane.Frontier.fiveAvoid.expand
+#print axioms Xinghan.Plane.Frontier.fiveAvoid.sum
+#print axioms Xinghan.Plane.Frontier.rimAvoids.unique
+#print axioms Xinghan.Plane.Frontier.fiveAvoid.as_product
+#print axioms Xinghan.Plane.Frontier.fiveAvoid.nonzero
+#print axioms Xinghan.Plane.Frontier.rimAvoids.score
+#print axioms Xinghan.Plane.Frontier.rimCycleOK.opens
+#print axioms Xinghan.Plane.Frontier.rimCycleOK.shut
+#print axioms Xinghan.Plane.Frontier.moreDots.count
+#print axioms Xinghan.Plane.Frontier.spotReading.add
+#print axioms Xinghan.Plane.Frontier.fieldMoment.add_two
+#print axioms Xinghan.Plane.Frontier.openSignal.decompose
+#print axioms Xinghan.Plane.Frontier.SwapFamily.small_signal
+#print axioms Xinghan.Plane.Frontier.SwapFamily.five_silent
+#print axioms Xinghan.Plane.Frontier.sampleSum.strip
+#print axioms Xinghan.Plane.Frontier.sampleSum.raise
+#print axioms Xinghan.Plane.Frontier.siteTones.present
+#print axioms Xinghan.Plane.Frontier.sampleSum.part
+#print axioms Xinghan.Plane.Frontier.sampleSum.raise_part
+#print axioms Xinghan.Plane.Frontier.tonePart.total
+#print axioms Xinghan.Plane.Frontier.siteTones.pick
+#print axioms Xinghan.Plane.Frontier.dotBudget.jump
+#print axioms Xinghan.Plane.Frontier.dotBudget.mono
+#print axioms Xinghan.Plane.Frontier.sampleSum.detect
+#print axioms Xinghan.Plane.Frontier.sampleSum.live
+#print axioms Xinghan.Plane.Frontier.sampleSum.witness
+#print axioms Xinghan.Plane.Frontier.edgeReading.good
+#print axioms Xinghan.Plane.Frontier.doorWeight.good
+#print axioms Xinghan.Plane.Frontier.doorWeight.total
+#print axioms Xinghan.Plane.Frontier.SwapFamily.signal_iff
+#print axioms Xinghan.Plane.Frontier.SwapFamily.signal_range
+#print axioms Xinghan.Plane.Frontier.SwapFamily.open_count
+#print axioms Xinghan.Plane.Frontier.huePower.hit
+#print axioms Xinghan.Plane.Frontier.huePower.odd
+#print axioms Xinghan.Plane.Frontier.fieldMoment.every
+#print axioms Xinghan.Plane.Frontier.fieldMoment.nil
+#print axioms Xinghan.Plane.Frontier.fieldMoment.insert
+#print axioms Xinghan.Plane.Frontier.fieldMoment.count
+#print axioms Xinghan.Plane.Frontier.fieldMoment.parity
+#print axioms Xinghan.Plane.Frontier.openSignal.tips
+#print axioms Xinghan.Plane.Frontier.openSignal.parity
+#print axioms Xinghan.Plane.Frontier.tripleHit.total
+#print axioms Xinghan.Plane.Frontier.tipCount.budget
+#print axioms Xinghan.Plane.Frontier.tipPairs.budget
+#print axioms Xinghan.Plane.Frontier.dotBudget.layer
+#print axioms Xinghan.Plane.Frontier.tipPairs.layer
+#print axioms Xinghan.Plane.Frontier.tipPairs.test
+#print axioms Xinghan.Plane.Frontier.tipCount.layer
+#print axioms Xinghan.Plane.Frontier.tipCount.sound
+#print axioms Xinghan.Plane.Frontier.tipCount.test
+#print axioms Xinghan.Plane.Frontier.legalPanel.mem
+#print axioms Xinghan.Plane.Frontier.arcPorts.palette
+#print axioms Xinghan.Plane.Frontier.MaximalNet.port_size
+#print axioms Xinghan.Plane.Frontier.arcPorts.odd
+#print axioms Xinghan.Plane.Frontier.odd_row_iff
+#print axioms Xinghan.Plane.Frontier.real_plane_of_odd_row
+#print axioms Xinghan.Plane.Frontier.FullFan.port_cycle
+#print axioms Xinghan.Plane.Frontier.FullFan.port_close
+#print axioms Xinghan.Plane.Frontier.FullFan.port_odd
+#print axioms Xinghan.Plane.Frontier.odd_five_iff
+#print axioms Xinghan.Plane.Frontier.real_plane_of_odd_five
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -5351,3 +5514,64 @@ import RimProbeTreeWhole
 #check Xinghan.Plane.Frontier.FullFan.pass_tree
 #check Xinghan.Plane.Frontier.FullFan.pass_slots
 #check Xinghan.Plane.Frontier.FullFan.pass_identity
+#check Xinghan.Plane.Frontier.pairCloud.flat
+#check Xinghan.Plane.Frontier.flipOne.same
+#check Xinghan.Plane.Frontier.cloudSum.merge
+#check Xinghan.Plane.Frontier.cloudSum.divisible
+#check Xinghan.Plane.Frontier.splitsAt.times
+#check Xinghan.Plane.Frontier.probeSum.divisible
+#check Xinghan.Plane.Frontier.SwapFamily.divisible
+#check Xinghan.Plane.Frontier.hueMinor.splits
+#check Xinghan.Plane.Frontier.SwapFamily.pair_power
+#check Xinghan.Plane.Frontier.legalPanel.closed
+#check Xinghan.Plane.Frontier.hueMinor.denominator
+#check Xinghan.Plane.Frontier.apartOver.pair
+#check Xinghan.Plane.Frontier.dividesOver.product
+#check Xinghan.Plane.Frontier.colourMoment.bound
+#check Xinghan.Plane.Frontier.SwapFamily.short
+#check Xinghan.Plane.Frontier.SwapFamily.endpoints
+#check Xinghan.Plane.Frontier.colourMoment.mapped
+#check Xinghan.Plane.Frontier.sampleHue.available
+#check Xinghan.Plane.Frontier.SwapFamily.vanish
+#check Xinghan.Plane.Frontier.SwapFamily.same_weight
+#check Xinghan.Plane.Frontier.SwapFamily.below_eight
+#check Xinghan.Plane.Frontier.SwapFamily.at_eight
+#check Xinghan.Plane.Frontier.hueMinor.constant
+#check Xinghan.Plane.Frontier.colourMoment.recover
+#check Xinghan.Plane.Frontier.SwapFamily.field_vanish
+#check Xinghan.Plane.Frontier.SwapFamily.field_seven
+#check Xinghan.Plane.Frontier.arcPorts.size
+#check Xinghan.Plane.Frontier.arcPorts.proper
+#check Xinghan.Plane.Frontier.FullFan.port_size
+#check Xinghan.Plane.Frontier.FullFan.seven_dots
+#check Xinghan.Plane.Frontier.FullFan.eight_dots
+#check Xinghan.Plane.Frontier.huePower.cube
+#check Xinghan.Plane.Frontier.fiveAvoid.sum
+#check Xinghan.Plane.Frontier.rimCycleOK.opens
+#check Xinghan.Plane.Frontier.openSignal.decompose
+#check Xinghan.Plane.Frontier.SwapFamily.five_silent
+#check Xinghan.Plane.Frontier.sampleSum.raise
+#check Xinghan.Plane.Frontier.sampleSum.raise_part
+#check Xinghan.Plane.Frontier.dotBudget.mono
+#check Xinghan.Plane.Frontier.sampleSum.detect
+#check Xinghan.Plane.Frontier.sampleSum.witness
+#check Xinghan.Plane.Frontier.SwapFamily.signal_iff
+#check Xinghan.Plane.Frontier.SwapFamily.signal_range
+#check Xinghan.Plane.Frontier.huePower.hit
+#check Xinghan.Plane.Frontier.fieldMoment.insert
+#check Xinghan.Plane.Frontier.fieldMoment.count
+#check Xinghan.Plane.Frontier.fieldMoment.parity
+#check Xinghan.Plane.Frontier.openSignal.parity
+#check Xinghan.Plane.Frontier.tipCount.budget
+#check Xinghan.Plane.Frontier.tipPairs.layer
+#check Xinghan.Plane.Frontier.tipPairs.test
+#check Xinghan.Plane.Frontier.tipCount.test
+#check Xinghan.Plane.Frontier.arcPorts.palette
+#check Xinghan.Plane.Frontier.arcPorts.odd
+#check Xinghan.Plane.Frontier.odd_row_iff
+#check Xinghan.Plane.Frontier.real_plane_of_odd_row
+#check Xinghan.Plane.Frontier.FullFan.port_cycle
+#check Xinghan.Plane.Frontier.FullFan.port_close
+#check Xinghan.Plane.Frontier.FullFan.port_odd
+#check Xinghan.Plane.Frontier.odd_five_iff
+#check Xinghan.Plane.Frontier.real_plane_of_odd_five
