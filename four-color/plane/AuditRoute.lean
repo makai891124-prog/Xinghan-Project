@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbePanelCount
+import RimProbeTripleCount
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3725,6 +3725,67 @@ import RimProbePanelCount
 #print axioms Xinghan.Plane.Frontier.FullFan.out_le
 #print axioms Xinghan.Plane.Frontier.FullFan.outer_equal
 #print axioms Xinghan.Plane.Frontier.FullFan.outer_sixty
+#print axioms Xinghan.Plane.Frontier.SealedDisk.actual_move
+#print axioms Xinghan.Plane.Frontier.clockChange_inj
+#print axioms Xinghan.Plane.Frontier.FiveViews.clock_step
+#print axioms Xinghan.Plane.Frontier.mem_clock
+#print axioms Xinghan.Plane.Frontier.FullFan.clock_size
+#print axioms Xinghan.Plane.Frontier.FullFan.clock_map
+#print axioms Xinghan.Plane.Frontier.FullFan.map_inj
+#print axioms Xinghan.Plane.Frontier.FullFan.in_book
+#print axioms Xinghan.Plane.Frontier.FullFan.book_inj
+#print axioms Xinghan.Plane.Frontier.FullFan.three_track
+#print axioms Xinghan.Plane.Frontier.ThreeTrack.run
+#print axioms Xinghan.Plane.Frontier.ThreeTrack.tracks
+#print axioms Xinghan.Plane.Frontier.fixedHue.symm
+#print axioms Xinghan.Plane.Frontier.fixedHue.trans
+#print axioms Xinghan.Plane.Frontier.three_round
+#print axioms Xinghan.Plane.Frontier.ThreeTrack.identify
+#print axioms Xinghan.Plane.Frontier.ThreeTrack.sync
+#print axioms Xinghan.Plane.Frontier.ThreeTrack.identify_last
+#print axioms Xinghan.Plane.Frontier.ThreeTrack.row
+#print axioms Xinghan.Plane.Frontier.ThreeTrack.blank
+#print axioms Xinghan.Plane.Frontier.FullFan.pair_site
+#print axioms Xinghan.Plane.Frontier.changedPair.shift
+#print axioms Xinghan.Plane.Frontier.changedPair.rename
+#print axioms Xinghan.Plane.Frontier.FiveViews.pair_in
+#print axioms Xinghan.Plane.Frontier.ThreeTrack.find_mate
+#print axioms Xinghan.Plane.Frontier.ThreeTrack.cross
+#print axioms Xinghan.Plane.Frontier.sameInk.refl
+#print axioms Xinghan.Plane.Frontier.sameInk.symm
+#print axioms Xinghan.Plane.Frontier.sameInk.trans
+#print axioms Xinghan.Plane.Frontier.footprint.diff
+#print axioms Xinghan.Plane.Frontier.four_plain
+#print axioms Xinghan.Plane.Frontier.ink_clash
+#print axioms Xinghan.Plane.Frontier.ink_zero
+#print axioms Xinghan.Plane.Frontier.MaximalNet.triangle_away
+#print axioms Xinghan.Plane.Frontier.other_three
+#print axioms Xinghan.Plane.Frontier.third_track
+#print axioms Xinghan.Plane.Frontier.ThreeTrack.both
+#print axioms Xinghan.Plane.Frontier.ThreeTrack.triangle
+#print axioms Xinghan.Plane.Frontier.ThreeTrack.pair_repeat
+#print axioms Xinghan.Plane.Frontier.ThreeTrack.repeat_next
+#print axioms Xinghan.Plane.Frontier.allInk.from_two
+#print axioms Xinghan.Plane.Frontier.allInk.mates
+#print axioms Xinghan.Plane.Frontier.allInk.around
+#print axioms Xinghan.Plane.Frontier.ThreeTrack.forward
+#print axioms Xinghan.Plane.Frontier.ThreeTrack.dichotomy
+#print axioms Xinghan.Plane.Frontier.ThreeTrack.two_fixed
+#print axioms Xinghan.Plane.Frontier.sum_a
+#print axioms Xinghan.Plane.Frontier.sum_b
+#print axioms Xinghan.Plane.Frontier.sum_c
+#print axioms Xinghan.Plane.Frontier.sum_three
+#print axioms Xinghan.Plane.Frontier.steady_by_two
+#print axioms Xinghan.Plane.Frontier.sum_snd
+#print axioms Xinghan.Plane.Frontier.sum_flip
+#print axioms Xinghan.Plane.Frontier.inkSum_ne
+#print axioms Xinghan.Plane.Frontier.clock_closed_sum
+#print axioms Xinghan.Plane.Frontier.ThreeTrack.fourth
+#print axioms Xinghan.Plane.Frontier.FullFan.no_three_rows
+#print axioms Xinghan.Plane.Frontier.richWord.one
+#print axioms Xinghan.Plane.Frontier.FullFan.small_mass
+#print axioms Xinghan.Plane.Frontier.FullFan.small_cell
+#print axioms Xinghan.Plane.Frontier.FullFan.forty_or_sixty
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -4375,3 +4436,15 @@ import RimProbePanelCount
 #check Xinghan.Plane.Frontier.FullFan.joint_anchor
 #check Xinghan.Plane.Frontier.FullFan.outer_equal
 #check Xinghan.Plane.Frontier.FullFan.outer_sixty
+#check Xinghan.Plane.Frontier.FullFan.three_track
+#check Xinghan.Plane.Frontier.ThreeTrack.tracks
+#check Xinghan.Plane.Frontier.ThreeTrack.identify
+#check Xinghan.Plane.Frontier.ThreeTrack.cross
+#check Xinghan.Plane.Frontier.ThreeTrack.triangle
+#check Xinghan.Plane.Frontier.ThreeTrack.repeat_next
+#check Xinghan.Plane.Frontier.ThreeTrack.dichotomy
+#check Xinghan.Plane.Frontier.ThreeTrack.two_fixed
+#check Xinghan.Plane.Frontier.inkSum_ne
+#check Xinghan.Plane.Frontier.clock_closed_sum
+#check Xinghan.Plane.Frontier.FullFan.no_three_rows
+#check Xinghan.Plane.Frontier.FullFan.forty_or_sixty

@@ -266,7 +266,15 @@ RimProbeClockSite
 RimProbeGaugeCell
 RimProbeGaugeUnique RimProbeGaugeCut RimProbeGaugeLimits RimProbeGaugeKeep RimProbeGaugeOuter RimProbeGaugeAnchor RimProbePanelSwap
 RimProbePanelRead
-RimProbePanelCount AuditRoute
+RimProbePanelCount
+RimProbeTripleMove
+RimProbeTripleTick RimProbeTripleTrace RimProbeTripleBook RimProbeTripleWheel RimProbeTripleIdentify RimProbeTripleSync RimProbeTripleFoot RimProbeTripleOutside
+RimProbeTripleMate
+RimProbeTripleCross
+RimProbeTripleInk
+RimProbeTripleTriangle RimProbeTripleRepeat RimProbeTripleAll RimProbeTripleDichotomy RimProbeTripleSum
+RimProbeTripleFourth
+RimProbeTripleCount AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
