@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbePowerLift
+import RimProbeJointSnag
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3843,6 +3843,58 @@ import RimProbePowerLift
 #print axioms Xinghan.Plane.Frontier.pinLift.iff
 #print axioms Xinghan.Plane.Frontier.FullFan.to_power
 #print axioms Xinghan.Plane.Frontier.FullFan.simulation
+#print axioms Xinghan.Plane.Frontier.cutTurn.skew
+#print axioms Xinghan.Plane.Frontier.cutTurn.triangle
+#print axioms Xinghan.Plane.Frontier.cutFlow.skew
+#print axioms Xinghan.Plane.Frontier.cutFlow.face
+#print axioms Xinghan.Plane.Frontier.cut_values
+#print axioms Xinghan.Plane.Frontier.cut_on_rim
+#print axioms Xinghan.Plane.Frontier.FullFan.square_turn
+#print axioms Xinghan.Plane.Frontier.fourSteps.split
+#print axioms Xinghan.Plane.Frontier.steps_opposed
+#print axioms Xinghan.Plane.Frontier.triField.flip
+#print axioms Xinghan.Plane.Frontier.basedBit.flip
+#print axioms Xinghan.Plane.Frontier.basedBit.rim
+#print axioms Xinghan.Plane.Frontier.fiveSigns.rim
+#print axioms Xinghan.Plane.Frontier.FullFan.pairBarrier
+#print axioms Xinghan.Plane.Frontier.consecutiveBits.opposite
+#print axioms Xinghan.Plane.Frontier.PairBarrier.five_alternate
+#print axioms Xinghan.Plane.Frontier.FullFan.five_alternate
+#print axioms Xinghan.Plane.Frontier.FullFan.no_five_bits
+#print axioms Xinghan.Plane.Frontier.tick_short
+#print axioms Xinghan.Plane.Frontier.first_on_rim
+#print axioms Xinghan.Plane.Frontier.two_pulses
+#print axioms Xinghan.Plane.Frontier.dialRun.firstSigns
+#print axioms Xinghan.Plane.Frontier.dialRun.firstPairs
+#print axioms Xinghan.Plane.Frontier.FullFan.edge_three_times
+#print axioms Xinghan.Plane.Frontier.DiskSum.of_faces
+#print axioms Xinghan.Plane.Frontier.DiskSum.pairBarrier
+#print axioms Xinghan.Plane.Frontier.DiskSum.five_alternate
+#print axioms Xinghan.Plane.Frontier.weakTen.rim
+#print axioms Xinghan.Plane.Frontier.weakTen.proper
+#print axioms Xinghan.Plane.Frontier.decode.law
+#print axioms Xinghan.Plane.Frontier.DiskSum.no_ten_loop
+#print axioms Xinghan.Plane.Frontier.DiskSum.has_snag
+#print axioms Xinghan.Plane.Frontier.FullFan.has_snag
+#print axioms Xinghan.Plane.Frontier.weakTen.outside
+#print axioms Xinghan.Plane.Frontier.weakTen.spread
+#print axioms Xinghan.Plane.Frontier.correctedBit.changed
+#print axioms Xinghan.Plane.Frontier.corrected.pulse
+#print axioms Xinghan.Plane.Frontier.corrected.agrees
+#print axioms Xinghan.Plane.Frontier.weakTen.fixed_rim
+#print axioms Xinghan.Plane.Frontier.weakTen.fixed_proper
+#print axioms Xinghan.Plane.Frontier.DiskSum.local_choice
+#print axioms Xinghan.Plane.Frontier.even_tick
+#print axioms Xinghan.Plane.Frontier.fixedHue.transfer
+#print axioms Xinghan.Plane.Frontier.fixedHue.reverse
+#print axioms Xinghan.Plane.Frontier.FullFan.twin_sides
+#print axioms Xinghan.Plane.Frontier.one_side
+#print axioms Xinghan.Plane.Frontier.FiveViews.side_rigid
+#print axioms Xinghan.Plane.Frontier.FullFan.twin_read
+#print axioms Xinghan.Plane.Frontier.corrected.keeps
+#print axioms Xinghan.Plane.Frontier.FullFan.four_or_near
+#print axioms Xinghan.Plane.Frontier.FullFan.snag_size
+#print axioms Xinghan.Plane.Frontier.FullFan.weak_sixty
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -4518,3 +4570,17 @@ import RimProbePowerLift
 #check Xinghan.Plane.Frontier.power_pins_unique
 #check Xinghan.Plane.Frontier.no_power_plane
 #check Xinghan.Plane.Frontier.FullFan.simulation
+#check Xinghan.Plane.Frontier.FullFan.five_alternate
+#check Xinghan.Plane.Frontier.FullFan.no_five_bits
+#check Xinghan.Plane.Frontier.FullFan.edge_three_times
+#check Xinghan.Plane.Frontier.DiskSum.five_alternate
+#check Xinghan.Plane.Frontier.decode.law
+#check Xinghan.Plane.Frontier.DiskSum.has_snag
+#check Xinghan.Plane.Frontier.FullFan.has_snag
+#check Xinghan.Plane.Frontier.weakTen.spread
+#check Xinghan.Plane.Frontier.DiskSum.local_choice
+#check Xinghan.Plane.Frontier.FullFan.twin_sides
+#check Xinghan.Plane.Frontier.FullFan.twin_read
+#check Xinghan.Plane.Frontier.FullFan.four_or_near
+#check Xinghan.Plane.Frontier.FullFan.snag_size
+#check Xinghan.Plane.Frontier.FullFan.weak_sixty

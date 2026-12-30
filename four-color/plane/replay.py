@@ -282,7 +282,18 @@ RimProbeWordsCritical
 RimProbeWordsExact
 RimProbePowerCut RimProbePowerPositions RimProbePowerOne RimProbePowerMap RimProbePowerPins
 RimProbePowerOutside
-RimProbePowerLift AuditRoute
+RimProbePowerLift
+RimProbeJointFlow
+RimProbeJointSquare RimProbeJointOdd RimProbeJointXor RimProbeJointAlternate RimProbeJointBit
+RimProbeJointWindow
+RimProbeJointDisk
+RimProbeJointDecode
+RimProbeJointBan
+RimProbeJointSpread
+RimProbeJointRepair
+RimProbeJointSides
+RimProbeJointRead
+RimProbeJointSnag AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
