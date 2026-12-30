@@ -33,7 +33,9 @@ Frames3 Projections FourCorners Offsets Bills FrameMap SameReading ThreePins
 FiveFlow FiveGradient Lanes LanePick LaneParity FiveLanes FivePair FiveParity
 Intensity CutLaw FiveCuts FiveGoal
 Cyclic HalfMatch LongEven ClockFace TenTicks BitTransport ShortLong TenGoal
-Integral TallClock Journeys Street Minty Tolls Tight Passage DropZero Locked AuditRoute
+Integral TallClock Journeys Street Minty Tolls Tight Passage DropZero Locked
+Drawing Bypass Fuse DartCount Scene Density Pinch Fresh FivePlane MinimalNet FiveSite TwelveSites SingleFace Doors
+Separation Gather CliqueFour Star RingData Pentagon TwoRecords PairExact Threads AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

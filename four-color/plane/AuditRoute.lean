@@ -1,4 +1,4 @@
-import Locked
+import Threads
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -533,6 +533,110 @@ import Locked
 #print axioms Xinghan.Plane.least_zero
 #print axioms Xinghan.Plane.self_passage
 #print axioms Xinghan.Plane.relabel_passage
+#print axioms Xinghan.Plane.use_drawing
+#print axioms Xinghan.Plane.fewer_edges
+#print axioms Xinghan.Plane.flip_skip
+#print axioms Xinghan.Plane.drawing_face
+#print axioms Xinghan.Plane.cheapest
+#print axioms Xinghan.Plane.bypass
+#print axioms Xinghan.Plane.needed
+#print axioms Xinghan.Plane.all_live
+#print axioms Xinghan.Plane.no_parallel
+#print axioms Xinghan.Plane.fuse_here
+#print axioms Xinghan.Plane.fuse_there
+#print axioms Xinghan.Plane.to_merged
+#print axioms Xinghan.Plane.away_merged
+#print axioms Xinghan.Plane.quotient_undirected
+#print axioms Xinghan.Plane.merged_faces
+#print axioms Xinghan.Plane.collapse_drawing
+#print axioms Xinghan.Plane.collapse_edge
+#print axioms Xinghan.Plane.friend_mem
+#print axioms Xinghan.Plane.count_bundles
+#print axioms Xinghan.Plane.count_links
+#print axioms Xinghan.Plane.orbit_three
+#print axioms Xinghan.Plane.simple_edge
+#print axioms Xinghan.Plane.return_label
+#print axioms Xinghan.Plane.label_in_set
+#print axioms Xinghan.Plane.no_isolated_face
+#print axioms Xinghan.Plane.node_bound
+#print axioms Xinghan.Plane.face_bound
+#print axioms Xinghan.Plane.plane_density
+#print axioms Xinghan.Plane.low_vertex
+#print axioms Xinghan.Plane.nonadjacent_five
+#print axioms Xinghan.Plane.omit_smaller
+#print axioms Xinghan.Plane.pinch_eq
+#print axioms Xinghan.Plane.pinch_keeps
+#print axioms Xinghan.Plane.pinch_in
+#print axioms Xinghan.Plane.two_reductions
+#print axioms Xinghan.Plane.restore_vertex
+#print axioms Xinghan.Plane.fresh_name
+#print axioms Xinghan.Plane.repeat_neighbour
+#print axioms Xinghan.Plane.save_one
+#print axioms Xinghan.Plane.save_zero
+#print axioms Xinghan.Plane.plane_five
+#print axioms Xinghan.Plane.dual_drawing
+#print axioms Xinghan.Plane.dual_neighbours
+#print axioms Xinghan.Plane.start_five
+#print axioms Xinghan.Plane.start_extremal
+#print axioms Xinghan.Plane.descend_net
+#print axioms Xinghan.Plane.net_nonempty
+#print axioms Xinghan.Plane.on_omission
+#print axioms Xinghan.Plane.on_identification
+#print axioms Xinghan.Plane.at_least_four
+#print axioms Xinghan.Plane.cover_four
+#print axioms Xinghan.Plane.gap_four
+#print axioms Xinghan.Plane.at_least_five
+#print axioms Xinghan.Plane.critical_five
+#print axioms Xinghan.Plane.critical_many
+#print axioms Xinghan.Plane.names_failure
+#print axioms Xinghan.Plane.total_links
+#print axioms Xinghan.Plane.charge_budget
+#print axioms Xinghan.Plane.twelve_sites
+#print axioms Xinghan.Plane.numbered
+#print axioms Xinghan.Plane.read_faces
+#print axioms Xinghan.Plane.single_test
+#print axioms Xinghan.Plane.make_single
+#print axioms Xinghan.Plane.lock_order
+#print axioms Xinghan.Plane.recorded_data
+#print axioms Xinghan.Plane.doors_suffice
+#print axioms Xinghan.Plane.name_change
+#print axioms Xinghan.Plane.actual_exit
+#print axioms Xinghan.Plane.door_iff
+#print axioms Xinghan.Plane.real_plane_of_doors
+#print axioms Xinghan.Plane.match_names
+#print axioms Xinghan.Plane.clique_names
+#print axioms Xinghan.Plane.clique_barrier
+#print axioms Xinghan.Plane.here_gather
+#print axioms Xinghan.Plane.away_gather
+#print axioms Xinghan.Plane.gather_more
+#print axioms Xinghan.Plane.gather_seed
+#print axioms Xinghan.Plane.grow_group
+#print axioms Xinghan.Plane.gather_component
+#print axioms Xinghan.Plane.attach_all
+#print axioms Xinghan.Plane.no_clique_four
+#print axioms Xinghan.Plane.no_fan_triangle
+#print axioms Xinghan.Plane.star_drawn
+#print axioms Xinghan.Plane.star_repeats
+#print axioms Xinghan.Plane.star_capacity
+#print axioms Xinghan.Plane.local_ring
+#print axioms Xinghan.Plane.full_add
+#print axioms Xinghan.Plane.void_add
+#print axioms Xinghan.Plane.ring_triangle
+#print axioms Xinghan.Plane.ring_third
+#print axioms Xinghan.Plane.far_from_iff
+#print axioms Xinghan.Plane.split_ring
+#print axioms Xinghan.Plane.toward_pair
+#print axioms Xinghan.Plane.rim_order
+#print axioms Xinghan.Plane.mix_valid
+#print axioms Xinghan.Plane.mix_absent
+#print axioms Xinghan.Plane.mix_forced
+#print axioms Xinghan.Plane.mix_iff
+#print axioms Xinghan.Plane.pair_exact
+#print axioms Xinghan.Plane.all_threads
+#print axioms Xinghan.Plane.threads_suffice
+#print axioms Xinghan.Plane.colours_of_signs
+#print axioms Xinghan.Plane.thread_iff
+#print axioms Xinghan.Plane.real_plane_of_threads
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -549,3 +653,11 @@ import Locked
 #check Xinghan.Plane.real_plane_of_clock
 #check Xinghan.Plane.minty_goal_iff
 #check Xinghan.Plane.relabel_passage
+#check Xinghan.Plane.start_five
+#check Xinghan.Plane.twelve_sites
+#print Xinghan.Plane.DoorGoal
+#check Xinghan.Plane.real_plane_of_doors
+#check Xinghan.Plane.rim_order
+#check Xinghan.Plane.pair_exact
+#check Xinghan.Plane.thread_iff
+#check Xinghan.Plane.real_plane_of_threads
