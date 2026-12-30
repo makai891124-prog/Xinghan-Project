@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeSeatStar
+import RimProbeSwingAll
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3964,6 +3964,45 @@ import RimProbeSeatStar
 #print axioms Xinghan.Plane.Frontier.dialRun.fork_interior
 #print axioms Xinghan.Plane.Frontier.FullFan.moving_star
 #print axioms Xinghan.Plane.Frontier.FullFan.deep_star
+#print axioms Xinghan.Plane.Frontier.Decade.spaced
+#print axioms Xinghan.Plane.Frontier.Decade.odd
+#print axioms Xinghan.Plane.Frontier.Decade.missing
+#print axioms Xinghan.Plane.Frontier.Decade.separate
+#print axioms Xinghan.Plane.Frontier.Decade.marks
+#print axioms Xinghan.Plane.Frontier.Decade.apart
+#print axioms Xinghan.Plane.Frontier.Decade.centre_zero
+#print axioms Xinghan.Plane.Frontier.Decade.fork_sides
+#print axioms Xinghan.Plane.Frontier.Decade.alternates
+#print axioms Xinghan.Plane.Frontier.Decade.odd_ends
+#print axioms Xinghan.Plane.Frontier.Decade.bridge
+#print axioms Xinghan.Plane.Frontier.Decade.drift
+#print axioms Xinghan.Plane.Frontier.DiskSum.drift
+#print axioms Xinghan.Plane.Frontier.endSwitch.different
+#print axioms Xinghan.Plane.Frontier.DiskSum.no_two
+#print axioms Xinghan.Plane.Frontier.ten_read
+#print axioms Xinghan.Plane.Frontier.dialRun.decade
+#print axioms Xinghan.Plane.Frontier.FullFan.one_return
+#print axioms Xinghan.Plane.Frontier.EvenTape.region
+#print axioms Xinghan.Plane.Frontier.EvenTape.lag
+#print axioms Xinghan.Plane.Frontier.EvenTape.lead
+#print axioms Xinghan.Plane.Frontier.EvenTape.trade
+#print axioms Xinghan.Plane.Frontier.EvenTape.join_three
+#print axioms Xinghan.Plane.Frontier.EvenTape.three_sites
+#print axioms Xinghan.Plane.Frontier.FullFan.rest_tape
+#print axioms Xinghan.Plane.Frontier.FullFan.rest_moves_zero
+#print axioms Xinghan.Plane.Frontier.FullFan.rest_moves_three
+#print axioms Xinghan.Plane.Frontier.paint_other
+#print axioms Xinghan.Plane.Frontier.paint_changes
+#print axioms Xinghan.Plane.Frontier.FullFan.free_uses_other
+#print axioms Xinghan.Plane.Frontier.FullFan.rest_anchored
+#print axioms Xinghan.Plane.Frontier.fixedHue.band
+#print axioms Xinghan.Plane.Frontier.FullFan.move_sides
+#print axioms Xinghan.Plane.Frontier.FullFan.move_band
+#print axioms Xinghan.Plane.Frontier.FullFan.move_connected
+#print axioms Xinghan.Plane.Frontier.FullFan.move_single
+#print axioms Xinghan.Plane.Frontier.two_reversed
+#print axioms Xinghan.Plane.Frontier.only_pair_trade
+#print axioms Xinghan.Plane.Frontier.FullFan.free_exact
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -4662,3 +4701,13 @@ import RimProbeSeatStar
 #check Xinghan.Plane.Frontier.EvenTape.five_neighbours
 #check Xinghan.Plane.Frontier.FullFan.moving_star
 #check Xinghan.Plane.Frontier.FullFan.deep_star
+#check Xinghan.Plane.Frontier.Decade.odd_ends
+#check Xinghan.Plane.Frontier.DiskSum.drift
+#check Xinghan.Plane.Frontier.DiskSum.no_two
+#check Xinghan.Plane.Frontier.FullFan.one_return
+#check Xinghan.Plane.Frontier.EvenTape.trade
+#check Xinghan.Plane.Frontier.EvenTape.three_sites
+#check Xinghan.Plane.Frontier.FullFan.rest_moves_three
+#check Xinghan.Plane.Frontier.FullFan.rest_anchored
+#check Xinghan.Plane.Frontier.FullFan.move_single
+#check Xinghan.Plane.Frontier.FullFan.free_exact

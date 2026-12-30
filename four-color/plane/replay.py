@@ -301,7 +301,15 @@ RimProbeSeatLock
 RimProbeSeatTape
 RimProbeSeatOdd RimProbeSeatRotor RimProbeSeatFold RimProbeSeatShift RimProbeSeatEdges
 RimProbeSeatSpokes
-RimProbeSeatStar AuditRoute
+RimProbeSeatStar
+RimProbeDecadeRim
+RimProbeDecadeOdd
+RimProbeDecadeDrift
+RimProbeDecadeReturn
+RimProbeSwing
+RimProbeSwingStar RimProbeSwingTime RimProbeSwingPath RimProbeSwingBand
+RimProbeSwingOne
+RimProbeSwingAll AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
