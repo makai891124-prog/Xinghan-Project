@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeExactTally
+import RimProbeArrowOcean
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -4099,6 +4099,53 @@ import RimProbeExactTally
 #print axioms Xinghan.Plane.Frontier.FullFan.site_witness
 #print axioms Xinghan.Plane.Frontier.FullFan.tally_lb
 #print axioms Xinghan.Plane.Frontier.FullFan.tally_pos
+#print axioms Xinghan.Plane.Frontier.arrowClose.safe
+#print axioms Xinghan.Plane.Frontier.arrowRule.band
+#print axioms Xinghan.Plane.Frontier.Film.apart
+#print axioms Xinghan.Plane.Frontier.Film.next
+#print axioms Xinghan.Plane.Frontier.Film.splice
+#print axioms Xinghan.Plane.Frontier.Film.close
+#print axioms Xinghan.Plane.Frontier.DiskSum.open_films
+#print axioms Xinghan.Plane.Frontier.FullFan.open_films
+#print axioms Xinghan.Plane.Frontier.wake.closed
+#print axioms Xinghan.Plane.Frontier.wake.first
+#print axioms Xinghan.Plane.Frontier.wake.last
+#print axioms Xinghan.Plane.Frontier.openFilms.path
+#print axioms Xinghan.Plane.Frontier.DiskSum.forced_path
+#print axioms Xinghan.Plane.Frontier.tick_sum
+#print axioms Xinghan.Plane.Frontier.FullFan.film
+#print axioms Xinghan.Plane.Frontier.FullFan.forced_path
+#print axioms Xinghan.Plane.Frontier.dialRun.active_interior
+#print axioms Xinghan.Plane.Frontier.MirrorArrows.reverse
+#print axioms Xinghan.Plane.Frontier.Coherent.along
+#print axioms Xinghan.Plane.Frontier.Coherent.add_path
+#print axioms Xinghan.Plane.Frontier.MirrorArrows.take
+#print axioms Xinghan.Plane.Frontier.MirrorArrows.extend
+#print axioms Xinghan.Plane.Frontier.MirrorArrows.split_iff
+#print axioms Xinghan.Plane.Frontier.flipLit.twice
+#print axioms Xinghan.Plane.Frontier.flipLit.ne
+#print axioms Xinghan.Plane.Frontier.mirror_grid
+#print axioms Xinghan.Plane.Frontier.splitArrows.grid
+#print axioms Xinghan.Plane.Frontier.splitArrows.loop
+#print axioms Xinghan.Plane.Frontier.DiskSum.grid_bind
+#print axioms Xinghan.Plane.Frontier.FullFan.grid_bind
+#print axioms Xinghan.Plane.Frontier.advanceLit.comm
+#print axioms Xinghan.Plane.Frontier.Coiled.allowed
+#print axioms Xinghan.Plane.Frontier.Coiled.moves
+#print axioms Xinghan.Plane.Frontier.litHeight.opposite
+#print axioms Xinghan.Plane.Frontier.chartHeight.forward
+#print axioms Xinghan.Plane.Frontier.Coiled.short_step
+#print axioms Xinghan.Plane.Frontier.Coiled.moved_endpoints
+#print axioms Xinghan.Plane.Frontier.Coiled.lift_path
+#print axioms Xinghan.Plane.Frontier.ArrowWalk.charge
+#print axioms Xinghan.Plane.Frontier.ArrowWalk.odd
+#print axioms Xinghan.Plane.Frontier.Film.joined_lock
+#print axioms Xinghan.Plane.Frontier.Film.twist
+#print axioms Xinghan.Plane.Frontier.Coiled.forces
+#print axioms Xinghan.Plane.Frontier.Coiled.both_ways
+#print axioms Xinghan.Plane.Frontier.DiskSum.twisted
+#print axioms Xinghan.Plane.Frontier.FullFan.twisted_run
+#print axioms Xinghan.Plane.Frontier.FullFan.two_orientations
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -4833,3 +4880,13 @@ import RimProbeExactTally
 #check Xinghan.Plane.Frontier.FullFan.deep_change
 #check Xinghan.Plane.Frontier.FullFan.tally_lb
 #check Xinghan.Plane.Frontier.FullFan.tally_pos
+#check Xinghan.Plane.Frontier.Film.splice
+#check Xinghan.Plane.Frontier.DiskSum.forced_path
+#check Xinghan.Plane.Frontier.FullFan.forced_path
+#check Xinghan.Plane.Frontier.MirrorArrows.split_iff
+#check Xinghan.Plane.Frontier.DiskSum.grid_bind
+#check Xinghan.Plane.Frontier.Coiled.short_step
+#check Xinghan.Plane.Frontier.ArrowWalk.odd
+#check Xinghan.Plane.Frontier.DiskSum.twisted
+#check Xinghan.Plane.Frontier.FullFan.twisted_run
+#check Xinghan.Plane.Frontier.FullFan.two_orientations

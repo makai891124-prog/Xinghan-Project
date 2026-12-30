@@ -321,7 +321,11 @@ RimProbeEvenGap
 RimProbeExactPart
 RimProbeExactEuler RimProbeExactCount RimProbeExactCuts RimProbeExactRim RimProbeExactPulse RimProbeExactMarch RimProbeExactFamily RimProbeExactTrace RimProbeExactSite
 RimProbeExactResponse
-RimProbeExactTally AuditRoute
+RimProbeExactTally
+RimProbeArrowRule
+RimProbeArrowSplice RimProbeArrowFilm RimProbeArrowPath RimProbeArrowDial RimProbeArrowLogic RimProbeArrowSplit RimProbeArrowBoard RimProbeArrowBind RimProbeArrowShift RimProbeArrowHeight RimProbeArrowWalk
+RimProbeArrowTwist
+RimProbeArrowOcean AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
