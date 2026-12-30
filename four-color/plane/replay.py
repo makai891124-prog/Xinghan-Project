@@ -21,6 +21,7 @@ LOCK = json.loads((HERE / "source-lock.json").read_bytes())
 SHA = "20fa34599f5189dd569d96dd22f306c94ab1c446"
 URL = "https://github.com/RBarish-UTokyo/FourColorTheorem-Lean4.git"
 ROOTS = "Discretize Finitize Coloring Cube Jordan".split()
+PRIOR = "Kempe Transport Shadow Double Boundary Reduction Euler Bridge Cross Hub Fixed OrbitCount Orbit Return".split()
 ORDER = """
 Fibre Orbits Atlas TaitAtlas Heawood Target Splitting Defects Branching Frames
 Rotation Pins Balance Polar Growth Spanning Trace Forest Begin
@@ -35,7 +36,9 @@ Intensity CutLaw FiveCuts FiveGoal
 Cyclic HalfMatch LongEven ClockFace TenTicks BitTransport ShortLong TenGoal
 Integral TallClock Journeys Street Minty Tolls Tight Passage DropZero Locked
 Drawing Bypass Fuse DartCount Scene Density Pinch Fresh FivePlane MinimalNet FiveSite TwelveSites SingleFace Doors
-Separation Gather CliqueFour Star RingData Pentagon TwoRecords PairExact Threads AuditRoute
+Separation Gather CliqueFour Star RingData Pentagon TwoRecords PairExact Threads
+Shrink Apex PentagonCross Change Oblong ThreeEach MinorBridge OldCritical Seats AllClocks
+Twins ReadPairs ComplementPair AcrossPair FreeCount FiveTotals Quarter AllTables ProjectionGoal OppositePair OneError SharedWeight SixWheel OuterWeights Catalogue PentWeight AdjacentFive FourAcross AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
@@ -125,6 +128,9 @@ def prepare(root, repo):
         repo = root / ".upstream.git"
         clone(repo, URL, SHA, bare=True)
     export(repo, root, fetch)
+    for m in PRIOR:
+        name = m + ".lean"
+        shutil.copyfile(HERE.parent / "Lean" / name, root / name)
     for m in ORDER:
         name = m + ".lean"
         shutil.copyfile(HERE / name, root / name)
@@ -140,21 +146,24 @@ def sources(root):
         ensure(hashlib.sha256((root / path).read_bytes()).hexdigest() == sha, path)
     known = {f.relative_to(root).with_suffix("").as_posix().replace("/", ".")
              for f in selected}
-    ensure(set(root.glob("*.lean")) == {root / (m + ".lean") for m in ORDER}, "local modules")
+    ensure(set(root.glob("*.lean")) == {root / (m + ".lean") for m in PRIOR + ORDER}, "local modules")
     libs = set()
-    for f in selected + [root / (n + ".lean") for n in ORDER]:
+    for f in selected + [root / (n + ".lean") for n in PRIOR + ORDER]:
         src = f.read_text(encoding="utf-8")
         ensure(not re.search(r"\b(sorry|admit|native_decide|unsafe)\b|(?m:^\s*(?:protected\s+|private\s+)?axiom\s)", src), f.name)
         if f.parent == root:
-            ensure(f.read_bytes() == (HERE / f.name).read_bytes(), f.name)
+            folder = (HERE.parent / "Lean") if f.stem in PRIOR else HERE
+            ensure(f.read_bytes() == (folder / f.name).read_bytes(), f.name)
         for m in re.findall(r"^import\s+([\w.]+)", src, re.M):
-            if m.startswith("Mathlib."):
+            if f.stem in PRIOR:
+                ensure(m == "Std" or m in PRIOR[:PRIOR.index(f.stem)], f"{f.name} imports {m}")
+            elif m.startswith("Mathlib."):
                 libs.add(m)
             else:
                 ensure(m in known, f"{f.name} depends on unlisted {m}")
         if f.parent == root:
             known.add(f.stem)
-    print("sources verified", len(selected), "+", len(ORDER), flush=True)
+    print("sources verified", len(selected), "+", len(PRIOR), "+", len(ORDER), flush=True)
     return sorted(libs)
 
 
@@ -183,6 +192,10 @@ def build(root, skip_cache):
     dep = call("lake", "env", sys.executable, "-c",
                "import os;print(os.environ['LEAN_PATH'])", cwd=root, capture=True).decode().strip()
     env["LEAN_PATH"] = dep + os.pathsep + str(root)
+    for name in PRIOR:
+        print("checking previous", name, flush=True)
+        call("lean", "-j", "2", "--tstack=131072", "-o", name + ".olean",
+             name + ".lean", cwd=root, env=env)
     for name in ORDER:
         print("checking", name, flush=True)
         cmd = ["lean", "-j", "2", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false",
