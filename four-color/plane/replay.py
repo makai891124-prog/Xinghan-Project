@@ -65,7 +65,10 @@ TreeBoundary TreeEdgeBlock TreeTurn TreeRules
 TreeLayout TreeFlux TreeOrder TreeDistance TreeSeparate
 TreeRibbon TreeSwitch TreeStripes TreePalette TreeTable
 TreeRotate TreeCaps TreeRows TreeLift
-TreeTrace TreeOpposite TreeStrand TreeHalve TreePower AuditRoute
+TreeTrace TreeOpposite TreeStrand TreeHalve TreePower
+TreePrefix TreeSubword TreeWindows TreeChips TreePool TreeOmit
+TreeDensity TreeSites TreeSprout TreeGarden TreeGrowth TreeCompare
+TreeReadings TreeMenu TreeCommon TreeIncidence TreeFloor AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
