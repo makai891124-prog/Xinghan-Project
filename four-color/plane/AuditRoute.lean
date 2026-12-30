@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import MixSix
+import MixRaise
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -2477,6 +2477,55 @@ import MixSix
 #print axioms Xinghan.Plane.Marginal.middle_five
 #print axioms Xinghan.Plane.Marginal.critical_five
 #print axioms Xinghan.Plane.Marginal.six_together
+#print axioms Xinghan.Plane.Marginal.remnant_cut
+#print axioms Xinghan.Plane.Marginal.remnant_load
+#print axioms Xinghan.Plane.Marginal.share_iff
+#print axioms Xinghan.Plane.Marginal.room_two
+#print axioms Xinghan.Plane.Marginal.ceiling
+#print axioms Xinghan.Plane.Marginal.full_share
+#print axioms Xinghan.Plane.Marginal.zero_opposite
+#print axioms Xinghan.Plane.Marginal.positive_edge
+#print axioms Xinghan.Plane.Marginal.partner_iff
+#print axioms Xinghan.Plane.Marginal.of_perfect
+#print axioms Xinghan.Plane.Marginal.two_paints
+#print axioms Xinghan.Plane.Marginal.second_rule
+#print axioms Xinghan.Plane.Marginal.second_perfect
+#print axioms Xinghan.Plane.Marginal.pair_colours
+#print axioms Xinghan.Plane.Marginal.share_colours
+#print axioms Xinghan.Plane.Marginal.chosen_bits
+#print axioms Xinghan.Plane.Marginal.graph_iff_share
+#print axioms Xinghan.Plane.Marginal.price_mono
+#print axioms Xinghan.Plane.Marginal.finite_ceiling
+#print axioms Xinghan.Plane.Marginal.third_iff
+#print axioms Xinghan.Plane.Marginal.real_plane_of_third
+#print axioms Xinghan.Plane.Marginal.threshold
+#print axioms Xinghan.Plane.Marginal.price_nn
+#print axioms Xinghan.Plane.Marginal.attain_price
+#print axioms Xinghan.Plane.Marginal.bottleneck_or_third
+#print axioms Xinghan.Plane.Marginal.tilt_one
+#print axioms Xinghan.Plane.Marginal.tilt_zero
+#print axioms Xinghan.Plane.Marginal.tilt_pos
+#print axioms Xinghan.Plane.Marginal.tilt_cut
+#print axioms Xinghan.Plane.Marginal.on_three
+#print axioms Xinghan.Plane.Marginal.blocked_size
+#print axioms Xinghan.Plane.Marginal.rigid_three
+#print axioms Xinghan.Plane.Marginal.rigid_full
+#print axioms Xinghan.Plane.Marginal.rigid_iff
+#print axioms Xinghan.Plane.Marginal.advance_iff
+#print axioms Xinghan.Plane.Marginal.has_edge
+#print axioms Xinghan.Plane.Marginal.rechoose
+#print axioms Xinghan.Plane.Marginal.blocked_on
+#print axioms Xinghan.Plane.Marginal.unique_on
+#print axioms Xinghan.Plane.Marginal.thin_contact
+#print axioms Xinghan.Plane.Marginal.pivot
+#print axioms Xinghan.Plane.Marginal.skip
+#print axioms Xinghan.Plane.Marginal.skip_below
+#print axioms Xinghan.Plane.Marginal.failure_blocks
+#print axioms Xinghan.Plane.Marginal.best_exists
+#print axioms Xinghan.Plane.Marginal.best_exit
+#print axioms Xinghan.Plane.Marginal.strict_price
+#print axioms Xinghan.Plane.Marginal.raise_share
+#print axioms Xinghan.Plane.Marginal.small_implies_four
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -2808,3 +2857,27 @@ import MixSix
 #check Xinghan.Plane.Marginal.middle_five
 #check Xinghan.Plane.Marginal.critical_five
 #check Xinghan.Plane.Marginal.six_together
+#check Xinghan.Plane.Marginal.share_iff
+#check Xinghan.Plane.Marginal.ceiling
+#check Xinghan.Plane.Marginal.full_share
+#check Xinghan.Plane.Marginal.partner_iff
+#check Xinghan.Plane.Marginal.share_colours
+#check Xinghan.Plane.Marginal.graph_iff_share
+#check Xinghan.Plane.Marginal.finite_ceiling
+#check Xinghan.Plane.Marginal.third_iff
+#check Xinghan.Plane.Marginal.real_plane_of_third
+#check Xinghan.Plane.Marginal.threshold
+#check Xinghan.Plane.Marginal.attain_price
+#check Xinghan.Plane.Marginal.bottleneck_or_third
+#check Xinghan.Plane.Marginal.tilt_cut
+#check Xinghan.Plane.Marginal.rigid_iff
+#check Xinghan.Plane.Marginal.advance_iff
+#check Xinghan.Plane.Marginal.rechoose
+#check Xinghan.Plane.Marginal.thin_contact
+#check Xinghan.Plane.Marginal.pivot
+#check Xinghan.Plane.Marginal.skip
+#check Xinghan.Plane.Marginal.skip_below
+#check Xinghan.Plane.Marginal.best_exists
+#check Xinghan.Plane.Marginal.best_exit
+#check Xinghan.Plane.Marginal.raise_share
+#check Xinghan.Plane.Marginal.small_implies_four
