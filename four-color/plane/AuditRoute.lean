@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeSoloCertificate
+import RimProbePentSurvival
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3339,6 +3339,36 @@ import RimProbeSoloCertificate
 #print axioms Xinghan.Plane.Frontier.joint_floor
 #print axioms Xinghan.Plane.Frontier.solo_certificate
 #print axioms Xinghan.Plane.Frontier.no_records
+#print axioms Xinghan.Plane.Frontier.FiveCap.level_constant
+#print axioms Xinghan.Plane.Frontier.shift_five_mass
+#print axioms Xinghan.Plane.Frontier.FiveCap.level_mass
+#print axioms Xinghan.Plane.Frontier.pent_five_sum
+#print axioms Xinghan.Plane.Frontier.pent_gap_difference
+#print axioms Xinghan.Plane.Frontier.FiveCap.five_gaps
+#print axioms Xinghan.Plane.Frontier.FiveCap.gap_test
+#print axioms Xinghan.Plane.Frontier.PentBudget.nonneg
+#print axioms Xinghan.Plane.Frontier.PentBudget.dominates
+#print axioms Xinghan.Plane.Frontier.PentBudget.sum_cap
+#print axioms Xinghan.Plane.Frontier.PentBudget.floor
+#print axioms Xinghan.Plane.Frontier.PentBudget.adjacent
+#print axioms Xinghan.Plane.Frontier.PentBudget.pick
+#print axioms Xinghan.Plane.Frontier.point_sum
+#print axioms Xinghan.Plane.Frontier.domino_sum
+#print axioms Xinghan.Plane.Frontier.domino_cut
+#print axioms Xinghan.Plane.Frontier.PentBudget.cut
+#print axioms Xinghan.Plane.Frontier.ShortDeck.put
+#print axioms Xinghan.Plane.Frontier.PentBudget.short_ind
+#print axioms Xinghan.Plane.Frontier.PentBudget.short
+#print axioms Xinghan.Plane.Frontier.PentBudget.pack
+#print axioms Xinghan.Plane.Frontier.ShortDeck.bounds
+#print axioms Xinghan.Plane.Frontier.PentDeck.minimal
+#print axioms Xinghan.Plane.Frontier.PentBudget.no_empty
+#print axioms Xinghan.Plane.Frontier.common_deck_iff
+#print axioms Xinghan.Plane.Frontier.FiveCap.budget
+#print axioms Xinghan.Plane.Frontier.FiveCap.decode
+#print axioms Xinghan.Plane.Frontier.FiveCap.no_empty_iff
+#print axioms Xinghan.Plane.Frontier.FullFan.exit_total
+#print axioms Xinghan.Plane.Frontier.FullFan.deck_exit
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -3906,3 +3936,8 @@ import RimProbeSoloCertificate
 #check Xinghan.Plane.Frontier.joint_floor
 #check Xinghan.Plane.Frontier.solo_certificate
 #check Xinghan.Plane.Frontier.no_records
+#check Xinghan.Plane.Frontier.FiveCap.five_gaps
+#check Xinghan.Plane.Frontier.PentBudget.pack
+#check Xinghan.Plane.Frontier.PentDeck.minimal
+#check Xinghan.Plane.Frontier.FiveCap.no_empty_iff
+#check Xinghan.Plane.Frontier.FullFan.deck_exit

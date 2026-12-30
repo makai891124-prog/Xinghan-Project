@@ -204,7 +204,11 @@ RimProbeWindowNine
 RimProbeBlockSelections
 RimProbeOrbitFloor RimProbeMixedBlocks RimProbeRigidBlocks RimProbeOrbitTest
 RimProbeJointFloor
-RimProbeSoloCertificate AuditRoute
+RimProbeSoloCertificate
+RimProbePentLevel
+RimProbePentGap RimProbePentBudget RimProbePentPeel RimProbePentDomino RimProbePentShort RimProbePentPack RimProbePentOptimal RimProbePentRebuild
+RimProbePentDecode
+RimProbePentSurvival AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
