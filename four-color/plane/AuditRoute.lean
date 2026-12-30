@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeGapTrade
+import RimProbeStarTest
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3391,6 +3391,72 @@ import RimProbeGapTrade
 #print axioms Xinghan.Plane.Frontier.ear_distinct
 #print axioms Xinghan.Plane.Frontier.ear_trade
 #print axioms Xinghan.Plane.Frontier.ear_double
+#print axioms Xinghan.Plane.Frontier.BlockOrbit.posts
+#print axioms Xinghan.Plane.Frontier.BlockOrbit.fenced
+#print axioms Xinghan.Plane.Frontier.BlockOrbit.sides
+#print axioms Xinghan.Plane.Frontier.sideUndo
+#print axioms Xinghan.Plane.Frontier.star_unchanged
+#print axioms Xinghan.Plane.Frontier.otherArc.off
+#print axioms Xinghan.Plane.Frontier.SealedDisk.move
+#print axioms Xinghan.Plane.Frontier.Travel.trans
+#print axioms Xinghan.Plane.Frontier.Travel.restrict
+#print axioms Xinghan.Plane.Frontier.SealedDisk.travel
+#print axioms Xinghan.Plane.Frontier.Travel.rename
+#print axioms Xinghan.Plane.Frontier.Travel.weight
+#print axioms Xinghan.Plane.Frontier.bothWays.trans
+#print axioms Xinghan.Plane.Frontier.bothWays.shrink
+#print axioms Xinghan.Plane.Frontier.bothWays.invariant
+#print axioms Xinghan.Plane.Frontier.SealedDisk.trip
+#print axioms Xinghan.Plane.Frontier.SealedDisk.inside_trip
+#print axioms Xinghan.Plane.Frontier.SealedDisk.tint
+#print axioms Xinghan.Plane.Frontier.SealedDisk.outside_trip
+#print axioms Xinghan.Plane.Frontier.SealedDisk.left_gate
+#print axioms Xinghan.Plane.Frontier.SealedDisk.left_between
+#print axioms Xinghan.Plane.Frontier.SealedDisk.left_exit
+#print axioms Xinghan.Plane.Frontier.SealedDisk.right_gate
+#print axioms Xinghan.Plane.Frontier.SealedDisk.right_between
+#print axioms Xinghan.Plane.Frontier.SealedDisk.right_exit
+#print axioms Xinghan.Plane.Frontier.SealedDisk.left_route
+#print axioms Xinghan.Plane.Frontier.SealedDisk.right_route
+#print axioms Xinghan.Plane.Frontier.SealedDisk.half_loop
+#print axioms Xinghan.Plane.Frontier.SealedDisk.repeated
+#print axioms Xinghan.Plane.Frontier.SealedDisk.edge_return
+#print axioms Xinghan.Plane.Frontier.SealedDisk.edge_bound
+#print axioms Xinghan.Plane.Frontier.SealedDisk.edge_half
+#print axioms Xinghan.Plane.Frontier.SealedDisk.twice
+#print axioms Xinghan.Plane.Frontier.FiveCap.sealed
+#print axioms Xinghan.Plane.Frontier.FiveCap.edge_count
+#print axioms Xinghan.Plane.Frontier.free_slot_equal
+#print axioms Xinghan.Plane.Frontier.free_slot_four
+#print axioms Xinghan.Plane.Frontier.FiveCap.blank_split
+#print axioms Xinghan.Plane.Frontier.FiveCap.eight
+#print axioms Xinghan.Plane.Frontier.FullFan.eight_multiple
+#print axioms Xinghan.Plane.Frontier.star_changed
+#print axioms Xinghan.Plane.Frontier.SealedDisk.closed_move
+#print axioms Xinghan.Plane.Frontier.Across.trans
+#print axioms Xinghan.Plane.Frontier.SealedDisk.paint
+#print axioms Xinghan.Plane.Frontier.SealedDisk.across
+#print axioms Xinghan.Plane.Frontier.SealedDisk.turn0
+#print axioms Xinghan.Plane.Frontier.SealedDisk.turn1
+#print axioms Xinghan.Plane.Frontier.SealedDisk.turn2
+#print axioms Xinghan.Plane.Frontier.SealedDisk.turn3
+#print axioms Xinghan.Plane.Frontier.SealedDisk.turn4
+#print axioms Xinghan.Plane.Frontier.spareFlip_moves
+#print axioms Xinghan.Plane.Frontier.spareFlip_inverse
+#print axioms Xinghan.Plane.Frontier.spareFlip_free
+#print axioms Xinghan.Plane.Frontier.SealedDisk.five_exchange
+#print axioms Xinghan.Plane.Frontier.spareFlip_avoids
+#print axioms Xinghan.Plane.Frontier.spareFlip_natural
+#print axioms Xinghan.Plane.Frontier.SealedDisk.exchange_names
+#print axioms Xinghan.Plane.Frontier.full_pattern
+#print axioms Xinghan.Plane.Frontier.Across.backshift
+#print axioms Xinghan.Plane.Frontier.FiveCap.shift_sealed
+#print axioms Xinghan.Plane.Frontier.FiveCap.all_exchange
+#print axioms Xinghan.Plane.Frontier.FiveCap.exchange_row
+#print axioms Xinghan.Plane.Frontier.Across.mask_bound
+#print axioms Xinghan.Plane.Frontier.Across.mask_eq
+#print axioms Xinghan.Plane.Frontier.FiveCap.sheet_symmetry
+#print axioms Xinghan.Plane.Frontier.FullFan.exit_by_sheet
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -3968,3 +4034,13 @@ import RimProbeGapTrade
 #check Xinghan.Plane.Frontier.FiveCap.two_levels
 #check Xinghan.Plane.Frontier.ear_trade
 #check Xinghan.Plane.Frontier.ear_double
+#check Xinghan.Plane.Frontier.SealedDisk.move
+#check Xinghan.Plane.Frontier.SealedDisk.left_route
+#check Xinghan.Plane.Frontier.SealedDisk.edge_return
+#check Xinghan.Plane.Frontier.SealedDisk.edge_half
+#check Xinghan.Plane.Frontier.FiveCap.eight
+#check Xinghan.Plane.Frontier.FullFan.eight_multiple
+#check Xinghan.Plane.Frontier.SealedDisk.five_exchange
+#check Xinghan.Plane.Frontier.FiveCap.exchange_row
+#check Xinghan.Plane.Frontier.FiveCap.sheet_symmetry
+#check Xinghan.Plane.Frontier.FullFan.exit_by_sheet

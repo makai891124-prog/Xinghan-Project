@@ -212,7 +212,15 @@ RimProbePentSurvival
 RimProbeGapCode
 RimProbeGapTable RimProbeGapCouple RimProbeGapEars RimProbeGapTransfer
 RimProbeGapDark
-RimProbeGapTrade AuditRoute
+RimProbeGapTrade
+RimProbeTwoPosts
+RimProbeStarMove RimProbeStarSealed RimProbeStarTravel RimProbeStarStat RimProbeStarBoth RimProbeStarInside RimProbeStarOutside RimProbeLeftStar RimProbeRightStar RimProbeStarLoop RimProbeStarReturn RimProbeStarHalf RimProbeStarCap RimProbeStarBlank
+RimProbeStarEight
+RimProbeStarMultiple
+RimProbeStarChanged
+RimProbeStarAcross RimProbeStarAlong RimProbeStarTurnA RimProbeStarTurnB RimProbeStarExchange RimProbeStarNatural RimProbeStarRotated RimProbeStarEvery
+RimProbeStarMask
+RimProbeStarTest AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
