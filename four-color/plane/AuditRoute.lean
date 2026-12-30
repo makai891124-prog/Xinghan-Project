@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import MixThirds
+import MixCritical
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -2350,6 +2350,45 @@ import MixThirds
 #print axioms Xinghan.Plane.Marginal.thirds_on_plane
 #print axioms Xinghan.Plane.Marginal.chosen_iff
 #print axioms Xinghan.Plane.Marginal.chosen_perfect
+#print axioms Xinghan.Plane.Marginal.Ensemble.charge_mean
+#print axioms Xinghan.Plane.Marginal.Ensemble.below
+#print axioms Xinghan.Plane.Marginal.charge_nn
+#print axioms Xinghan.Plane.Marginal.Ensemble.tight_on
+#print axioms Xinghan.Plane.Marginal.price_lt
+#print axioms Xinghan.Plane.Marginal.price_three
+#print axioms Xinghan.Plane.Marginal.pressure_third
+#print axioms Xinghan.Plane.Marginal.pressure_nn
+#print axioms Xinghan.Plane.Marginal.pressure_full
+#print axioms Xinghan.Plane.Marginal.failure_cost
+#print axioms Xinghan.Plane.Marginal.bill_mean
+#print axioms Xinghan.Plane.Marginal.select_below
+#print axioms Xinghan.Plane.Marginal.restrained_pass
+#print axioms Xinghan.Plane.Marginal.three_pass
+#print axioms Xinghan.Plane.Marginal.many_tests
+#print axioms Xinghan.Plane.Marginal.at_most_three
+#print axioms Xinghan.Plane.Marginal.three_tests
+#print axioms Xinghan.Plane.Marginal.five_fives
+#print axioms Xinghan.Plane.Marginal.budget_cover
+#print axioms Xinghan.Plane.Marginal.cut_le_size
+#print axioms Xinghan.Plane.Marginal.sixth_cut
+#print axioms Xinghan.Plane.Marginal.rest_load
+#print axioms Xinghan.Plane.Marginal.at_least_five
+#print axioms Xinghan.Plane.Marginal.sixth
+#print axioms Xinghan.Plane.Marginal.rest_preserves
+#print axioms Xinghan.Plane.Marginal.rest_bill
+#print axioms Xinghan.Plane.Marginal.equality_rule
+#print axioms Xinghan.Plane.Marginal.expense_mean
+#print axioms Xinghan.Plane.Marginal.missed
+#print axioms Xinghan.Plane.Marginal.exact_expense
+#print axioms Xinghan.Plane.Marginal.ends_only
+#print axioms Xinghan.Plane.Marginal.extreme
+#print axioms Xinghan.Plane.Marginal.signed_cut
+#print axioms Xinghan.Plane.Marginal.no_integer
+#print axioms Xinghan.Plane.Marginal.signed_gap
+#print axioms Xinghan.Plane.Marginal.signed_middle
+#print axioms Xinghan.Plane.Marginal.critical_family
+#print axioms Xinghan.Plane.Marginal.signed_family
+#print axioms Xinghan.Plane.Marginal.six_fives
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -2659,3 +2698,13 @@ import MixThirds
 #check Xinghan.Plane.Marginal.mixed_iff
 #check Xinghan.Plane.Marginal.thirds_on_plane
 #check Xinghan.Plane.Marginal.chosen_perfect
+#check Xinghan.Plane.Marginal.many_tests
+#check Xinghan.Plane.Marginal.three_tests
+#check Xinghan.Plane.Marginal.five_fives
+#check Xinghan.Plane.Marginal.sixth
+#check Xinghan.Plane.Marginal.equality_rule
+#check Xinghan.Plane.Marginal.extreme
+#check Xinghan.Plane.Marginal.signed_middle
+#check Xinghan.Plane.Marginal.critical_family
+#check Xinghan.Plane.Marginal.signed_family
+#check Xinghan.Plane.Marginal.six_fives

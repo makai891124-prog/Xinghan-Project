@@ -91,7 +91,10 @@ JoinOddFoot JoinSpokes
 MixNetwork MixEnsemble MixSupport MixSeats MixSingle MixTake MixProper
 MixStep MixRemainder MixProgress MixProject MixNewMass
 MixContract MixPick MixJoint MixMarginals MixGlue
-MixDecompose MixCount MixPlane MixThirds AuditRoute
+MixDecompose MixCount MixPlane MixThirds
+MixCharge MixPressure MixBill MixMany MixThree
+MixSixth MixEqual MixExtreme
+MixSigned MixCritical AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
