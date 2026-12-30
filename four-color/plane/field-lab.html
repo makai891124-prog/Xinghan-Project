@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五边形实验台 · 星汉计划</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f5ee;--paper:#fffefa;--ink:#172f37;--edge:#90a39c;--mute:#48615f;--hair:#d0d9d1;--accent:#00695d;--tint:#e0f1e6;--hot:#a14421;--note:#fff1d9;--screen:#f0f4ef}
+@media(prefers-color-scheme:dark){:root{--bg:#0c171e;--paper:#14232b;--ink:#f4f2df;--edge:#6f928d;--mute:#b1c9c9;--hair:#365052;--accent:#87e8c6;--tint:#163d3b;--hot:#ffbe94;--note:#483022;--screen:#0f2026}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:28px clamp(12px,3vw,36px) 50px}
+header{border-top:4px solid var(--accent);padding-top:14px}
+small,header div,footer,.small{color:var(--mute);font-size:14px}
+header div,.row,nav,.choices{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header div{justify-content:space-between;letter-spacing:.08em;font-weight:700}
+h1,h2,h3,p{margin:.36em 0}
+h1{font:700 clamp(29px,5vw,45px)/1.4 "Songti SC",SimSun,serif}
+h2{font-size:22px;line-height:1.5}h3{font-size:17px}
+nav{gap:5px;margin:17px 0}
+button{font:inherit;line-height:1.35;border:1px solid var(--hair);border-radius:7px;color:var(--ink);background:var(--paper);cursor:pointer;min-height:42px;padding:8px 13px}
+button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,[role=button]:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button[aria-pressed=true]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1.08fr;border:1px solid var(--hair);border-radius:14px;overflow:hidden;background:var(--paper)}
+.grid>div{padding:clamp(14px,2.5vw,28px);min-width:0}
+.grid>div:first-child{background:var(--screen);border-right:1px solid var(--hair)}
+svg{display:block;width:100%;max-width:430px;margin:auto}
+svg text{font-family:system-ui,sans-serif;font-size:16px;font-weight:700;text-anchor:middle;dominant-baseline:central;user-select:none;pointer-events:none}
+svg [role=button]{cursor:pointer;touch-action:manipulation}
+svg [role=button]:hover circle{stroke:var(--accent);stroke-width:4}
+.key{font:700 15px ui-monospace,Consolas,monospace;color:var(--accent);letter-spacing:.07em}
+.row{justify-content:space-between}
+strong{color:var(--accent)}
+.out{padding:10px 14px;background:var(--tint);border-radius:8px;margin:14px 0;color:var(--accent);font-weight:bold}
+.out.off{background:var(--note);color:var(--hot)}
+table{border-collapse:collapse;width:100%;text-align:center;margin:8px 0 16px;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--hair);padding:5px;font-weight:normal}
+th{color:var(--mute);font-size:14px}
+td.active{color:var(--accent);font-weight:700;background:var(--tint)}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:14px 0;text-align:center}
+.five div{padding:6px 0;background:var(--screen);border-radius:6px}
+.five b,.num b{display:block;font-size:22px;font-weight:650;line-height:1.5;letter-spacing:normal}
+.five div.active{background:var(--tint);color:var(--accent)}
+.five span{font-size:12px;color:var(--mute)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.num{background:var(--screen);padding:10px 14px;border-radius:6px;color:var(--mute);font-size:14px}
+.num b{color:var(--ink);font-size:26px}
+input[type=range]{accent-color:var(--accent);width:100%;height:35px}
+hr{border:0;border-bottom:1px solid var(--hair);margin:17px 0}
+a{color:var(--accent);text-underline-offset:3px}
+details{padding:14px 0;border-bottom:1px solid var(--hair)}
+summary{cursor:pointer;font-weight:bold}
+footer{padding:14px 0}
+@media(max-width:740px){main{padding-top:13px}body{font-size:15px}.grid{grid-template-columns:1fr}.grid>div:first-child{border:0;border-bottom:1px solid var(--hair)}nav button{padding:7px;flex:1;font-size:14px}nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}svg{max-width:340px}h2{font-size:19px}.grid>div{padding:14px}.num b{font-size:21px}td,th{padding:3px 1px}}
+</style>
+<main>
+<header><div><span>星汉计划　/　四色研究</span><span>离线实验台</span></div>
+<h1>一个圆点，能改变什么？</h1>
+<p>从两份相消的读数开始，试一试怎样把它们分开。再看同样的动作放回整张图后会发生什么。</p></header>
+<nav aria-label="选择实验"><button data-lab="0">01　补片</button><button data-lab="1">02　筹码</button><button data-lab="2">03　整图</button></nav>
+<section id="patch">
+<div class="grid"><div><div class="row"><span class="key">01 / 五边形补片</span><button id="nextFill">换一份内部填法</button></div>
+<svg id="cap" viewBox="0 0 380 350" aria-label="点击外圈圆点改变色值"></svg>
+<div class="choices"><button id="three">三色外圈</button><button id="four">四色外圈</button><button id="dot" aria-pressed="false">中心加一点</button></div>
+<p class="small">点外圈的大圆，自动跳过会与相邻点撞色的色值。也可以用 Tab 选中后按回车。数字和字母是色名。</p></div>
+<div><h2>同一外圈，两种补法</h2><p id="plain"></p><p>这里再围一圈五个点，最后放入中心。下表按中心的色值分组，对所有合法填法的边权相加。</p>
+<div id="scores"></div><div class="out" role="status" id="sum"></div>
+<p id="explain"></p><small>“换一份内部填法”只改变左图。右边的总和把全部填法都算进去。</small>
+</div></div>
+<details><summary>颜色如何相乘，为什么读到零也可能有解？</summary><p>四个数是 0、1、α、β，β = α + 1。相加时把同一项成对划掉。非零数依次乘 α，按 1 → α → β → 1 循环。每条新增边先把两端相加，再把 20 条边的结果全部相乘。同色边贡献零。加点时再乘中心颜色。两份一样大的数相加得到零，即使它们各自非零。</p><p>外圈已有的五条边留给外部图计算。固定合法外圈后，内部求和是一个关于中心色值的二次多项式，最高次系数为 1。遍历四种色值求和会抹掉常数、一次和二次项。加一点把最高次推到三次，四种色值的三次幂相加得到 1。</p></details>
+</section>
+<section id="tips" hidden>
+<div class="grid"><div><div class="row"><span class="key">02 / 端点计数</span><span id="degree"></span></div>
+<svg id="tokens" viewBox="0 0 380 350" aria-label="点击顶点改变圆点数"></svg>
+<div class="choices"><button id="odd">一对留下</button><button id="even">两对抵消</button><button id="reset">全部清空</button></div>
+<p class="small">点大圆将里面的圆点数从 0 循环加到 3。A 到 E 只是顶点的名字。这里画的五边形已经加上两条对角线。</p></div>
+<div><h2>七条边，各发一枚筹码</h2><p>要检查中心能不能补好，先在外圈额外选两处各加一点。然后让每条边把一枚筹码发给一个端点。每个顶点的圆点和筹码之和都必须为 3、6、9……</p>
+<div class="five" id="counts"></div>
+<p class="small">上面每格给出额外点对及合格方案数。深色数字表示奇数。十格算的是同一张图。</p>
+<div class="out" role="status" id="total"></div><p id="reason"></p>
+</div></div>
+<details><summary>为什么正好是十格？</summary><p>若直接在外圈中间放一点，它和五个邻点共连五条边。把中心的四种色值都求和，五个括号里只有取三次中心色值的项可以留下来。另两次要从五个邻点中选，有十种选法。这张例图有 96 份外圈着色，其中 24 份可以补好中心。改动圆点仅改变能否读到这个事实。</p></details>
+</section>
+<section id="whole" hidden>
+<div class="grid"><div><div class="row"><span class="key">03 / 球面拼接</span><span class="small">从北极看</span></div><svg id="belt" viewBox="0 0 380 380" aria-label="球面上共享顶点的五边形补片"></svg><label for="pieces">补片数 <strong id="k"></strong></label><input type="range" min="3" max="27" value="7" step="1" id="pieces"><p class="small">一个扇区是一块补片。扇区共用从北极到外圈的边。外圈每条短边的两个端点还要在球面背后与同一个南极相连，图中省去背面。</p></div>
+<div><h2>每块都得有自己的标记</h2>
+<p>把第一步的补片放进同一张图。只要有一块的六个新增顶点全空，先加这一块的内部贡献就得到零，其他部分怎样变化都无法挽回。</p>
+<div class="nums" id="data"></div>
+<div class="out" id="lower" role="status"></div>
+<p id="bound"></p>
+<p class="small">这个界只给必要条件。每块中心放一点能让外部原来的读数保持不变，外部也需要合适的标记。</p>
+</div></div>
+<details><summary>球面拼法与证明范围</summary><p>北极周围排一圈上点，每个扇区外侧有两个下点。下点依次连成一个圈。每个上点接相邻的两个下点，每个下点再连到南极。这留下若干个五边形。全部放入相同补片，就得到球面三角剖分。</p><p>Lean 核对了任意块数的有向边配对、三角面的衔接、连通性和欧拉等式。这族图既能着色，又能使固定总点数以内的所有读数为零。它没有排除随图选择更多点的办法。</p></details>
+</section>
+<footer>星汉计划 · 这是三个局部或特定图族的实验。一般平面图的奇数读数存在性仍是待证明的目标。<br>
+<a href="FIELD-PARITY.md">端点计数说明</a>　<a href="FIVE-BAND.md">补片公式</a>　<a href="BELT-LIMIT.md">图族证明</a>　<a href="README.md">研究目录</a></footer>
+<noscript>交互实验需要浏览器本地运行 JavaScript。可以直接阅读下方链接中的数学说明。</noscript>
+</main>
+<script>
+"use strict";
+const $=s=>document.getElementById(s), F=[0,1,2,3], Q=["0","1","α","β"], W=["A","B","C","D","E"], N=[0,1,2,3,4];
+const mlt=(a,b)=>a*b?1+(a+b-2)%3:0, plus=a=>a.reduce((v,x)=>v^x,0), mul=a=>a.reduce(mlt,1);
+const ring=N.map(i=>[i,(i+1)%5]), pairs=N.flatMap(i=>N.slice(i+1).map(j=>[i,j]));
+const alphabet=(n,k=0)=>Array.from({length:n},(_,i)=>(k>>(2*i))&3), all=n=>Array.from({length:4**n},(_,k)=>alphabet(n,k));
+const valid=w=>ring.every(([i,j])=>w[i]!==w[j]), perimeter=w=>mul(ring.map(([i,j])=>w[i]^w[j]));
+const distance=(c,w)=>mul(w.map(v=>c^v)), refills=all(5).filter(valid).flatMap(r=>F.filter(t=>!r.includes(t)).map(t=>({r,t,w:mlt(perimeter(r),distance(t,r))})));
+const polar=(r,i)=>[190+r*Math.sin(i*Math.PI*2),178-r*Math.cos(i*Math.PI*2)];
+function line(a,b,o=1,h=2,c="var(--edge)"){return '<line x1="'+a[0]+'" x2="'+b[0]+'" y1="'+a[1]+'" y2="'+b[1]+'" opacity="'+o+'" stroke-width="'+h+'" stroke="'+c+'"/>'}
+function circ(p,r,col,border="var(--paper)",sw=2){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+col+'" stroke="'+border+'" stroke-width="'+sw+'"/>'}
+function label(p,value,col="var(--ink)"){return '<text x="'+p[0]+'" y="'+p[1]+'" fill="'+col+'">'+value+'</text>'}
+function action(s,i,desc){return '<g tabindex="0" role="button" data-i="'+i+'" aria-label="'+desc+'">'+s+'</g>'}
+function activate(svg,go){
+ for(const el of svg.querySelectorAll("[data-i]")){
+   const i=+el.dataset.i;
+   el.onclick=()=>go(i);
+   el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(i);svg.querySelectorAll("[data-i]")[i].focus()}};
+ }
+}
+
+const ink=["#285589","#9b3e45","#007367","#894f10"];
+const chip=(p,t,r)=>circ(p,r,ink[t])+label(p,Q[t],"white");
+let w=[0,1,0,2,3],show=0,dot=false;
+function contributions(w){
+ return refills.map(({r,t,w:v})=>({r,t,v:mlt(v,mul(ring.map(([i,j])=>mlt(r[i]^w[i],r[i]^w[j]))))})).filter(y=>y.v)
+}
+function drawPatch(){
+ const a=contributions(w), f=a[show%a.length], T=F.map(t=>plus(a.filter(s=>s.t===t).map(s=>s.v)));
+ const vals=T.map((y,t)=>dot?mlt(y,t):y), result=plus(vals);
+ const P=N.map(i=>polar(144,i/5)), U=N.map(i=>polar(71,(i+.5)/5)), H=[190,178];
+ let fig="";
+ for(const [i,j] of ring)fig+=line(P[i],P[j],1,3,"var(--mute)")+line(U[i],P[i])+line(U[i],P[j])+line(U[i],U[j])+line(H,U[i]);
+ for(const i of N)fig+=chip(U[i],f.r[i],17)+action(chip(P[i],w[i],24),i,W[i]+" 的颜色是 "+Q[w[i]]+"，点击换色");
+ fig+=chip(H,f.t,20);
+ if(dot)fig+=circ([207,161],6,"#ffe889","#523500",1.5);
+ $("cap").innerHTML=fig;
+ activate($("cap"),i=>{do{w[i]=(w[i]+1)%4}while(!valid(w));show=0;drawPatch()});
+ $("plain").textContent=new Set(w).size===4?"外圈已经用完四色。只放一个中心并连到五个点，中心无色可用。":"外圈只用了三色。若只放一个中心，可以选 "+Q[F.find(t=>!w.includes(t))]+"。";
+ $("nextFill").textContent="换填法　"+(show%a.length+1)+" / "+a.length;
+ $("dot").setAttribute("aria-pressed",dot);
+ $("dot").textContent=dot?"取下圆点":"中心加一点";
+ $("scores").innerHTML='<table><tr><th>中心颜色</th><th>合法填法</th><th>边权和</th><th>'+(dot?"乘色值后":"当前贡献")+'</th></tr>'+
+ F.map(t=>'<tr><td>'+Q[t]+'</td><td>'+a.filter(s=>s.t===t).length+'</td><td>'+Q[T[t]]+'</td><td class="'+(vals[t]?"active":"")+'">'+Q[vals[t]]+'</td></tr>').join("")+'</table>';
+ $("sum").className="out"+(result?"":" off");
+ $("sum").textContent=vals.map(x=>Q[x]).join(" + ")+" = "+Q[result];
+ $("explain").textContent=dot?"两份填法的中心颜色不同。分别乘上各自的中心色值之后，相加得到 1。":"两份填法都合法，各自的边权相等。四元素域里相同的两个数相加就消掉了。试试给中心放一点。";
+}
+$("dot").onclick=()=>{dot=!dot;drawPatch()};
+$("nextFill").onclick=()=>{show++;drawPatch()};
+$("three").onclick=()=>{w=[0,1,0,1,2];show=0;drawPatch()};
+$("four").onclick=()=>{w=[0,1,0,2,3];show=0;drawPatch()};
+const E=ring.concat([[0,2],[0,3]]), vectors=Array.from({length:128},(_,i)=>{
+ const a=N.map(()=>0);
+ E.forEach((e,k)=>a[e[(i>>k)&1]]++);
+ return a;
+});
+let m=[0,0,1,2,3];
+function readTips(m){
+ return pairs.map(([i,j])=>vectors.filter(v=>v.every((s,n)=>{
+   const r=s+m[n]+(n===i||n===j?1:0);
+   return r>0&&r%3===0;
+ })).length);
+}
+function drawTips(){
+ const P=N.map(i=>polar(133,i/5)),nums=readTips(m),sum=nums.reduce((a,x)=>a+x,0),d=m.reduce((a,x)=>a+x,0);
+ let fig=E.map(([i,j])=>line(P[i],P[j],1,2.6)).join("");
+ N.forEach(i=>{fig+=action(circ(P[i],25,m[i]?"var(--accent)":"var(--paper)","var(--edge)")+label(P[i],m[i],m[i]?"var(--paper)":"var(--ink)"),i,W[i]+" 现有 "+m[i]+" 点，点击改变")+label(polar(170,i/5),W[i])});
+ $("tokens").innerHTML=fig;activate($("tokens"),i=>{m[i]=(m[i]+1)%4;drawTips()});
+ $("degree").textContent="原有 "+d+" 点";
+ $("counts").innerHTML=nums.map((x,i)=>'<div class="'+(x%2?'active':'')+'"><span>'+pairs[i].map(j=>W[j]).join("")+'</span><b>'+x+'</b></div>').join("");
+ $("total").className="out"+(sum%2?"":" off");
+ $("total").textContent="合计 "+sum+" 份，"+(sum%2?"奇数。确认能补好。":"偶数。这次没有读出信号。");
+ $("reason").textContent=d<6?"只有 "+(d+9)+" 枚，五处每处至少需要 3 枚，还不够。":d%3?"加两点和七枚筹码后总数是 "+(d+9)+"，不能被 3 整除。":sum%2?"至少有一份能补回中心的着色。这一行的非零读数足以作证。":sum?"合格方案成对抵消了。试试把点数挪到别的位置，图的形状和合法着色都不会变。":"这种摆法没有合格的端点选择。能否着色还需要看其他摆法。";
+}
+$("odd").onclick=()=>{m=[1,2,3,0,0];drawTips()};
+$("even").onclick=()=>{m=[0,0,1,2,3];drawTips()};
+$("reset").onclick=()=>{m=[0,0,0,0,0];drawTips()};
+
+function drawBelt(){
+ const k=+$("pieces").value,O=[190,190];
+ const pt=(i,r)=>[190+r*Math.sin(i*2*Math.PI/k),190-r*Math.cos(i*2*Math.PI/k)];
+ const width=Math.min(2.5,10/k),size=Math.min(5,29/k),fill="var(--screen)",edge="var(--mute)";
+ let strokes="",dots="";
+ for(let i=0;i<k;i++){
+   const a=pt(i,109),l=pt(i+.27,174),r=pt(i+.73,174),x=pt(i+1,109),u=pt(i+1.27,174);
+   const y=[O,a,l,r,x],z=[0,1].map(h=>y.reduce((n,P)=>n+P[h],0)/5);
+   const q=ring.map(([j,v])=>[0,1].map(h=>.38*z[h]+.31*(y[j][h]+y[v][h])));
+   for(const [j,v] of ring){
+    strokes+=line(y[j],y[v],1,width,edge)+line(q[j],q[v],1,width*.75)+line(q[j],y[j],.84,width*.64)+line(q[j],y[v],.84,width*.64)+line(q[j],z,.84,width*.64);
+    dots+=circ(q[j],size*.74,edge,fill,.6);
+   }
+   strokes+=line(r,u,1,width,edge);
+   dots+=circ(a,size,edge,fill,1)+circ(l,size,edge,fill,1)+circ(r,size,edge,fill,1)+circ(z,size*1.3,"var(--hot)",fill,.8);
+ }
+ $("belt").innerHTML=strokes+dots+circ(O,6,edge,fill,1);
+ $("k").textContent=k;
+ $("data").innerHTML=[["顶点",9*k+2],["边",27*k],["三角面",18*k],["圆点至少",k]].map(([s,x])=>'<div class="num">'+s+'<b>'+x+'</b></div>').join("");
+ const d=Math.max(6,Math.ceil(k/3)*3);
+ $("lower").textContent="按三步一层计算，最早只能从 "+d+" 点开始找。";
+ $("bound").textContent="图中 "+k+" 个高亮位置是补片的中心。"+(k>6?"如果只放 6 点，至少有 "+(k-6)+" 块完全空着。整图读数必定为零。":"把滑块移到 7 或更高，观察为什么只放六点总会漏掉一整块。");
+}
+$("pieces").oninput=drawBelt;
+function jump(n){
+ document.querySelectorAll("[data-lab]").forEach((a,i)=>a.setAttribute("aria-pressed",i===n));
+ ["patch","tips","whole"].forEach((id,i)=>$(id).hidden=i!==n)
+}
+document.querySelectorAll("[data-lab]").forEach(a=>a.onclick=()=>jump(+a.dataset.lab));
+drawPatch();drawTips();drawBelt();jump(0)
+</script>
+</html>

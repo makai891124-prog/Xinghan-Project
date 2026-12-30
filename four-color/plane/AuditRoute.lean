@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeFieldFive
+import RimProbeBoxLimit
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -4649,6 +4649,118 @@ import RimProbeFieldFive
 #print axioms Xinghan.Plane.Frontier.FullFan.port_odd
 #print axioms Xinghan.Plane.Frontier.odd_five_iff
 #print axioms Xinghan.Plane.Frontier.real_plane_of_odd_five
+#print axioms Xinghan.Plane.Frontier.huePower.char
+#print axioms Xinghan.Plane.Frontier.barBox.times
+#print axioms Xinghan.Plane.Frontier.barBox.trace
+#print axioms Xinghan.Plane.Frontier.barBox.loop
+#print axioms Xinghan.Plane.Frontier.Box2.left_total
+#print axioms Xinghan.Plane.Frontier.Box2.right_total
+#print axioms Xinghan.Plane.Frontier.Box2.trace_total
+#print axioms Xinghan.Plane.Frontier.Box2.loop_total
+#print axioms Xinghan.Plane.Frontier.spokeWeight.moment
+#print axioms Xinghan.Plane.Frontier.spokeWeight.first
+#print axioms Xinghan.Plane.Frontier.spokeBox.total
+#print axioms Xinghan.Plane.Frontier.bandTrace.quadratic
+#print axioms Xinghan.Plane.Frontier.bandTrace.silent
+#print axioms Xinghan.Plane.Frontier.bandTrace.one
+#print axioms Xinghan.Plane.Frontier.bandLead.edge
+#print axioms Xinghan.Plane.Frontier.bandLead.proper
+#print axioms Xinghan.Plane.Frontier.bandRow.loop
+#print axioms Xinghan.Plane.Frontier.bandRow.total
+#print axioms Xinghan.Plane.Frontier.bandScore.zero
+#print axioms Xinghan.Plane.Frontier.bandScore.one
+#print axioms Xinghan.Plane.Frontier.bandScore.any
+#print axioms Xinghan.Plane.Frontier.spokeWeight.legal
+#print axioms Xinghan.Plane.Frontier.five_all
+#print axioms Xinghan.Plane.Frontier.bandRow.legal
+#print axioms Xinghan.Plane.Frontier.bandOK.extend
+#print axioms Xinghan.Plane.Frontier.setBranch.inj
+#print axioms Xinghan.Plane.Frontier.branchTip.inj
+#print axioms Xinghan.Plane.Frontier.bandEdge.inj
+#print axioms Xinghan.Plane.Frontier.liftEdge.inj
+#print axioms Xinghan.Plane.Frontier.bandGraph.card
+#print axioms Xinghan.Plane.Frontier.Patched.card
+#print axioms Xinghan.Plane.Frontier.portProduct4
+#print axioms Xinghan.Plane.Frontier.portProduct5
+#print axioms Xinghan.Plane.Frontier.bandEdge.product
+#print axioms Xinghan.Plane.Frontier.ringProduct.total
+#print axioms Xinghan.Plane.Frontier.bandEdge.read
+#print axioms Xinghan.Plane.Frontier.bandGraph.read
+#print axioms Xinghan.Plane.Frontier.bandGraph.spots
+#print axioms Xinghan.Plane.Frontier.bandGraph.factor
+#print axioms Xinghan.Plane.Frontier.bandGraph.total
+#print axioms Xinghan.Plane.Frontier.centerDots.spots
+#print axioms Xinghan.Plane.Frontier.localTrace.score
+#print axioms Xinghan.Plane.Frontier.bandGraph.keep
+#print axioms Xinghan.Plane.Frontier.bandGraph.transfer
+#print axioms Xinghan.Plane.Frontier.bandGraph.mute
+#print axioms Xinghan.Plane.Frontier.bandGraph.units
+#print axioms Xinghan.Plane.Frontier.bandGraph.floor
+#print axioms Xinghan.Plane.Frontier.tipCount.any
+#print axioms Xinghan.Plane.Frontier.bandGraph.lifts
+#print axioms Xinghan.Plane.Frontier.markBand.card
+#print axioms Xinghan.Plane.Frontier.bandGraph.high
+#print axioms Xinghan.Plane.Frontier.belt_slots
+#print axioms Xinghan.Plane.Frontier.beltEdge.inverse
+#print axioms Xinghan.Plane.Frontier.beltEdge.inj
+#print axioms Xinghan.Plane.Frontier.beltGate.apart
+#print axioms Xinghan.Plane.Frontier.beltBase.card
+#print axioms Xinghan.Plane.Frontier.beltBase.painted
+#print axioms Xinghan.Plane.Frontier.beltBase.fits
+#print axioms Xinghan.Plane.Frontier.beltAssembly.size
+#print axioms Xinghan.Plane.Frontier.beltAssembly.live
+#print axioms Xinghan.Plane.Frontier.beltAssembly.low
+#print axioms Xinghan.Plane.Frontier.aroundBelt.unbounded
+#print axioms Xinghan.Plane.Frontier.names_count
+#print axioms Xinghan.Plane.Frontier.roll3.third
+#print axioms Xinghan.Plane.Frontier.reverseArc.twice
+#print axioms Xinghan.Plane.Frontier.follows.names
+#print axioms Xinghan.Plane.Frontier.triTied.one
+#print axioms Xinghan.Plane.Frontier.triMap.edge_floor
+#print axioms Xinghan.Plane.Frontier.triMap.node_floor
+#print axioms Xinghan.Plane.Frontier.triMap.sphere
+#print axioms Xinghan.Plane.Frontier.fromEdge.simple
+#print axioms Xinghan.Plane.Frontier.triMap.drawn
+#print axioms Xinghan.Plane.Frontier.bandGraph.edge_type
+#print axioms Xinghan.Plane.Frontier.wallEnds.all
+#print axioms Xinghan.Plane.Frontier.floorCode.outside
+#print axioms Xinghan.Plane.Frontier.four_slots
+#print axioms Xinghan.Plane.Frontier.floorCode.inside
+#print axioms Xinghan.Plane.Frontier.floorCode.onto
+#print axioms Xinghan.Plane.Frontier.tile_three
+#print axioms Xinghan.Plane.Frontier.walkRim.sides
+#print axioms Xinghan.Plane.Frontier.floorCode.steps
+#print axioms Xinghan.Plane.Frontier.wallEnds.hits
+#print axioms Xinghan.Plane.Frontier.tileRead.rim
+#print axioms Xinghan.Plane.Frontier.tileRead.base
+#print axioms Xinghan.Plane.Frontier.tileRead.outer
+#print axioms Xinghan.Plane.Frontier.tileRead.inner
+#print axioms Xinghan.Plane.Frontier.tileRead.cell
+#print axioms Xinghan.Plane.Frontier.floorCode.tied
+#print axioms Xinghan.Plane.Frontier.aroundBelt.plane
+#print axioms Xinghan.Plane.Frontier.beltBase.reverse
+#print axioms Xinghan.Plane.Frontier.beltBase.no_back
+#print axioms Xinghan.Plane.Frontier.beltBase.single
+#print axioms Xinghan.Plane.Frontier.branchTip.inside
+#print axioms Xinghan.Plane.Frontier.bandEdge.no_back
+#print axioms Xinghan.Plane.Frontier.bandGraph.single
+#print axioms Xinghan.Plane.Frontier.wallMap.mem
+#print axioms Xinghan.Plane.Frontier.wallMap.back
+#print axioms Xinghan.Plane.Frontier.wallMap.other
+#print axioms Xinghan.Plane.Frontier.wallMap.image
+#print axioms Xinghan.Plane.Frontier.wallMap.inj
+#print axioms Xinghan.Plane.Frontier.wallMap.card
+#print axioms Xinghan.Plane.Frontier.wallMap.edges
+#print axioms Xinghan.Plane.Frontier.wallMap.signals
+#print axioms Xinghan.Plane.Frontier.wallMap.tips
+#print axioms Xinghan.Plane.Frontier.arcPorts.single
+#print axioms Xinghan.Plane.Frontier.arcPorts.exact
+#print axioms Xinghan.Plane.Frontier.singleWall.normalize
+#print axioms Xinghan.Plane.Frontier.aroundBelt.moves
+#print axioms Xinghan.Plane.Frontier.aroundBelt.single
+#print axioms Xinghan.Plane.Frontier.aroundBelt.actual
+#print axioms Xinghan.Plane.Frontier.no_row_ceiling
+#print axioms Xinghan.Plane.Frontier.no_fixed_layers
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -5575,3 +5687,44 @@ import RimProbeFieldFive
 #check Xinghan.Plane.Frontier.FullFan.port_odd
 #check Xinghan.Plane.Frontier.odd_five_iff
 #check Xinghan.Plane.Frontier.real_plane_of_odd_five
+#check Xinghan.Plane.Frontier.huePower.char
+#check Xinghan.Plane.Frontier.barBox.loop
+#check Xinghan.Plane.Frontier.Box2.loop_total
+#check Xinghan.Plane.Frontier.spokeWeight.first
+#check Xinghan.Plane.Frontier.spokeBox.total
+#check Xinghan.Plane.Frontier.bandTrace.quadratic
+#check Xinghan.Plane.Frontier.bandTrace.silent
+#check Xinghan.Plane.Frontier.bandTrace.one
+#check Xinghan.Plane.Frontier.bandLead.proper
+#check Xinghan.Plane.Frontier.bandRow.total
+#check Xinghan.Plane.Frontier.bandScore.zero
+#check Xinghan.Plane.Frontier.bandScore.one
+#check Xinghan.Plane.Frontier.bandOK.extend
+#check Xinghan.Plane.Frontier.bandGraph.card
+#check Xinghan.Plane.Frontier.ringProduct.total
+#check Xinghan.Plane.Frontier.bandGraph.total
+#check Xinghan.Plane.Frontier.localTrace.score
+#check Xinghan.Plane.Frontier.bandGraph.keep
+#check Xinghan.Plane.Frontier.bandGraph.transfer
+#check Xinghan.Plane.Frontier.bandGraph.mute
+#check Xinghan.Plane.Frontier.bandGraph.floor
+#check Xinghan.Plane.Frontier.tipCount.any
+#check Xinghan.Plane.Frontier.bandGraph.lifts
+#check Xinghan.Plane.Frontier.bandGraph.high
+#check Xinghan.Plane.Frontier.beltBase.painted
+#check Xinghan.Plane.Frontier.beltAssembly.size
+#check Xinghan.Plane.Frontier.aroundBelt.unbounded
+#check Xinghan.Plane.Frontier.names_count
+#check Xinghan.Plane.Frontier.triMap.sphere
+#check Xinghan.Plane.Frontier.triMap.drawn
+#check Xinghan.Plane.Frontier.floorCode.onto
+#check Xinghan.Plane.Frontier.floorCode.steps
+#check Xinghan.Plane.Frontier.floorCode.tied
+#check Xinghan.Plane.Frontier.aroundBelt.plane
+#check Xinghan.Plane.Frontier.wallMap.edges
+#check Xinghan.Plane.Frontier.wallMap.signals
+#check Xinghan.Plane.Frontier.wallMap.tips
+#check Xinghan.Plane.Frontier.aroundBelt.single
+#check Xinghan.Plane.Frontier.aroundBelt.actual
+#check Xinghan.Plane.Frontier.no_row_ceiling
+#check Xinghan.Plane.Frontier.no_fixed_layers
