@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeDoubleHoles
+import RimProbeSoloCertificate
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3302,6 +3302,43 @@ import RimProbeDoubleHoles
 #print axioms Xinghan.Plane.Frontier.FullFan.more_than_five
 #print axioms Xinghan.Plane.Frontier.FullFan.twice_five
 #print axioms Xinghan.Plane.Frontier.FullFan.second_pair
+#print axioms Xinghan.Plane.Frontier.caught_inside
+#print axioms Xinghan.Plane.Frontier.internal_class
+#print axioms Xinghan.Plane.Frontier.left_end
+#print axioms Xinghan.Plane.Frontier.last_start
+#print axioms Xinghan.Plane.Frontier.whole_window
+#print axioms Xinghan.Plane.Frontier.inner_move
+#print axioms Xinghan.Plane.Frontier.inner_swap_sum
+#print axioms Xinghan.Plane.Frontier.one_window
+#print axioms Xinghan.Plane.Frontier.window_floor
+#print axioms Xinghan.Plane.Frontier.keeper
+#print axioms Xinghan.Plane.Frontier.peer_reverse
+#print axioms Xinghan.Plane.Frontier.peer_changes
+#print axioms Xinghan.Plane.Frontier.window_hall
+#print axioms Xinghan.Plane.Frontier.window_bound
+#print axioms Xinghan.Plane.Frontier.window_access
+#print axioms Xinghan.Plane.Frontier.nine_turns
+#print axioms Xinghan.Plane.Frontier.nine_bound
+#print axioms Xinghan.Plane.Frontier.nine_forbidden
+#print axioms Xinghan.Plane.Frontier.in_selections
+#print axioms Xinghan.Plane.Frontier.root_selection
+#print axioms Xinghan.Plane.Frontier.batch_price
+#print axioms Xinghan.Plane.Frontier.batch_floor
+#print axioms Xinghan.Plane.Frontier.BlockOrbit.start
+#print axioms Xinghan.Plane.Frontier.batch_orbit
+#print axioms Xinghan.Plane.Frontier.orbit_floor
+#print axioms Xinghan.Plane.Frontier.flipped_partner
+#print axioms Xinghan.Plane.Frontier.mixed_iff
+#print axioms Xinghan.Plane.Frontier.all_mixed
+#print axioms Xinghan.Plane.Frontier.select_class
+#print axioms Xinghan.Plane.Frontier.BlockOrbit.locked
+#print axioms Xinghan.Plane.Frontier.rigid_iff
+#print axioms Xinghan.Plane.Frontier.packed_orbit
+#print axioms Xinghan.Plane.Frontier.missing_after_swap
+#print axioms Xinghan.Plane.Frontier.rename_price
+#print axioms Xinghan.Plane.Frontier.joint_floor
+#print axioms Xinghan.Plane.Frontier.solo_certificate
+#print axioms Xinghan.Plane.Frontier.no_records
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -3854,3 +3891,18 @@ import RimProbeDoubleHoles
 #check Xinghan.Plane.Frontier.FullFan.more_than_five
 #check Xinghan.Plane.Frontier.FullFan.twice_five
 #check Xinghan.Plane.Frontier.FullFan.second_pair
+#check Xinghan.Plane.Frontier.caught_inside
+#check Xinghan.Plane.Frontier.whole_window
+#check Xinghan.Plane.Frontier.window_floor
+#check Xinghan.Plane.Frontier.window_hall
+#check Xinghan.Plane.Frontier.window_bound
+#check Xinghan.Plane.Frontier.window_access
+#check Xinghan.Plane.Frontier.nine_forbidden
+#check Xinghan.Plane.Frontier.batch_price
+#check Xinghan.Plane.Frontier.orbit_floor
+#check Xinghan.Plane.Frontier.mixed_iff
+#check Xinghan.Plane.Frontier.packed_orbit
+#check Xinghan.Plane.Frontier.missing_after_swap
+#check Xinghan.Plane.Frontier.joint_floor
+#check Xinghan.Plane.Frontier.solo_certificate
+#check Xinghan.Plane.Frontier.no_records

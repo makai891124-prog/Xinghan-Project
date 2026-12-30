@@ -196,7 +196,15 @@ RimProbeRadialPair
 RimProbeFibreCount
 RimProbeBucketSix RimProbeSixSingles RimProbeSoloTable
 RimProbeTenMass
-RimProbeDoubleHoles AuditRoute
+RimProbeDoubleHoles
+RimProbeEnclosed
+RimProbeLastStart RimProbeWholeWindow RimProbeWindowSwap RimProbeWindowFloor RimProbeWindowHall
+RimProbeWindowAccess
+RimProbeWindowNine
+RimProbeBlockSelections
+RimProbeOrbitFloor RimProbeMixedBlocks RimProbeRigidBlocks RimProbeOrbitTest
+RimProbeJointFloor
+RimProbeSoloCertificate AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
