@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeStarTest
+import RimProbeViewCeiling
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3457,6 +3457,60 @@ import RimProbeStarTest
 #print axioms Xinghan.Plane.Frontier.Across.mask_eq
 #print axioms Xinghan.Plane.Frontier.FiveCap.sheet_symmetry
 #print axioms Xinghan.Plane.Frontier.FullFan.exit_by_sheet
+#print axioms Xinghan.Plane.Frontier.sideHue_cover
+#print axioms Xinghan.Plane.Frontier.sideHue_inj
+#print axioms Xinghan.Plane.Frontier.sideHue_flip
+#print axioms Xinghan.Plane.Frontier.sideHue_turn
+#print axioms Xinghan.Plane.Frontier.backName_turn
+#print axioms Xinghan.Plane.Frontier.orbit_mem
+#print axioms Xinghan.Plane.Frontier.FiveViews.near
+#print axioms Xinghan.Plane.Frontier.FiveViews.opposite
+#print axioms Xinghan.Plane.Frontier.FiveViews.advance
+#print axioms Xinghan.Plane.Frontier.FiveViews.two_le
+#print axioms Xinghan.Plane.Frontier.FiveViews.same
+#print axioms Xinghan.Plane.Frontier.FiveViews.record
+#print axioms Xinghan.Plane.Frontier.label_unique
+#print axioms Xinghan.Plane.Frontier.FiveViews.extend
+#print axioms Xinghan.Plane.Frontier.FiveViews.witness
+#print axioms Xinghan.Plane.Frontier.orbit_at
+#print axioms Xinghan.Plane.Frontier.allViews.can_tell
+#print axioms Xinghan.Plane.Frontier.allViews.short_pair
+#print axioms Xinghan.Plane.Frontier.allViews.long_pair
+#print axioms Xinghan.Plane.Frontier.table5
+#print axioms Xinghan.Plane.Frontier.look_short
+#print axioms Xinghan.Plane.Frontier.look_long
+#print axioms Xinghan.Plane.Frontier.FiveViews.mass
+#print axioms Xinghan.Plane.Frontier.FiveViews.mass_symm
+#print axioms Xinghan.Plane.Frontier.FiveViews.by_label
+#print axioms Xinghan.Plane.Frontier.FiveViews.total
+#print axioms Xinghan.Plane.Frontier.count_from
+#print axioms Xinghan.Plane.Frontier.FiveViews.fixed_label
+#print axioms Xinghan.Plane.Frontier.FiveViews.pair_sum
+#print axioms Xinghan.Plane.Frontier.FiveViews.short
+#print axioms Xinghan.Plane.Frontier.sum_opposite
+#print axioms Xinghan.Plane.Frontier.FiveViews.long
+#print axioms Xinghan.Plane.Frontier.outerMetric_sym
+#print axioms Xinghan.Plane.Frontier.bitDistance_sym
+#print axioms Xinghan.Plane.Frontier.FiveViews.near_metric
+#print axioms Xinghan.Plane.Frontier.FiveViews.far_metric
+#print axioms Xinghan.Plane.Frontier.FiveViews.metric
+#print axioms Xinghan.Plane.Frontier.bit_total
+#print axioms Xinghan.Plane.Frontier.bit_cross
+#print axioms Xinghan.Plane.Frontier.bit_square
+#print axioms Xinghan.Plane.Frontier.three_sum5
+#print axioms Xinghan.Plane.Frontier.FiveViews.form
+#print axioms Xinghan.Plane.Frontier.FiveViews.hypermetric
+#print axioms Xinghan.Plane.Frontier.FiveCap.views
+#print axioms Xinghan.Plane.Frontier.FullFan.closed_views
+#print axioms Xinghan.Plane.Frontier.FullFan.exit_by_form
+#print axioms Xinghan.Plane.Frontier.bit_triangle
+#print axioms Xinghan.Plane.Frontier.bitDistance_triangle
+#print axioms Xinghan.Plane.Frontier.FiveViews.three
+#print axioms Xinghan.Plane.Frontier.FiveViews.bounded
+#print axioms Xinghan.Plane.Frontier.FiveViews.long_max
+#print axioms Xinghan.Plane.Frontier.FiveViews.long_if_near_zero
+#print axioms Xinghan.Plane.Frontier.bit_limit
+#print axioms Xinghan.Plane.Frontier.FiveViews.sum_bound
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -4044,3 +4098,13 @@ import RimProbeStarTest
 #check Xinghan.Plane.Frontier.FiveCap.exchange_row
 #check Xinghan.Plane.Frontier.FiveCap.sheet_symmetry
 #check Xinghan.Plane.Frontier.FullFan.exit_by_sheet
+#check Xinghan.Plane.Frontier.FiveViews.same
+#check Xinghan.Plane.Frontier.FiveViews.witness
+#check Xinghan.Plane.Frontier.allViews.short_pair
+#check Xinghan.Plane.Frontier.allViews.long_pair
+#check Xinghan.Plane.Frontier.FiveViews.metric
+#check Xinghan.Plane.Frontier.FiveViews.hypermetric
+#check Xinghan.Plane.Frontier.FullFan.exit_by_form
+#check Xinghan.Plane.Frontier.FiveViews.three
+#check Xinghan.Plane.Frontier.FiveViews.long_max
+#check Xinghan.Plane.Frontier.FiveViews.sum_bound

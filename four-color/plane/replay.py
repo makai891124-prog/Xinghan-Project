@@ -220,7 +220,11 @@ RimProbeStarMultiple
 RimProbeStarChanged
 RimProbeStarAcross RimProbeStarAlong RimProbeStarTurnA RimProbeStarTurnB RimProbeStarExchange RimProbeStarNatural RimProbeStarRotated RimProbeStarEvery
 RimProbeStarMask
-RimProbeStarTest AuditRoute
+RimProbeStarTest
+RimProbeCompass
+RimProbeViews RimProbeViewAdvance RimProbeViewLabels RimProbeViewPair RimProbeViewTable RimProbeViewMass RimProbeViewCount RimProbeViewDistance RimProbeViewMetric RimProbeViewCross RimProbeViewForm RimProbeViewExit RimProbeViewTriangle
+RimProbeViewBound
+RimProbeViewCeiling AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
