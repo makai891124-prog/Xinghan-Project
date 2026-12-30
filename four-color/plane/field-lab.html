@@ -60,13 +60,13 @@ footer{padding:14px 0}
 <section id="patch">
 <div class="grid"><div><div class="row"><span class="key">01 / 五边形补片</span><button id="nextFill">换一份内部填法</button></div>
 <svg id="cap" viewBox="0 0 380 350" aria-label="点击外圈圆点改变色值"></svg>
-<div class="choices"><button id="three">三色外圈</button><button id="four">四色外圈</button><button id="dot" aria-pressed="false">中心加一点</button></div>
-<p class="small">点外圈的大圆，自动跳过会与相邻点撞色的色值。也可以用 Tab 选中后按回车。数字和字母是色名。</p></div>
+<div class="choices"><button id="three">三色外圈</button><button id="four">四色外圈</button><button id="dot" aria-pressed="false">中心加一点</button><button id="side" aria-pressed="false">侧面加一点</button><button id="same">令 A 和 D 同色</button></div>
+<p class="small">点外圈的大圆，自动跳过会与相邻点撞色的色值。也可以用 Tab 选中后按回车。大圆旁的 A 到 E 标位置，圆内的 0、1、α、β 是色名。金点标出乘进读数的位置。</p></div>
 <div><h2>同一外圈，两种补法</h2><p id="plain"></p><p>这里再围一圈五个点，最后放入中心。下表按中心的色值分组，对所有合法填法的边权相加。</p>
 <div id="scores"></div><div class="out" role="status" id="sum"></div>
 <p id="explain"></p><small>“换一份内部填法”只改变左图。右边的总和把全部填法都算进去。</small>
 </div></div>
-<details><summary>颜色如何相乘，为什么读到零也可能有解？</summary><p>四个数是 0、1、α、β，β = α + 1。相加时把同一项成对划掉。非零数依次乘 α，按 1 → α → β → 1 循环。每条新增边先把两端相加，再把 20 条边的结果全部相乘。同色边贡献零。加点时再乘中心颜色。两份一样大的数相加得到零，即使它们各自非零。</p><p>外圈已有的五条边留给外部图计算。固定合法外圈后，内部求和是一个关于中心色值的二次多项式，最高次系数为 1。遍历四种色值求和会抹掉常数、一次和二次项。加一点把最高次推到三次，四种色值的三次幂相加得到 1。</p></details>
+<details><summary>颜色如何相乘，为什么读到零也可能有解？</summary><p>四个数是 0、1、α、β，β = α + 1。相加时把同一项成对划掉。非零数依次乘 α，按 1 → α → β → 1 循环。每条新增边先把两端相加，再把 20 条边的结果全部相乘。同色边贡献零。加点时再乘标记处的颜色。两份一样大的数相加得到零，即使它们各自非零。</p><p>外圈已有的五条边留给外部图计算。固定合法外圈后，内部求和是一个关于中心色值的二次多项式，最高次系数为 1。遍历四种色值求和会抹掉常数、一次和二次项。加一点把最高次推到三次，四种色值的三次幂相加得到 1。</p><p>换到靠近 B、C 的内圈顶点，读数只在 A、D 同色时非零。此时它等于 B、C 色值之和乘上 A、E 色值之和的平方。先按“令 A 和 D 同色”，再点 A 或 D 试一试。每一步都重新计算所有合法填法。</p></details>
 </section>
 <section id="tips" hidden>
 <div class="grid"><div><div class="row"><span class="key">02 / 端点计数</span><span id="degree"></span></div>
@@ -82,17 +82,17 @@ footer{padding:14px 0}
 </section>
 <section id="whole" hidden>
 <div class="grid"><div><div class="row"><span class="key">03 / 球面拼接</span><span class="small">从北极看</span></div><svg id="belt" viewBox="0 0 380 380" aria-label="球面上共享顶点的五边形补片"></svg><label for="pieces">补片数 <strong id="k"></strong></label><input type="range" min="3" max="27" value="7" step="1" id="pieces"><p class="small">一个扇区是一块补片。扇区共用从北极到外圈的边。外圈每条短边的两个端点还要在球面背后与同一个南极相连，图中省去背面。</p></div>
-<div><h2>每块都得有自己的标记</h2>
+<div><h2>最早能在哪一层读到 1</h2>
 <p>把第一步的补片放进同一张图。只要有一块的六个新增顶点全空，先加这一块的内部贡献就得到零，其他部分怎样变化都无法挽回。</p>
 <div class="nums" id="data"></div>
 <div class="out" id="lower" role="status"></div>
 <p id="bound"></p>
-<p class="small">这个界只给必要条件。每块中心放一点能让外部原来的读数保持不变，外部也需要合适的标记。</p>
+<p class="small">图中高亮的是每一块的侧标记。南极在图背面。把每块侧标记相加后，整个读数只剩下南北两极之间的运算。</p>
 </div></div>
-<details><summary>球面拼法与证明范围</summary><p>北极周围排一圈上点，每个扇区外侧有两个下点。下点依次连成一个圈。每个上点接相邻的两个下点，每个下点再连到南极。这留下若干个五边形。全部放入相同补片，就得到球面三角剖分。</p><p>Lean 核对了任意块数的有向边配对、三角面的衔接、连通性和欧拉等式。这族图既能着色，又能使固定总点数以内的所有读数为零。它没有排除随图选择更多点的办法。</p></details>
+<details><summary>球面拼法与证明范围</summary><p>北极周围排一圈上点，每个扇区外侧有两个下点。下点依次连成一个圈。每个上点接相邻的两个下点，每个下点再连到南极。这留下若干个五边形。全部放入相同补片，就得到球面三角剖分。</p><p>Lean 核对了任意块数的有向边配对、三角面的衔接、连通性和欧拉等式。这族图既能着色，又能使固定总点数以内的所有读数为零。三点可以集中到任意一个顶点，不增加非零读数所需的总数。指定北极，仍要给每块内部留至少一点，再向上取三的倍数。这个最小值恰好能由图中的方案实现。</p></details>
 </section>
 <footer>星汉计划 · 这是三个局部或特定图族的实验。一般平面图的奇数读数存在性仍是待证明的目标。<br>
-<a href="FIELD-PARITY.md">端点计数说明</a>　<a href="FIVE-BAND.md">补片公式</a>　<a href="BELT-LIMIT.md">图族证明</a>　<a href="README.md">研究目录</a></footer>
+<a href="FIELD-PARITY.md">端点计数说明</a>　<a href="FIVE-BAND.md">补片公式</a>　<a href="BELT-LIMIT.md">图族证明</a>　<a href="SIDE-MARK.md">侧标记</a>　<a href="BELT-MIN.md">最少点数</a>　<a href="README.md">研究目录</a></footer>
 <noscript>交互实验需要浏览器本地运行 JavaScript。可以直接阅读下方链接中的数学说明。</noscript>
 </main>
 <script>
@@ -118,32 +118,37 @@ function activate(svg,go){
 
 const ink=["#285589","#9b3e45","#007367","#894f10"];
 const chip=(p,t,r)=>circ(p,r,ink[t])+label(p,Q[t],"white");
-let w=[0,1,0,2,3],show=0,dot=false;
+let w=[0,1,0,2,3],show=0,dot=false,side=false;
 function contributions(w){
  return refills.map(({r,t,w:v})=>({r,t,v:mlt(v,mul(ring.map(([i,j])=>mlt(r[i]^w[i],r[i]^w[j]))))})).filter(y=>y.v)
 }
 function drawPatch(){
  const a=contributions(w), f=a[show%a.length], T=F.map(t=>plus(a.filter(s=>s.t===t).map(s=>s.v)));
- const vals=T.map((y,t)=>dot?mlt(y,t):y), result=plus(vals);
+ const vals=T.map((y,t)=>side?plus(a.filter(s=>s.t===t).map(s=>mlt(s.v,s.r[1]))):dot?mlt(y,t):y), result=plus(vals);
  const P=N.map(i=>polar(144,i/5)), U=N.map(i=>polar(71,(i+.5)/5)), H=[190,178];
  let fig="";
  for(const [i,j] of ring)fig+=line(P[i],P[j],1,3,"var(--mute)")+line(U[i],P[i])+line(U[i],P[j])+line(U[i],U[j])+line(H,U[i]);
- for(const i of N)fig+=chip(U[i],f.r[i],17)+action(chip(P[i],w[i],24),i,W[i]+" 的颜色是 "+Q[w[i]]+"，点击换色");
+ for(const i of N)fig+=chip(U[i],f.r[i],17)+action(chip(P[i],w[i],24)+label([P[i][0]+(i===0||i===1||i===2?32:-32),P[i][1]],W[i]),i,W[i]+" 的颜色是 "+Q[w[i]]+"，点击换色");
  fig+=chip(H,f.t,20);
  if(dot)fig+=circ([207,161],6,"#ffe889","#523500",1.5);
+ if(side)fig+=circ([U[1][0]+13,U[1][1]-14],6,"#ffe889","#523500",1.5);
  $("cap").innerHTML=fig;
  activate($("cap"),i=>{do{w[i]=(w[i]+1)%4}while(!valid(w));show=0;drawPatch()});
  $("plain").textContent=new Set(w).size===4?"外圈已经用完四色。只放一个中心并连到五个点，中心无色可用。":"外圈只用了三色。若只放一个中心，可以选 "+Q[F.find(t=>!w.includes(t))]+"。";
  $("nextFill").textContent="换填法　"+(show%a.length+1)+" / "+a.length;
+ $("side").setAttribute("aria-pressed",side);
+ $("side").textContent=side?"取下侧标记":"侧面加一点";
  $("dot").setAttribute("aria-pressed",dot);
  $("dot").textContent=dot?"取下圆点":"中心加一点";
- $("scores").innerHTML='<table><tr><th>中心颜色</th><th>合法填法</th><th>边权和</th><th>'+(dot?"乘色值后":"当前贡献")+'</th></tr>'+
+ $("scores").innerHTML='<table><tr><th>中心颜色</th><th>合法填法</th><th>边权和</th><th>'+(side?"乘侧色后":dot?"乘色值后":"当前贡献")+'</th></tr>'+
  F.map(t=>'<tr><td>'+Q[t]+'</td><td>'+a.filter(s=>s.t===t).length+'</td><td>'+Q[T[t]]+'</td><td class="'+(vals[t]?"active":"")+'">'+Q[vals[t]]+'</td></tr>').join("")+'</table>';
  $("sum").className="out"+(result?"":" off");
  $("sum").textContent=vals.map(x=>Q[x]).join(" + ")+" = "+Q[result];
- $("explain").textContent=dot?"两份填法的中心颜色不同。分别乘上各自的中心色值之后，相加得到 1。":"两份填法都合法，各自的边权相等。四元素域里相同的两个数相加就消掉了。试试给中心放一点。";
+ $("explain").textContent=side?("侧标记在 B、C 之间的内圈点。A 为 "+Q[w[0]]+"，D 为 "+Q[w[3]]+"。"+(w[0]===w[3]?"两者同色，读数留下 "+Q[result]+"。点 A 或 D 试试。":"两者异色，读数消为零。试试令 A 和 D 同色。")):dot?"两份填法的中心颜色不同。分别乘上各自的中心色值之后，相加得到 1。":"两份填法都合法，各自的边权相等。四元素域里相同的两个数相加就消掉了。试试给中心放一点。";
 }
-$("dot").onclick=()=>{dot=!dot;drawPatch()};
+$("dot").onclick=()=>{dot=!dot;side=false;drawPatch()};
+$("side").onclick=()=>{side=!side;dot=false;drawPatch()};
+$("same").onclick=()=>{w=[0,1,2,0,3];show=0;side=true;dot=false;drawPatch()};
 $("nextFill").onclick=()=>{show++;drawPatch()};
 $("three").onclick=()=>{w=[0,1,0,1,2];show=0;drawPatch()};
 $("four").onclick=()=>{w=[0,1,0,2,3];show=0;drawPatch()};
@@ -185,17 +190,17 @@ function drawBelt(){
    const q=ring.map(([j,v])=>[0,1].map(h=>.38*z[h]+.31*(y[j][h]+y[v][h])));
    for(const [j,v] of ring){
     strokes+=line(y[j],y[v],1,width,edge)+line(q[j],q[v],1,width*.75)+line(q[j],y[j],.84,width*.64)+line(q[j],y[v],.84,width*.64)+line(q[j],z,.84,width*.64);
-    dots+=circ(q[j],size*.74,edge,fill,.6);
+    dots+=circ(q[j],j===1?size*1.26:size*.74,j===1?"var(--hot)":edge,fill,.6);
    }
    strokes+=line(r,u,1,width,edge);
-   dots+=circ(a,size,edge,fill,1)+circ(l,size,edge,fill,1)+circ(r,size,edge,fill,1)+circ(z,size*1.3,"var(--hot)",fill,.8);
+   dots+=circ(a,size,edge,fill,1)+circ(l,size,edge,fill,1)+circ(r,size,edge,fill,1)+circ(z,size,edge,fill,.8);
  }
- $("belt").innerHTML=strokes+dots+circ(O,6,edge,fill,1);
+ $("belt").innerHTML=strokes+dots+circ(O,7,"var(--hot)",fill,1);
  $("k").textContent=k;
- $("data").innerHTML=[["顶点",9*k+2],["边",27*k],["三角面",18*k],["圆点至少",k]].map(([s,x])=>'<div class="num">'+s+'<b>'+x+'</b></div>').join("");
- const d=Math.max(6,Math.ceil(k/3)*3);
- $("lower").textContent="按三步一层计算，最早只能从 "+d+" 点开始找。";
- $("bound").textContent="图中 "+k+" 个高亮位置是补片的中心。"+(k>6?"如果只放 6 点，至少有 "+(k-6)+" 块完全空着。整图读数必定为零。":"把滑块移到 7 或更高，观察为什么只放六点总会漏掉一整块。");
+ $("data").innerHTML=[["顶点",9*k+2],["边",27*k],["三角面",18*k],["最少圆点",3+3*Math.ceil(k/3)]].map(([s,x])=>'<div class="num">'+s+'<b>'+x+'</b></div>').join("");
+ const d=3*Math.ceil(k/3)+3, poles=d-k-3;
+ $("lower").textContent="最少 "+d+" 点。每块一点，北极三点，南极"+("零一两"[poles])+"点。";
+ $("bound").textContent=k+" + 3 + "+poles+" = "+d+"。每块至少一点，还得另留三点。把两项之和向上取到三的倍数，拼图恰好可以读到 1。";
 }
 $("pieces").oninput=drawBelt;
 function jump(n){

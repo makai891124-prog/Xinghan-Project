@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeBoxLimit
+import RimProbeArmExact
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -4761,6 +4761,62 @@ import RimProbeBoxLimit
 #print axioms Xinghan.Plane.Frontier.aroundBelt.actual
 #print axioms Xinghan.Plane.Frontier.no_row_ceiling
 #print axioms Xinghan.Plane.Frontier.no_fixed_layers
+#print axioms Xinghan.Plane.Frontier.huePower.add_ne
+#print axioms Xinghan.Plane.Frontier.huePower.third
+#print axioms Xinghan.Plane.Frontier.huePower.triangle
+#print axioms Xinghan.Plane.Frontier.huePower.four_terms
+#print axioms Xinghan.Plane.Frontier.armFlow.polar
+#print axioms Xinghan.Plane.Frontier.armFlow.total
+#print axioms Xinghan.Plane.Frontier.spokeWeight.square
+#print axioms Xinghan.Plane.Frontier.spokeBox.move
+#print axioms Xinghan.Plane.Frontier.armFlow.single
+#print axioms Xinghan.Plane.Frontier.armFlow.expand
+#print axioms Xinghan.Plane.Frontier.atSide.reading
+#print axioms Xinghan.Plane.Frontier.localTrace.arm
+#print axioms Xinghan.Plane.Frontier.armCore.fold
+#print axioms Xinghan.Plane.Frontier.localTrace.side
+#print axioms Xinghan.Plane.Frontier.localTrace.equal_test
+#print axioms Xinghan.Plane.Frontier.rowEdge.cut
+#print axioms Xinghan.Plane.Frontier.huePower.reduce
+#print axioms Xinghan.Plane.Frontier.rowIn.join
+#print axioms Xinghan.Plane.Frontier.huePower.translate
+#print axioms Xinghan.Plane.Frontier.huePower.one_x
+#print axioms Xinghan.Plane.Frontier.huePower.one_l
+#print axioms Xinghan.Plane.Frontier.oneRow.fixes
+#print axioms Xinghan.Plane.Frontier.oneRow.sum
+#print axioms Xinghan.Plane.Frontier.portProduct7
+#print axioms Xinghan.Plane.Frontier.armTest.read
+#print axioms Xinghan.Plane.Frontier.beltBase.product
+#print axioms Xinghan.Plane.Frontier.beltBase.joined
+#print axioms Xinghan.Plane.Frontier.pegMark.spots
+#print axioms Xinghan.Plane.Frontier.beltAssembly.sum
+#print axioms Xinghan.Plane.Frontier.armTile.fold
+#print axioms Xinghan.Plane.Frontier.beltAssembly.poles
+#print axioms Xinghan.Plane.Frontier.huePower.pole
+#print axioms Xinghan.Plane.Frontier.huePower.dual
+#print axioms Xinghan.Plane.Frontier.gapThree.join
+#print axioms Xinghan.Plane.Frontier.beltAssembly.unit
+#print axioms Xinghan.Plane.Frontier.sideMark.count
+#print axioms Xinghan.Plane.Frontier.sideMark.small
+#print axioms Xinghan.Plane.Frontier.aroundBelt.witness
+#print axioms Xinghan.Plane.Frontier.threeHere.at_root
+#print axioms Xinghan.Plane.Frontier.shiftHue.edge
+#print axioms Xinghan.Plane.Frontier.shiftHue.inj
+#print axioms Xinghan.Plane.Frontier.shiftHue.twice
+#print axioms Xinghan.Plane.Frontier.threeHere.total
+#print axioms Xinghan.Plane.Frontier.threeHere.spots
+#print axioms Xinghan.Plane.Frontier.shiftTotal.move
+#print axioms Xinghan.Plane.Frontier.shiftTotal.start
+#print axioms Xinghan.Plane.Frontier.shiftTotal.stop
+#print axioms Xinghan.Plane.Frontier.shiftTotal.step
+#print axioms Xinghan.Plane.Frontier.moreDots.peel
+#print axioms Xinghan.Plane.Frontier.shiftTotal.reduce
+#print axioms Xinghan.Plane.Frontier.fieldMoment.root
+#print axioms Xinghan.Plane.Frontier.tipCount.root
+#print axioms Xinghan.Plane.Frontier.bandGraph.root_floor
+#print axioms Xinghan.Plane.Frontier.aroundBelt.cost
+#print axioms Xinghan.Plane.Frontier.aroundBelt.minimum
+#print axioms Xinghan.Plane.Frontier.aroundBelt.minimum_actual
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -5728,3 +5784,29 @@ import RimProbeBoxLimit
 #check Xinghan.Plane.Frontier.aroundBelt.actual
 #check Xinghan.Plane.Frontier.no_row_ceiling
 #check Xinghan.Plane.Frontier.no_fixed_layers
+#check Xinghan.Plane.Frontier.huePower.triangle
+#check Xinghan.Plane.Frontier.armFlow.polar
+#check Xinghan.Plane.Frontier.armFlow.total
+#check Xinghan.Plane.Frontier.spokeBox.move
+#check Xinghan.Plane.Frontier.localTrace.arm
+#check Xinghan.Plane.Frontier.localTrace.side
+#check Xinghan.Plane.Frontier.localTrace.equal_test
+#check Xinghan.Plane.Frontier.rowEdge.cut
+#check Xinghan.Plane.Frontier.rowIn.join
+#check Xinghan.Plane.Frontier.oneRow.sum
+#check Xinghan.Plane.Frontier.beltBase.joined
+#check Xinghan.Plane.Frontier.beltAssembly.sum
+#check Xinghan.Plane.Frontier.beltAssembly.poles
+#check Xinghan.Plane.Frontier.huePower.dual
+#check Xinghan.Plane.Frontier.beltAssembly.unit
+#check Xinghan.Plane.Frontier.aroundBelt.witness
+#check Xinghan.Plane.Frontier.shiftTotal.start
+#check Xinghan.Plane.Frontier.shiftTotal.stop
+#check Xinghan.Plane.Frontier.shiftTotal.step
+#check Xinghan.Plane.Frontier.shiftTotal.reduce
+#check Xinghan.Plane.Frontier.fieldMoment.root
+#check Xinghan.Plane.Frontier.tipCount.root
+#check Xinghan.Plane.Frontier.bandGraph.root_floor
+#check Xinghan.Plane.Frontier.aroundBelt.cost
+#check Xinghan.Plane.Frontier.aroundBelt.minimum
+#check Xinghan.Plane.Frontier.aroundBelt.minimum_actual
