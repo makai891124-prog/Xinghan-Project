@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeEighteen
+import RimProbeSafeShrink
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3003,6 +3003,69 @@ import RimProbeEighteen
 #print axioms Xinghan.Plane.Frontier.MaximalNet.eighteen
 #print axioms Xinghan.Plane.Frontier.signs_of_remaining
 #print axioms Xinghan.Plane.Frontier.plane_of_remaining
+#print axioms Xinghan.Plane.Frontier.same_side
+#print axioms Xinghan.Plane.Frontier.ApexRim.along
+#print axioms Xinghan.Plane.Frontier.ApexRim.through_zero
+#print axioms Xinghan.Plane.Frontier.ApexRim.second_hit
+#print axioms Xinghan.Plane.Frontier.FullFan.hit
+#print axioms Xinghan.Plane.Frontier.opposite_part
+#print axioms Xinghan.Plane.Frontier.MaximalNet.separator_degree
+#print axioms Xinghan.Plane.Frontier.at_most_one_more
+#print axioms Xinghan.Plane.Frontier.triangle_not_cut
+#print axioms Xinghan.Plane.Frontier.MaximalNet.cut_large
+#print axioms Xinghan.Plane.Frontier.MaximalNet.five_connected
+#print axioms Xinghan.Plane.Frontier.in_pent
+#print axioms Xinghan.Plane.Frontier.FiveBand.names
+#print axioms Xinghan.Plane.Frontier.FiveBand.far
+#print axioms Xinghan.Plane.Frontier.FiveBand.rotate
+#print axioms Xinghan.Plane.Frontier.FiveBand.apex
+#print axioms Xinghan.Plane.Frontier.FiveBand.tight
+#print axioms Xinghan.Plane.Frontier.FiveCap.disk
+#print axioms Xinghan.Plane.Frontier.FiveBand.cap
+#print axioms Xinghan.Plane.Frontier.FiveCap.pivot
+#print axioms Xinghan.Plane.Frontier.FiveCap.spare
+#print axioms Xinghan.Plane.Frontier.FiveBand.good
+#print axioms Xinghan.Plane.Frontier.spots_complete
+#print axioms Xinghan.Plane.Frontier.spot_excludes
+#print axioms Xinghan.Plane.Frontier.matching_trace
+#print axioms Xinghan.Plane.Frontier.outer_four
+#print axioms Xinghan.Plane.Frontier.some_spot
+#print axioms Xinghan.Plane.Frontier.next_spots
+#print axioms Xinghan.Plane.Frontier.spare_twin
+#print axioms Xinghan.Plane.Frontier.only_spot
+#print axioms Xinghan.Plane.Frontier.pivot_rows
+#print axioms Xinghan.Plane.Frontier.pentCode.good
+#print axioms Xinghan.Plane.Frontier.pentCode.pinned
+#print axioms Xinghan.Plane.Frontier.pentCode.inj
+#print axioms Xinghan.Plane.Frontier.pentCode.presents
+#print axioms Xinghan.Plane.Frontier.pent_grid
+#print axioms Xinghan.Plane.Frontier.code_rotate
+#print axioms Xinghan.Plane.Frontier.pentCount.pos
+#print axioms Xinghan.Plane.Frontier.trace_to_count
+#print axioms Xinghan.Plane.Frontier.pent_never_negative
+#print axioms Xinghan.Plane.Frontier.pent_transfer
+#print axioms Xinghan.Plane.Frontier.FiveCap.current
+#print axioms Xinghan.Plane.Frontier.meet_pentagon
+#print axioms Xinghan.Plane.Frontier.MaximalNet.pentagon
+#print axioms Xinghan.Plane.Frontier.extra_gather
+#print axioms Xinghan.Plane.Frontier.both_centres
+#print axioms Xinghan.Plane.Frontier.separator_no_three
+#print axioms Xinghan.Plane.Frontier.SmallCut.only
+#print axioms Xinghan.Plane.Frontier.SmallCut.no_triangle
+#print axioms Xinghan.Plane.Frontier.five_positions
+#print axioms Xinghan.Plane.Frontier.SmallCut.chain
+#print axioms Xinghan.Plane.Frontier.cut_image
+#print axioms Xinghan.Plane.Frontier.SmallCut.cycle
+#print axioms Xinghan.Plane.Frontier.MaximalNet.fence_five
+#print axioms Xinghan.Plane.Frontier.single_side
+#print axioms Xinghan.Plane.Frontier.MaximalNet.internal_six
+#print axioms Xinghan.Plane.Frontier.MaximalNet.small_cut_is_neighbourhood
+#print axioms Xinghan.Plane.Frontier.MaximalNet.no_cut_at_edge
+#print axioms Xinghan.Plane.Frontier.cut_pull
+#print axioms Xinghan.Plane.Frontier.pull_fused
+#print axioms Xinghan.Plane.Frontier.MaximalNet.safe_contraction
+#print axioms Xinghan.Plane.Frontier.contraction_names
+#print axioms Xinghan.Plane.Frontier.contraction_paint
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -3461,3 +3524,30 @@ import RimProbeEighteen
 #print Xinghan.Plane.Frontier.RemainingRings
 #check Xinghan.Plane.Frontier.signs_of_remaining
 #check Xinghan.Plane.Frontier.plane_of_remaining
+#check Xinghan.Plane.Frontier.ApexRim.through_zero
+#check Xinghan.Plane.Frontier.FullFan.hit
+#check Xinghan.Plane.Frontier.MaximalNet.separator_degree
+#check Xinghan.Plane.Frontier.MaximalNet.five_connected
+#check Xinghan.Plane.Frontier.FiveBand.cap
+#check Xinghan.Plane.Frontier.FiveCap.pivot
+#check Xinghan.Plane.Frontier.FiveCap.spare
+#check Xinghan.Plane.Frontier.spots_complete
+#check Xinghan.Plane.Frontier.matching_trace
+#check Xinghan.Plane.Frontier.spare_twin
+#check Xinghan.Plane.Frontier.pivot_rows
+#check Xinghan.Plane.Frontier.pent_grid
+#check Xinghan.Plane.Frontier.trace_to_count
+#check Xinghan.Plane.Frontier.FiveCap.current
+#check Xinghan.Plane.Frontier.meet_pentagon
+#check Xinghan.Plane.Frontier.MaximalNet.pentagon
+#check Xinghan.Plane.Frontier.extra_gather
+#check Xinghan.Plane.Frontier.both_centres
+#check Xinghan.Plane.Frontier.separator_no_three
+#check Xinghan.Plane.Frontier.SmallCut.no_triangle
+#check Xinghan.Plane.Frontier.SmallCut.cycle
+#check Xinghan.Plane.Frontier.MaximalNet.fence_five
+#check Xinghan.Plane.Frontier.MaximalNet.internal_six
+#check Xinghan.Plane.Frontier.MaximalNet.small_cut_is_neighbourhood
+#check Xinghan.Plane.Frontier.cut_pull
+#check Xinghan.Plane.Frontier.MaximalNet.safe_contraction
+#check Xinghan.Plane.Frontier.contraction_paint

@@ -150,7 +150,19 @@ RimProbeBuildTen
 RimProbeWeight RimProbeLightSum
 RimProbeLightPair RimProbeLowRing
 RimProbeShortfall
-RimProbeEighteen AuditRoute
+RimProbeEighteen
+RimProbeOpenArc
+RimProbeFenceHits
+RimProbeFenceDegree
+RimProbeFiveConnected
+RimProbeFiveBand
+RimProbePentCap RimProbePentPaint RimProbePentTrack RimProbePentSpare RimProbePentPivot RimProbePentGrid RimProbePentTrace
+RimProbePentCurrent
+RimProbePentagon
+RimProbeOtherSide
+RimProbeTwoCentres RimProbeCutTriangle RimProbeCutChain RimProbeCutCycle RimProbeInternalSix
+RimProbeCutLift
+RimProbeSafeShrink AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
