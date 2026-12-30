@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeSpotFour
+import RimProbeTwinAll
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3546,6 +3546,17 @@ import RimProbeSpotFour
 #print axioms Xinghan.Plane.Frontier.FullFan.gap_level
 #print axioms Xinghan.Plane.Frontier.FullFan.two_sixes
 #print axioms Xinghan.Plane.Frontier.FullFan.four_sixes
+#print axioms Xinghan.Plane.Frontier.FiveViews.twin
+#print axioms Xinghan.Plane.Frontier.FiveViews.twin_balance
+#print axioms Xinghan.Plane.Frontier.FullFan.twin_blank
+#print axioms Xinghan.Plane.Frontier.FullFan.twin_size
+#print axioms Xinghan.Plane.Frontier.FullFan.twin_one
+#print axioms Xinghan.Plane.Frontier.FullFan.twin_locked
+#print axioms Xinghan.Plane.Frontier.FullFan.present
+#print axioms Xinghan.Plane.Frontier.FullFan.recognise
+#print axioms Xinghan.Plane.Frontier.link_blank
+#print axioms Xinghan.Plane.Frontier.FullFan.twin_link
+#print axioms Xinghan.Plane.Frontier.FullFan.touch_boundary
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -4150,3 +4161,9 @@ import RimProbeSpotFour
 #check Xinghan.Plane.Frontier.FullFan.six_floor
 #check Xinghan.Plane.Frontier.FullFan.two_sixes
 #check Xinghan.Plane.Frontier.FullFan.four_sixes
+#check Xinghan.Plane.Frontier.FiveViews.twin_balance
+#check Xinghan.Plane.Frontier.FullFan.twin_size
+#check Xinghan.Plane.Frontier.FullFan.twin_one
+#check Xinghan.Plane.Frontier.FullFan.recognise
+#check Xinghan.Plane.Frontier.FullFan.twin_link
+#check Xinghan.Plane.Frontier.FullFan.touch_boundary

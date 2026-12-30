@@ -228,7 +228,11 @@ RimProbeViewCeiling
 RimProbeSpotCount
 RimProbeSpotNames RimProbeSpotSides RimProbeSpotWeight RimProbeSpotSix RimProbeSpotPass RimProbeSpotBridge RimProbeSpotCircle RimProbeSpotLink RimProbeSpotTotal RimProbeSpotShare RimProbeSpotUnits RimProbeSpotScale RimProbeSpotParity RimProbeSpotLoop
 RimProbeSpotRange
-RimProbeSpotFour AuditRoute
+RimProbeSpotFour
+RimProbeTwinPair
+RimProbeTwinBalance RimProbeTwinBlank RimProbeTwinOne RimProbeTwinRecognise
+RimProbeTwinLink
+RimProbeTwinAll AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
