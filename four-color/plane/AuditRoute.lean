@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import MixRaise
+import RimProbeGoal
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -2526,6 +2526,84 @@ import MixRaise
 #print axioms Xinghan.Plane.Marginal.strict_price
 #print axioms Xinghan.Plane.Marginal.raise_share
 #print axioms Xinghan.Plane.Marginal.small_implies_four
+#print axioms Xinghan.Plane.Frontier.links_last
+#print axioms Xinghan.Plane.Frontier.proper_turn
+#print axioms Xinghan.Plane.Frontier.turn_size
+#print axioms Xinghan.Plane.Frontier.turn_set
+#print axioms Xinghan.Plane.Frontier.two_items
+#print axioms Xinghan.Plane.Frontier.spread
+#print axioms Xinghan.Plane.Frontier.reads.sound
+#print axioms Xinghan.Plane.Frontier.less_ink
+#print axioms Xinghan.Plane.Frontier.spare
+#print axioms Xinghan.Plane.Frontier.fresh
+#print axioms Xinghan.Plane.Frontier.Score.step
+#print axioms Xinghan.Plane.Frontier.ear_set
+#print axioms Xinghan.Plane.Frontier.fold_set
+#print axioms Xinghan.Plane.Frontier.rich
+#print axioms Xinghan.Plane.Frontier.rich_all
+#print axioms Xinghan.Plane.Frontier.fan_size
+#print axioms Xinghan.Plane.Frontier.fan_simple
+#print axioms Xinghan.Plane.Frontier.fan_reads
+#print axioms Xinghan.Plane.Frontier.reads_end
+#print axioms Xinghan.Plane.Frontier.reads_offset
+#print axioms Xinghan.Plane.Frontier.offset_size
+#print axioms Xinghan.Plane.Frontier.hub_size
+#print axioms Xinghan.Plane.Frontier.center_fan
+#print axioms Xinghan.Plane.Frontier.hub_iff
+#print axioms Xinghan.Plane.Frontier.lost_colour
+#print axioms Xinghan.Plane.Frontier.root_spin
+#print axioms Xinghan.Plane.Frontier.root_pop
+#print axioms Xinghan.Plane.Frontier.root_join
+#print axioms Xinghan.Plane.Frontier.root_change
+#print axioms Xinghan.Plane.Frontier.replace_ink
+#print axioms Xinghan.Plane.Frontier.bud
+#print axioms Xinghan.Plane.Frontier.Five.change
+#print axioms Xinghan.Plane.Frontier.spin_word
+#print axioms Xinghan.Plane.Frontier.Five.spin
+#print axioms Xinghan.Plane.Frontier.pop_word
+#print axioms Xinghan.Plane.Frontier.join_word
+#print axioms Xinghan.Plane.Frontier.Five.pop
+#print axioms Xinghan.Plane.Frontier.Five.join
+#print axioms Xinghan.Plane.Frontier.Four.spin
+#print axioms Xinghan.Plane.Frontier.Four.change
+#print axioms Xinghan.Plane.Frontier.Four.join
+#print axioms Xinghan.Plane.Frontier.Four.pop
+#print axioms Xinghan.Plane.Frontier.small_turn
+#print axioms Xinghan.Plane.Frontier.small_change
+#print axioms Xinghan.Plane.Frontier.small_pop
+#print axioms Xinghan.Plane.Frontier.Probe.lower
+#print axioms Xinghan.Plane.Frontier.Safe.spin
+#print axioms Xinghan.Plane.Frontier.Safe.change
+#print axioms Xinghan.Plane.Frontier.Safe.pop
+#print axioms Xinghan.Plane.Frontier.Safe.join
+#print axioms Xinghan.Plane.Frontier.safe_pass
+#print axioms Xinghan.Plane.Frontier.five_pass
+#print axioms Xinghan.Plane.Frontier.four_items
+#print axioms Xinghan.Plane.Frontier.five_items
+#print axioms Xinghan.Plane.Frontier.Elementary.spin
+#print axioms Xinghan.Plane.Frontier.Elementary.diag
+#print axioms Xinghan.Plane.Frontier.Elementary.fanPair
+#print axioms Xinghan.Plane.Frontier.W5.shift
+#print axioms Xinghan.Plane.Frontier.Simple.legal
+#print axioms Xinghan.Plane.Frontier.eleven
+#print axioms Xinghan.Plane.Frontier.five_exact
+#print axioms Xinghan.Plane.Frontier.covers_iff_five
+#print axioms Xinghan.Plane.Frontier.visible
+#print axioms Xinghan.Plane.Frontier.vacancy_iff
+#print axioms Xinghan.Plane.Frontier.actual_hub
+#print axioms Xinghan.Plane.Frontier.view_turn
+#print axioms Xinghan.Plane.Frontier.main_pair
+#print axioms Xinghan.Plane.Frontier.block_join
+#print axioms Xinghan.Plane.Frontier.block_pop
+#print axioms Xinghan.Plane.Frontier.due_to_return
+#print axioms Xinghan.Plane.Frontier.cut_ready
+#print axioms Xinghan.Plane.Frontier.hypothetical
+#print axioms Xinghan.Plane.Frontier.offset_simple
+#print axioms Xinghan.Plane.Frontier.one_changed
+#print axioms Xinghan.Plane.Frontier.change_of_covers
+#print axioms Xinghan.Plane.Frontier.one_step
+#print axioms Xinghan.Plane.Frontier.one_step_iff
+#print axioms Xinghan.Plane.Frontier.real_plane_of_step
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -2881,3 +2959,19 @@ import MixRaise
 #check Xinghan.Plane.Marginal.best_exit
 #check Xinghan.Plane.Marginal.raise_share
 #check Xinghan.Plane.Marginal.small_implies_four
+#check Xinghan.Plane.Frontier.reads.sound
+#check Xinghan.Plane.Frontier.rich_all
+#check Xinghan.Plane.Frontier.fan_reads
+#check Xinghan.Plane.Frontier.hub_iff
+#check Xinghan.Plane.Frontier.lost_colour
+#check Xinghan.Plane.Frontier.Five.change
+#check Xinghan.Plane.Frontier.safe_pass
+#check Xinghan.Plane.Frontier.five_pass
+#check Xinghan.Plane.Frontier.five_exact
+#check Xinghan.Plane.Frontier.covers_iff_five
+#check Xinghan.Plane.Frontier.actual_hub
+#check Xinghan.Plane.Frontier.due_to_return
+#check Xinghan.Plane.Frontier.hypothetical
+#check Xinghan.Plane.Frontier.one_step
+#check Xinghan.Plane.Frontier.one_step_iff
+#check Xinghan.Plane.Frontier.real_plane_of_step

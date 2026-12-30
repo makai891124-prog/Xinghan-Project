@@ -102,7 +102,12 @@ MixTracePair MixSideTrace MixSeparate MixRoutes MixMiddle MixSix
 MixShare MixCeiling MixPartner MixThreeColours
 MixThirdGoal MixMinimum MixTilt MixRigid
 MixRechoose MixPivot MixSkip
-MixBest MixRaise AuditRoute
+MixBest MixRaise
+RimProbeWord RimProbeDefinition RimProbeSpare RimProbeRich
+RimProbeFan RimProbeTurn RimProbeHub RimProbeImages
+RimProbeChange RimProbeShorten RimProbeFour RimProbeSafe
+RimProbeTests RimProbeExact RimProbeRows RimProbeRotate
+RimProbeWheel RimProbeGoal AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
