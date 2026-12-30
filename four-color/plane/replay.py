@@ -262,7 +262,11 @@ RimProbeClockAlternate
 RimProbeClockEdge
 RimProbeClockExtra RimProbeClockMarks RimProbeClockStable RimProbeClockLow
 RimProbeClockStart
-RimProbeClockSite AuditRoute
+RimProbeClockSite
+RimProbeGaugeCell
+RimProbeGaugeUnique RimProbeGaugeCut RimProbeGaugeLimits RimProbeGaugeKeep RimProbeGaugeOuter RimProbeGaugeAnchor RimProbePanelSwap
+RimProbePanelRead
+RimProbePanelCount AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeClockSite
+import RimProbePanelCount
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3698,6 +3698,33 @@ import RimProbeClockSite
 #print axioms Xinghan.Plane.Frontier.FullFan.changes_at
 #print axioms Xinghan.Plane.Frontier.FullFan.difference_site
 #print axioms Xinghan.Plane.Frontier.FullFan.deep_only
+#print axioms Xinghan.Plane.Frontier.richWord.nonneg
+#print axioms Xinghan.Plane.Frontier.richWord.cell
+#print axioms Xinghan.Plane.Frontier.richWord.share
+#print axioms Xinghan.Plane.Frontier.FullFan.cell_balance
+#print axioms Xinghan.Plane.Frontier.FullFan.two_signs
+#print axioms Xinghan.Plane.Frontier.three_suffice
+#print axioms Xinghan.Plane.Frontier.FullFan.sign_cut
+#print axioms Xinghan.Plane.Frontier.FullFan.no_short_cut
+#print axioms Xinghan.Plane.Frontier.FullFan.under_sixty
+#print axioms Xinghan.Plane.Frontier.FullFan.short_change
+#print axioms Xinghan.Plane.Frontier.shield_two
+#print axioms Xinghan.Plane.Frontier.FiveViews.positive
+#print axioms Xinghan.Plane.Frontier.FullFan.keep_outer
+#print axioms Xinghan.Plane.Frontier.FullFan.short_outer
+#print axioms Xinghan.Plane.Frontier.FullFan.screen
+#print axioms Xinghan.Plane.Frontier.FullFan.joint_anchor
+#print axioms Xinghan.Plane.Frontier.outChange_back
+#print axioms Xinghan.Plane.Frontier.outChange_fixed
+#print axioms Xinghan.Plane.Frontier.only02.apply
+#print axioms Xinghan.Plane.Frontier.only02.proper
+#print axioms Xinghan.Plane.Frontier.switch_twice
+#print axioms Xinghan.Plane.Frontier.side_two
+#print axioms Xinghan.Plane.Frontier.outChange_rim
+#print axioms Xinghan.Plane.Frontier.FullFan.outChange_read
+#print axioms Xinghan.Plane.Frontier.FullFan.out_le
+#print axioms Xinghan.Plane.Frontier.FullFan.outer_equal
+#print axioms Xinghan.Plane.Frontier.FullFan.outer_sixty
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -4341,3 +4368,10 @@ import RimProbeClockSite
 #check Xinghan.Plane.Frontier.FullFan.low_fixed
 #check Xinghan.Plane.Frontier.FullFan.difference_site
 #check Xinghan.Plane.Frontier.FullFan.deep_only
+#check Xinghan.Plane.Frontier.FullFan.cell_balance
+#check Xinghan.Plane.Frontier.FullFan.sign_cut
+#check Xinghan.Plane.Frontier.FullFan.under_sixty
+#check Xinghan.Plane.Frontier.FullFan.short_change
+#check Xinghan.Plane.Frontier.FullFan.joint_anchor
+#check Xinghan.Plane.Frontier.FullFan.outer_equal
+#check Xinghan.Plane.Frontier.FullFan.outer_sixty
