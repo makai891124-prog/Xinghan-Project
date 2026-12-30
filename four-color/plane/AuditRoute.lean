@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeSideArrow
+import RimProbeScaleLimits
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -4189,6 +4189,64 @@ import RimProbeSideArrow
 #print axioms Xinghan.Plane.Frontier.offsetPattern.moves
 #print axioms Xinghan.Plane.Frontier.indicatedMoves.quiet
 #print axioms Xinghan.Plane.Frontier.FullFan.locate
+#print axioms Xinghan.Plane.Frontier.in_duo
+#print axioms Xinghan.Plane.Frontier.FiveDuo.joined
+#print axioms Xinghan.Plane.Frontier.FiveDuo.unique
+#print axioms Xinghan.Plane.Frontier.FiveDuo.far
+#print axioms Xinghan.Plane.Frontier.FiveDuo.sees
+#print axioms Xinghan.Plane.Frontier.FiveDuo.links
+#print axioms Xinghan.Plane.Frontier.FiveDuo.around
+#print axioms Xinghan.Plane.Frontier.intoDuo.here
+#print axioms Xinghan.Plane.Frontier.intoDuo.there
+#print axioms Xinghan.Plane.Frontier.intoDuo.other
+#print axioms Xinghan.Plane.Frontier.FiveDuo.inside
+#print axioms Xinghan.Plane.Frontier.FiveDuo.impossible
+#print axioms Xinghan.Plane.Frontier.FiveDuo.avoid
+#print axioms Xinghan.Plane.Frontier.FiveDuo.thin
+#print axioms Xinghan.Plane.Frontier.FiveDuo.no_wings
+#print axioms Xinghan.Plane.Frontier.FullFan.no_diamond
+#print axioms Xinghan.Plane.Frontier.FullFan.no_triple_five
+#print axioms Xinghan.Plane.Frontier.branchLoad.floor
+#print axioms Xinghan.Plane.Frontier.branchLoad.at_one
+#print axioms Xinghan.Plane.Frontier.StarTransfer.sites
+#print axioms Xinghan.Plane.Frontier.StarTransfer.low
+#print axioms Xinghan.Plane.Frontier.FullFan.two_higher
+#print axioms Xinghan.Plane.Frontier.StarTransfer.six
+#print axioms Xinghan.Plane.Frontier.StarTransfer.five
+#print axioms Xinghan.Plane.Frontier.extraSlots.sum_card
+#print axioms Xinghan.Plane.Frontier.StarTransfer.people
+#print axioms Xinghan.Plane.Frontier.StarTransfer.weight
+#print axioms Xinghan.Plane.Frontier.StarTransfer.minimum
+#print axioms Xinghan.Plane.Frontier.nearSet.hit
+#print axioms Xinghan.Plane.Frontier.farSet.hit
+#print axioms Xinghan.Plane.Frontier.EvenTape.all_five_again
+#print axioms Xinghan.Plane.Frontier.lostTwo.live
+#print axioms Xinghan.Plane.Frontier.FullFan.star_transfer
+#print axioms Xinghan.Plane.Frontier.FullFan.twelve_moves
+#print axioms Xinghan.Plane.Frontier.FullFan.between_fives
+#print axioms Xinghan.Plane.Frontier.FullFan.two_high_or_few
+#print axioms Xinghan.Plane.Frontier.forkAt.step
+#print axioms Xinghan.Plane.Frontier.rimNext.forward
+#print axioms Xinghan.Plane.Frontier.rimNext.path
+#print axioms Xinghan.Plane.Frontier.rimNext.no_triangle
+#print axioms Xinghan.Plane.Frontier.fiveAfter.range
+#print axioms Xinghan.Plane.Frontier.rimNext.six_block
+#print axioms Xinghan.Plane.Frontier.forkAt.same_idx
+#print axioms Xinghan.Plane.Frontier.EvenTape.uncovered
+#print axioms Xinghan.Plane.Frontier.EvenTape.moves_thrice
+#print axioms Xinghan.Plane.Frontier.EvenTape.six_extra
+#print axioms Xinghan.Plane.Frontier.extraSlots.min
+#print axioms Xinghan.Plane.Frontier.extraSlots.cover
+#print axioms Xinghan.Plane.Frontier.StarTransfer.both_extra
+#print axioms Xinghan.Plane.Frontier.StarTransfer.min_pair
+#print axioms Xinghan.Plane.Frontier.StarTransfer.seven_plus
+#print axioms Xinghan.Plane.Frontier.StarTransfer.sixteen
+#print axioms Xinghan.Plane.Frontier.StarTransfer.fourteen
+#print axioms Xinghan.Plane.Frontier.StarTransfer.tight_neighbour
+#print axioms Xinghan.Plane.Frontier.StarTransfer.tight_two
+#print axioms Xinghan.Plane.Frontier.EvenTape.balance_at
+#print axioms Xinghan.Plane.Frontier.EvenTape.sixteen_moves
+#print axioms Xinghan.Plane.Frontier.FullFan.transfer_limits
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -4950,3 +5008,22 @@ import RimProbeSideArrow
 #check Xinghan.Plane.Frontier.FullFan.read_three
 #check Xinghan.Plane.Frontier.indicatedMoves.quiet
 #check Xinghan.Plane.Frontier.FullFan.locate
+#check Xinghan.Plane.Frontier.FiveDuo.around
+#check Xinghan.Plane.Frontier.FiveDuo.impossible
+#check Xinghan.Plane.Frontier.FiveDuo.thin
+#check Xinghan.Plane.Frontier.FullFan.no_diamond
+#check Xinghan.Plane.Frontier.FullFan.no_triple_five
+#check Xinghan.Plane.Frontier.FullFan.two_higher
+#check Xinghan.Plane.Frontier.StarTransfer.minimum
+#check Xinghan.Plane.Frontier.FullFan.star_transfer
+#check Xinghan.Plane.Frontier.FullFan.twelve_moves
+#check Xinghan.Plane.Frontier.FullFan.between_fives
+#check Xinghan.Plane.Frontier.rimNext.six_block
+#check Xinghan.Plane.Frontier.EvenTape.uncovered
+#check Xinghan.Plane.Frontier.EvenTape.six_extra
+#check Xinghan.Plane.Frontier.StarTransfer.seven_plus
+#check Xinghan.Plane.Frontier.StarTransfer.fourteen
+#check Xinghan.Plane.Frontier.StarTransfer.sixteen
+#check Xinghan.Plane.Frontier.StarTransfer.tight_two
+#check Xinghan.Plane.Frontier.EvenTape.sixteen_moves
+#check Xinghan.Plane.Frontier.FullFan.transfer_limits

@@ -333,7 +333,15 @@ RimProbeLoneStar
 RimProbeSideDisk
 RimProbeSideTwin RimProbeSideMirror RimProbeSideSix RimProbeSideThree
 RimProbeSideHeld
-RimProbeSideArrow AuditRoute
+RimProbeSideArrow
+RimProbeDuoPair
+RimProbeDuoSix RimProbeDuoInside RimProbeDuoThin RimProbeDuoBlock RimProbeDuoTransfer RimProbeDuoLow RimProbeDuoHigh RimProbeDuoVolume
+RimProbeDuoHits
+RimProbeDuoTotals
+RimProbeScaleBetween
+RimProbeScaleStep RimProbeScaleSix RimProbeScaleThree RimProbeScaleSlots RimProbeScaleExtra RimProbeScaleRange RimProbeScaleWings
+RimProbeScaleClock
+RimProbeScaleLimits AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
