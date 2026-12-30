@@ -112,7 +112,11 @@ RimProbeAlternate RimProbeMoment RimProbePin RimProbeGrid
 RimProbeSix RimProbePalette RimProbeIsolate RimProbeFrame
 RimProbeReadA RimProbeReadB RimProbeReadC RimProbeReadD RimProbeReadE RimProbeReadAll
 RimProbeRigid RimProbeCommon RimProbeNamed RimProbePaths RimProbeUniversal RimProbePositive
-RimProbeOrbit RimProbeDouble RimProbeCriterion AuditRoute
+RimProbeOrbit RimProbeDouble RimProbeCriterion
+RimProbeMatrix RimProbeSites RimProbeFreeze RimProbeFactors
+RimProbePressure RimProbeThin RimProbeExchange RimProbeFreedom
+RimProbeRestricted RimProbeSurplus RimProbeSubgraph
+RimProbeDiamond RimProbeCorner AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

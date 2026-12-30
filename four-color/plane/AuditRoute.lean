@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeCriterion
+import RimProbeCorner
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -2697,6 +2697,71 @@ import RimProbeCriterion
 #print axioms Xinghan.Plane.Frontier.sector_exit
 #print axioms Xinghan.Plane.Frontier.double_profile
 #print axioms Xinghan.Plane.Frontier.double_shared
+#print axioms Xinghan.Plane.Frontier.Patch.window_eq
+#print axioms Xinghan.Plane.Frontier.Patch.signed_window
+#print axioms Xinghan.Plane.Frontier.Patch.negative_window
+#print axioms Xinghan.Plane.Frontier.Patch.twin
+#print axioms Xinghan.Plane.Frontier.apart_of_same
+#print axioms Xinghan.Plane.Frontier.shade_first
+#print axioms Xinghan.Plane.Frontier.shade_second
+#print axioms Xinghan.Plane.Frontier.shade_else
+#print axioms Xinghan.Plane.Frontier.shade_restore
+#print axioms Xinghan.Plane.Frontier.shade_last
+#print axioms Xinghan.Plane.Frontier.shade_proper
+#print axioms Xinghan.Plane.Frontier.shade_read
+#print axioms Xinghan.Plane.Frontier.unseat
+#print axioms Xinghan.Plane.Frontier.permits_first
+#print axioms Xinghan.Plane.Frontier.permits_last
+#print axioms Xinghan.Plane.Frontier.rest_mem
+#print axioms Xinghan.Plane.Frontier.raw_mem
+#print axioms Xinghan.Plane.Frontier.count_shades
+#print axioms Xinghan.Plane.Frontier.entry_prod
+#print axioms Xinghan.Plane.Frontier.signed_products
+#print axioms Xinghan.Plane.Frontier.pinned_iff
+#print axioms Xinghan.Plane.Frontier.positive_lane
+#print axioms Xinghan.Plane.Frontier.factor_window
+#print axioms Xinghan.Plane.Frontier.stuck
+#print axioms Xinghan.Plane.Frontier.stuckRight
+#print axioms Xinghan.Plane.Frontier.bad_factor
+#print axioms Xinghan.Plane.Frontier.site_identity
+#print axioms Xinghan.Plane.Frontier.negative_rest
+#print axioms Xinghan.Plane.Frontier.excluded_neighbour
+#print axioms Xinghan.Plane.Frontier.two_blocks
+#print axioms Xinghan.Plane.Frontier.blocks_left
+#print axioms Xinghan.Plane.Frontier.blocks_right
+#print axioms Xinghan.Plane.Frontier.closed_table
+#print axioms Xinghan.Plane.Frontier.two_thin
+#print axioms Xinghan.Plane.Frontier.isolated_site
+#print axioms Xinghan.Plane.Frontier.move_one
+#print axioms Xinghan.Plane.Frontier.Patch.one_move
+#print axioms Xinghan.Plane.Frontier.Patch.two_moves
+#print axioms Xinghan.Plane.Frontier.frozen_open
+#print axioms Xinghan.Plane.Frontier.Patch.complete
+#print axioms Xinghan.Plane.Frontier.Patch.sector_count
+#print axioms Xinghan.Plane.Frontier.Patch.sector_apart
+#print axioms Xinghan.Plane.Frontier.Patch.sector_entries
+#print axioms Xinghan.Plane.Frontier.Patch.sector_sum
+#print axioms Xinghan.Plane.Frontier.Patch.opposite
+#print axioms Xinghan.Plane.Frontier.entry_range
+#print axioms Xinghan.Plane.Frontier.score_range
+#print axioms Xinghan.Plane.Frontier.product_floor
+#print axioms Xinghan.Plane.Frontier.debt
+#print axioms Xinghan.Plane.Frontier.Patch.required_debt
+#print axioms Xinghan.Plane.Frontier.Patch.rim_block
+#print axioms Xinghan.Plane.Frontier.diamond_return
+#print axioms Xinghan.Plane.Frontier.sector_free
+#print axioms Xinghan.Plane.Frontier.chain_mono
+#print axioms Xinghan.Plane.Frontier.ink_mono
+#print axioms Xinghan.Plane.Frontier.site_step
+#print axioms Xinghan.Plane.Frontier.Thin.without_site
+#print axioms Xinghan.Plane.Frontier.Thin.spare_colour
+#print axioms Xinghan.Plane.Frontier.Thin.add_site
+#print axioms Xinghan.Plane.Frontier.exterior_return
+#print axioms Xinghan.Plane.Frontier.actual_left
+#print axioms Xinghan.Plane.Frontier.actual_right
+#print axioms Xinghan.Plane.Frontier.pin_after
+#print axioms Xinghan.Plane.Frontier.pin_before
+#print axioms Xinghan.Plane.Frontier.Patch.rigid_corner
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -3082,3 +3147,13 @@ import RimProbeCriterion
 #check Xinghan.Plane.Frontier.two_iff
 #check Xinghan.Plane.Frontier.double_profile
 #check Xinghan.Plane.Frontier.double_shared
+#check Xinghan.Plane.Frontier.Patch.signed_window
+#check Xinghan.Plane.Frontier.factor_window
+#check Xinghan.Plane.Frontier.site_identity
+#check Xinghan.Plane.Frontier.two_thin
+#check Xinghan.Plane.Frontier.Patch.sector_sum
+#check Xinghan.Plane.Frontier.Patch.required_debt
+#check Xinghan.Plane.Frontier.diamond_return
+#check Xinghan.Plane.Frontier.ink_mono
+#check Xinghan.Plane.Frontier.exterior_return
+#check Xinghan.Plane.Frontier.Patch.rigid_corner
