@@ -30,8 +30,12 @@
 - 星汉已有的[四元素域标记与同步读数](../../reductions/2026/gln_boundary/PROOF.md)给出边界检测工具。本目录先用群加法记录色差，再让三阶单位作用于非零色差。两条路线都留下了存在性要求。不能先选一份未知的相容状态，再用它产生一个非零检测量，并以此声称找到了相容状态。
 - 线性算法、纯内核验证与简短结构证明回答不同问题。特定形式系统中的加速现象不能推出四色定理本身必须有很长的证明。一个新的平面证明也不能自动推出非平面图的流猜想、图子式结论或物理系统的相变规律。
 
+## 更高次数的边着色与三色路径
+
+Jiang、Ma、Shi 在 [2026 年 12 月 27 日的预印本](https://arxiv.org/abs/2612.43924)中提出了 Seymour 平面 $r$ 图猜想的证明。其[第 3 节](https://arxiv.org/pdf/2612.43924#page=7)用 $r\ge 8$ 逼出适合交换的重边结构，并降到较小的 $r$。三次图的结论已作为基础情形使用。[第 4 节](https://arxiv.org/pdf/2612.43924#page=9)的有向图换色引理允许一条指定端点的路在换色后只用至多三种颜色。这里的[修复步骤](SPANNING.md)需要一条只走指定两色的路。六点例子说明一般三色图上不能无条件再少一种。论文结论没有作为本项目的前提。
+
 ## 代码的来源边界
 
 源代码锁在 [source-lock.json](source-lock.json)，上游提交为 `20fa34599f5189dd569d96dd22f306c94ab1c446`。构建使用 Lean `4.35.0-rc2`，锁定的 Mathlib 提交为 `065356127b1dc0016f66b7283ce0ce2c4055aa55`。上游保留 [Apache-2.0](https://github.com/RBarish-UTokyo/FourColorTheorem-Lean4/blob/20fa34599f5189dd569d96dd22f306c94ab1c446/LICENSE)、[NOTICE](https://github.com/RBarish-UTokyo/FourColorTheorem-Lean4/blob/20fa34599f5189dd569d96dd22f306c94ab1c446/NOTICE) 和原 [Coq/Rocq 工程](https://github.com/coq-community/fourcolor) 的 CeCILL-B 说明。复核脚本把这些文件一并写入工作目录。本目录的原创代码依[星汉项目许可](../../LICENSE)分发。
 
-两张实验用图由 [Brinkmann 与 McKay 的 plantri 5.8](https://users.cecs.anu.edu.au/~bdm/plantri/) 找到。这里直接给出循环邻接数据和独立核对方法，没有分发生成器。有限实验用于排除过强断言，未进入一般命题的证明。
+本目录多张实验用图由 [Brinkmann 与 McKay 的 plantri 5.8](https://users.cecs.anu.edu.au/~bdm/plantri/) 找到。这里直接给出循环邻接数据和独立核对方法，没有分发生成器。有限实验用于排除过强断言，未进入一般命题的证明。

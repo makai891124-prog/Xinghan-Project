@@ -4,7 +4,7 @@
 
 **进度**　已经从一张没有预着色的地图出发，证明可以让所有有偏移的面彼此不共边。还没有证明能消去全部偏移。这是寻找免大规模构型分类证明的一项阶段结果。四色定理已有计算机辅助证明。
 
-[数学推导](PROOF.md) · [怎样让所有开关共同满足读数](COEFFICIENTS.md) · [有限实验](SURVEY.md) · [文献与核查](SOURCES.md) · [数开关，检查同一份记录](CAPACITY.md) · [从三份有空白的记录补回四色](FRAMES.md) · [两列配对逐行补色](PAIRING.md) · [奇偶拆分](PARITY.md) · [指定一个原点与最终命题](ORIGINS.md) · [五色记录里的奇路径](LANES.md) · [十格钟与整数提升](TEN.md) · [按方向计分与消去第五色](MINTY.md) · [五色归纳与两份记录的拼接](FIVE.md) · [五个邻居的两次投影](PROJECTION.md) · [回返与跨空位的计数](HEX.md) · [公理审计](AuditRoute.lean) · [第一次接触四色问题](../guide/)
+[数学推导](PROOF.md) · [怎样让所有开关共同满足读数](COEFFICIENTS.md) · [有限实验](SURVEY.md) · [文献与核查](SOURCES.md) · [数开关，检查同一份记录](CAPACITY.md) · [从三份有空白的记录补回四色](FRAMES.md) · [两列配对逐行补色](PAIRING.md) · [奇偶拆分](PARITY.md) · [指定一个原点与最终命题](ORIGINS.md) · [五色记录里的奇路径](LANES.md) · [十格钟与整数提升](TEN.md) · [按方向计分与消去第五色](MINTY.md) · [五色归纳与两份记录的拼接](FIVE.md) · [五个邻居的两次投影](PROJECTION.md) · [回返与跨空位的计数](HEX.md) · [从一条错边修好原图](SPANNING.md) · [加边检验余数抵消](EXTRA.md) · [公理审计](AuditRoute.lean) · [第一次接触四色问题](../guide/)
 
 ## 先试一张有 15 个面的地图
 
@@ -85,7 +85,7 @@ $$
 
 ## 复核
 
-在本目录用 Python 3.10 或更高版本运行。前十一条命令只调用标准库，无需联网。
+在本目录用 Python 3.10 或更高版本运行。前十三条命令只调用标准库，无需联网。
 
 ```console
 python -B pin_example.py
@@ -99,10 +99,12 @@ python -B wheels.py
 python -B directions.py
 python -B mixing.py
 python -B projection.py
+python -B spanning.py
+python -B extra_edges.py
 python -B replay.py ../../../../plane-check
 ```
 
-第十二条命令需要 Git、Elan、Lake、网络和足够的磁盘。也可把最后一个参数改成仓库外的新目录。脚本会在新目录准备锁定版本的 Lean 4 和 Mathlib 依赖，核对上游文件 SHA-256，从源码编译 26 个上游模块，再联编 `../Lean/` 里的 14 个旧模块与本目录的 Lean 文件。缓存只加速 Mathlib 及其依赖。希望本地构建它们时加 `--no-cache`。已有上游 Git 镜像时可加 `--source 路径`。准备完成后如需在自己的可信目录重跑，加 `--resume`。
+第十四条命令需要 Git、Elan、Lake、网络和足够的磁盘。也可把最后一个参数改成仓库外的新目录。脚本会在新目录准备锁定版本的 Lean 4 和 Mathlib 依赖，核对上游文件 SHA-256，从源码编译 26 个上游模块，再联编 `../Lean/` 里的 14 个旧模块与本目录的 Lean 文件。缓存只加速 Mathlib 及其依赖。希望本地构建它们时加 `--no-cache`。已有上游 Git 镜像时可加 `--source 路径`。准备完成后如需在自己的可信目录重跑，加 `--resume`。
 
 本地声明及依赖的公理记录写到工作目录的 `axioms.log`。请同时看最后打印的定理类型。通过公理检查仍可能有数学前提，`real_plane_of_forest` 的参数 `solution : ForestGoal` 和 `real_plane_of_balance` 的参数 `solution : BalanceGoal` 是等价的缺口。
 

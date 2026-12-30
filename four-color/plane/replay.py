@@ -38,7 +38,10 @@ Integral TallClock Journeys Street Minty Tolls Tight Passage DropZero Locked
 Drawing Bypass Fuse DartCount Scene Density Pinch Fresh FivePlane MinimalNet FiveSite TwelveSites SingleFace Doors
 Separation Gather CliqueFour Star RingData Pentagon TwoRecords PairExact Threads
 Shrink Apex PentagonCross Change Oblong ThreeEach MinorBridge OldCritical Seats AllClocks
-Twins ReadPairs ComplementPair AcrossPair FreeCount FiveTotals Quarter AllTables ProjectionGoal OppositePair OneError SharedWeight SixWheel OuterWeights Catalogue PentWeight AdjacentFive FourAcross AuditRoute
+Twins ReadPairs ComplementPair AcrossPair FreeCount FiveTotals Quarter AllTables ProjectionGoal OppositePair OneError SharedWeight SixWheel OuterWeights Catalogue PentWeight AdjacentFive FourAcross
+Fences SidePaint SmallCut TrailSets SplitTrail TwoGathers TwoContacts EdgeBarrier FreeFlanks ChangeSide ThreeSides FrozenTriple
+EdgeInclusion CutAreas TintArea SpanningCount OnePair SpanningGoal
+ColourPair RouteCount ColourRoutes LiftRoute RepairFault Sheltered DiscardTests TestedGoal AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

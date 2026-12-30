@@ -1,4 +1,4 @@
-import FourAcross
+import TestedGoal
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -1001,6 +1001,96 @@ import FourAcross
 #print axioms Xinghan.Plane.sides_apart
 #print axioms Xinghan.Plane.six_to_five
 #print axioms Xinghan.Plane.four_across
+#print axioms Xinghan.Plane.complement_fence
+#print axioms Xinghan.Plane.component_touches
+#print axioms Xinghan.Plane.paint_far
+#print axioms Xinghan.Plane.sew_sides
+#print axioms Xinghan.Plane.no_almost_clique
+#print axioms Xinghan.Plane.trail_ends
+#print axioms Xinghan.Plane.truncate_trail
+#print axioms Xinghan.Plane.make_trail
+#print axioms Xinghan.Plane.trail_start
+#print axioms Xinghan.Plane.trail_reverse
+#print axioms Xinghan.Plane.trail_draw
+#print axioms Xinghan.Plane.split_last
+#print axioms Xinghan.Plane.split_trail
+#print axioms Xinghan.Plane.trail_lift
+#print axioms Xinghan.Plane.two_gathers
+#print axioms Xinghan.Plane.split_five
+#print axioms Xinghan.Plane.around_critical
+#print axioms Xinghan.Plane.contact_cannot_be_single
+#print axioms Xinghan.Plane.two_contacts
+#print axioms Xinghan.Plane.lane_end
+#print axioms Xinghan.Plane.edge_barrier
+#print axioms Xinghan.Plane.cut_iff
+#print axioms Xinghan.Plane.full_cut
+#print axioms Xinghan.Plane.changed_good
+#print axioms Xinghan.Plane.swap_hit
+#print axioms Xinghan.Plane.sole_route
+#print axioms Xinghan.Plane.free_flanks
+#print axioms Xinghan.Plane.change_avoid
+#print axioms Xinghan.Plane.change_back
+#print axioms Xinghan.Plane.carries_on
+#print axioms Xinghan.Plane.edge_off
+#print axioms Xinghan.Plane.side_twice
+#print axioms Xinghan.Plane.side_values
+#print axioms Xinghan.Plane.event_sum
+#print axioms Xinghan.Plane.events_closed
+#print axioms Xinghan.Plane.three_sides
+#print axioms Xinghan.Plane.mem_single
+#print axioms Xinghan.Plane.singles_closed
+#print axioms Xinghan.Plane.triple_count
+#print axioms Xinghan.Plane.frozen_closed
+#print axioms Xinghan.Plane.frozen_triple
+#print axioms Xinghan.Plane.one_inclusion
+#print axioms Xinghan.Plane.inclusion_counts
+#print axioms Xinghan.Plane.two_tones
+#print axioms Xinghan.Plane.spans_unique
+#print axioms Xinghan.Plane.connected_count
+#print axioms Xinghan.Plane.area_twice
+#print axioms Xinghan.Plane.tint_closed
+#print axioms Xinghan.Plane.join_mem
+#print axioms Xinghan.Plane.split_count
+#print axioms Xinghan.Plane.vanish_three
+#print axioms Xinghan.Plane.spanning_count
+#print axioms Xinghan.Plane.neighbour_clear
+#print axioms Xinghan.Plane.records_iff
+#print axioms Xinghan.Plane.outside_family
+#print axioms Xinghan.Plane.first_restrictions
+#print axioms Xinghan.Plane.outside_triple
+#print axioms Xinghan.Plane.must_vanish
+#print axioms Xinghan.Plane.signs_of_spanning
+#print axioms Xinghan.Plane.real_plane_of_spanning
+#print axioms Xinghan.Plane.edge_list_iff
+#print axioms Xinghan.Plane.batch_mem
+#print axioms Xinghan.Plane.switch_read
+#print axioms Xinghan.Plane.equal_by_switch
+#print axioms Xinghan.Plane.other_names
+#print axioms Xinghan.Plane.divide_site
+#print axioms Xinghan.Plane.unlinked_balance
+#print axioms Xinghan.Plane.three_lights
+#print axioms Xinghan.Plane.remaining_size
+#print axioms Xinghan.Plane.path_numbers
+#print axioms Xinghan.Plane.signed_routes
+#print axioms Xinghan.Plane.link_from_sum
+#print axioms Xinghan.Plane.lift_channel
+#print axioms Xinghan.Plane.incompatible_paths
+#print axioms Xinghan.Plane.repair_fault
+#print axioms Xinghan.Plane.repair_from_span
+#print axioms Xinghan.Plane.colour_from_span
+#print axioms Xinghan.Plane.centre_sheltered
+#print axioms Xinghan.Plane.adjacent_sheltered
+#print axioms Xinghan.Plane.expand_shelter
+#print axioms Xinghan.Plane.in_one_shelter
+#print axioms Xinghan.Plane.extra_still
+#print axioms Xinghan.Plane.rewalk
+#print axioms Xinghan.Plane.two_touch
+#print axioms Xinghan.Plane.discard_tests
+#print axioms Xinghan.Plane.repair_with_tests
+#print axioms Xinghan.Plane.tested_of_spanning
+#print axioms Xinghan.Plane.colour_from_tests
+#print axioms Xinghan.Plane.signs_of_tests
+#print axioms Xinghan.Plane.real_plane_of_tests
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -1037,3 +1127,21 @@ import FourAcross
 #check Xinghan.Plane.uniform_edge
 #check Xinghan.Plane.coupled_five
 #check Xinghan.Plane.four_across
+#check Xinghan.Plane.no_almost_clique
+#check Xinghan.Plane.edge_barrier
+#check Xinghan.Plane.free_flanks
+#check Xinghan.Plane.frozen_triple
+#check Xinghan.Plane.spanning_count
+#check Xinghan.Plane.must_vanish
+#print Xinghan.Plane.SpanningGoal
+#check Xinghan.Plane.real_plane_of_spanning
+#check Xinghan.Plane.signed_routes
+#check Xinghan.Plane.link_from_sum
+#check Xinghan.Plane.repair_fault
+#check Xinghan.Plane.repair_from_span
+#check Xinghan.Plane.colour_from_span
+#check Xinghan.Plane.expand_shelter
+#check Xinghan.Plane.discard_tests
+#check Xinghan.Plane.repair_with_tests
+#print Xinghan.Plane.TestedGoal
+#check Xinghan.Plane.real_plane_of_tests
