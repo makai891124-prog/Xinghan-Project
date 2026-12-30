@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeTripleCount
+import RimProbePowerLift
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3786,6 +3786,63 @@ import RimProbeTripleCount
 #print axioms Xinghan.Plane.Frontier.FullFan.small_mass
 #print axioms Xinghan.Plane.Frontier.FullFan.small_cell
 #print axioms Xinghan.Plane.Frontier.FullFan.forty_or_sixty
+#print axioms Xinghan.Plane.Frontier.wideEnough.add
+#print axioms Xinghan.Plane.Frontier.wideWord.rotate
+#print axioms Xinghan.Plane.Frontier.wideWord.two_heads
+#print axioms Xinghan.Plane.Frontier.wideWord.zero
+#print axioms Xinghan.Plane.Frontier.wideWord.one
+#print axioms Xinghan.Plane.Frontier.EarTest.wide
+#print axioms Xinghan.Plane.Frontier.wideWord.all
+#print axioms Xinghan.Plane.Frontier.four_pass
+#print axioms Xinghan.Plane.Frontier.fanClose.legal
+#print axioms Xinghan.Plane.Frontier.fanClose.avoid
+#print axioms Xinghan.Plane.Frontier.newInterval.forces
+#print axioms Xinghan.Plane.Frontier.four_fails_expansion
+#print axioms Xinghan.Plane.Frontier.fanClose.of_avoid
+#print axioms Xinghan.Plane.Frontier.cleanLoop.replace
+#print axioms Xinghan.Plane.Frontier.fan_close_iff
+#print axioms Xinghan.Plane.Frontier.ring_clean
+#print axioms Xinghan.Plane.Frontier.FullFan.words_clean
+#print axioms Xinghan.Plane.Frontier.FullFan.ink_iff
+#print axioms Xinghan.Plane.Frontier.FullFan.one_fan_test
+#print axioms Xinghan.Plane.Frontier.FullFan.post_test
+#print axioms Xinghan.Plane.Frontier.all_lengths_fail
+#print axioms Xinghan.Plane.Frontier.fourWords.one_spot
+#print axioms Xinghan.Plane.Frontier.five_list
+#print axioms Xinghan.Plane.Frontier.proper_list
+#print axioms Xinghan.Plane.Frontier.FullFan.full_words
+#print axioms Xinghan.Plane.Frontier.FullFan.tests_before
+#print axioms Xinghan.Plane.Frontier.FullFan.tests_after
+#print axioms Xinghan.Plane.Frontier.exact_table_iff
+#print axioms Xinghan.Plane.Frontier.real_plane_of_exact
+#print axioms Xinghan.Plane.Frontier.combines.one
+#print axioms Xinghan.Plane.Frontier.combines.all
+#print axioms Xinghan.Plane.Frontier.combines.read
+#print axioms Xinghan.Plane.Frontier.combines.cut
+#print axioms Xinghan.Plane.Frontier.combines.cross
+#print axioms Xinghan.Plane.Frontier.choosesInk.meet
+#print axioms Xinghan.Plane.Frontier.inkPositions.iff
+#print axioms Xinghan.Plane.Frontier.combines.positions
+#print axioms Xinghan.Plane.Frontier.choosesInk.follows
+#print axioms Xinghan.Plane.Frontier.choosesInk.inter
+#print axioms Xinghan.Plane.Frontier.combines.project
+#print axioms Xinghan.Plane.Frontier.power_word_iff
+#print axioms Xinghan.Plane.Frontier.power_map_iff
+#print axioms Xinghan.Plane.Frontier.allApart.simple
+#print axioms Xinghan.Plane.Frontier.ringTags.good
+#print axioms Xinghan.Plane.Frontier.ringTags.hit
+#print axioms Xinghan.Plane.Frontier.ringTags.mark
+#print axioms Xinghan.Plane.Frontier.ringTags.inj
+#print axioms Xinghan.Plane.Frontier.ringTags.exact
+#print axioms Xinghan.Plane.Frontier.bars3.clean
+#print axioms Xinghan.Plane.Frontier.bars3.view
+#print axioms Xinghan.Plane.Frontier.no_power_plane
+#print axioms Xinghan.Plane.Frontier.pins_locate
+#print axioms Xinghan.Plane.Frontier.power_pins_unique
+#print axioms Xinghan.Plane.Frontier.pinLift.replicate
+#print axioms Xinghan.Plane.Frontier.pinLift.iff
+#print axioms Xinghan.Plane.Frontier.FullFan.to_power
+#print axioms Xinghan.Plane.Frontier.FullFan.simulation
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -4448,3 +4505,16 @@ import RimProbeTripleCount
 #check Xinghan.Plane.Frontier.clock_closed_sum
 #check Xinghan.Plane.Frontier.FullFan.no_three_rows
 #check Xinghan.Plane.Frontier.FullFan.forty_or_sixty
+#check Xinghan.Plane.Frontier.EarTest.wide
+#check Xinghan.Plane.Frontier.all_lengths_fail
+#check Xinghan.Plane.Frontier.FullFan.one_fan_test
+#check Xinghan.Plane.Frontier.FullFan.full_words
+#check Xinghan.Plane.Frontier.FullFan.tests_before
+#check Xinghan.Plane.Frontier.FullFan.tests_after
+#check Xinghan.Plane.Frontier.exact_table_iff
+#check Xinghan.Plane.Frontier.combines.project
+#check Xinghan.Plane.Frontier.power_word_iff
+#check Xinghan.Plane.Frontier.ringTags.exact
+#check Xinghan.Plane.Frontier.power_pins_unique
+#check Xinghan.Plane.Frontier.no_power_plane
+#check Xinghan.Plane.Frontier.FullFan.simulation

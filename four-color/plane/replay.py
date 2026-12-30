@@ -274,7 +274,15 @@ RimProbeTripleCross
 RimProbeTripleInk
 RimProbeTripleTriangle RimProbeTripleRepeat RimProbeTripleAll RimProbeTripleDichotomy RimProbeTripleSum
 RimProbeTripleFourth
-RimProbeTripleCount AuditRoute
+RimProbeTripleCount
+RimProbeWordsWidth
+RimProbeWordsTests RimProbeWordsClose RimProbeWordsRing RimProbeWordsTestFan
+RimProbeWordsSpot
+RimProbeWordsCritical
+RimProbeWordsExact
+RimProbePowerCut RimProbePowerPositions RimProbePowerOne RimProbePowerMap RimProbePowerPins
+RimProbePowerOutside
+RimProbePowerLift AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
