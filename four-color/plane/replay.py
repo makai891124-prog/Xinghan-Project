@@ -55,7 +55,9 @@ SmallerJoin DoubleJoin TwinSides ForcedPair FarSlots ChooseSides
 PairSignal PairComplement CollisionTest ExactThree ExteriorCount SideTestGoal
 MatchSides MatchExact
 SpinOperators SpinPass SpinLine SpinBatch SpinTurns SpinDiagonal SpinValue
-SpinAverage SpinCut SpinFront SpinLinked SpinOne SpinMoves SpinReach AuditRoute
+SpinAverage SpinCut SpinFront SpinLinked SpinOne SpinMoves SpinReach
+SpinFive SpinBehind SpinPrices SpinCosts SpinShort SpinTotals SpinRatio
+SpinAxes SpinHalves SpinParity SpinExtra SpinDiagonals SpinWheel SpinGap AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

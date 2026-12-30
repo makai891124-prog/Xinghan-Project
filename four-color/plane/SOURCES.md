@@ -10,7 +10,7 @@
 | Lean 4 移植 | [Barish 指导的项目](https://github.com/RBarish-UTokyo/FourColorTheorem-Lean4/tree/20fa34599f5189dd569d96dd22f306c94ab1c446)报告了内核检查和 Palomar 流程演练，保留了 633 个构型的核验。 | 内核可核验、获得正式注册和免构型分类是三件不同的事。这里只使用其有限图、平面、离散化等模块。 |
 | 缩小构型族 | [Gomila、Romik、Steinberger 的 MathBB 记录](https://mathbb.app/arenas/configuration-families-certifying-the-four-color-theorem/submission/42)提供一组 615 个构型及证书。 | 这是特定 RSST 规则下可复核的提交。这个数字无从给出所有证明方法的下界。 |
 | Heawood 与 Tait | [Lerner 的整理](https://arxiv.org/abs/2411.15992)讨论了平面三次图的二值顶点符号及模 3 方程。 | 线性零解总存在，要求每个顶点都非零才是本题。这是本目录接入 Lean 的路线。 |
-| 叉积与二叉树 | [Bowlin 与 Brin](https://arxiv.org/abs/1006.1324)讨论树对、旋转与着色。 | 对固定叶序的两棵树要同时保证内节点乘积不消失。四元数的结合性可以比较最后的符号，不能保证沿途的叉积全都非零。 |
+| 叉积与二叉树 | [Bowlin 与 Brin](https://arxiv.org/abs/1301.3984)讨论树对、旋转与着色。[Cooper、Rowland 与 Zeilberger](https://arxiv.org/abs/1006.1324)给出几类树对的共同解析词计数和归约。 | 对固定叶序的两棵树要同时保证内节点乘积不消失。四元数的结合性可以比较最后的符号，不能保证沿途的叉积全都非零。 |
 | 小覆盖 | [Choi 和 Kim](https://arxiv.org/abs/2610.29131)证明了一般小覆盖的存在，并证明至多五值的特征函数命题与四色定理等价。 | 允许七个非零向量的构造还需要一个控制取值数的步骤。 |
 | 彭罗斯同调 | [2607.01632v2](https://arxiv.org/abs/2607.01632v2)构造带分次的同调并恢复相应多项式的特化。 | 交错和可能相消。要用它证明着色存在，还得证明有关计数在目标图上严格为正。 |
 | 规范场论与可约性 | [Baldridge 与 McCarty](https://arxiv.org/abs/2412.18558)研究从规范场论寻找可约性，涉及 Birkhoff 菱形。 | 局部可约不能代替全图必然遇到可约结构的证明。 |

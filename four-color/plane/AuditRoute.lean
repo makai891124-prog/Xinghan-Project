@@ -1,4 +1,4 @@
-import SpinReach
+import SpinGap
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -1538,6 +1538,73 @@ import SpinReach
 #print axioms Xinghan.Plane.Spin.keeps_proper
 #print axioms Xinghan.Plane.Spin.linked_in
 #print axioms Xinghan.Plane.Spin.from_given
+#print axioms Xinghan.Plane.Spin.pent_of_full
+#print axioms Xinghan.Plane.Spin.step_val
+#print axioms Xinghan.Plane.Spin.short_rim
+#print axioms Xinghan.Plane.Spin.long_rim
+#print axioms Xinghan.Plane.Spin.proper_diff
+#print axioms Xinghan.Plane.Spin.dark_end
+#print axioms Xinghan.Plane.Spin.no_cross
+#print axioms Xinghan.Plane.Spin.light_behind
+#print axioms Xinghan.Plane.Spin.light_pair
+#print axioms Xinghan.Plane.Spin.sorted_three
+#print axioms Xinghan.Plane.Spin.sorted_four
+#print axioms Xinghan.Plane.Spin.tile_live
+#print axioms Xinghan.Plane.Spin.short_weight
+#print axioms Xinghan.Plane.Spin.long_weight
+#print axioms Xinghan.Plane.Spin.black_front
+#print axioms Xinghan.Plane.Spin.black_back
+#print axioms Xinghan.Plane.Spin.light_mid
+#print axioms Xinghan.Plane.Spin.dark_mid
+#print axioms Xinghan.Plane.Spin.flip_shade
+#print axioms Xinghan.Plane.Spin.sq_shade
+#print axioms Xinghan.Plane.Spin.shade_product
+#print axioms Xinghan.Plane.Spin.long_cost
+#print axioms Xinghan.Plane.Spin.short_same
+#print axioms Xinghan.Plane.Spin.short_diff
+#print axioms Xinghan.Plane.Spin.three_bits
+#print axioms Xinghan.Plane.Spin.spare_bit
+#print axioms Xinghan.Plane.Spin.short_cost
+#print axioms Xinghan.Plane.Spin.dark_only
+#print axioms Xinghan.Plane.Spin.tariff
+#print axioms Xinghan.Plane.Spin.two_costs
+#print axioms Xinghan.Plane.Spin.ratio_numbers
+#print axioms Xinghan.Plane.Spin.sealed_ratio
+#print axioms Xinghan.Plane.Spin.exit_of_imbalance
+#print axioms Xinghan.Plane.Spin.shear_keep
+#print axioms Xinghan.Plane.Spin.shear_inv
+#print axioms Xinghan.Plane.Spin.shear_rows
+#print axioms Xinghan.Plane.Spin.shear_sum
+#print axioms Xinghan.Plane.Spin.three_axes
+#print axioms Xinghan.Plane.Spin.three_equal
+#print axioms Xinghan.Plane.Spin.down_eq
+#print axioms Xinghan.Plane.Spin.c_half
+#print axioms Xinghan.Plane.Spin.halve
+#print axioms Xinghan.Plane.Spin.changeA_first
+#print axioms Xinghan.Plane.Spin.changeA_twice
+#print axioms Xinghan.Plane.Spin.changeA_member
+#print axioms Xinghan.Plane.Spin.changeA_line
+#print axioms Xinghan.Plane.Spin.sum_pick
+#print axioms Xinghan.Plane.Spin.path_split
+#print axioms Xinghan.Plane.Spin.pair_identity
+#print axioms Xinghan.Plane.Spin.short_light
+#print axioms Xinghan.Plane.Spin.short_exact
+#print axioms Xinghan.Plane.Spin.extra_cost
+#print axioms Xinghan.Plane.Spin.extra_eq
+#print axioms Xinghan.Plane.Spin.wheel_pent
+#print axioms Xinghan.Plane.Spin.diag_coinc
+#print axioms Xinghan.Plane.Spin.diag_extra
+#print axioms Xinghan.Plane.Spin.diag_signed
+#print axioms Xinghan.Plane.Spin.no_vacancy_of_zero
+#print axioms Xinghan.Plane.Spin.all_five
+#print axioms Xinghan.Plane.Spin.every_cut
+#print axioms Xinghan.Plane.Spin.wheel_ratio
+#print axioms Xinghan.Plane.Spin.quarter_by_paths
+#print axioms Xinghan.Plane.Spin.one_cut
+#print axioms Xinghan.Plane.Spin.every_flex
+#print axioms Xinghan.Plane.Spin.gap_iff
+#print axioms Xinghan.Plane.Spin.gap_goal_iff
+#print axioms Xinghan.Plane.Spin.real_plane_of_gap
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -1679,3 +1746,17 @@ import SpinReach
 #check Xinghan.Plane.Spin.only_linked
 #check Xinghan.Plane.Spin.any_union
 #check Xinghan.Plane.Spin.from_given
+#check Xinghan.Plane.Spin.light_pair
+#check Xinghan.Plane.Spin.two_costs
+#check Xinghan.Plane.Spin.sealed_ratio
+#check Xinghan.Plane.Spin.exit_of_imbalance
+#check Xinghan.Plane.Spin.pair_identity
+#check Xinghan.Plane.Spin.extra_eq
+#check Xinghan.Plane.Spin.diag_signed
+#check Xinghan.Plane.Spin.wheel_ratio
+#check Xinghan.Plane.Spin.quarter_by_paths
+#check Xinghan.Plane.Spin.one_cut
+#check Xinghan.Plane.Spin.gap_iff
+#print Xinghan.Plane.Spin.GapGoal
+#check Xinghan.Plane.Spin.gap_goal_iff
+#check Xinghan.Plane.Spin.real_plane_of_gap
