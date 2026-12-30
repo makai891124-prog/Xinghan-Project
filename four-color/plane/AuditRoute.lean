@@ -1,4 +1,4 @@
-import FractionGoal
+import ArcFactorial
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -1179,6 +1179,169 @@ import FractionGoal
 #print axioms Xinghan.Plane.wheel_exception
 #print axioms Xinghan.Plane.signs_of_fractions
 #print axioms Xinghan.Plane.real_plane_of_fractions
+#print axioms Xinghan.Plane.hop_from
+#print axioms Xinghan.Plane.hop_to
+#print axioms Xinghan.Plane.hop_start
+#print axioms Xinghan.Plane.hop_end
+#print axioms Xinghan.Plane.no_past_eq
+#print axioms Xinghan.Plane.no_next_eq
+#print axioms Xinghan.Plane.turn_out
+#print axioms Xinghan.Plane.turn_one
+#print axioms Xinghan.Plane.turn_inj
+#print axioms Xinghan.Plane.turn_visits
+#print axioms Xinghan.Plane.glow_pair
+#print axioms Xinghan.Plane.glow_ne
+#print axioms Xinghan.Plane.glow_inj
+#print axioms Xinghan.Plane.turn_pair
+#print axioms Xinghan.Plane.turn_same
+#print axioms Xinghan.Plane.pulse_square
+#print axioms Xinghan.Plane.transported_even
+#print axioms Xinghan.Plane.self_even
+#print axioms Xinghan.Plane.pulse_diff
+#print axioms Xinghan.Plane.pulse_step
+#print axioms Xinghan.Plane.band_right
+#print axioms Xinghan.Plane.wrap_le
+#print axioms Xinghan.Plane.outside_link
+#print axioms Xinghan.Plane.inner_whole
+#print axioms Xinghan.Plane.outer_whole
+#print axioms Xinghan.Plane.transport_pulse
+#print axioms Xinghan.Plane.transfer_flags
+#print axioms Xinghan.Plane.along_hops
+#print axioms Xinghan.Plane.flags_suffice
+#print axioms Xinghan.Plane.self_resonates
+#print axioms Xinghan.Plane.nested_hop
+#print axioms Xinghan.Plane.first_difference
+#print axioms Xinghan.Plane.recover_hops
+#print axioms Xinghan.Plane.recover_disk
+#print axioms Xinghan.Plane.mark_transport
+#print axioms Xinghan.Plane.forward_visit
+#print axioms Xinghan.Plane.arcBill_le
+#print axioms Xinghan.Plane.mark_domination
+#print axioms Xinghan.Plane.rank_jump
+#print axioms Xinghan.Plane.rank_back
+#print axioms Xinghan.Plane.score_rigid
+#print axioms Xinghan.Plane.cut_mono
+#print axioms Xinghan.Plane.cut_zero
+#print axioms Xinghan.Plane.cut_inherited
+#print axioms Xinghan.Plane.consecutive_band
+#print axioms Xinghan.Plane.end_of_first
+#print axioms Xinghan.Plane.next_exists
+#print axioms Xinghan.Plane.band_connection
+#print axioms Xinghan.Plane.sign_cases
+#print axioms Xinghan.Plane.bit_iff
+#print axioms Xinghan.Plane.lift_whole
+#print axioms Xinghan.Plane.lift_here
+#print axioms Xinghan.Plane.unflipInk
+#print axioms Xinghan.Plane.read_flip
+#print axioms Xinghan.Plane.read_exists
+#print axioms Xinghan.Plane.moment_even
+#print axioms Xinghan.Plane.moment_forces
+#print axioms Xinghan.Plane.same_ink
+#print axioms Xinghan.Plane.flat_flip
+#print axioms Xinghan.Plane.shift_twice
+#print axioms Xinghan.Plane.flat_shift
+#print axioms Xinghan.Plane.flat_equal
+#print axioms Xinghan.Plane.band_formula
+#print axioms Xinghan.Plane.disk_formula
+#print axioms Xinghan.Plane.symmetric_parts
+#print axioms Xinghan.Plane.via_iff
+#print axioms Xinghan.Plane.indicator_expansion
+#print axioms Xinghan.Plane.equal_flat
+#print axioms Xinghan.Plane.weighted_inclusion
+#print axioms Xinghan.Plane.group_edge_terms
+#print axioms Xinghan.Plane.fixed_expansion
+#print axioms Xinghan.Plane.moment_expansion
+#print axioms Xinghan.Plane.coefficient_exists
+#print axioms Xinghan.Plane.disk_member
+#print axioms Xinghan.Plane.leading_exists
+#print axioms Xinghan.Plane.highest_moment
+#print axioms Xinghan.Plane.visible_disk
+#print axioms Xinghan.Plane.edge_same
+#print axioms Xinghan.Plane.chain_value
+#print axioms Xinghan.Plane.chain_flip
+#print axioms Xinghan.Plane.rows_flip
+#print axioms Xinghan.Plane.same_slice
+#print axioms Xinghan.Plane.binds_disk
+#print axioms Xinghan.Plane.bound_slice
+#print axioms Xinghan.Plane.linked_slice
+#print axioms Xinghan.Plane.disk_chain
+#print axioms Xinghan.Plane.moment_when_bound
+#print axioms Xinghan.Plane.moment_on_linked
+#print axioms Xinghan.Plane.moment_bound
+#print axioms Xinghan.Plane.disk_lower_bound
+#print axioms Xinghan.Plane.edge_walk
+#print axioms Xinghan.Plane.arc_flat
+#print axioms Xinghan.Plane.pair_link
+#print axioms Xinghan.Plane.via_all
+#print axioms Xinghan.Plane.rim_disk
+#print axioms Xinghan.Plane.rim_rows
+#print axioms Xinghan.Plane.rim_connection
+#print axioms Xinghan.Plane.prior_turn
+#print axioms Xinghan.Plane.prior_shuts
+#print axioms Xinghan.Plane.sees_ne
+#print axioms Xinghan.Plane.sees_trans
+#print axioms Xinghan.Plane.free_incoming
+#print axioms Xinghan.Plane.height_parts
+#print axioms Xinghan.Plane.toggle_back
+#print axioms Xinghan.Plane.toggle_else
+#print axioms Xinghan.Plane.toggle_far
+#print axioms Xinghan.Plane.toggle_self
+#print axioms Xinghan.Plane.local_far
+#print axioms Xinghan.Plane.local_total
+#print axioms Xinghan.Plane.peel_bit
+#print axioms Xinghan.Plane.peel_all
+#print axioms Xinghan.Plane.spread_fixed
+#print axioms Xinghan.Plane.trim_only
+#print axioms Xinghan.Plane.trim_spread
+#print axioms Xinghan.Plane.spread_trim
+#print axioms Xinghan.Plane.turn_sum
+#print axioms Xinghan.Plane.flag_range
+#print axioms Xinghan.Plane.height_adjacent
+#print axioms Xinghan.Plane.before_start
+#print axioms Xinghan.Plane.previous_place
+#print axioms Xinghan.Plane.strict_height
+#print axioms Xinghan.Plane.incoming_grid
+#print axioms Xinghan.Plane.outgoing_grid
+#print axioms Xinghan.Plane.marks_exist
+#print axioms Xinghan.Plane.transported_grid
+#print axioms Xinghan.Plane.grid_survives
+#print axioms Xinghan.Plane.one_outgoing
+#print axioms Xinghan.Plane.mark_basis
+#print axioms Xinghan.Plane.band_total
+#print axioms Xinghan.Plane.count_by_marks
+#print axioms Xinghan.Plane.prefix_empty
+#print axioms Xinghan.Plane.prefix_white
+#print axioms Xinghan.Plane.grid_connection
+#print axioms Xinghan.Plane.kernel_expand
+#print axioms Xinghan.Plane.kernel_total
+#print axioms Xinghan.Plane.kernel_linked
+#print axioms Xinghan.Plane.opposite_twice
+#print axioms Xinghan.Plane.opposite_ok
+#print axioms Xinghan.Plane.opposite_edges
+#print axioms Xinghan.Plane.other_link
+#print axioms Xinghan.Plane.both_linked
+#print axioms Xinghan.Plane.kernel_bound
+#print axioms Xinghan.Plane.last_put
+#print axioms Xinghan.Plane.before_put
+#print axioms Xinghan.Plane.last_split
+#print axioms Xinghan.Plane.sum_last_term
+#print axioms Xinghan.Plane.prod_last_term
+#print axioms Xinghan.Plane.height_old
+#print axioms Xinghan.Plane.height_new
+#print axioms Xinghan.Plane.height_update
+#print axioms Xinghan.Plane.weight_update
+#print axioms Xinghan.Plane.sum_last_bit
+#print axioms Xinghan.Plane.layer_step
+#print axioms Xinghan.Plane.layer_split
+#print axioms Xinghan.Plane.level_recurrence
+#print axioms Xinghan.Plane.start_layer
+#print axioms Xinghan.Plane.negative_layer
+#print axioms Xinghan.Plane.mass_formula
+#print axioms Xinghan.Plane.read_range
+#print axioms Xinghan.Plane.other_range
+#print axioms Xinghan.Plane.one_term_bound
+#print axioms Xinghan.Plane.kernel_factorial
+#print axioms Xinghan.Plane.factorial_fraction
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -1245,3 +1408,31 @@ import FractionGoal
 #check Xinghan.Plane.wheel_exception
 #print Xinghan.Plane.FractionGoal
 #check Xinghan.Plane.real_plane_of_fractions
+#check Xinghan.Plane.transfer_flags
+#check Xinghan.Plane.self_resonates
+#check Xinghan.Plane.recover_disk
+#check Xinghan.Plane.score_rigid
+#check Xinghan.Plane.cut_inherited
+#check Xinghan.Plane.band_connection
+#check Xinghan.Plane.moment_forces
+#check Xinghan.Plane.disk_formula
+#check Xinghan.Plane.moment_expansion
+#check Xinghan.Plane.highest_moment
+#check Xinghan.Plane.visible_disk
+#check Xinghan.Plane.disk_chain
+#check Xinghan.Plane.disk_lower_bound
+#print Xinghan.Plane.RimArc
+#check Xinghan.Plane.rim_connection
+#check Xinghan.Plane.free_incoming
+#check Xinghan.Plane.local_total
+#check Xinghan.Plane.peel_all
+#check Xinghan.Plane.turn_sum
+#check Xinghan.Plane.mark_basis
+#check Xinghan.Plane.count_by_marks
+#print Xinghan.Plane.arcKernel
+#check Xinghan.Plane.kernel_linked
+#check Xinghan.Plane.both_linked
+#check Xinghan.Plane.kernel_bound
+#check Xinghan.Plane.mass_formula
+#check Xinghan.Plane.kernel_factorial
+#check Xinghan.Plane.factorial_fraction

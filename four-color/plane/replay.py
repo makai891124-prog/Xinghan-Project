@@ -44,7 +44,10 @@ EdgeInclusion CutAreas TintArea SpanningCount OnePair SpanningGoal
 ColourPair RouteCount ColourRoutes LiftRoute RepairFault Sheltered DiscardTests TestedGoal
 EndFamily SquareBalance NineCells SilentBins ReachBins FixedNinth EndConnection
 EndLocks CellNumbers ReachLocked FullFive ThreeFifths WheelFraction
-MovesAt FirstSweep ThreeMoves LevelDouble ShortConnection FractionGoal AuditRoute
+MovesAt FirstSweep ThreeMoves LevelDouble ShortConnection FractionGoal
+DiskOrder DiskSigns TurnFlags RecoverDisk ArcScore ArcCuts BandConnection
+DiskReading DiskCancel EqualBatches IntegerDisk DiskExpansion HighestMoment ProjectedRows ArcRows ArcSize RimConnection
+NestedCuts IncomingHeight EliminateBits TurnSum StrictHeight MarkGrid MarkBasis CountByMarks BandReturn LinkedSum BothBands LastTerm WeightLayers MassFormula ArcFactorial AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
