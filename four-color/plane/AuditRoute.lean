@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeJointSnag
+import RimProbeSeatStar
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3895,6 +3895,75 @@ import RimProbeJointSnag
 #print axioms Xinghan.Plane.Frontier.FullFan.four_or_near
 #print axioms Xinghan.Plane.Frontier.FullFan.snag_size
 #print axioms Xinghan.Plane.Frontier.FullFan.weak_sixty
+#print axioms Xinghan.Plane.Frontier.solo.here
+#print axioms Xinghan.Plane.Frontier.forkAt.left
+#print axioms Xinghan.Plane.Frontier.forkAt.right
+#print axioms Xinghan.Plane.Frontier.solo.where_marked
+#print axioms Xinghan.Plane.Frontier.spacedMarks.two
+#print axioms Xinghan.Plane.Frontier.spacedMarks.pair
+#print axioms Xinghan.Plane.Frontier.spacedMarks.centre
+#print axioms Xinghan.Plane.Frontier.faceMarks.roll
+#print axioms Xinghan.Plane.Frontier.separateMarks.swap
+#print axioms Xinghan.Plane.Frontier.faceMarks.flip
+#print axioms Xinghan.Plane.Frontier.meetsSlot.lit
+#print axioms Xinghan.Plane.Frontier.dark_miss
+#print axioms Xinghan.Plane.Frontier.solo.miss
+#print axioms Xinghan.Plane.Frontier.forkAt.miss
+#print axioms Xinghan.Plane.Frontier.faceMarks.two
+#print axioms Xinghan.Plane.Frontier.faceMarks.no_run
+#print axioms Xinghan.Plane.Frontier.seatTurn.skew
+#print axioms Xinghan.Plane.Frontier.seatTurn.unit
+#print axioms Xinghan.Plane.Frontier.faceMarks.small
+#print axioms Xinghan.Plane.Frontier.faceMarks.nonpos
+#print axioms Xinghan.Plane.Frontier.faceMarks.turn
+#print axioms Xinghan.Plane.Frontier.forkAt.off
+#print axioms Xinghan.Plane.Frontier.solo.root
+#print axioms Xinghan.Plane.Frontier.forkAt.root
+#print axioms Xinghan.Plane.Frontier.faceMarks.one_fork
+#print axioms Xinghan.Plane.Frontier.faceMarks.mixed
+#print axioms Xinghan.Plane.Frontier.separateMarks.both
+#print axioms Xinghan.Plane.Frontier.seatTurn.shift
+#print axioms Xinghan.Plane.Frontier.seatTurn.two_long
+#print axioms Xinghan.Plane.Frontier.seatTurn.mixed
+#print axioms Xinghan.Plane.Frontier.faceMarks.root_turn
+#print axioms Xinghan.Plane.Frontier.RimMarks.pivots
+#print axioms Xinghan.Plane.Frontier.seatFlow.skew
+#print axioms Xinghan.Plane.Frontier.RimMarks.rim_flow
+#print axioms Xinghan.Plane.Frontier.RimMarks.dark_face
+#print axioms Xinghan.Plane.Frontier.RimMarks.zero
+#print axioms Xinghan.Plane.Frontier.RimMarks.unlocked
+#print axioms Xinghan.Plane.Frontier.DiskSum.locked
+#print axioms Xinghan.Plane.Frontier.FullFan.locked
+#print axioms Xinghan.Plane.Frontier.locked.complete
+#print axioms Xinghan.Plane.Frontier.halfHour.of_val
+#print axioms Xinghan.Plane.Frontier.halfHour.succ
+#print axioms Xinghan.Plane.Frontier.EvenTape.spaced
+#print axioms Xinghan.Plane.Frontier.EvenTape.odd
+#print axioms Xinghan.Plane.Frontier.EvenTape.missing
+#print axioms Xinghan.Plane.Frontier.EvenTape.separate
+#print axioms Xinghan.Plane.Frontier.EvenTape.marks
+#print axioms Xinghan.Plane.Frontier.EvenTape.apart
+#print axioms Xinghan.Plane.Frontier.EvenTape.centre_zero
+#print axioms Xinghan.Plane.Frontier.EvenTape.fork_sides
+#print axioms Xinghan.Plane.Frontier.EvenTape.rotor
+#print axioms Xinghan.Plane.Frontier.DiskSum.rotor
+#print axioms Xinghan.Plane.Frontier.FullFan.rotor
+#print axioms Xinghan.Plane.Frontier.doubled_hour
+#print axioms Xinghan.Plane.Frontier.folded_hour
+#print axioms Xinghan.Plane.Frontier.dialRun.even_tape
+#print axioms Xinghan.Plane.Frontier.FullFan.even_start
+#print axioms Xinghan.Plane.Frontier.FullFan.fork_cycle
+#print axioms Xinghan.Plane.Frontier.rotorAt.odd_change
+#print axioms Xinghan.Plane.Frontier.rotorAt.odd_ten
+#print axioms Xinghan.Plane.Frontier.EvenTape.next_to
+#print axioms Xinghan.Plane.Frontier.forkAt.only_slot
+#print axioms Xinghan.Plane.Frontier.EvenTape.five_neighbours
+#print axioms Xinghan.Plane.Frontier.EvenTape.neighbours_move
+#print axioms Xinghan.Plane.Frontier.hitsAgain.ne
+#print axioms Xinghan.Plane.Frontier.hitsAgain.shift_ne
+#print axioms Xinghan.Plane.Frontier.dialRun.fork_interior
+#print axioms Xinghan.Plane.Frontier.FullFan.moving_star
+#print axioms Xinghan.Plane.Frontier.FullFan.deep_star
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -4584,3 +4653,12 @@ import RimProbeJointSnag
 #check Xinghan.Plane.Frontier.FullFan.four_or_near
 #check Xinghan.Plane.Frontier.FullFan.snag_size
 #check Xinghan.Plane.Frontier.FullFan.weak_sixty
+#check Xinghan.Plane.Frontier.faceMarks.turn
+#check Xinghan.Plane.Frontier.faceMarks.root_turn
+#check Xinghan.Plane.Frontier.DiskSum.locked
+#check Xinghan.Plane.Frontier.FullFan.locked
+#check Xinghan.Plane.Frontier.DiskSum.rotor
+#check Xinghan.Plane.Frontier.FullFan.fork_cycle
+#check Xinghan.Plane.Frontier.EvenTape.five_neighbours
+#check Xinghan.Plane.Frontier.FullFan.moving_star
+#check Xinghan.Plane.Frontier.FullFan.deep_star

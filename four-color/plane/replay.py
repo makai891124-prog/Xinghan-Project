@@ -293,7 +293,15 @@ RimProbeJointSpread
 RimProbeJointRepair
 RimProbeJointSides
 RimProbeJointRead
-RimProbeJointSnag AuditRoute
+RimProbeJointSnag
+RimProbeSeatMark
+RimProbeSeatTriangle RimProbeSeatTurn RimProbeSeatGap RimProbeSeatLift
+RimProbeSeatFlow
+RimProbeSeatLock
+RimProbeSeatTape
+RimProbeSeatOdd RimProbeSeatRotor RimProbeSeatFold RimProbeSeatShift RimProbeSeatEdges
+RimProbeSeatSpokes
+RimProbeSeatStar AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
