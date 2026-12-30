@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeViewCeiling
+import RimProbeSpotFour
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3511,6 +3511,41 @@ import RimProbeViewCeiling
 #print axioms Xinghan.Plane.Frontier.FiveViews.long_if_near_zero
 #print axioms Xinghan.Plane.Frontier.bit_limit
 #print axioms Xinghan.Plane.Frontier.FiveViews.sum_bound
+#print axioms Xinghan.Plane.Frontier.name_five_iff
+#print axioms Xinghan.Plane.Frontier.count_five_names
+#print axioms Xinghan.Plane.Frontier.five_rename
+#print axioms Xinghan.Plane.Frontier.five_scale
+#print axioms Xinghan.Plane.Frontier.SealedDisk.identified
+#print axioms Xinghan.Plane.Frontier.middle_bits
+#print axioms Xinghan.Plane.Frontier.FiveViews.tag_weight
+#print axioms Xinghan.Plane.Frontier.nest_two_names
+#print axioms Xinghan.Plane.Frontier.Saturated.tag_nest
+#print axioms Xinghan.Plane.Frontier.FullFan.nest_only
+#print axioms Xinghan.Plane.Frontier.FullFan.spot_only
+#print axioms Xinghan.Plane.Frontier.tags_pass
+#print axioms Xinghan.Plane.Frontier.avoids.flip
+#print axioms Xinghan.Plane.Frontier.FullFan.two_tags_match
+#print axioms Xinghan.Plane.Frontier.FullFan.nested_measure
+#print axioms Xinghan.Plane.Frontier.make_six
+#print axioms Xinghan.Plane.Frontier.ExtraAt.six_fan
+#print axioms Xinghan.Plane.Frontier.FullFan.joint_views
+#print axioms Xinghan.Plane.Frontier.ExtraAt.weight
+#print axioms Xinghan.Plane.Frontier.FullFan.spot_total
+#print axioms Xinghan.Plane.Frontier.ExtraAt.split_mass
+#print axioms Xinghan.Plane.Frontier.FullFan.orbit_dvd
+#print axioms Xinghan.Plane.Frontier.double_mass
+#print axioms Xinghan.Plane.Frontier.FullFan.view_scale
+#print axioms Xinghan.Plane.Frontier.FullFan.gap_scale
+#print axioms Xinghan.Plane.Frontier.FullFan.six_gap
+#print axioms Xinghan.Plane.Frontier.tripleBit_pair
+#print axioms Xinghan.Plane.Frontier.tripleBit_same
+#print axioms Xinghan.Plane.Frontier.FullFan.gap_parity
+#print axioms Xinghan.Plane.Frontier.FullFan.gap_loop
+#print axioms Xinghan.Plane.Frontier.FullFan.six_floor
+#print axioms Xinghan.Plane.Frontier.FullFan.gap_range
+#print axioms Xinghan.Plane.Frontier.FullFan.gap_level
+#print axioms Xinghan.Plane.Frontier.FullFan.two_sixes
+#print axioms Xinghan.Plane.Frontier.FullFan.four_sixes
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -4108,3 +4143,10 @@ import RimProbeViewCeiling
 #check Xinghan.Plane.Frontier.FiveViews.three
 #check Xinghan.Plane.Frontier.FiveViews.long_max
 #check Xinghan.Plane.Frontier.FiveViews.sum_bound
+#check Xinghan.Plane.Frontier.FiveViews.tag_weight
+#check Xinghan.Plane.Frontier.FullFan.nested_measure
+#check Xinghan.Plane.Frontier.ExtraAt.split_mass
+#check Xinghan.Plane.Frontier.FullFan.gap_loop
+#check Xinghan.Plane.Frontier.FullFan.six_floor
+#check Xinghan.Plane.Frontier.FullFan.two_sixes
+#check Xinghan.Plane.Frontier.FullFan.four_sixes

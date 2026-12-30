@@ -224,7 +224,11 @@ RimProbeStarTest
 RimProbeCompass
 RimProbeViews RimProbeViewAdvance RimProbeViewLabels RimProbeViewPair RimProbeViewTable RimProbeViewMass RimProbeViewCount RimProbeViewDistance RimProbeViewMetric RimProbeViewCross RimProbeViewForm RimProbeViewExit RimProbeViewTriangle
 RimProbeViewBound
-RimProbeViewCeiling AuditRoute
+RimProbeViewCeiling
+RimProbeSpotCount
+RimProbeSpotNames RimProbeSpotSides RimProbeSpotWeight RimProbeSpotSix RimProbeSpotPass RimProbeSpotBridge RimProbeSpotCircle RimProbeSpotLink RimProbeSpotTotal RimProbeSpotShare RimProbeSpotUnits RimProbeSpotScale RimProbeSpotParity RimProbeSpotLoop
+RimProbeSpotRange
+RimProbeSpotFour AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
