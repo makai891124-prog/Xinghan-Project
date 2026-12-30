@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeRestore
+import RimProbeNoPetals
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -2861,6 +2861,47 @@ import RimProbeRestore
 #print axioms Xinghan.Plane.Frontier.internal_fits
 #print axioms Xinghan.Plane.Frontier.restore_all
 #print axioms Xinghan.Plane.Frontier.no_free_petals
+#print axioms Xinghan.Plane.Frontier.BothWays.mirror
+#print axioms Xinghan.Plane.Frontier.shared_corner
+#print axioms Xinghan.Plane.Frontier.shared_pair
+#print axioms Xinghan.Plane.Frontier.two_possibilities
+#print axioms Xinghan.Plane.Frontier.four_ext
+#print axioms Xinghan.Plane.Frontier.align_square
+#print axioms Xinghan.Plane.Frontier.mix_square
+#print axioms Xinghan.Plane.Frontier.row_neg
+#print axioms Xinghan.Plane.Frontier.col_neg
+#print axioms Xinghan.Plane.Frontier.square_ways
+#print axioms Xinghan.Plane.Frontier.Cap.separate
+#print axioms Xinghan.Plane.Frontier.Cap.ways
+#print axioms Xinghan.Plane.Frontier.four_in_set
+#print axioms Xinghan.Plane.Frontier.four_mem
+#print axioms Xinghan.Plane.Frontier.SquareBand.support
+#print axioms Xinghan.Plane.Frontier.small_edge
+#print axioms Xinghan.Plane.Frontier.SquareBand.tight
+#print axioms Xinghan.Plane.Frontier.SquareBand.step
+#print axioms Xinghan.Plane.Frontier.SquareBand.far
+#print axioms Xinghan.Plane.Frontier.SquareBand.cap
+#print axioms Xinghan.Plane.Frontier.agreeOn.align
+#print axioms Xinghan.Plane.Frontier.glue_fence
+#print axioms Xinghan.Plane.Frontier.agree_square
+#print axioms Xinghan.Plane.Frontier.SquareBand.pairs
+#print axioms Xinghan.Plane.Frontier.no_square_fence
+#print axioms Xinghan.Plane.Frontier.in_pocket
+#print axioms Xinghan.Plane.Frontier.pocket_avoid
+#print axioms Xinghan.Plane.Frontier.pocket_exit
+#print axioms Xinghan.Plane.Frontier.pocket_short
+#print axioms Xinghan.Plane.Frontier.four_inj
+#print axioms Xinghan.Plane.Frontier.Petals.off
+#print axioms Xinghan.Plane.Frontier.Petals.band
+#print axioms Xinghan.Plane.Frontier.Petals.mouth_inj
+#print axioms Xinghan.Plane.Frontier.Petals.near_contact
+#print axioms Xinghan.Plane.Frontier.Petals.short_chord
+#print axioms Xinghan.Plane.Frontier.same_set
+#print axioms Xinghan.Plane.Frontier.Petals.around
+#print axioms Xinghan.Plane.Frontier.Petals.shift
+#print axioms Xinghan.Plane.Frontier.even_spot_named
+#print axioms Xinghan.Plane.Frontier.Petals.joints
+#print axioms Xinghan.Plane.Frontier.no_petals
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -3283,3 +3324,14 @@ import RimProbeRestore
 #check Xinghan.Plane.Frontier.fill_surround
 #check Xinghan.Plane.Frontier.restore_all
 #check Xinghan.Plane.Frontier.no_free_petals
+#check Xinghan.Plane.Frontier.shared_pair
+#check Xinghan.Plane.Frontier.square_ways
+#check Xinghan.Plane.Frontier.Cap.ways
+#check Xinghan.Plane.Frontier.SquareBand.tight
+#check Xinghan.Plane.Frontier.agreeOn.align
+#check Xinghan.Plane.Frontier.glue_fence
+#check Xinghan.Plane.Frontier.no_square_fence
+#check Xinghan.Plane.Frontier.pocket_short
+#check Xinghan.Plane.Frontier.Petals.short_chord
+#check Xinghan.Plane.Frontier.Petals.joints
+#check Xinghan.Plane.Frontier.no_petals

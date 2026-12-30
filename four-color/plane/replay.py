@@ -128,7 +128,14 @@ RimProbeCutPath
 RimProbeInside RimProbeSurround RimProbeGather
 RimProbeAnchors RimProbePetal
 RimProbePattern
-RimProbeRestore AuditRoute
+RimProbeRestore
+RimProbeBalance RimProbeSquareWord RimProbeSquareMix
+RimProbeDiagonal RimProbeCap RimProbeBelt
+RimProbeSquareSide RimProbeGlue
+RimProbeJoinSquare
+RimProbePocket RimProbePocketEdges
+RimProbePocketFence RimProbeShift
+RimProbeNoPetals AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

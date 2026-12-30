@@ -1,6 +1,6 @@
 # 把交替端点的路径约束从原图推出来
 
-[目录](README.md) · [十点外圈](CROWN.md) · [任意圈长的结论](RimProbeCutPath.lean) · [还原原图](RimProbeRestore.lean)
+[目录](README.md) · [后续已去掉偶位无边条件](SQUARE-SEAM.md) · [十点外圈](CROWN.md) · [任意圈长的结论](RimProbeCutPath.lean) · [还原原图](RimProbeRestore.lean)
 
 走到这一步，一个问题要问两次。先问「能不能把几个点看成同一个」，再问「这样做以后，得到的着色还管不管原来的每一条边」。答案取决于我们合并了哪些点。
 
