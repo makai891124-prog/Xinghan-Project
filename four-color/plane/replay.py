@@ -135,7 +135,22 @@ RimProbeSquareSide RimProbeGlue
 RimProbeJoinSquare
 RimProbePocket RimProbePocketEdges
 RimProbePocketFence RimProbeShift
-RimProbeNoPetals AuditRoute
+RimProbeNoPetals
+RimProbeCornerMap RimProbeCornerFace RimProbePartCounts
+RimProbeCornerParts RimProbeCornerCount RimProbeAddEdge
+RimProbeMaximal
+RimProbeTriangleCount
+RimProbeNoCut RimProbeBridgeArc RimProbeSkip
+RimProbeDartRing RimProbeFullFan
+RimProbeEveryRim
+RimProbeMutual RimProbeFiveLinks RimProbeJointSite
+RimProbeFiveBase RimProbeMiddle
+RimProbeMiddleEdges RimProbeInterleave
+RimProbeBuildTen
+RimProbeWeight RimProbeLightSum
+RimProbeLightPair RimProbeLowRing
+RimProbeShortfall
+RimProbeEighteen AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

@@ -1,6 +1,6 @@
 # 十点外圈中可能妨碍合并的边
 
-[目录](README.md) · [同色起点](APEX-DISK.md) · [局部形状的精确定义](RimProbePetal.lean) · [最终命题](RimProbeNoPetals.lean)
+[目录](README.md) · [从度数推出十点圈](LIGHT-RINGS.md) · [同色起点](APEX-DISK.md) · [局部形状的精确定义](RimProbePetal.lean) · [最终命题](RimProbeNoPetals.lean)
 
 上一步需要外圈五个偶数位置之间没有边。这一页证明，在假定的最小反例中，只要出现 [Petals](RimProbePetal.lean) 这个局部形状，偶数位置之间就不可能有边。于是可以直接用上一步的结论，排除整个形状。
 

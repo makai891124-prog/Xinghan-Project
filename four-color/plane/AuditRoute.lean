@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeNoPetals
+import RimProbeEighteen
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -2902,6 +2902,107 @@ import RimProbeNoPetals
 #print axioms Xinghan.Plane.Frontier.even_spot_named
 #print axioms Xinghan.Plane.Frontier.Petals.joints
 #print axioms Xinghan.Plane.Frontier.no_petals
+#print axioms Xinghan.Plane.Frontier.corner_key
+#print axioms Xinghan.Plane.Frontier.back_walk
+#print axioms Xinghan.Plane.Frontier.back_corner
+#print axioms Xinghan.Plane.Frontier.lift_corner
+#print axioms Xinghan.Plane.Frontier.lift_face
+#print axioms Xinghan.Plane.Frontier.project_face
+#print axioms Xinghan.Plane.Frontier.corner_region
+#print axioms Xinghan.Plane.Frontier.parts_push
+#print axioms Xinghan.Plane.Frontier.parts_le
+#print axioms Xinghan.Plane.Frontier.parts_more
+#print axioms Xinghan.Plane.Frontier.corner_reach
+#print axioms Xinghan.Plane.Frontier.corner_components
+#print axioms Xinghan.Plane.Frontier.corner_faces
+#print axioms Xinghan.Plane.Frontier.corner_edges
+#print axioms Xinghan.Plane.Frontier.corner_old_node
+#print axioms Xinghan.Plane.Frontier.corner_triangle
+#print axioms Xinghan.Plane.Frontier.corner_nodes
+#print axioms Xinghan.Plane.Frontier.corner_planar
+#print axioms Xinghan.Plane.Frontier.withEdge_back
+#print axioms Xinghan.Plane.Frontier.withEdge_names
+#print axioms Xinghan.Plane.Frontier.add_corner
+#print axioms Xinghan.Plane.Frontier.corner_clean
+#print axioms Xinghan.Plane.Frontier.enlarge_net
+#print axioms Xinghan.Plane.Frontier.maximal_net
+#print axioms Xinghan.Plane.Frontier.MaximalNet.corner
+#print axioms Xinghan.Plane.Frontier.MaximalNet.consecutive
+#print axioms Xinghan.Plane.Frontier.no_double_face
+#print axioms Xinghan.Plane.Frontier.double_dart
+#print axioms Xinghan.Plane.Frontier.MaximalNet.common
+#print axioms Xinghan.Plane.Frontier.out_symmetric
+#print axioms Xinghan.Plane.Frontier.uncut_path
+#print axioms Xinghan.Plane.Frontier.outside_walk
+#print axioms Xinghan.Plane.Frontier.ApexRim.uncross
+#print axioms Xinghan.Plane.Frontier.ApexRim.bypass
+#print axioms Xinghan.Plane.Frontier.swap_walks
+#print axioms Xinghan.Plane.Frontier.ApexRim.skip_left
+#print axioms Xinghan.Plane.Frontier.ApexRim.shortcut
+#print axioms Xinghan.Plane.Frontier.first_lap
+#print axioms Xinghan.Plane.Frontier.Lap.distinct
+#print axioms Xinghan.Plane.Frontier.Lap.wrap
+#print axioms Xinghan.Plane.Frontier.Lap.full
+#print axioms Xinghan.Plane.Frontier.FullFan.card
+#print axioms Xinghan.Plane.Frontier.lap_labels
+#print axioms Xinghan.Plane.Frontier.drawing_fan
+#print axioms Xinghan.Plane.Frontier.MaximalNet.fan
+#print axioms Xinghan.Plane.Frontier.MaximalNet.no_empty_square
+#print axioms Xinghan.Plane.Frontier.MaximalNet.square_diagonal
+#print axioms Xinghan.Plane.Frontier.mutual_mem
+#print axioms Xinghan.Plane.Frontier.MaximalNet.other
+#print axioms Xinghan.Plane.Frontier.resolve_mutual
+#print axioms Xinghan.Plane.Frontier.no_mutual_edge
+#print axioms Xinghan.Plane.Frontier.FullFan.next_five
+#print axioms Xinghan.Plane.Frontier.FullFan.prev_five
+#print axioms Xinghan.Plane.Frontier.FullFan.center_iff
+#print axioms Xinghan.Plane.Frontier.FullFan.close_by
+#print axioms Xinghan.Plane.Frontier.JointAt.notInner
+#print axioms Xinghan.Plane.Frontier.JointAt.far
+#print axioms Xinghan.Plane.Frontier.FullFan.all_joints
+#print axioms Xinghan.Plane.Frontier.JointAt.fixed
+#print axioms Xinghan.Plane.Frontier.JointAt.ends
+#print axioms Xinghan.Plane.Frontier.joint_unique
+#print axioms Xinghan.Plane.Frontier.FullFan.pair_joint
+#print axioms Xinghan.Plane.Frontier.joint_next
+#print axioms Xinghan.Plane.Frontier.base_mem
+#print axioms Xinghan.Plane.Frontier.base_in
+#print axioms Xinghan.Plane.Frontier.base_card
+#print axioms Xinghan.Plane.Frontier.ExtraAt.fresh
+#print axioms Xinghan.Plane.Frontier.extra_point
+#print axioms Xinghan.Plane.Frontier.six_exact
+#print axioms Xinghan.Plane.Frontier.ExtraAt.only
+#print axioms Xinghan.Plane.Frontier.ExtraAt.ne_joint
+#print axioms Xinghan.Plane.Frontier.ExtraAt.same
+#print axioms Xinghan.Plane.Frontier.ExtraAt.sides
+#print axioms Xinghan.Plane.Frontier.extra_inj
+#print axioms Xinghan.Plane.Frontier.merge_even
+#print axioms Xinghan.Plane.Frontier.merge_odd
+#print axioms Xinghan.Plane.Frontier.merge_position
+#print axioms Xinghan.Plane.Frontier.merge_injective
+#print axioms Xinghan.Plane.Frontier.merge_step
+#print axioms Xinghan.Plane.Frontier.exact_sector
+#print axioms Xinghan.Plane.Frontier.build_ten
+#print axioms Xinghan.Plane.Frontier.MaximalNet.five_exception
+#print axioms Xinghan.Plane.Frontier.share_cap
+#print axioms Xinghan.Plane.Frontier.cross_weight
+#print axioms Xinghan.Plane.Frontier.weighted_bound
+#print axioms Xinghan.Plane.Frontier.twelve_candidates
+#print axioms Xinghan.Plane.Frontier.share_le
+#print axioms Xinghan.Plane.Frontier.away_low
+#print axioms Xinghan.Plane.Frontier.candidate_pos
+#print axioms Xinghan.Plane.Frontier.deg_mass
+#print axioms Xinghan.Plane.Frontier.upper_mass
+#print axioms Xinghan.Plane.Frontier.sum_tiny
+#print axioms Xinghan.Plane.Frontier.MaximalNet.candidate
+#print axioms Xinghan.Plane.Frontier.MaximalNet.twelve
+#print axioms Xinghan.Plane.Frontier.local_suffices
+#print axioms Xinghan.Plane.Frontier.credit_needed
+#print axioms Xinghan.Plane.Frontier.no_adjacent_credit
+#print axioms Xinghan.Plane.Frontier.candidate_credit
+#print axioms Xinghan.Plane.Frontier.MaximalNet.eighteen
+#print axioms Xinghan.Plane.Frontier.signs_of_remaining
+#print axioms Xinghan.Plane.Frontier.plane_of_remaining
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -3335,3 +3436,28 @@ import RimProbeNoPetals
 #check Xinghan.Plane.Frontier.Petals.short_chord
 #check Xinghan.Plane.Frontier.Petals.joints
 #check Xinghan.Plane.Frontier.no_petals
+#check Xinghan.Plane.Frontier.corner_region
+#check Xinghan.Plane.Frontier.corner_planar
+#check Xinghan.Plane.Frontier.add_corner
+#check Xinghan.Plane.Frontier.maximal_net
+#check Xinghan.Plane.Frontier.MaximalNet.consecutive
+#check Xinghan.Plane.Frontier.MaximalNet.common
+#check Xinghan.Plane.Frontier.ApexRim.shortcut
+#check Xinghan.Plane.Frontier.first_lap
+#check Xinghan.Plane.Frontier.drawing_fan
+#check Xinghan.Plane.Frontier.MaximalNet.fan
+#check Xinghan.Plane.Frontier.MaximalNet.no_empty_square
+#check Xinghan.Plane.Frontier.MaximalNet.square_diagonal
+#check Xinghan.Plane.Frontier.FullFan.all_joints
+#check Xinghan.Plane.Frontier.joint_unique
+#check Xinghan.Plane.Frontier.ExtraAt.sides
+#check Xinghan.Plane.Frontier.build_ten
+#check Xinghan.Plane.Frontier.MaximalNet.five_exception
+#check Xinghan.Plane.Frontier.weighted_bound
+#check Xinghan.Plane.Frontier.MaximalNet.candidate
+#check Xinghan.Plane.Frontier.MaximalNet.twelve
+#check Xinghan.Plane.Frontier.candidate_credit
+#check Xinghan.Plane.Frontier.MaximalNet.eighteen
+#print Xinghan.Plane.Frontier.RemainingRings
+#check Xinghan.Plane.Frontier.signs_of_remaining
+#check Xinghan.Plane.Frontier.plane_of_remaining
