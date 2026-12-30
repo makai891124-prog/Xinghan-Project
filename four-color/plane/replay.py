@@ -341,7 +341,19 @@ RimProbeDuoTotals
 RimProbeScaleBetween
 RimProbeScaleStep RimProbeScaleSix RimProbeScaleThree RimProbeScaleSlots RimProbeScaleExtra RimProbeScaleRange RimProbeScaleWings
 RimProbeScaleClock
-RimProbeScaleLimits AuditRoute
+RimProbeScaleLimits
+RimProbePortRead
+RimProbePortPlace RimProbePortTurn RimProbePortLift RimProbePortFill RimProbePortSplit RimProbePortDisk RimProbePortStar
+RimProbePortStep
+RimProbePortTime
+RimProbeCoastBase
+RimProbeCoastShared RimProbeCoastTwo RimProbeCoastOne RimProbeCoastEight RimProbeCoastFan RimProbeCoastSole RimProbeCoastPairs RimProbeCoastSignal
+RimProbeCoastTotal
+RimProbeThinFrame
+RimProbeQuartetFourth
+RimProbeQuartetTurn RimProbeQuartetBlock RimProbeQuartetFace RimProbeQuartetWalk RimProbeQuartetCross RimProbeQuartetSpace RimProbeQuartetWide RimProbeQuartetTotal RimProbeGapLast RimProbeGapFinal RimProbeGapTravel RimProbeGapInside
+RimProbeGapTwo
+RimProbeGapCount AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

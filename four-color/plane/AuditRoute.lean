@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeScaleLimits
+import RimProbeGapCount
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -4247,6 +4247,118 @@ import RimProbeScaleLimits
 #print axioms Xinghan.Plane.Frontier.EvenTape.balance_at
 #print axioms Xinghan.Plane.Frontier.EvenTape.sixteen_moves
 #print axioms Xinghan.Plane.Frontier.FullFan.transfer_limits
+#print axioms Xinghan.Plane.Frontier.port_zero
+#print axioms Xinghan.Plane.Frontier.port_ok
+#print axioms Xinghan.Plane.Frontier.port_cancel
+#print axioms Xinghan.Plane.Frontier.pentagram.read
+#print axioms Xinghan.Plane.Frontier.pentagram.good
+#print axioms Xinghan.Plane.Frontier.pentagram.shift
+#print axioms Xinghan.Plane.Frontier.pentagram.twice
+#print axioms Xinghan.Plane.Frontier.four_offsets
+#print axioms Xinghan.Plane.Frontier.pentagram.rotate
+#print axioms Xinghan.Plane.Frontier.pentagram.onto
+#print axioms Xinghan.Plane.Frontier.pentagram.place
+#print axioms Xinghan.Plane.Frontier.pentagram.distinct
+#print axioms Xinghan.Plane.Frontier.ports_three
+#print axioms Xinghan.Plane.Frontier.pentagram.allowed
+#print axioms Xinghan.Plane.Frontier.pentagram.interchange
+#print axioms Xinghan.Plane.Frontier.port_absent
+#print axioms Xinghan.Plane.Frontier.missesAt.unique
+#print axioms Xinghan.Plane.Frontier.port_equal
+#print axioms Xinghan.Plane.Frontier.port_translate
+#print axioms Xinghan.Plane.Frontier.ringFills.tait
+#print axioms Xinghan.Plane.Frontier.ringFills.iff
+#print axioms Xinghan.Plane.Frontier.ringFills.test
+#print axioms Xinghan.Plane.Frontier.ringFills.unique
+#print axioms Xinghan.Plane.Frontier.starPorts.turn
+#print axioms Xinghan.Plane.Frontier.ringFills.other
+#print axioms Xinghan.Plane.Frontier.ringFills.dichotomy
+#print axioms Xinghan.Plane.Frontier.ringFills.not_both
+#print axioms Xinghan.Plane.Frontier.FullFan.natural_ring
+#print axioms Xinghan.Plane.Frontier.FullFan.star_only
+#print axioms Xinghan.Plane.Frontier.portFace.access
+#print axioms Xinghan.Plane.Frontier.portFace.good
+#print axioms Xinghan.Plane.Frontier.portOuter.value
+#print axioms Xinghan.Plane.Frontier.portInner.fills
+#print axioms Xinghan.Plane.Frontier.portInner.unique
+#print axioms Xinghan.Plane.Frontier.portBack.diff_rule
+#print axioms Xinghan.Plane.Frontier.portInner.step
+#print axioms Xinghan.Plane.Frontier.portOuter.step
+#print axioms Xinghan.Plane.Frontier.portFace.pulse_step
+#print axioms Xinghan.Plane.Frontier.portInner.one
+#print axioms Xinghan.Plane.Frontier.portTick.advance
+#print axioms Xinghan.Plane.Frontier.portTick.start
+#print axioms Xinghan.Plane.Frontier.portTick.read
+#print axioms Xinghan.Plane.Frontier.portTick.sealed
+#print axioms Xinghan.Plane.Frontier.DiskSum.no_star_lift
+#print axioms Xinghan.Plane.Frontier.landing.mem
+#print axioms Xinghan.Plane.Frontier.landing.guards
+#print axioms Xinghan.Plane.Frontier.landing.first
+#print axioms Xinghan.Plane.Frontier.landing.stays
+#print axioms Xinghan.Plane.Frontier.landing.five
+#print axioms Xinghan.Plane.Frontier.sharedLand.sub
+#print axioms Xinghan.Plane.Frontier.sharedLand.two
+#print axioms Xinghan.Plane.Frontier.sharedLand.cost
+#print axioms Xinghan.Plane.Frontier.sharedLand.split
+#print axioms Xinghan.Plane.Frontier.sharedLand.not_hit
+#print axioms Xinghan.Plane.Frontier.sharedLand.twice
+#print axioms Xinghan.Plane.Frontier.landing.smaller
+#print axioms Xinghan.Plane.Frontier.landing.isolate
+#print axioms Xinghan.Plane.Frontier.landing.eight
+#print axioms Xinghan.Plane.Frontier.landing.large
+#print axioms Xinghan.Plane.Frontier.FullFan.eight_out
+#print axioms Xinghan.Plane.Frontier.recolouredSet.mem
+#print axioms Xinghan.Plane.Frontier.recolouredSet.outer
+#print axioms Xinghan.Plane.Frontier.recolouredSet.sole
+#print axioms Xinghan.Plane.Frontier.shorePairs.mem
+#print axioms Xinghan.Plane.Frontier.shorePairs.count
+#print axioms Xinghan.Plane.Frontier.shorePairs.unique
+#print axioms Xinghan.Plane.Frontier.landing.sole
+#print axioms Xinghan.Plane.Frontier.driftEdges.translated
+#print axioms Xinghan.Plane.Frontier.FullFan.inside_move
+#print axioms Xinghan.Plane.Frontier.FullFan.drift_signal
+#print axioms Xinghan.Plane.Frontier.FullFan.any_move
+#print axioms Xinghan.Plane.Frontier.FullFan.drift_eight
+#print axioms Xinghan.Plane.Frontier.FullFan.drift_six
+#print axioms Xinghan.Plane.Frontier.thinFrame.fixed
+#print axioms Xinghan.Plane.Frontier.netTape.moved
+#print axioms Xinghan.Plane.Frontier.netTape.thin
+#print axioms Xinghan.Plane.Frontier.FullFan.clamp
+#print axioms Xinghan.Plane.Frontier.fourth_ink
+#print axioms Xinghan.Plane.Frontier.fourth_move
+#print axioms Xinghan.Plane.Frontier.fourth_swap
+#print axioms Xinghan.Plane.Frontier.fourth_unchanged
+#print axioms Xinghan.Plane.Frontier.verticalStep.apart
+#print axioms Xinghan.Plane.Frontier.windPair.returning
+#print axioms Xinghan.Plane.Frontier.windPair.first
+#print axioms Xinghan.Plane.Frontier.windPair.last
+#print axioms Xinghan.Plane.Frontier.Quartet.flip
+#print axioms Xinghan.Plane.Frontier.Quartet.loop
+#print axioms Xinghan.Plane.Frontier.Quartet.track
+#print axioms Xinghan.Plane.Frontier.Quartet.opposite
+#print axioms Xinghan.Plane.Frontier.Quartet.down
+#print axioms Xinghan.Plane.Frontier.Quartet.impossible
+#print axioms Xinghan.Plane.Frontier.Film.quartet
+#print axioms Xinghan.Plane.Frontier.passesEdge.room
+#print axioms Xinghan.Plane.Frontier.walk_passes
+#print axioms Xinghan.Plane.Frontier.openFilms.passes
+#print axioms Xinghan.Plane.Frontier.DiskSum.passes
+#print axioms Xinghan.Plane.Frontier.MaximalNet.triangles
+#print axioms Xinghan.Plane.Frontier.FullFan.passes
+#print axioms Xinghan.Plane.Frontier.FullFan.drift_wide
+#print axioms Xinghan.Plane.Frontier.FullFan.sixty_two
+#print axioms Xinghan.Plane.Frontier.vacantInk.complete
+#print axioms Xinghan.Plane.Frontier.Film.slid_time
+#print axioms Xinghan.Plane.Frontier.Film.gap
+#print axioms Xinghan.Plane.Frontier.walk_gap
+#print axioms Xinghan.Plane.Frontier.openFilms.inside
+#print axioms Xinghan.Plane.Frontier.DiskSum.inside
+#print axioms Xinghan.Plane.Frontier.FullFan.inside
+#print axioms Xinghan.Plane.Frontier.passesEdge.earlier
+#print axioms Xinghan.Plane.Frontier.FullFan.two_passes
+#print axioms Xinghan.Plane.Frontier.passesEdge.cut_size
+#print axioms Xinghan.Plane.Frontier.FullFan.sixty_four
+#print axioms Xinghan.Plane.Frontier.FullFan.small_cut_sum
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -5027,3 +5139,43 @@ import RimProbeScaleLimits
 #check Xinghan.Plane.Frontier.StarTransfer.tight_two
 #check Xinghan.Plane.Frontier.EvenTape.sixteen_moves
 #check Xinghan.Plane.Frontier.FullFan.transfer_limits
+#check Xinghan.Plane.Frontier.pentagram.read
+#check Xinghan.Plane.Frontier.pentagram.twice
+#check Xinghan.Plane.Frontier.pentagram.interchange
+#check Xinghan.Plane.Frontier.ringFills.tait
+#check Xinghan.Plane.Frontier.ringFills.dichotomy
+#check Xinghan.Plane.Frontier.FullFan.natural_ring
+#check Xinghan.Plane.Frontier.FullFan.star_only
+#check Xinghan.Plane.Frontier.portInner.unique
+#check Xinghan.Plane.Frontier.portInner.step
+#check Xinghan.Plane.Frontier.portOuter.step
+#check Xinghan.Plane.Frontier.portTick.sealed
+#check Xinghan.Plane.Frontier.DiskSum.no_star_lift
+#check Xinghan.Plane.Frontier.sharedLand.twice
+#check Xinghan.Plane.Frontier.landing.isolate
+#check Xinghan.Plane.Frontier.landing.large
+#check Xinghan.Plane.Frontier.FullFan.eight_out
+#check Xinghan.Plane.Frontier.shorePairs.count
+#check Xinghan.Plane.Frontier.driftEdges.translated
+#check Xinghan.Plane.Frontier.FullFan.drift_signal
+#check Xinghan.Plane.Frontier.FullFan.drift_six
+#check Xinghan.Plane.Frontier.FullFan.drift_eight
+#check Xinghan.Plane.Frontier.FullFan.clamp
+#check Xinghan.Plane.Frontier.fourth_move
+#check Xinghan.Plane.Frontier.Quartet.track
+#check Xinghan.Plane.Frontier.Quartet.impossible
+#check Xinghan.Plane.Frontier.Film.quartet
+#check Xinghan.Plane.Frontier.walk_passes
+#check Xinghan.Plane.Frontier.openFilms.passes
+#check Xinghan.Plane.Frontier.DiskSum.passes
+#check Xinghan.Plane.Frontier.FullFan.passes
+#check Xinghan.Plane.Frontier.FullFan.drift_wide
+#check Xinghan.Plane.Frontier.FullFan.sixty_two
+#check Xinghan.Plane.Frontier.Film.gap
+#check Xinghan.Plane.Frontier.walk_gap
+#check Xinghan.Plane.Frontier.openFilms.inside
+#check Xinghan.Plane.Frontier.DiskSum.inside
+#check Xinghan.Plane.Frontier.FullFan.inside
+#check Xinghan.Plane.Frontier.FullFan.two_passes
+#check Xinghan.Plane.Frontier.FullFan.sixty_four
+#check Xinghan.Plane.Frontier.FullFan.small_cut_sum
