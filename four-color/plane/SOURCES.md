@@ -34,6 +34,12 @@
 
 Jiang、Ma、Shi 在 [2026 年 12 月 27 日的预印本](https://arxiv.org/abs/2612.43924)中提出了 Seymour 平面 $r$ 图猜想的证明。其[第 3 节](https://arxiv.org/pdf/2612.43924#page=7)用 $r\ge 8$ 逼出适合交换的重边结构，并降到较小的 $r$。三次图的结论已作为基础情形使用。[第 4 节](https://arxiv.org/pdf/2612.43924#page=9)的有向图换色引理允许一条指定端点的路在换色后只用至多三种颜色。这里的[修复步骤](SPANNING.md)需要一条只走指定两色的路。六点例子说明一般三色图上不能无条件再少一种。论文结论没有作为本项目的前提。
 
+## 两棵树与可逆矩阵
+
+[Cooper、Rowland 与 Zeilberger](https://arxiv.org/pdf/1006.1324#page=10) 的定理 12、13 处理了与梳状树、单次转弯树配对的情形。[Bowlin 与 Brin](https://arxiv.org/abs/1301.3984) 从树对和带符号的旋转研究四色问题。[本项目的树对推导](TREES.md) 给出了方向换算、错接时的显式阻塞和带端点条件的拼接规则。这里没有主张基础的树对表述或这些树族的可着色性是新发现。
+
+Wang 与 Yang 的[预印本](https://hexagonmath.org/pdf/2612.08926v1#page=1)研究一个矩阵能否把每个坐标均非零的某个向量送到另一个这样的向量。文中所述一般结论要求域大小至少为 4。本项目开关的域只有三个元素。两色位给出的四种顶点颜色，与方向换算中三个元素的域承担不同工作。不可把前者的大小代入后者的引理。
+
 ## 代码的来源边界
 
 源代码锁在 [source-lock.json](source-lock.json)，上游提交为 `20fa34599f5189dd569d96dd22f306c94ab1c446`。构建使用 Lean `4.35.0-rc2`，锁定的 Mathlib 提交为 `065356127b1dc0016f66b7283ce0ce2c4055aa55`。上游保留 [Apache-2.0](https://github.com/RBarish-UTokyo/FourColorTheorem-Lean4/blob/20fa34599f5189dd569d96dd22f306c94ab1c446/LICENSE)、[NOTICE](https://github.com/RBarish-UTokyo/FourColorTheorem-Lean4/blob/20fa34599f5189dd569d96dd22f306c94ab1c446/NOTICE) 和原 [Coq/Rocq 工程](https://github.com/coq-community/fourcolor) 的 CeCILL-B 说明。复核脚本把这些文件一并写入工作目录。本目录的原创代码依[星汉项目许可](../../LICENSE)分发。
