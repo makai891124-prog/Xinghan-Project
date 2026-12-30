@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeArrowOcean
+import RimProbeSideArrow
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -4146,6 +4146,49 @@ import RimProbeArrowOcean
 #print axioms Xinghan.Plane.Frontier.DiskSum.twisted
 #print axioms Xinghan.Plane.Frontier.FullFan.twisted_run
 #print axioms Xinghan.Plane.Frontier.FullFan.two_orientations
+#print axioms Xinghan.Plane.Frontier.verticalStep.leader
+#print axioms Xinghan.Plane.Frontier.verticalStep.pass
+#print axioms Xinghan.Plane.Frontier.two_skips
+#print axioms Xinghan.Plane.Frontier.SingleTrack.vertical
+#print axioms Xinghan.Plane.Frontier.SingleTrack.triple
+#print axioms Xinghan.Plane.Frontier.SingleTrack.counts
+#print axioms Xinghan.Plane.Frontier.SingleTrack.ten_shift
+#print axioms Xinghan.Plane.Frontier.SingleTrack.five
+#print axioms Xinghan.Plane.Frontier.SingleTrack.alternate
+#print axioms Xinghan.Plane.Frontier.SingleTrack.shares
+#print axioms Xinghan.Plane.Frontier.SingleTrack.four
+#print axioms Xinghan.Plane.Frontier.SingleTrack.exchange
+#print axioms Xinghan.Plane.Frontier.SingleTrack.sees_one
+#print axioms Xinghan.Plane.Frontier.SingleTrack.rotation
+#print axioms Xinghan.Plane.Frontier.verticalStep.swap
+#print axioms Xinghan.Plane.Frontier.verticalStep.criterion
+#print axioms Xinghan.Plane.Frontier.verticalStep.loop
+#print axioms Xinghan.Plane.Frontier.turnsDown.half
+#print axioms Xinghan.Plane.Frontier.twoPhases.round
+#print axioms Xinghan.Plane.Frontier.verticalStep.rotation_iff
+#print axioms Xinghan.Plane.Frontier.stayPut.cut
+#print axioms Xinghan.Plane.Frontier.stayPut.jump
+#print axioms Xinghan.Plane.Frontier.stayPut.iff_cut
+#print axioms Xinghan.Plane.Frontier.rotorAt.runs
+#print axioms Xinghan.Plane.Frontier.stayPut.test
+#print axioms Xinghan.Plane.Frontier.FullFan.one_track
+#print axioms Xinghan.Plane.Frontier.FullFan.always_one
+#print axioms Xinghan.Plane.Frontier.MaximalNet.darts_exact
+#print axioms Xinghan.Plane.Frontier.FullFan.edge_budget
+#print axioms Xinghan.Plane.Frontier.pairCost.inside
+#print axioms Xinghan.Plane.Frontier.FullFan.sides
+#print axioms Xinghan.Plane.Frontier.FullFan.reflected
+#print axioms Xinghan.Plane.Frontier.FullFan.sides_reverse
+#print axioms Xinghan.Plane.Frontier.FullFan.opposite_sums
+#print axioms Xinghan.Plane.Frontier.FullFan.any_opposites
+#print axioms Xinghan.Plane.Frontier.FullFan.all_costs
+#print axioms Xinghan.Plane.Frontier.FullFan.front_cost
+#print axioms Xinghan.Plane.Frontier.FullFan.read_three
+#print axioms Xinghan.Plane.Frontier.FullFan.holdBoth
+#print axioms Xinghan.Plane.Frontier.FullFan.anchored
+#print axioms Xinghan.Plane.Frontier.offsetPattern.moves
+#print axioms Xinghan.Plane.Frontier.indicatedMoves.quiet
+#print axioms Xinghan.Plane.Frontier.FullFan.locate
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -4890,3 +4933,20 @@ import RimProbeArrowOcean
 #check Xinghan.Plane.Frontier.DiskSum.twisted
 #check Xinghan.Plane.Frontier.FullFan.twisted_run
 #check Xinghan.Plane.Frontier.FullFan.two_orientations
+#check Xinghan.Plane.Frontier.SingleTrack.five
+#check Xinghan.Plane.Frontier.SingleTrack.alternate
+#check Xinghan.Plane.Frontier.SingleTrack.shares
+#check Xinghan.Plane.Frontier.SingleTrack.four
+#check Xinghan.Plane.Frontier.SingleTrack.rotation
+#check Xinghan.Plane.Frontier.verticalStep.rotation_iff
+#check Xinghan.Plane.Frontier.stayPut.iff_cut
+#check Xinghan.Plane.Frontier.stayPut.test
+#check Xinghan.Plane.Frontier.FullFan.one_track
+#check Xinghan.Plane.Frontier.FullFan.always_one
+#check Xinghan.Plane.Frontier.MaximalNet.darts_exact
+#check Xinghan.Plane.Frontier.FullFan.edge_budget
+#check Xinghan.Plane.Frontier.FullFan.opposite_sums
+#check Xinghan.Plane.Frontier.FullFan.all_costs
+#check Xinghan.Plane.Frontier.FullFan.read_three
+#check Xinghan.Plane.Frontier.indicatedMoves.quiet
+#check Xinghan.Plane.Frontier.FullFan.locate

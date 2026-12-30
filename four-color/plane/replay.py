@@ -325,7 +325,15 @@ RimProbeExactTally
 RimProbeArrowRule
 RimProbeArrowSplice RimProbeArrowFilm RimProbeArrowPath RimProbeArrowDial RimProbeArrowLogic RimProbeArrowSplit RimProbeArrowBoard RimProbeArrowBind RimProbeArrowShift RimProbeArrowHeight RimProbeArrowWalk
 RimProbeArrowTwist
-RimProbeArrowOcean AuditRoute
+RimProbeArrowOcean
+RimProbeLonePair
+RimProbeLoneFive RimProbeLoneFour RimProbeLoneSpin RimProbeLoneLoop RimProbeLoneCut
+RimProbeLoneTest
+RimProbeLoneStar
+RimProbeSideDisk
+RimProbeSideTwin RimProbeSideMirror RimProbeSideSix RimProbeSideThree
+RimProbeSideHeld
+RimProbeSideArrow AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
