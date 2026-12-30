@@ -1,4 +1,4 @@
-import ArcFactorial
+import TestedParts
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -1342,6 +1342,50 @@ import ArcFactorial
 #print axioms Xinghan.Plane.one_term_bound
 #print axioms Xinghan.Plane.kernel_factorial
 #print axioms Xinghan.Plane.factorial_fraction
+#print axioms Xinghan.Plane.third_allowed
+#print axioms Xinghan.Plane.bias_switch
+#print axioms Xinghan.Plane.same_shaded
+#print axioms Xinghan.Plane.bias_parts
+#print axioms Xinghan.Plane.third_rows_iff
+#print axioms Xinghan.Plane.third_signal_routes
+#print axioms Xinghan.Plane.third_path
+#print axioms Xinghan.Plane.read_mask
+#print axioms Xinghan.Plane.mask_turn
+#print axioms Xinghan.Plane.turn_joined
+#print axioms Xinghan.Plane.walk_to_edges
+#print axioms Xinghan.Plane.single_mask
+#print axioms Xinghan.Plane.marked_inclusion
+#print axioms Xinghan.Plane.direct_valid
+#print axioms Xinghan.Plane.direct_inj
+#print axioms Xinghan.Plane.lift_choice
+#print axioms Xinghan.Plane.listed_mem
+#print axioms Xinghan.Plane.product_of_lists
+#print axioms Xinghan.Plane.list_iff
+#print axioms Xinghan.Plane.masked_product
+#print axioms Xinghan.Plane.third_identity
+#print axioms Xinghan.Plane.coefficient_path
+#print axioms Xinghan.Plane.clear_is_remnant
+#print axioms Xinghan.Plane.clear_link
+#print axioms Xinghan.Plane.patch_with_mask
+#print axioms Xinghan.Plane.repair_from_coefficient
+#print axioms Xinghan.Plane.pair_agree
+#print axioms Xinghan.Plane.force_along
+#print axioms Xinghan.Plane.uniform_bias
+#print axioms Xinghan.Plane.read_full_part
+#print axioms Xinghan.Plane.all_masks_iff
+#print axioms Xinghan.Plane.zone_blue
+#print axioms Xinghan.Plane.third_refine
+#print axioms Xinghan.Plane.split_coefficient
+#print axioms Xinghan.Plane.mask_lift
+#print axioms Xinghan.Plane.full_of_masks
+#print axioms Xinghan.Plane.detects_colour
+#print axioms Xinghan.Plane.signs_of_parts
+#print axioms Xinghan.Plane.real_plane_of_parts
+#print axioms Xinghan.Plane.real_plane_of_masks
+#print axioms Xinghan.Plane.cut_gap
+#print axioms Xinghan.Plane.restore_edges
+#print axioms Xinghan.Plane.full_of_tests
+#print axioms Xinghan.Plane.full_of_spanning
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -1436,3 +1480,14 @@ import ArcFactorial
 #check Xinghan.Plane.mass_formula
 #check Xinghan.Plane.kernel_factorial
 #check Xinghan.Plane.factorial_fraction
+#check Xinghan.Plane.third_signal_routes
+#check Xinghan.Plane.third_path
+#check Xinghan.Plane.product_of_lists
+#check Xinghan.Plane.third_identity
+#check Xinghan.Plane.repair_from_coefficient
+#check Xinghan.Plane.all_masks_iff
+#check Xinghan.Plane.mask_lift
+#print Xinghan.Plane.MaskGoal
+#print Xinghan.Plane.AllPartsGoal
+#check Xinghan.Plane.full_of_tests
+#check Xinghan.Plane.real_plane_of_masks

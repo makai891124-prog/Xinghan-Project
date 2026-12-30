@@ -47,7 +47,8 @@ EndLocks CellNumbers ReachLocked FullFive ThreeFifths WheelFraction
 MovesAt FirstSweep ThreeMoves LevelDouble ShortConnection FractionGoal
 DiskOrder DiskSigns TurnFlags RecoverDisk ArcScore ArcCuts BandConnection
 DiskReading DiskCancel EqualBatches IntegerDisk DiskExpansion HighestMoment ProjectedRows ArcRows ArcSize RimConnection
-NestedCuts IncomingHeight EliminateBits TurnSum StrictHeight MarkGrid MarkBasis CountByMarks BandReturn LinkedSum BothBands LastTerm WeightLayers MassFormula ArcFactorial AuditRoute
+NestedCuts IncomingHeight EliminateBits TurnSum StrictHeight MarkGrid MarkBasis CountByMarks BandReturn LinkedSum BothBands LastTerm WeightLayers MassFormula ArcFactorial
+ThirdMask MaskedEdges BlockPalette ThirdCoefficient MaskRepair FixedPart MorePositions MaskGoal TestedParts AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
