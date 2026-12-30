@@ -87,7 +87,11 @@ JoinEncode JoinBlocks JoinMatchingGoal
 JoinMass JoinOddPart JoinTriple JoinCost
 JoinTutte JoinAgreed JoinLift JoinFirst
 JoinOddTest JoinSimultaneous JoinFootprint
-JoinOddFoot JoinSpokes AuditRoute
+JoinOddFoot JoinSpokes
+MixNetwork MixEnsemble MixSupport MixSeats MixSingle MixTake MixProper
+MixStep MixRemainder MixProgress MixProject MixNewMass
+MixContract MixPick MixJoint MixMarginals MixGlue
+MixDecompose MixCount MixPlane MixThirds AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

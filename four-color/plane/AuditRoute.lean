@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import JoinSpokes
+import MixThirds
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -2266,6 +2266,90 @@ import JoinSpokes
 #print axioms Xinghan.Plane.Pairing.OddTest.three_spokes
 #print axioms Xinghan.Plane.Pairing.one_missed
 #print axioms Xinghan.Plane.Pairing.avoid_saturation
+#print axioms Xinghan.Plane.Marginal.Network.back
+#print axioms Xinghan.Plane.Marginal.rev_sum
+#print axioms Xinghan.Plane.Marginal.cut_compl
+#print axioms Xinghan.Plane.Marginal.cut_one
+#print axioms Xinghan.Plane.Marginal.Integral.mixed
+#print axioms Xinghan.Plane.Marginal.Ensemble.pos
+#print axioms Xinghan.Plane.Marginal.Ensemble.entry
+#print axioms Xinghan.Plane.Marginal.Ensemble.uses
+#print axioms Xinghan.Plane.Marginal.Ensemble.cut_mean
+#print axioms Xinghan.Plane.Marginal.bound_one
+#print axioms Xinghan.Plane.Marginal.inlet
+#print axioms Xinghan.Plane.Marginal.find_match
+#print axioms Xinghan.Plane.Marginal.seats_found
+#print axioms Xinghan.Plane.Marginal.Seats.dst
+#print axioms Xinghan.Plane.Marginal.Seats.owner
+#print axioms Xinghan.Plane.Marginal.Seats.other
+#print axioms Xinghan.Plane.Marginal.Seats.active
+#print axioms Xinghan.Plane.Marginal.Seats.orient
+#print axioms Xinghan.Plane.Marginal.Seats.rev_eq
+#print axioms Xinghan.Plane.Marginal.Seats.uses
+#print axioms Xinghan.Plane.Marginal.Seats.pure
+#print axioms Xinghan.Plane.Marginal.supported
+#print axioms Xinghan.Plane.Marginal.Mixed.take_out
+#print axioms Xinghan.Plane.Marginal.less_somewhere
+#print axioms Xinghan.Plane.Marginal.Feasible.even
+#print axioms Xinghan.Plane.Marginal.odd_other
+#print axioms Xinghan.Plane.Marginal.Proper.other
+#print axioms Xinghan.Plane.Marginal.outside
+#print axioms Xinghan.Plane.Marginal.slack
+#print axioms Xinghan.Plane.Marginal.bound_pos
+#print axioms Xinghan.Plane.Marginal.find_step
+#print axioms Xinghan.Plane.Marginal.Step.split_eq
+#print axioms Xinghan.Plane.Marginal.Step.blend
+#print axioms Xinghan.Plane.Marginal.Step.totals
+#print axioms Xinghan.Plane.Marginal.Step.loads
+#print axioms Xinghan.Plane.Marginal.Step.edge_cut
+#print axioms Xinghan.Plane.Marginal.Step.feasible
+#print axioms Xinghan.Plane.Marginal.Step.progress
+#print axioms Xinghan.Plane.Marginal.from_tight
+#print axioms Xinghan.Plane.Marginal.proj_mem
+#print axioms Xinghan.Plane.Marginal.proj_out
+#print axioms Xinghan.Plane.Marginal.proj_inj
+#print axioms Xinghan.Plane.Marginal.proj_none
+#print axioms Xinghan.Plane.Marginal.proj_some
+#print axioms Xinghan.Plane.Marginal.clip_in
+#print axioms Xinghan.Plane.Marginal.clip_to
+#print axioms Xinghan.Plane.Marginal.clip_loop
+#print axioms Xinghan.Plane.Marginal.inside_mass
+#print axioms Xinghan.Plane.Marginal.clip_mass
+#print axioms Xinghan.Plane.Marginal.new_mass
+#print axioms Xinghan.Plane.Marginal.clip_cut
+#print axioms Xinghan.Plane.Marginal.clip_load
+#print axioms Xinghan.Plane.Marginal.preimage_size
+#print axioms Xinghan.Plane.Marginal.preimage_cut
+#print axioms Xinghan.Plane.Marginal.reduced
+#print axioms Xinghan.Plane.Marginal.contract
+#print axioms Xinghan.Plane.Marginal.Pick.agree
+#print axioms Xinghan.Plane.Marginal.pick_one
+#print axioms Xinghan.Plane.Marginal.one_cross
+#print axioms Xinghan.Plane.Marginal.one_reverse
+#print axioms Xinghan.Plane.Marginal.joint_swap
+#print axioms Xinghan.Plane.Marginal.joint_pick
+#print axioms Xinghan.Plane.Marginal.joint_live
+#print axioms Xinghan.Plane.Marginal.joint_same
+#print axioms Xinghan.Plane.Marginal.joint_nn
+#print axioms Xinghan.Plane.Marginal.joint_row
+#print axioms Xinghan.Plane.Marginal.joint_col
+#print axioms Xinghan.Plane.Marginal.left_table
+#print axioms Xinghan.Plane.Marginal.right_table
+#print axioms Xinghan.Plane.Marginal.load_here
+#print axioms Xinghan.Plane.Marginal.glued_integral
+#print axioms Xinghan.Plane.Marginal.combine
+#print axioms Xinghan.Plane.Marginal.decompose
+#print axioms Xinghan.Plane.Marginal.each_end
+#print axioms Xinghan.Plane.Marginal.Integral.count
+#print axioms Xinghan.Plane.Marginal.Integral.feasible
+#print axioms Xinghan.Plane.Marginal.mixed_iff
+#print axioms Xinghan.Plane.Marginal.local_mass
+#print axioms Xinghan.Plane.Marginal.three_edges
+#print axioms Xinghan.Plane.Marginal.no_loop
+#print axioms Xinghan.Plane.Marginal.third_cut
+#print axioms Xinghan.Plane.Marginal.thirds_on_plane
+#print axioms Xinghan.Plane.Marginal.chosen_iff
+#print axioms Xinghan.Plane.Marginal.chosen_perfect
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -2566,3 +2650,12 @@ import JoinSpokes
 #check Xinghan.Plane.Pairing.OddTest.saturated
 #check Xinghan.Plane.Pairing.one_missed
 #check Xinghan.Plane.Pairing.avoid_saturation
+#check Xinghan.Plane.Marginal.supported
+#check Xinghan.Plane.Marginal.find_step
+#check Xinghan.Plane.Marginal.from_tight
+#check Xinghan.Plane.Marginal.contract
+#check Xinghan.Plane.Marginal.combine
+#check Xinghan.Plane.Marginal.decompose
+#check Xinghan.Plane.Marginal.mixed_iff
+#check Xinghan.Plane.Marginal.thirds_on_plane
+#check Xinghan.Plane.Marginal.chosen_perfect
