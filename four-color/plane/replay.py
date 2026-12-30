@@ -162,7 +162,17 @@ RimProbePentagon
 RimProbeOtherSide
 RimProbeTwoCentres RimProbeCutTriangle RimProbeCutChain RimProbeCutCycle RimProbeInternalSix
 RimProbeCutLift
-RimProbeSafeShrink AuditRoute
+RimProbeSafeShrink
+RimProbeForkPaint
+RimProbeForkArc RimProbeForkDegree RimProbeForkTest RimProbeMarkCount
+RimProbeMarkStep
+RimProbeMarkAll
+RimProbeDirectMerge
+RimProbeFifteen RimProbeArcBarrier RimProbeArcCounts
+RimProbeArcDifference
+RimProbeArcRecovery
+RimProbeArcOpen
+RimProbeTwoArcs AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

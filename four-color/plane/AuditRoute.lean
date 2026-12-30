@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeSafeShrink
+import RimProbeTwoArcs
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3066,6 +3066,60 @@ import RimProbeSafeShrink
 #print axioms Xinghan.Plane.Frontier.MaximalNet.safe_contraction
 #print axioms Xinghan.Plane.Frontier.contraction_names
 #print axioms Xinghan.Plane.Frontier.contraction_paint
+#print axioms Xinghan.Plane.Frontier.split_paint
+#print axioms Xinghan.Plane.Frontier.contraction_keeps
+#print axioms Xinghan.Plane.Frontier.fork_restore
+#print axioms Xinghan.Plane.Frontier.FullFan.kept
+#print axioms Xinghan.Plane.Frontier.FullFan.joined
+#print axioms Xinghan.Plane.Frontier.FullFan.arc
+#print axioms Xinghan.Plane.Frontier.FullFan.new_friends
+#print axioms Xinghan.Plane.Frontier.FullFan.raised
+#print axioms Xinghan.Plane.Frontier.FullFan.rotate_five
+#print axioms Xinghan.Plane.Frontier.FullFan.clear
+#print axioms Xinghan.Plane.Frontier.MaximalNet.forbid_arc
+#print axioms Xinghan.Plane.Frontier.MaximalNet.isolated_forbids_eight
+#print axioms Xinghan.Plane.Frontier.MaximalNet.triple_forbids_seven
+#print axioms Xinghan.Plane.Frontier.shift_code
+#print axioms Xinghan.Plane.Frontier.two_shifts
+#print axioms Xinghan.Plane.Frontier.shift_one_to_one
+#print axioms Xinghan.Plane.Frontier.read_shift
+#print axioms Xinghan.Plane.Frontier.read_relabel
+#print axioms Xinghan.Plane.Frontier.change_mark
+#print axioms Xinghan.Plane.Frontier.no_missing_mark
+#print axioms Xinghan.Plane.Frontier.FullFan.omission
+#print axioms Xinghan.Plane.Frontier.FullFan.mark_step
+#print axioms Xinghan.Plane.Frontier.FullFan.as_cap
+#print axioms Xinghan.Plane.Frontier.FullFan.one_number
+#print axioms Xinghan.Plane.Frontier.lone_weight
+#print axioms Xinghan.Plane.Frontier.FullFan.first_positive
+#print axioms Xinghan.Plane.Frontier.FullFan.merge_iff
+#print axioms Xinghan.Plane.Frontier.at_mark_unique
+#print axioms Xinghan.Plane.Frontier.mark_matches
+#print axioms Xinghan.Plane.Frontier.FullFan.same_marks
+#print axioms Xinghan.Plane.Frontier.FullFan.fifteen
+#print axioms Xinghan.Plane.Frontier.equalMarks.first
+#print axioms Xinghan.Plane.Frontier.free_of_extension
+#print axioms Xinghan.Plane.Frontier.FullFan.barrier
+#print axioms Xinghan.Plane.Frontier.MaximalNet.isolated_barriers
+#print axioms Xinghan.Plane.Frontier.change_twin
+#print axioms Xinghan.Plane.Frontier.twin_weight
+#print axioms Xinghan.Plane.Frontier.FiveCap.transfer
+#print axioms Xinghan.Plane.Frontier.FiveCap.residual_constant
+#print axioms Xinghan.Plane.Frontier.FullFan.exit_iff
+#print axioms Xinghan.Plane.Frontier.FullFan.cap_of_drawing
+#print axioms Xinghan.Plane.Frontier.pair_bound
+#print axioms Xinghan.Plane.Frontier.FiveCap.excursion
+#print axioms Xinghan.Plane.Frontier.FiveCap.flat_iff
+#print axioms Xinghan.Plane.Frontier.FullFan.recovery
+#print axioms Xinghan.Plane.Frontier.FullFan.strict_gain
+#print axioms Xinghan.Plane.Frontier.FullFan.at_spoke
+#print axioms Xinghan.Plane.Frontier.FullFan.arc_iff
+#print axioms Xinghan.Plane.Frontier.FullFan.opens
+#print axioms Xinghan.Plane.Frontier.FullFan.failure_iff
+#print axioms Xinghan.Plane.Frontier.FullFan.test_at
+#print axioms Xinghan.Plane.Frontier.two_pivots
+#print axioms Xinghan.Plane.Frontier.FullFan.two_agree
+#print axioms Xinghan.Plane.Frontier.FullFan.two_arc_test
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -3551,3 +3605,34 @@ import RimProbeSafeShrink
 #check Xinghan.Plane.Frontier.cut_pull
 #check Xinghan.Plane.Frontier.MaximalNet.safe_contraction
 #check Xinghan.Plane.Frontier.contraction_paint
+#check Xinghan.Plane.Frontier.fork_restore
+#check Xinghan.Plane.Frontier.FullFan.raised
+#check Xinghan.Plane.Frontier.FullFan.clear
+#check Xinghan.Plane.Frontier.ArcExtension
+#check Xinghan.Plane.Frontier.MaximalNet.forbid_arc
+#check Xinghan.Plane.Frontier.MaximalNet.isolated_forbids_eight
+#check Xinghan.Plane.Frontier.MaximalNet.triple_forbids_seven
+#check Xinghan.Plane.Frontier.change_mark
+#check Xinghan.Plane.Frontier.FullFan.mark_step
+#check Xinghan.Plane.Frontier.FullFan.one_number
+#check Xinghan.Plane.Frontier.FullFan.first_positive
+#check Xinghan.Plane.Frontier.FullFan.merge_iff
+#check Xinghan.Plane.Frontier.FullFan.fifteen
+#check Xinghan.Plane.Frontier.ArcBarrier
+#check Xinghan.Plane.Frontier.ArcFree
+#check Xinghan.Plane.Frontier.FullFan.barrier
+#check Xinghan.Plane.Frontier.MaximalNet.isolated_barriers
+#check Xinghan.Plane.Frontier.FiveCap.transfer
+#check Xinghan.Plane.Frontier.FiveCap.residual_constant
+#check Xinghan.Plane.Frontier.FullFan.exit_iff
+#check Xinghan.Plane.Frontier.FiveCap.excursion
+#check Xinghan.Plane.Frontier.FiveCap.flat_iff
+#check Xinghan.Plane.Frontier.FullFan.recovery
+#check Xinghan.Plane.Frontier.FullFan.strict_gain
+#check Xinghan.Plane.Frontier.FullFan.at_spoke
+#check Xinghan.Plane.Frontier.FullFan.arc_iff
+#check Xinghan.Plane.Frontier.FullFan.opens
+#check Xinghan.Plane.Frontier.FullFan.failure_iff
+#check Xinghan.Plane.Frontier.two_pivots
+#check Xinghan.Plane.Frontier.FullFan.two_agree
+#check Xinghan.Plane.Frontier.FullFan.two_arc_test
