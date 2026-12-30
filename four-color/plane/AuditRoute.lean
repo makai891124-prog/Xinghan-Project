@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeFourStarts
+import RimProbeDoubleHoles
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3252,6 +3252,56 @@ import RimProbeFourStarts
 #print axioms Xinghan.Plane.Frontier.FullFan.four_starts
 #print axioms Xinghan.Plane.Frontier.FullFan.no_three
 #print axioms Xinghan.Plane.Frontier.FullFan.no_three_at
+#print axioms Xinghan.Plane.Frontier.saturates_names
+#print axioms Xinghan.Plane.Frontier.name_tally
+#print axioms Xinghan.Plane.Frontier.name_factor
+#print axioms Xinghan.Plane.Frontier.Saturated.unlabelled
+#print axioms Xinghan.Plane.Frontier.side_patterns
+#print axioms Xinghan.Plane.Frontier.even_side
+#print axioms Xinghan.Plane.Frontier.inner_side
+#print axioms Xinghan.Plane.Frontier.count_side
+#print axioms Xinghan.Plane.Frontier.FullFan.side_iff
+#print axioms Xinghan.Plane.Frontier.every_hole
+#print axioms Xinghan.Plane.Frontier.FullFan.side_count
+#print axioms Xinghan.Plane.Frontier.Saturated.odd_turn
+#print axioms Xinghan.Plane.Frontier.Saturated.radial_one
+#print axioms Xinghan.Plane.Frontier.Saturated.radial_rule
+#print axioms Xinghan.Plane.Frontier.FullFan.radial_count
+#print axioms Xinghan.Plane.Frontier.FullFan.six_shared
+#print axioms Xinghan.Plane.Frontier.FullFan.spoke_five
+#print axioms Xinghan.Plane.Frontier.FullFan.radial_five
+#print axioms Xinghan.Plane.Frontier.FullFan.radial_tie
+#print axioms Xinghan.Plane.Frontier.Saturated.lace_pairs
+#print axioms Xinghan.Plane.Frontier.Saturated.six_balance
+#print axioms Xinghan.Plane.Frontier.SixBalance.total_weight
+#print axioms Xinghan.Plane.Frontier.SixBalance.opposite_gap
+#print axioms Xinghan.Plane.Frontier.SixBalance.pinned
+#print axioms Xinghan.Plane.Frontier.SixBalance.split_mass
+#print axioms Xinghan.Plane.Frontier.FullFan.pinned_pair
+#print axioms Xinghan.Plane.Frontier.FullFan.two_heavier
+#print axioms Xinghan.Plane.Frontier.bucket_mem
+#print axioms Xinghan.Plane.Frontier.bucket_size_one
+#print axioms Xinghan.Plane.Frontier.bucket_singles
+#print axioms Xinghan.Plane.Frontier.bucket_total
+#print axioms Xinghan.Plane.Frontier.here_nonneg
+#print axioms Xinghan.Plane.Frontier.here_pos
+#print axioms Xinghan.Plane.Frontier.here_pair
+#print axioms Xinghan.Plane.Frontier.bucket_six
+#print axioms Xinghan.Plane.Frontier.bucket_max
+#print axioms Xinghan.Plane.Frontier.names_even
+#print axioms Xinghan.Plane.Frontier.names_odd
+#print axioms Xinghan.Plane.Frontier.third_term
+#print axioms Xinghan.Plane.Frontier.singles_indicator
+#print axioms Xinghan.Plane.Frontier.six_alone_total
+#print axioms Xinghan.Plane.Frontier.Saturated.solo_total
+#print axioms Xinghan.Plane.Frontier.FullFan.rim_sole
+#print axioms Xinghan.Plane.Frontier.FullFan.solo_count
+#print axioms Xinghan.Plane.Frontier.Saturated.radial_total
+#print axioms Xinghan.Plane.Frontier.FullFan.ten_mass
+#print axioms Xinghan.Plane.Frontier.FullFan.radial_ceiling
+#print axioms Xinghan.Plane.Frontier.FullFan.more_than_five
+#print axioms Xinghan.Plane.Frontier.FullFan.twice_five
+#print axioms Xinghan.Plane.Frontier.FullFan.second_pair
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -3789,3 +3839,18 @@ import RimProbeFourStarts
 #check Xinghan.Plane.Frontier.FullFan.pair_blocks
 #check Xinghan.Plane.Frontier.FullFan.four_starts
 #check Xinghan.Plane.Frontier.FullFan.no_three_at
+#check Xinghan.Plane.Frontier.Saturated.unlabelled
+#check Xinghan.Plane.Frontier.FullFan.radial_count
+#check Xinghan.Plane.Frontier.FullFan.radial_five
+#check Xinghan.Plane.Frontier.Saturated.six_balance
+#check Xinghan.Plane.Frontier.SixBalance.total_weight
+#check Xinghan.Plane.Frontier.FullFan.pinned_pair
+#check Xinghan.Plane.Frontier.FullFan.two_heavier
+#check Xinghan.Plane.Frontier.bucket_singles
+#check Xinghan.Plane.Frontier.six_alone_total
+#check Xinghan.Plane.Frontier.Saturated.solo_total
+#check Xinghan.Plane.Frontier.FullFan.solo_count
+#check Xinghan.Plane.Frontier.FullFan.ten_mass
+#check Xinghan.Plane.Frontier.FullFan.more_than_five
+#check Xinghan.Plane.Frontier.FullFan.twice_five
+#check Xinghan.Plane.Frontier.FullFan.second_pair

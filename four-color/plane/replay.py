@@ -188,7 +188,15 @@ RimProbeTriangleLace
 RimProbeOuterRing
 RimProbeOuterEnds RimProbeOuterFive RimProbeOuterBridge RimProbePairOnSix RimProbeSevenAround RimProbeThreePaints RimProbePairDisk
 RimProbePairBlocks
-RimProbeFourStarts AuditRoute
+RimProbeFourStarts
+RimProbeNameFactor
+RimProbeSidePatterns RimProbeSideCount RimProbeRadial RimProbeRadialFive RimProbeSixBalance
+RimProbePinnedSplit
+RimProbeRadialPair
+RimProbeFibreCount
+RimProbeBucketSix RimProbeSixSingles RimProbeSoloTable
+RimProbeTenMass
+RimProbeDoubleHoles AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
