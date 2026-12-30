@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeTwoArcs
+import RimProbeForceNested
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -3120,6 +3120,81 @@ import RimProbeTwoArcs
 #print axioms Xinghan.Plane.Frontier.two_pivots
 #print axioms Xinghan.Plane.Frontier.FullFan.two_agree
 #print axioms Xinghan.Plane.Frontier.FullFan.two_arc_test
+#print axioms Xinghan.Plane.Frontier.turn₆_twice
+#print axioms Xinghan.Plane.Frontier.turn₆_zero
+#print axioms Xinghan.Plane.Frontier.Saturated.rename_eq
+#print axioms Xinghan.Plane.Frontier.Saturated.relabel
+#print axioms Xinghan.Plane.Frontier.Saturated.disk
+#print axioms Xinghan.Plane.Frontier.Saturated.absent
+#print axioms Xinghan.Plane.Frontier.Saturated.next
+#print axioms Xinghan.Plane.Frontier.Saturated.rot
+#print axioms Xinghan.Plane.Frontier.six_rotate_read
+#print axioms Xinghan.Plane.Frontier.four_cells
+#print axioms Xinghan.Plane.Frontier.Saturated.test000101
+#print axioms Xinghan.Plane.Frontier.Saturated.test011011
+#print axioms Xinghan.Plane.Frontier.Saturated.test010110
+#print axioms Xinghan.Plane.Frontier.wide_cells
+#print axioms Xinghan.Plane.Frontier.Saturated.test010101
+#print axioms Xinghan.Plane.Frontier.Saturated.trioTurn1
+#print axioms Xinghan.Plane.Frontier.Saturated.trioTurn2
+#print axioms Xinghan.Plane.Frontier.Saturated.trioTurn3
+#print axioms Xinghan.Plane.Frontier.Saturated.trioTurn4
+#print axioms Xinghan.Plane.Frontier.Saturated.trioCompanionTurn1
+#print axioms Xinghan.Plane.Frontier.Saturated.nestedTurn1
+#print axioms Xinghan.Plane.Frontier.Saturated.nestedTurn2
+#print axioms Xinghan.Plane.Frontier.Saturated.nestedTurn3
+#print axioms Xinghan.Plane.Frontier.Saturated.laceTurn1
+#print axioms Xinghan.Plane.Frontier.Saturated.laceTurn2
+#print axioms Xinghan.Plane.Frontier.Saturated.laceTurn3
+#print axioms Xinghan.Plane.Frontier.Saturated.laceTurn4
+#print axioms Xinghan.Plane.Frontier.Saturated.laceTurn5
+#print axioms Xinghan.Plane.Frontier.Saturated.complementary
+#print axioms Xinghan.Plane.Frontier.Saturated.turn1
+#print axioms Xinghan.Plane.Frontier.Saturated.turn2
+#print axioms Xinghan.Plane.Frontier.Saturated.opposite_lace
+#print axioms Xinghan.Plane.Frontier.Saturated.triangle_sum
+#print axioms Xinghan.Plane.Frontier.Saturated.pair_sum
+#print axioms Xinghan.Plane.Frontier.Saturated.crossing_split
+#print axioms Xinghan.Plane.Frontier.Saturated.signed_law
+#print axioms Xinghan.Plane.Frontier.FullFan.next_six
+#print axioms Xinghan.Plane.Frontier.FullFan.prev_six
+#print axioms Xinghan.Plane.Frontier.FullFan.rotate_six
+#print axioms Xinghan.Plane.Frontier.FullFan.close_six
+#print axioms Xinghan.Plane.Frontier.FullFan.near_six
+#print axioms Xinghan.Plane.Frontier.FullFan.all_six
+#print axioms Xinghan.Plane.Frontier.FullFan.saturated
+#print axioms Xinghan.Plane.Frontier.FullFan.six_holes
+#print axioms Xinghan.Plane.Frontier.FullFan.six_sector
+#print axioms Xinghan.Plane.Frontier.six_pos
+#print axioms Xinghan.Plane.Frontier.six_orbit_pos
+#print axioms Xinghan.Plane.Frontier.six_nonnegative
+#print axioms Xinghan.Plane.Frontier.Saturated.factor
+#print axioms Xinghan.Plane.Frontier.Saturated.triple_turn
+#print axioms Xinghan.Plane.Frontier.Saturated.triple_shift
+#print axioms Xinghan.Plane.Frontier.Saturated.from_lace
+#print axioms Xinghan.Plane.Frontier.Saturated.from_nested
+#print axioms Xinghan.Plane.Frontier.Saturated.from_triple
+#print axioms Xinghan.Plane.Frontier.Saturated.from_diameters
+#print axioms Xinghan.Plane.Frontier.Saturated.short_gap
+#print axioms Xinghan.Plane.Frontier.Saturated.triple_positive
+#print axioms Xinghan.Plane.Frontier.Saturated.some_lace
+#print axioms Xinghan.Plane.Frontier.Saturated.two_directions
+#print axioms Xinghan.Plane.Frontier.Saturated.some_triple
+#print axioms Xinghan.Plane.Frontier.FullFan.sector_routes
+#print axioms Xinghan.Plane.Frontier.unhook_back
+#print axioms Xinghan.Plane.Frontier.unhook_dart
+#print axioms Xinghan.Plane.Frontier.insert_between
+#print axioms Xinghan.Plane.Frontier.hook_chord
+#print axioms Xinghan.Plane.Frontier.withEdge_comm
+#print axioms Xinghan.Plane.Frontier.MaximalNet.exchange
+#print axioms Xinghan.Plane.Frontier.preserve_fuse
+#print axioms Xinghan.Plane.Frontier.fuse_on_extra
+#print axioms Xinghan.Plane.Frontier.fold_contains
+#print axioms Xinghan.Plane.Frontier.MaximalNet.two_pairs
+#print axioms Xinghan.Plane.Frontier.same_after_erase
+#print axioms Xinghan.Plane.Frontier.FullFan.force_triple
+#print axioms Xinghan.Plane.Frontier.FullFan.force_nested
+#print axioms Xinghan.Plane.Frontier.FullFan.two_of_three
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -3636,3 +3711,14 @@ import RimProbeTwoArcs
 #check Xinghan.Plane.Frontier.two_pivots
 #check Xinghan.Plane.Frontier.FullFan.two_agree
 #check Xinghan.Plane.Frontier.FullFan.two_arc_test
+#check Xinghan.Plane.Frontier.Saturated.opposite_lace
+#check Xinghan.Plane.Frontier.Saturated.triangle_sum
+#check Xinghan.Plane.Frontier.Saturated.crossing_split
+#check Xinghan.Plane.Frontier.FullFan.six_holes
+#check Xinghan.Plane.Frontier.FullFan.six_sector
+#check Xinghan.Plane.Frontier.Saturated.triple_positive
+#check Xinghan.Plane.Frontier.FullFan.sector_routes
+#check Xinghan.Plane.Frontier.MaximalNet.exchange
+#check Xinghan.Plane.Frontier.MaximalNet.two_pairs
+#check Xinghan.Plane.Frontier.FullFan.force_triple
+#check Xinghan.Plane.Frontier.FullFan.two_of_three

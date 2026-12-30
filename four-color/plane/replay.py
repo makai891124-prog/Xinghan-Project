@@ -172,7 +172,15 @@ RimProbeFifteen RimProbeArcBarrier RimProbeArcCounts
 RimProbeArcDifference
 RimProbeArcRecovery
 RimProbeArcOpen
-RimProbeTwoArcs AuditRoute
+RimProbeTwoArcs
+RimProbeSaturated
+RimProbeFourCells RimProbeWideCells RimProbeSixTurns RimProbeOppositeLace RimProbeSixSum
+RimProbeSixLinks
+RimProbeSixSector
+RimProbeTripleMass
+RimProbeShortGap RimProbeTriplePositive RimProbeSixRoutes RimProbeHookChord RimProbeExchangeEdge RimProbeExtraLink RimProbeNestedPairs
+RimProbeForceTriple
+RimProbeForceNested AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
