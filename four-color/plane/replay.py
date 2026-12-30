@@ -48,7 +48,12 @@ MovesAt FirstSweep ThreeMoves LevelDouble ShortConnection FractionGoal
 DiskOrder DiskSigns TurnFlags RecoverDisk ArcScore ArcCuts BandConnection
 DiskReading DiskCancel EqualBatches IntegerDisk DiskExpansion HighestMoment ProjectedRows ArcRows ArcSize RimConnection
 NestedCuts IncomingHeight EliminateBits TurnSum StrictHeight MarkGrid MarkBasis CountByMarks BandReturn LinkedSum BothBands LastTerm WeightLayers MassFormula ArcFactorial
-ThirdMask MaskedEdges BlockPalette ThirdCoefficient MaskRepair FixedPart MorePositions MaskGoal TestedParts AuditRoute
+ThirdMask MaskedEdges BlockPalette ThirdCoefficient MaskRepair FixedPart MorePositions MaskGoal TestedParts
+ThirdContact CountContacts IsolatedFive ThreeSix LightEdges
+ParityTest SectorSignal TestTriangle SingleSector FourSites WheelTest
+SmallerJoin DoubleJoin TwinSides ForcedPair FarSlots ChooseSides
+PairSignal PairComplement CollisionTest ExactThree ExteriorCount SideTestGoal
+MatchSides MatchExact AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 

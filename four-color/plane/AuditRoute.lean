@@ -1,4 +1,4 @@
-import TestedParts
+import MatchExact
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -1386,6 +1386,93 @@ import TestedParts
 #print axioms Xinghan.Plane.restore_edges
 #print axioms Xinghan.Plane.full_of_tests
 #print axioms Xinghan.Plane.full_of_spanning
+#print axioms Xinghan.Plane.outside_trail
+#print axioms Xinghan.Plane.no_third_contact
+#print axioms Xinghan.Plane.contact_bound
+#print axioms Xinghan.Plane.across_count
+#print axioms Xinghan.Plane.friends_subset
+#print axioms Xinghan.Plane.swap_common
+#print axioms Xinghan.Plane.degree_sub
+#print axioms Xinghan.Plane.half_neighbours
+#print axioms Xinghan.Plane.high_charge
+#print axioms Xinghan.Plane.high_total
+#print axioms Xinghan.Plane.twelve_quiet
+#print axioms Xinghan.Plane.three_medium
+#print axioms Xinghan.Plane.light_edge
+#print axioms Xinghan.Plane.light_centres
+#print axioms Xinghan.Plane.light_corners
+#print axioms Xinghan.Plane.bit_pair
+#print axioms Xinghan.Plane.shift_test
+#print axioms Xinghan.Plane.zero_test
+#print axioms Xinghan.Plane.sector_size
+#print axioms Xinghan.Plane.blocks_of_row
+#print axioms Xinghan.Plane.shift_blocks
+#print axioms Xinghan.Plane.lift_switch
+#print axioms Xinghan.Plane.equal_signal
+#print axioms Xinghan.Plane.union_rows
+#print axioms Xinghan.Plane.test_formula
+#print axioms Xinghan.Plane.linear_pair
+#print axioms Xinghan.Plane.lift_pair_le
+#print axioms Xinghan.Plane.test_count
+#print axioms Xinghan.Plane.test_nonnegative
+#print axioms Xinghan.Plane.zero_test_iff
+#print axioms Xinghan.Plane.test_triangle
+#print axioms Xinghan.Plane.linear_total
+#print axioms Xinghan.Plane.member_bit
+#print axioms Xinghan.Plane.visible_single
+#print axioms Xinghan.Plane.sites_linear
+#print axioms Xinghan.Plane.rows_swap
+#print axioms Xinghan.Plane.colour_pair
+#print axioms Xinghan.Plane.coloured_four
+#print axioms Xinghan.Plane.even_first
+#print axioms Xinghan.Plane.column_clash
+#print axioms Xinghan.Plane.steady_mem
+#print axioms Xinghan.Plane.join_twin
+#print axioms Xinghan.Plane.diagonal_zero
+#print axioms Xinghan.Plane.diagonal_pins
+#print axioms Xinghan.Plane.diagonal_positive
+#print axioms Xinghan.Plane.colour_of_diagonal
+#print axioms Xinghan.Plane.join_equal
+#print axioms Xinghan.Plane.joined_smaller
+#print axioms Xinghan.Plane.joined_supplies
+#print axioms Xinghan.Plane.residual_fixed
+#print axioms Xinghan.Plane.residual_edge
+#print axioms Xinghan.Plane.residual_only
+#print axioms Xinghan.Plane.two_joins_colour
+#print axioms Xinghan.Plane.exterior_triangle
+#print axioms Xinghan.Plane.replace_first
+#print axioms Xinghan.Plane.spare_of_three
+#print axioms Xinghan.Plane.restore_sides
+#print axioms Xinghan.Plane.forced_pair
+#print axioms Xinghan.Plane.last_slots
+#print axioms Xinghan.Plane.far_slots
+#print axioms Xinghan.Plane.choose_twins
+#print axioms Xinghan.Plane.twelve_twins
+#print axioms Xinghan.Plane.pair_zero
+#print axioms Xinghan.Plane.outer_iff
+#print axioms Xinghan.Plane.signal_colour
+#print axioms Xinghan.Plane.odd_side
+#print axioms Xinghan.Plane.four_pull
+#print axioms Xinghan.Plane.collision_failure
+#print axioms Xinghan.Plane.bit_cancel
+#print axioms Xinghan.Plane.test_both_iff
+#print axioms Xinghan.Plane.meet_zero
+#print axioms Xinghan.Plane.always_nonneg
+#print axioms Xinghan.Plane.three_zero
+#print axioms Xinghan.Plane.three_positive
+#print axioms Xinghan.Plane.fill_three
+#print axioms Xinghan.Plane.count_joins
+#print axioms Xinghan.Plane.outside_pos
+#print axioms Xinghan.Plane.many_tests
+#print axioms Xinghan.Plane.signs_of_side_tests
+#print axioms Xinghan.Plane.real_plane_of_side_tests
+#print axioms Xinghan.Plane.palette_bound
+#print axioms Xinghan.Plane.fit_exterior
+#print axioms Xinghan.Plane.centre_options
+#print axioms Xinghan.Plane.fits_mismatch
+#print axioms Xinghan.Plane.replace_both
+#print axioms Xinghan.Plane.extend_mismatch
+#print axioms Xinghan.Plane.fits_iff_three
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -1491,3 +1578,28 @@ import TestedParts
 #print Xinghan.Plane.AllPartsGoal
 #check Xinghan.Plane.full_of_tests
 #check Xinghan.Plane.real_plane_of_masks
+#check Xinghan.Plane.no_third_contact
+#check Xinghan.Plane.contact_bound
+#check Xinghan.Plane.half_neighbours
+#check Xinghan.Plane.twelve_quiet
+#check Xinghan.Plane.three_medium
+#check Xinghan.Plane.light_centres
+#check Xinghan.Plane.visible_single
+#check Xinghan.Plane.test_count
+#check Xinghan.Plane.test_triangle
+#check Xinghan.Plane.diagonal_positive
+#check Xinghan.Plane.two_joins_colour
+#check Xinghan.Plane.restore_sides
+#check Xinghan.Plane.forced_pair
+#check Xinghan.Plane.twelve_twins
+#check Xinghan.Plane.three_positive
+#check Xinghan.Plane.fill_three
+#check Xinghan.Plane.count_joins
+#check Xinghan.Plane.many_tests
+#print Xinghan.Plane.SideTestGoal
+#check Xinghan.Plane.real_plane_of_side_tests
+#check Xinghan.Plane.centre_options
+#check Xinghan.Plane.fits_mismatch
+#check Xinghan.Plane.replace_both
+#check Xinghan.Plane.extend_mismatch
+#check Xinghan.Plane.fits_iff_three
