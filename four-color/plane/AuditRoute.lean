@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeFoldWeight
+import RimProbeTreeWhole
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -4421,6 +4421,71 @@ import RimProbeFoldWeight
 #print axioms Xinghan.Plane.Frontier.recursTwenty.inside
 #print axioms Xinghan.Plane.Frontier.passesThree.window
 #print axioms Xinghan.Plane.Frontier.FullFan.sixty_six
+#print axioms Xinghan.Plane.Frontier.quarterBeat.vacant
+#print axioms Xinghan.Plane.Frontier.quarterBeat.side
+#print axioms Xinghan.Plane.Frontier.quarterBeat.pair
+#print axioms Xinghan.Plane.Frontier.startsHand.keep
+#print axioms Xinghan.Plane.Frontier.startsHand.echo
+#print axioms Xinghan.Plane.Frontier.quarterBeat.charge
+#print axioms Xinghan.Plane.Frontier.recursTwenty.pitch
+#print axioms Xinghan.Plane.Frontier.quarterBeat.price
+#print axioms Xinghan.Plane.Frontier.quarterBeat.two
+#print axioms Xinghan.Plane.Frontier.FullFan.next_any
+#print axioms Xinghan.Plane.Frontier.linkPrice.sum
+#print axioms Xinghan.Plane.Frontier.FullFan.link_two
+#print axioms Xinghan.Plane.Frontier.FullFan.link_score
+#print axioms Xinghan.Plane.Frontier.FullFan.link_tight
+#print axioms Xinghan.Plane.Frontier.acrossCount.symm
+#print axioms Xinghan.Plane.Frontier.acrossMark.back
+#print axioms Xinghan.Plane.Frontier.acrossMark.tick
+#print axioms Xinghan.Plane.Frontier.wheel_count_le
+#print axioms Xinghan.Plane.Frontier.every_four
+#print axioms Xinghan.Plane.Frontier.quarterBeat.spoke_count
+#print axioms Xinghan.Plane.Frontier.echoCost.count
+#print axioms Xinghan.Plane.Frontier.FullFan.wires
+#print axioms Xinghan.Plane.Frontier.FullFan.wires_back
+#print axioms Xinghan.Plane.Frontier.FullFan.two_dirs
+#print axioms Xinghan.Plane.Frontier.wireScore.sum
+#print axioms Xinghan.Plane.Frontier.FullFan.wire_edges
+#print axioms Xinghan.Plane.Frontier.FullFan.wire_mem
+#print axioms Xinghan.Plane.Frontier.quarterBeat.at_wire
+#print axioms Xinghan.Plane.Frontier.FullFan.wheel_cost
+#print axioms Xinghan.Plane.Frontier.FullFan.wheel_degree
+#print axioms Xinghan.Plane.Frontier.rotorAt.quarters
+#print axioms Xinghan.Plane.Frontier.quarterBeat.not_fixed
+#print axioms Xinghan.Plane.Frontier.MaximalNet.wheel_count
+#print axioms Xinghan.Plane.Frontier.FullFan.five_passes
+#print axioms Xinghan.Plane.Frontier.netArcs.mem
+#print axioms Xinghan.Plane.Frontier.netArcs.mono
+#print axioms Xinghan.Plane.Frontier.netArcs.grow
+#print axioms Xinghan.Plane.Frontier.growsFrom.build
+#print axioms Xinghan.Plane.Frontier.growsFrom.count
+#print axioms Xinghan.Plane.Frontier.connected_growth
+#print axioms Xinghan.Plane.Frontier.passingArcs.total
+#print axioms Xinghan.Plane.Frontier.passingArcs.short
+#print axioms Xinghan.Plane.Frontier.colour_exchange
+#print axioms Xinghan.Plane.Frontier.passingArcs.contains
+#print axioms Xinghan.Plane.Frontier.walk_present
+#print axioms Xinghan.Plane.Frontier.FullFan.pass_cost
+#print axioms Xinghan.Plane.Frontier.lostTwo.pair_bound
+#print axioms Xinghan.Plane.Frontier.nearSet.bound
+#print axioms Xinghan.Plane.Frontier.rotorAt.no_pause
+#print axioms Xinghan.Plane.Frontier.odd_pass_slots
+#print axioms Xinghan.Plane.Frontier.FullFan.pass_sum
+#print axioms Xinghan.Plane.Frontier.FullFan.seven_passes
+#print axioms Xinghan.Plane.Frontier.FullFan.pass_limits
+#print axioms Xinghan.Plane.Frontier.heldBy.grows
+#print axioms Xinghan.Plane.Frontier.netArcs.book
+#print axioms Xinghan.Plane.Frontier.passingArcs.moved
+#print axioms Xinghan.Plane.Frontier.FullFan.pass_upper
+#print axioms Xinghan.Plane.Frontier.acrossMark.forward
+#print axioms Xinghan.Plane.Frontier.passingArcs.normal
+#print axioms Xinghan.Plane.Frontier.passingArcs.empty_of_rest
+#print axioms Xinghan.Plane.Frontier.lostTwo.pair_exact
+#print axioms Xinghan.Plane.Frontier.FullFan.pass_tree
+#print axioms Xinghan.Plane.Frontier.nearby_ten
+#print axioms Xinghan.Plane.Frontier.FullFan.pass_slots
+#print axioms Xinghan.Plane.Frontier.FullFan.pass_identity
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -5257,3 +5322,32 @@ import RimProbeFoldWeight
 #check Xinghan.Plane.Frontier.FullFan.three_frames
 #check Xinghan.Plane.Frontier.FullFan.three_small
 #check Xinghan.Plane.Frontier.FullFan.sixty_six
+#check Xinghan.Plane.Frontier.quarterBeat.vacant
+#check Xinghan.Plane.Frontier.startsHand.echo
+#check Xinghan.Plane.Frontier.quarterBeat.charge
+#check Xinghan.Plane.Frontier.quarterBeat.price
+#check Xinghan.Plane.Frontier.quarterBeat.two
+#check Xinghan.Plane.Frontier.FullFan.link_score
+#check Xinghan.Plane.Frontier.FullFan.link_tight
+#check Xinghan.Plane.Frontier.acrossMark.tick
+#check Xinghan.Plane.Frontier.FullFan.wheel_cost
+#check Xinghan.Plane.Frontier.FullFan.wheel_degree
+#check Xinghan.Plane.Frontier.rotorAt.quarters
+#check Xinghan.Plane.Frontier.MaximalNet.wheel_count
+#check Xinghan.Plane.Frontier.FullFan.five_passes
+#check Xinghan.Plane.Frontier.netArcs.grow
+#check Xinghan.Plane.Frontier.growsFrom.count
+#check Xinghan.Plane.Frontier.connected_growth
+#check Xinghan.Plane.Frontier.passingArcs.total
+#check Xinghan.Plane.Frontier.FullFan.pass_cost
+#check Xinghan.Plane.Frontier.lostTwo.pair_bound
+#check Xinghan.Plane.Frontier.FullFan.pass_sum
+#check Xinghan.Plane.Frontier.FullFan.seven_passes
+#check Xinghan.Plane.Frontier.FullFan.pass_limits
+#check Xinghan.Plane.Frontier.heldBy.grows
+#check Xinghan.Plane.Frontier.netArcs.book
+#check Xinghan.Plane.Frontier.FullFan.pass_upper
+#check Xinghan.Plane.Frontier.passingArcs.normal
+#check Xinghan.Plane.Frontier.FullFan.pass_tree
+#check Xinghan.Plane.Frontier.FullFan.pass_slots
+#check Xinghan.Plane.Frontier.FullFan.pass_identity

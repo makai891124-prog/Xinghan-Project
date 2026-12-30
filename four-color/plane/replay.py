@@ -357,7 +357,15 @@ RimProbeGapCount
 RimProbeFoldFlag
 RimProbeFoldClose RimProbeFoldPick RimProbeFoldCount RimProbeFoldEven RimProbeFoldTriangle RimProbeFoldSeats RimProbeFoldWindow RimProbeFoldRound RimProbeFoldMap RimProbeFoldDisk RimProbeFoldLine RimProbeFoldBoard RimProbeFoldOverlap RimProbeFoldRun RimProbeFoldLate RimProbeFoldTwice RimProbeFoldTrack
 RimProbeFoldWindowTen
-RimProbeFoldWeight AuditRoute
+RimProbeFoldWeight
+RimProbeWheelBeat
+RimProbeWheelTurn RimProbeWheelThree RimProbeWheelPrice RimProbeWheelLink RimProbeWheelSum RimProbeWheelMeter RimProbeWheelTick RimProbeWheelBoth RimProbeWheelWires RimProbeWheelDegree
+RimProbeWheelClock
+RimProbeWheelFive
+RimProbeTreeGrow
+RimProbeTreeCost RimProbeTreePass RimProbeTreeConnected RimProbeTreeSides RimProbeTreeSum RimProbeTreeLimits RimProbeTreeFlow RimProbeTreeUpper RimProbeTreeTick RimProbeTreeExact
+RimProbeTreeSlots
+RimProbeTreeWhole AuditRoute
 """.split()
 AXIOMS = {"Quot.sound", "Classical.choice", "propext"}
 
