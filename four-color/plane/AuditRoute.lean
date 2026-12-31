@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeRiseScope
+import RimProbeGridCycle
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -5307,6 +5307,96 @@ import RimProbeRiseScope
 #print axioms Xinghan.Plane.Frontier.turn_one_hue
 #print axioms Xinghan.Plane.Frontier.closestSolo.to_agreement
 #print axioms Xinghan.Plane.Frontier.closestSolo.detour
+#print axioms Xinghan.Plane.Frontier.gridPick.row
+#print axioms Xinghan.Plane.Frontier.gridPick.col
+#print axioms Xinghan.Plane.Frontier.gridPick.proper
+#print axioms Xinghan.Plane.Frontier.gridPick.member
+#print axioms Xinghan.Plane.Frontier.assign_pixels
+#print axioms Xinghan.Plane.Frontier.gridPick.colour
+#print axioms Xinghan.Plane.Frontier.gridOrbit.mem
+#print axioms Xinghan.Plane.Frontier.gridOrbit.outside
+#print axioms Xinghan.Plane.Frontier.gridOrbit.anchor
+#print axioms Xinghan.Plane.Frontier.gridOrbit.small
+#print axioms Xinghan.Plane.Frontier.gridOrbit.tall
+#print axioms Xinghan.Plane.Frontier.gridOrbit.lift
+#print axioms Xinghan.Plane.Frontier.gridMatch.exists_match
+#print axioms Xinghan.Plane.Frontier.closestSolo.block_at
+#print axioms Xinghan.Plane.Frontier.closestSolo.some_moved
+#print axioms Xinghan.Plane.Frontier.hue_outside_three
+#print axioms Xinghan.Plane.Frontier.gridMatch.avoid
+#print axioms Xinghan.Plane.Frontier.adjust_away
+#print axioms Xinghan.Plane.Frontier.closestSolo.other_fixed
+#print axioms Xinghan.Plane.Frontier.closestSolo.two_colours
+#print axioms Xinghan.Plane.Frontier.closestSolo.away_marks
+#print axioms Xinghan.Plane.Frontier.gridPick.left
+#print axioms Xinghan.Plane.Frontier.gridPick.right
+#print axioms Xinghan.Plane.Frontier.gridPick.isolate
+#print axioms Xinghan.Plane.Frontier.gridMatch.of_no_isolated
+#print axioms Xinghan.Plane.Frontier.isolatedPair.blocks_match
+#print axioms Xinghan.Plane.Frontier.isolatedPair.iff
+#print axioms Xinghan.Plane.Frontier.isolatedPair.ring
+#print axioms Xinghan.Plane.Frontier.hue_in_four
+#print axioms Xinghan.Plane.Frontier.isolatedPair.seen
+#print axioms Xinghan.Plane.Frontier.nearTriangle.no_isolated
+#print axioms Xinghan.Plane.Frontier.nearTriangle.always
+#print axioms Xinghan.Plane.Frontier.edgeFree.out
+#print axioms Xinghan.Plane.Frontier.edgeFree.separate
+#print axioms Xinghan.Plane.Frontier.edgeFree.cut
+#print axioms Xinghan.Plane.Frontier.fanFrame.of_maximal
+#print axioms Xinghan.Plane.Frontier.edgeFree.small
+#print axioms Xinghan.Plane.Frontier.huePile.mem
+#print axioms Xinghan.Plane.Frontier.soloPaint.hub_free
+#print axioms Xinghan.Plane.Frontier.closestSolo.swap_bound
+#print axioms Xinghan.Plane.Frontier.huePile.partition
+#print axioms Xinghan.Plane.Frontier.closestSolo.three_swaps
+#print axioms Xinghan.Plane.Frontier.fixedNodes.mem
+#print axioms Xinghan.Plane.Frontier.closestSolo.many_fixed
+#print axioms Xinghan.Plane.Frontier.closestSolo.fixed_edge
+#print axioms Xinghan.Plane.Frontier.respectsFixed.swap
+#print axioms Xinghan.Plane.Frontier.closestSolo.rigid
+#print axioms Xinghan.Plane.Frontier.closestSolo.decode
+#print axioms Xinghan.Plane.Frontier.soloPaint.fixed_ne
+#print axioms Xinghan.Plane.Frontier.closestSolo.third
+#print axioms Xinghan.Plane.Frontier.fillsTriangles.star
+#print axioms Xinghan.Plane.Frontier.fillsTriangles.all
+#print axioms Xinghan.Plane.Frontier.closestSolo.no_third
+#print axioms Xinghan.Plane.Frontier.closestSolo.exact_marks
+#print axioms Xinghan.Plane.Frontier.respectsFixed.subset
+#print axioms Xinghan.Plane.Frontier.closestSolo.reselect
+#print axioms Xinghan.Plane.Frontier.closestSolo.recover
+#print axioms Xinghan.Plane.Frontier.closestSolo.first_spot
+#print axioms Xinghan.Plane.Frontier.soloPaint.near_fixed
+#print axioms Xinghan.Plane.Frontier.borderSpot.two
+#print axioms Xinghan.Plane.Frontier.borderSpot.read
+#print axioms Xinghan.Plane.Frontier.borderSpot.both_ways
+#print axioms Xinghan.Plane.Frontier.unshared.keep
+#print axioms Xinghan.Plane.Frontier.closestSolo.absent
+#print axioms Xinghan.Plane.Frontier.closestSolo.force_swap
+#print axioms Xinghan.Plane.Frontier.twoOutside.rigid
+#print axioms Xinghan.Plane.Frontier.unshared.acted
+#print axioms Xinghan.Plane.Frontier.closestSolo.outside
+#print axioms Xinghan.Plane.Frontier.closestSolo.inside
+#print axioms Xinghan.Plane.Frontier.closestSolo.binary_fill
+#print axioms Xinghan.Plane.Frontier.closestSolo.exchange
+#print axioms Xinghan.Plane.Frontier.twoOutside.of_misses
+#print axioms Xinghan.Plane.Frontier.closestSolo.exterior_iff
+#print axioms Xinghan.Plane.Frontier.closestSolo.two_fills
+#print axioms Xinghan.Plane.Frontier.closestSolo.third_outside
+#print axioms Xinghan.Plane.Frontier.isolatedPair.flip
+#print axioms Xinghan.Plane.Frontier.nearStrip.parity
+#print axioms Xinghan.Plane.Frontier.nearStrip.pairs
+#print axioms Xinghan.Plane.Frontier.nearStrip.odd
+#print axioms Xinghan.Plane.Frontier.rimOffset.val
+#print axioms Xinghan.Plane.Frontier.rimOffset.zero
+#print axioms Xinghan.Plane.Frontier.rimOffset.last
+#print axioms Xinghan.Plane.Frontier.rimOffset.separate
+#print axioms Xinghan.Plane.Frontier.ApexRim.circle_step
+#print axioms Xinghan.Plane.Frontier.FullFan.around
+#print axioms Xinghan.Plane.Frontier.nearStrip.other_side
+#print axioms Xinghan.Plane.Frontier.twoCorners.of_critical
+#print axioms Xinghan.Plane.Frontier.isolatedPair.side_lengths
+#print axioms Xinghan.Plane.Frontier.isolatedPair.degree_parity
+#print axioms Xinghan.Plane.Frontier.gridMatch.mixed_parity
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -6551,3 +6641,59 @@ import RimProbeRiseScope
 #check Xinghan.Plane.Frontier.gains.no_jump
 #check Xinghan.Plane.Frontier.closestSolo.to_agreement
 #check Xinghan.Plane.Frontier.closestSolo.detour
+#check Xinghan.Plane.Frontier.gridPick.proper
+#check Xinghan.Plane.Frontier.gridPick.colour
+#check Xinghan.Plane.Frontier.gridOrbit.outside
+#check Xinghan.Plane.Frontier.gridOrbit.small
+#check Xinghan.Plane.Frontier.gridOrbit.tall
+#check Xinghan.Plane.Frontier.gridMatch.exists_match
+#check Xinghan.Plane.Frontier.closestSolo.block_at
+#check Xinghan.Plane.Frontier.gridMatch.avoid
+#check Xinghan.Plane.Frontier.closestSolo.two_colours
+#check Xinghan.Plane.Frontier.closestSolo.away_marks
+#check Xinghan.Plane.Frontier.gridPick.isolate
+#check Xinghan.Plane.Frontier.gridMatch.of_no_isolated
+#check Xinghan.Plane.Frontier.isolatedPair.blocks_match
+#check Xinghan.Plane.Frontier.isolatedPair.iff
+#check Xinghan.Plane.Frontier.isolatedPair.ring
+#check Xinghan.Plane.Frontier.nearTriangle.no_isolated
+#check Xinghan.Plane.Frontier.nearTriangle.always
+#check Xinghan.Plane.Frontier.edgeFree.cut
+#check Xinghan.Plane.Frontier.fanFrame.of_maximal
+#check Xinghan.Plane.Frontier.edgeFree.small
+#check Xinghan.Plane.Frontier.closestSolo.swap_bound
+#check Xinghan.Plane.Frontier.closestSolo.three_swaps
+#check Xinghan.Plane.Frontier.closestSolo.many_fixed
+#check Xinghan.Plane.Frontier.closestSolo.fixed_edge
+#check Xinghan.Plane.Frontier.closestSolo.rigid
+#check Xinghan.Plane.Frontier.closestSolo.decode
+#check Xinghan.Plane.Frontier.closestSolo.third
+#check Xinghan.Plane.Frontier.fillsTriangles.star
+#check Xinghan.Plane.Frontier.fillsTriangles.all
+#check Xinghan.Plane.Frontier.closestSolo.no_third
+#check Xinghan.Plane.Frontier.closestSolo.exact_marks
+#check Xinghan.Plane.Frontier.closestSolo.reselect
+#check Xinghan.Plane.Frontier.closestSolo.recover
+#check Xinghan.Plane.Frontier.closestSolo.first_spot
+#check Xinghan.Plane.Frontier.borderSpot.two
+#check Xinghan.Plane.Frontier.borderSpot.read
+#check Xinghan.Plane.Frontier.borderSpot.both_ways
+#check Xinghan.Plane.Frontier.closestSolo.absent
+#check Xinghan.Plane.Frontier.closestSolo.force_swap
+#check Xinghan.Plane.Frontier.twoOutside.rigid
+#check Xinghan.Plane.Frontier.closestSolo.outside
+#check Xinghan.Plane.Frontier.closestSolo.inside
+#check Xinghan.Plane.Frontier.closestSolo.binary_fill
+#check Xinghan.Plane.Frontier.closestSolo.exchange
+#check Xinghan.Plane.Frontier.closestSolo.exterior_iff
+#check Xinghan.Plane.Frontier.closestSolo.two_fills
+#check Xinghan.Plane.Frontier.closestSolo.third_outside
+#check Xinghan.Plane.Frontier.isolatedPair.flip
+#check Xinghan.Plane.Frontier.nearStrip.pairs
+#check Xinghan.Plane.Frontier.nearStrip.odd
+#check Xinghan.Plane.Frontier.ApexRim.circle_step
+#check Xinghan.Plane.Frontier.FullFan.around
+#check Xinghan.Plane.Frontier.twoCorners.of_critical
+#check Xinghan.Plane.Frontier.isolatedPair.side_lengths
+#check Xinghan.Plane.Frontier.isolatedPair.degree_parity
+#check Xinghan.Plane.Frontier.gridMatch.mixed_parity
