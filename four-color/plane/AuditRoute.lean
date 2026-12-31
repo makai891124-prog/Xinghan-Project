@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeArmExact
+import RimProbeCutMultiplicity
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -4817,6 +4817,133 @@ import RimProbeArmExact
 #print axioms Xinghan.Plane.Frontier.aroundBelt.cost
 #print axioms Xinghan.Plane.Frontier.aroundBelt.minimum
 #print axioms Xinghan.Plane.Frontier.aroundBelt.minimum_actual
+#print axioms Xinghan.Plane.Frontier.shadeCount.both
+#print axioms Xinghan.Plane.Frontier.arcPorts.shade_limit
+#print axioms Xinghan.Plane.Frontier.arcPorts.bounded
+#print axioms Xinghan.Plane.Frontier.badShade.none
+#print axioms Xinghan.Plane.Frontier.shadeMix.bit
+#print axioms Xinghan.Plane.Frontier.shadeMix.total
+#print axioms Xinghan.Plane.Frontier.cutBound.loss
+#print axioms Xinghan.Plane.Frontier.cutBound.triple
+#print axioms Xinghan.Plane.Frontier.cutBound.flat
+#print axioms Xinghan.Plane.Frontier.shadeFactor.bit
+#print axioms Xinghan.Plane.Frontier.shadeFactor.prod
+#print axioms Xinghan.Plane.Frontier.cutBound.one
+#print axioms Xinghan.Plane.Frontier.cutBound.identity
+#print axioms Xinghan.Plane.Frontier.cutBound.indicator
+#print axioms Xinghan.Plane.Frontier.commonBits.colour
+#print axioms Xinghan.Plane.Frontier.arcPorts.full_bound
+#print axioms Xinghan.Plane.Frontier.arcPorts.shrink
+#print axioms Xinghan.Plane.Frontier.three_cuts_iff
+#print axioms Xinghan.Plane.Frontier.real_plane_of_three_cuts
+#print axioms Xinghan.Plane.Frontier.arcPorts.flat_weight
+#print axioms Xinghan.Plane.Frontier.dotMate.power
+#print axioms Xinghan.Plane.Frontier.dotMate.square
+#print axioms Xinghan.Plane.Frontier.spotReading.mate
+#print axioms Xinghan.Plane.Frontier.cutBound.mate
+#print axioms Xinghan.Plane.Frontier.cutBound.parities
+#print axioms Xinghan.Plane.Frontier.dotMate.total
+#print axioms Xinghan.Plane.Frontier.cutBound.low_mate
+#print axioms Xinghan.Plane.Frontier.arcPorts.twins
+#print axioms Xinghan.Plane.Frontier.bitSign.mix
+#print axioms Xinghan.Plane.Frontier.bitSign.ortho
+#print axioms Xinghan.Plane.Frontier.signRow.mix
+#print axioms Xinghan.Plane.Frontier.signRow.ortho
+#print axioms Xinghan.Plane.Frontier.signScan.one
+#print axioms Xinghan.Plane.Frontier.signScan.pair
+#print axioms Xinghan.Plane.Frontier.signScan.triple
+#print axioms Xinghan.Plane.Frontier.shadeSet.mem
+#print axioms Xinghan.Plane.Frontier.cutBound.joint
+#print axioms Xinghan.Plane.Frontier.cubeTotal.joint
+#print axioms Xinghan.Plane.Frontier.cutBound.cube
+#print axioms Xinghan.Plane.Frontier.cutBound.positive
+#print axioms Xinghan.Plane.Frontier.cube_goal_iff
+#print axioms Xinghan.Plane.Frontier.real_plane_of_cube
+#print axioms Xinghan.Plane.Frontier.signRow.comm
+#print axioms Xinghan.Plane.Frontier.signRow.add
+#print axioms Xinghan.Plane.Frontier.signRow.spot
+#print axioms Xinghan.Plane.Frontier.signRow.edge
+#print axioms Xinghan.Plane.Frontier.signRow.near
+#print axioms Xinghan.Plane.Frontier.signScan.near
+#print axioms Xinghan.Plane.Frontier.signScan.around
+#print axioms Xinghan.Plane.Frontier.signScan.fiber
+#print axioms Xinghan.Plane.Frontier.markCube.read
+#print axioms Xinghan.Plane.Frontier.markCube.zeroKey
+#print axioms Xinghan.Plane.Frontier.cubeTotal.count
+#print axioms Xinghan.Plane.Frontier.markCube.bound
+#print axioms Xinghan.Plane.Frontier.markCube.detect
+#print axioms Xinghan.Plane.Frontier.signRow.pm
+#print axioms Xinghan.Plane.Frontier.posShade.spectrum
+#print axioms Xinghan.Plane.Frontier.shadeMix.double
+#print axioms Xinghan.Plane.Frontier.shadeMix.relabel
+#print axioms Xinghan.Plane.Frontier.posShade.cube
+#print axioms Xinghan.Plane.Frontier.cubeTotal.nonneg
+#print axioms Xinghan.Plane.Frontier.markCube.floor
+#print axioms Xinghan.Plane.Frontier.posShade.no_edge
+#print axioms Xinghan.Plane.Frontier.markCube.forced
+#print axioms Xinghan.Plane.Frontier.uncovered.mem
+#print axioms Xinghan.Plane.Frontier.uncovered.bad
+#print axioms Xinghan.Plane.Frontier.uncovered.none
+#print axioms Xinghan.Plane.Frontier.uncovered.symm
+#print axioms Xinghan.Plane.Frontier.uncovered.mix
+#print axioms Xinghan.Plane.Frontier.cutBound.one_left
+#print axioms Xinghan.Plane.Frontier.fuse.pair
+#print axioms Xinghan.Plane.Frontier.arcPorts.identical
+#print axioms Xinghan.Plane.Frontier.CriticalNet.one_bad
+#print axioms Xinghan.Plane.Frontier.interiorCut.mem
+#print axioms Xinghan.Plane.Frontier.cutRepair.sits
+#print axioms Xinghan.Plane.Frontier.MaximalNet.cut_repair
+#print axioms Xinghan.Plane.Frontier.interiorCut.difference
+#print axioms Xinghan.Plane.Frontier.uncovered.change
+#print axioms Xinghan.Plane.Frontier.cutRepair.move
+#print axioms Xinghan.Plane.Frontier.cutRepair.finish
+#print axioms Xinghan.Plane.Frontier.cutRepair.no_single
+#print axioms Xinghan.Plane.Frontier.MaximalNet.unavoidable
+#print axioms Xinghan.Plane.Frontier.cutOnSide.test
+#print axioms Xinghan.Plane.Frontier.cutRepair.side
+#print axioms Xinghan.Plane.Frontier.orientCut.same
+#print axioms Xinghan.Plane.Frontier.edgeEnds.smaller
+#print axioms Xinghan.Plane.Frontier.shadeTips.budget
+#print axioms Xinghan.Plane.Frontier.MaximalNet.site
+#print axioms Xinghan.Plane.Frontier.CutSite.names_after
+#print axioms Xinghan.Plane.Frontier.shadeTips.contract
+#print axioms Xinghan.Plane.Frontier.shadeTips.size
+#print axioms Xinghan.Plane.Frontier.shadeTips.loss
+#print axioms Xinghan.Plane.Frontier.aroundPair.mem
+#print axioms Xinghan.Plane.Frontier.aroundPair.two
+#print axioms Xinghan.Plane.Frontier.cutMaxOn.opposite
+#print axioms Xinghan.Plane.Frontier.shadeTips.flat
+#print axioms Xinghan.Plane.Frontier.fillBit.value
+#print axioms Xinghan.Plane.Frontier.fillBit.on
+#print axioms Xinghan.Plane.Frontier.singleError.restrict
+#print axioms Xinghan.Plane.Frontier.uncovered.lift
+#print axioms Xinghan.Plane.Frontier.singleError.carries_at
+#print axioms Xinghan.Plane.Frontier.first_after_switch
+#print axioms Xinghan.Plane.Frontier.singleError.put
+#print axioms Xinghan.Plane.Frontier.singleError.control
+#print axioms Xinghan.Plane.Frontier.cutMaxOn.bit
+#print axioms Xinghan.Plane.Frontier.singleError.reach
+#print axioms Xinghan.Plane.Frontier.MaximalNet.two_cuts
+#print axioms Xinghan.Plane.Frontier.topPair.mem
+#print axioms Xinghan.Plane.Frontier.missedOnly.mem
+#print axioms Xinghan.Plane.Frontier.fixedRows.mem
+#print axioms Xinghan.Plane.Frontier.MaximalNet.chosen
+#print axioms Xinghan.Plane.Frontier.shadeMix.cancel
+#print axioms Xinghan.Plane.Frontier.fixedRows.diff
+#print axioms Xinghan.Plane.Frontier.fixedRows.keep
+#print axioms Xinghan.Plane.Frontier.missedOnly.card
+#print axioms Xinghan.Plane.Frontier.hingeBits.step
+#print axioms Xinghan.Plane.Frontier.hingeBits.slide
+#print axioms Xinghan.Plane.Frontier.shadeMix.swap_mid
+#print axioms Xinghan.Plane.Frontier.missedOnly.slide
+#print axioms Xinghan.Plane.Frontier.hingeSlice.card_le
+#print axioms Xinghan.Plane.Frontier.hingeSlice.four
+#print axioms Xinghan.Plane.Frontier.hingeBits.hit
+#print axioms Xinghan.Plane.Frontier.hingeBits.top
+#print axioms Xinghan.Plane.Frontier.hingeSlice.full
+#print axioms Xinghan.Plane.Frontier.hingeSlice.best
+#print axioms Xinghan.Plane.Frontier.MaximalNet.equal_four
+#print axioms Xinghan.Plane.Frontier.MaximalNet.equal_choices
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -5810,3 +5937,63 @@ import RimProbeArmExact
 #check Xinghan.Plane.Frontier.aroundBelt.cost
 #check Xinghan.Plane.Frontier.aroundBelt.minimum
 #check Xinghan.Plane.Frontier.aroundBelt.minimum_actual
+#check Xinghan.Plane.Frontier.arcPorts.shade_limit
+#check Xinghan.Plane.Frontier.arcPorts.bounded
+#check Xinghan.Plane.Frontier.shadeMix.total
+#check Xinghan.Plane.Frontier.cutBound.loss
+#check Xinghan.Plane.Frontier.cutBound.triple
+#check Xinghan.Plane.Frontier.cutBound.flat
+#check Xinghan.Plane.Frontier.cutBound.one
+#check Xinghan.Plane.Frontier.cutBound.identity
+#check Xinghan.Plane.Frontier.cutBound.indicator
+#check Xinghan.Plane.Frontier.commonBits.colour
+#check Xinghan.Plane.Frontier.arcPorts.full_bound
+#check Xinghan.Plane.Frontier.arcPorts.shrink
+#check Xinghan.Plane.Frontier.three_cuts_iff
+#check Xinghan.Plane.Frontier.real_plane_of_three_cuts
+#check Xinghan.Plane.Frontier.arcPorts.flat_weight
+#check Xinghan.Plane.Frontier.dotMate.square
+#check Xinghan.Plane.Frontier.cutBound.mate
+#check Xinghan.Plane.Frontier.cutBound.parities
+#check Xinghan.Plane.Frontier.cutBound.low_mate
+#check Xinghan.Plane.Frontier.arcPorts.twins
+#check Xinghan.Plane.Frontier.signRow.ortho
+#check Xinghan.Plane.Frontier.signScan.triple
+#check Xinghan.Plane.Frontier.cutBound.joint
+#check Xinghan.Plane.Frontier.cubeTotal.joint
+#check Xinghan.Plane.Frontier.cutBound.cube
+#check Xinghan.Plane.Frontier.cutBound.positive
+#check Xinghan.Plane.Frontier.cube_goal_iff
+#check Xinghan.Plane.Frontier.real_plane_of_cube
+#check Xinghan.Plane.Frontier.signRow.near
+#check Xinghan.Plane.Frontier.signScan.near
+#check Xinghan.Plane.Frontier.signScan.fiber
+#check Xinghan.Plane.Frontier.markCube.read
+#check Xinghan.Plane.Frontier.markCube.bound
+#check Xinghan.Plane.Frontier.markCube.detect
+#check Xinghan.Plane.Frontier.posShade.cube
+#check Xinghan.Plane.Frontier.markCube.floor
+#check Xinghan.Plane.Frontier.markCube.forced
+#check Xinghan.Plane.Frontier.cutBound.one_left
+#check Xinghan.Plane.Frontier.CriticalNet.one_bad
+#check Xinghan.Plane.Frontier.MaximalNet.cut_repair
+#check Xinghan.Plane.Frontier.cutRepair.move
+#check Xinghan.Plane.Frontier.cutRepair.finish
+#check Xinghan.Plane.Frontier.MaximalNet.unavoidable
+#check Xinghan.Plane.Frontier.cutRepair.side
+#check Xinghan.Plane.Frontier.shadeTips.contract
+#check Xinghan.Plane.Frontier.shadeTips.loss
+#check Xinghan.Plane.Frontier.cutMaxOn.opposite
+#check Xinghan.Plane.Frontier.singleError.put
+#check Xinghan.Plane.Frontier.singleError.control
+#check Xinghan.Plane.Frontier.singleError.reach
+#check Xinghan.Plane.Frontier.MaximalNet.two_cuts
+#check Xinghan.Plane.Frontier.MaximalNet.chosen
+#check Xinghan.Plane.Frontier.missedOnly.card
+#check Xinghan.Plane.Frontier.missedOnly.slide
+#check Xinghan.Plane.Frontier.hingeSlice.four
+#check Xinghan.Plane.Frontier.hingeSlice.full
+#check Xinghan.Plane.Frontier.hingeSlice.best
+#check Xinghan.Plane.Frontier.MaximalNet.equal_four
+#check Xinghan.Plane.Frontier.MaximalNet.equal_choices
+#check Xinghan.Plane.Frontier.MaximalNet.site
