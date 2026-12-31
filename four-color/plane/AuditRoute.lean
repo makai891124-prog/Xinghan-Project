@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeWeaveGlue
+import RimProbeApartGoal
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -5495,6 +5495,108 @@ import RimProbeWeaveGlue
 #print axioms Xinghan.Plane.Frontier.closestSolo.split_contact
 #print axioms Xinghan.Plane.Frontier.closestSolo.single_contact
 #print axioms Xinghan.Plane.Frontier.closestSolo.triple_at
+#print axioms Xinghan.Plane.Frontier.edgeBest.obtain_pair
+#print axioms Xinghan.Plane.Frontier.edgeBest.fixed
+#print axioms Xinghan.Plane.Frontier.edgeBest.mirror
+#print axioms Xinghan.Plane.Frontier.edgeBest.panel
+#print axioms Xinghan.Plane.Frontier.edgeBest.minimum
+#print axioms Xinghan.Plane.Frontier.edgeBest.overlay
+#print axioms Xinghan.Plane.Frontier.edgeBest.raw_bound
+#print axioms Xinghan.Plane.Frontier.edgeBest.bound_locked
+#print axioms Xinghan.Plane.Frontier.edgeBest.discount
+#print axioms Xinghan.Plane.Frontier.freeBound.routes
+#print axioms Xinghan.Plane.Frontier.freeRoutes.bound
+#print axioms Xinghan.Plane.Frontier.freeBound.cut
+#print axioms Xinghan.Plane.Frontier.freeBound.cross
+#print axioms Xinghan.Plane.Frontier.edgeBest.routes
+#print axioms Xinghan.Plane.Frontier.freeArc.spatial
+#print axioms Xinghan.Plane.Frontier.freeArc.clock
+#print axioms Xinghan.Plane.Frontier.freeBound.period
+#print axioms Xinghan.Plane.Frontier.edgeBest.all_periods
+#print axioms Xinghan.Plane.Frontier.edgeBest.odd
+#print axioms Xinghan.Plane.Frontier.forwardReads.mem
+#print axioms Xinghan.Plane.Frontier.freeBound.count
+#print axioms Xinghan.Plane.Frontier.edgeBest.count
+#print axioms Xinghan.Plane.Frontier.outFrom.here
+#print axioms Xinghan.Plane.Frontier.backInto.here
+#print axioms Xinghan.Plane.Frontier.outFrom.keeps
+#print axioms Xinghan.Plane.Frontier.backInto.keeps
+#print axioms Xinghan.Plane.Frontier.freeBound.region
+#print axioms Xinghan.Plane.Frontier.freeBound.ends
+#print axioms Xinghan.Plane.Frontier.gate_cuts
+#print axioms Xinghan.Plane.Frontier.freeBound.three
+#print axioms Xinghan.Plane.Frontier.freeBound.direct
+#print axioms Xinghan.Plane.Frontier.freeBound.sum_cuts
+#print axioms Xinghan.Plane.Frontier.byLayer.step
+#print axioms Xinghan.Plane.Frontier.byLayer.merge
+#print axioms Xinghan.Plane.Frontier.byLayer.once
+#print axioms Xinghan.Plane.Frontier.freeBound.unmet_sum
+#print axioms Xinghan.Plane.Frontier.layerWalk.parity
+#print axioms Xinghan.Plane.Frontier.freeBound.depth
+#print axioms Xinghan.Plane.Frontier.freeBound.budget
+#print axioms Xinghan.Plane.Frontier.edgeBest.budget
+#print axioms Xinghan.Plane.Frontier.copyOn.valid
+#print axioms Xinghan.Plane.Frontier.recolour_legal
+#print axioms Xinghan.Plane.Frontier.rimReach.keeps
+#print axioms Xinghan.Plane.Frontier.rimRoute.iff
+#print axioms Xinghan.Plane.Frontier.FullFan.path_or_fill
+#print axioms Xinghan.Plane.Frontier.FullFan.path_of_relabel
+#print axioms Xinghan.Plane.Frontier.rimRoute.alone
+#print axioms Xinghan.Plane.Frontier.rimRoute.same
+#print axioms Xinghan.Plane.Frontier.rimLocked.alone
+#print axioms Xinghan.Plane.Frontier.rimLocked.swap
+#print axioms Xinghan.Plane.Frontier.rimLocked.all_read
+#print axioms Xinghan.Plane.Frontier.FullFan.locked_or_fill
+#print axioms Xinghan.Plane.Frontier.underThread.walk
+#print axioms Xinghan.Plane.Frontier.underThread.complete
+#print axioms Xinghan.Plane.Frontier.FullFan.threads_meet
+#print axioms Xinghan.Plane.Frontier.onThread.swaps
+#print axioms Xinghan.Plane.Frontier.fourHeld.disagree
+#print axioms Xinghan.Plane.Frontier.FullFan.thread_conflict
+#print axioms Xinghan.Plane.Frontier.heldTail.mirror
+#print axioms Xinghan.Plane.Frontier.tailIndex
+#print axioms Xinghan.Plane.Frontier.heldTail.full
+#print axioms Xinghan.Plane.Frontier.heldTail.distinct
+#print axioms Xinghan.Plane.Frontier.heldTail.separate
+#print axioms Xinghan.Plane.Frontier.heldTail.doubled
+#print axioms Xinghan.Plane.Frontier.heldTail.solo
+#print axioms Xinghan.Plane.Frontier.heldTail.sides
+#print axioms Xinghan.Plane.Frontier.heldTail.off_rim
+#print axioms Xinghan.Plane.Frontier.FullFan.thread_away
+#print axioms Xinghan.Plane.Frontier.FullFan.thread_moves
+#print axioms Xinghan.Plane.Frontier.FullFan.tail_or_fill
+#print axioms Xinghan.Plane.Frontier.FullFan.port_inj
+#print axioms Xinghan.Plane.Frontier.FullFan.port_shift
+#print axioms Xinghan.Plane.Frontier.FullFan.one_on_rim
+#print axioms Xinghan.Plane.Frontier.FullFan.only_one
+#print axioms Xinghan.Plane.Frontier.edgeLegal.change
+#print axioms Xinghan.Plane.Frontier.FullFan.sight
+#print axioms Xinghan.Plane.Frontier.FullFan.sight_critical
+#print axioms Xinghan.Plane.Frontier.alwaysSees.unique
+#print axioms Xinghan.Plane.Frontier.forcesHere.complete
+#print axioms Xinghan.Plane.Frontier.alwaysSees.iff
+#print axioms Xinghan.Plane.Frontier.keepsArcs.except_root
+#print axioms Xinghan.Plane.Frontier.forcesHere.loop
+#print axioms Xinghan.Plane.Frontier.forcesHere.iff
+#print axioms Xinghan.Plane.Frontier.loopAtAll.iff
+#print axioms Xinghan.Plane.Frontier.away_from_root
+#print axioms Xinghan.Plane.Frontier.loopAtAll.section_path
+#print axioms Xinghan.Plane.Frontier.loopAtAll.directions
+#print axioms Xinghan.Plane.Frontier.two_name_map
+#print axioms Xinghan.Plane.Frontier.loopAtAll.arbitrary
+#print axioms Xinghan.Plane.Frontier.FullFan.every_loop
+#print axioms Xinghan.Plane.Frontier.FullFan.deleted_route
+#print axioms Xinghan.Plane.Frontier.twoRoom.enter
+#print axioms Xinghan.Plane.Frontier.twoRoom.can_choose
+#print axioms Xinghan.Plane.Frontier.twoRoom.iff
+#print axioms Xinghan.Plane.Frontier.FullFan.two_free
+#print axioms Xinghan.Plane.Frontier.sideRoom.in_disk
+#print axioms Xinghan.Plane.Frontier.twoRoom.out_disk
+#print axioms Xinghan.Plane.Frontier.FullFan.room_iff
+#print axioms Xinghan.Plane.Frontier.FullFan.from_room
+#print axioms Xinghan.Plane.Frontier.FullFan.no_room
+#print axioms Xinghan.Plane.Frontier.signs_of_side_room
+#print axioms Xinghan.Plane.Frontier.real_plane_of_side_room
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -6856,3 +6958,105 @@ import RimProbeWeaveGlue
 #check Xinghan.Plane.Frontier.closestSolo.split_contact
 #check Xinghan.Plane.Frontier.closestSolo.single_contact
 #check Xinghan.Plane.Frontier.closestSolo.triple_at
+#check Xinghan.Plane.Frontier.edgeBest.obtain_pair
+#check Xinghan.Plane.Frontier.edgeBest.fixed
+#check Xinghan.Plane.Frontier.edgeBest.mirror
+#check Xinghan.Plane.Frontier.edgeBest.panel
+#check Xinghan.Plane.Frontier.edgeBest.minimum
+#check Xinghan.Plane.Frontier.edgeBest.overlay
+#check Xinghan.Plane.Frontier.edgeBest.raw_bound
+#check Xinghan.Plane.Frontier.edgeBest.bound_locked
+#check Xinghan.Plane.Frontier.edgeBest.discount
+#check Xinghan.Plane.Frontier.freeBound.routes
+#check Xinghan.Plane.Frontier.freeRoutes.bound
+#check Xinghan.Plane.Frontier.freeBound.cut
+#check Xinghan.Plane.Frontier.freeBound.cross
+#check Xinghan.Plane.Frontier.edgeBest.routes
+#check Xinghan.Plane.Frontier.freeArc.spatial
+#check Xinghan.Plane.Frontier.freeArc.clock
+#check Xinghan.Plane.Frontier.freeBound.period
+#check Xinghan.Plane.Frontier.edgeBest.all_periods
+#check Xinghan.Plane.Frontier.edgeBest.odd
+#check Xinghan.Plane.Frontier.forwardReads.mem
+#check Xinghan.Plane.Frontier.freeBound.count
+#check Xinghan.Plane.Frontier.edgeBest.count
+#check Xinghan.Plane.Frontier.outFrom.here
+#check Xinghan.Plane.Frontier.backInto.here
+#check Xinghan.Plane.Frontier.outFrom.keeps
+#check Xinghan.Plane.Frontier.backInto.keeps
+#check Xinghan.Plane.Frontier.freeBound.region
+#check Xinghan.Plane.Frontier.freeBound.ends
+#check Xinghan.Plane.Frontier.gate_cuts
+#check Xinghan.Plane.Frontier.freeBound.three
+#check Xinghan.Plane.Frontier.freeBound.direct
+#check Xinghan.Plane.Frontier.freeBound.sum_cuts
+#check Xinghan.Plane.Frontier.byLayer.step
+#check Xinghan.Plane.Frontier.byLayer.merge
+#check Xinghan.Plane.Frontier.byLayer.once
+#check Xinghan.Plane.Frontier.freeBound.unmet_sum
+#check Xinghan.Plane.Frontier.layerWalk.parity
+#check Xinghan.Plane.Frontier.freeBound.depth
+#check Xinghan.Plane.Frontier.freeBound.budget
+#check Xinghan.Plane.Frontier.edgeBest.budget
+#check Xinghan.Plane.Frontier.copyOn.valid
+#check Xinghan.Plane.Frontier.recolour_legal
+#check Xinghan.Plane.Frontier.rimReach.keeps
+#check Xinghan.Plane.Frontier.rimRoute.iff
+#check Xinghan.Plane.Frontier.FullFan.path_or_fill
+#check Xinghan.Plane.Frontier.FullFan.path_of_relabel
+#check Xinghan.Plane.Frontier.rimRoute.alone
+#check Xinghan.Plane.Frontier.rimRoute.same
+#check Xinghan.Plane.Frontier.rimLocked.alone
+#check Xinghan.Plane.Frontier.rimLocked.swap
+#check Xinghan.Plane.Frontier.rimLocked.all_read
+#check Xinghan.Plane.Frontier.FullFan.locked_or_fill
+#check Xinghan.Plane.Frontier.underThread.walk
+#check Xinghan.Plane.Frontier.underThread.complete
+#check Xinghan.Plane.Frontier.FullFan.threads_meet
+#check Xinghan.Plane.Frontier.onThread.swaps
+#check Xinghan.Plane.Frontier.fourHeld.disagree
+#check Xinghan.Plane.Frontier.FullFan.thread_conflict
+#check Xinghan.Plane.Frontier.heldTail.mirror
+#check Xinghan.Plane.Frontier.tailIndex
+#check Xinghan.Plane.Frontier.heldTail.full
+#check Xinghan.Plane.Frontier.heldTail.distinct
+#check Xinghan.Plane.Frontier.heldTail.separate
+#check Xinghan.Plane.Frontier.heldTail.doubled
+#check Xinghan.Plane.Frontier.heldTail.solo
+#check Xinghan.Plane.Frontier.heldTail.sides
+#check Xinghan.Plane.Frontier.heldTail.off_rim
+#check Xinghan.Plane.Frontier.FullFan.thread_away
+#check Xinghan.Plane.Frontier.FullFan.thread_moves
+#check Xinghan.Plane.Frontier.FullFan.tail_or_fill
+#check Xinghan.Plane.Frontier.FullFan.port_inj
+#check Xinghan.Plane.Frontier.FullFan.port_shift
+#check Xinghan.Plane.Frontier.FullFan.one_on_rim
+#check Xinghan.Plane.Frontier.FullFan.only_one
+#check Xinghan.Plane.Frontier.edgeLegal.change
+#check Xinghan.Plane.Frontier.FullFan.sight
+#check Xinghan.Plane.Frontier.FullFan.sight_critical
+#check Xinghan.Plane.Frontier.alwaysSees.unique
+#check Xinghan.Plane.Frontier.forcesHere.complete
+#check Xinghan.Plane.Frontier.alwaysSees.iff
+#check Xinghan.Plane.Frontier.keepsArcs.except_root
+#check Xinghan.Plane.Frontier.forcesHere.loop
+#check Xinghan.Plane.Frontier.forcesHere.iff
+#check Xinghan.Plane.Frontier.loopAtAll.iff
+#check Xinghan.Plane.Frontier.away_from_root
+#check Xinghan.Plane.Frontier.loopAtAll.section_path
+#check Xinghan.Plane.Frontier.loopAtAll.directions
+#check Xinghan.Plane.Frontier.two_name_map
+#check Xinghan.Plane.Frontier.loopAtAll.arbitrary
+#check Xinghan.Plane.Frontier.FullFan.every_loop
+#check Xinghan.Plane.Frontier.FullFan.deleted_route
+#check Xinghan.Plane.Frontier.twoRoom.enter
+#check Xinghan.Plane.Frontier.twoRoom.can_choose
+#check Xinghan.Plane.Frontier.twoRoom.iff
+#check Xinghan.Plane.Frontier.FullFan.two_free
+#check Xinghan.Plane.Frontier.sideRoom.in_disk
+#check Xinghan.Plane.Frontier.twoRoom.out_disk
+#check Xinghan.Plane.Frontier.FullFan.room_iff
+#check Xinghan.Plane.Frontier.FullFan.from_room
+#check Xinghan.Plane.Frontier.FullFan.no_room
+#check Xinghan.Plane.Frontier.signs_of_side_room
+#check Xinghan.Plane.Frontier.real_plane_of_side_room
