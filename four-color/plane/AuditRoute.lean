@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeEvenTarget
+import RimProbePipeEdgeTest
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -5124,6 +5124,97 @@ import RimProbeEvenTarget
 #print axioms Xinghan.Plane.Frontier.arcPorts.loop_cube
 #print axioms Xinghan.Plane.Frontier.loop_minus_iff
 #print axioms Xinghan.Plane.Frontier.real_plane_of_loop_minus
+#print axioms Xinghan.Plane.Frontier.UnitStream.lower
+#print axioms Xinghan.Plane.Frontier.UnitStream.send
+#print axioms Xinghan.Plane.Frontier.sendOne.balance
+#print axioms Xinghan.Plane.Frontier.sendOne.off
+#print axioms Xinghan.Plane.Frontier.canSend.stay
+#print axioms Xinghan.Plane.Frontier.canSend.widen
+#print axioms Xinghan.Plane.Frontier.canSend.grow
+#print axioms Xinghan.Plane.Frontier.reachesFrom.maximal
+#print axioms Xinghan.Plane.Frontier.reachesFrom.source
+#print axioms Xinghan.Plane.Frontier.reachesFrom.full
+#print axioms Xinghan.Plane.Frontier.missedDemand.nonneg
+#print axioms Xinghan.Plane.Frontier.bestDemand.exists_best
+#print axioms Xinghan.Plane.Frontier.unitAt.sum
+#print axioms Xinghan.Plane.Frontier.bestDemand.no_sink
+#print axioms Xinghan.Plane.Frontier.bestDemand.inside
+#print axioms Xinghan.Plane.Frontier.bestDemand.slack
+#print axioms Xinghan.Plane.Frontier.missedDemand.ge
+#print axioms Xinghan.Plane.Frontier.UnitStream.cross_sum
+#print axioms Xinghan.Plane.Frontier.UnitStream.lower_cut
+#print axioms Xinghan.Plane.Frontier.bestDemand.upper_cut
+#print axioms Xinghan.Plane.Frontier.stream_minimax
+#print axioms Xinghan.Plane.Frontier.wholeLoad.univ
+#print axioms Xinghan.Plane.Frontier.UnitStream.total
+#print axioms Xinghan.Plane.Frontier.missedDemand.zero
+#print axioms Xinghan.Plane.Frontier.fitsCuts.iff
+#print axioms Xinghan.Plane.Frontier.sameEnds.both
+#print axioms Xinghan.Plane.Frontier.sameEnds.move
+#print axioms Xinghan.Plane.Frontier.sourceAt.face
+#print axioms Xinghan.Plane.Frontier.sameEnds.parity
+#print axioms Xinghan.Plane.Frontier.sameEnds.label
+#print axioms Xinghan.Plane.Frontier.pairDrive.bounded
+#print axioms Xinghan.Plane.Frontier.pairDrive.exact
+#print axioms Xinghan.Plane.Frontier.divergence.flag
+#print axioms Xinghan.Plane.Frontier.quietEdge.sum
+#print axioms Xinghan.Plane.Frontier.UnitStream.triple
+#print axioms Xinghan.Plane.Frontier.UnitStream.perfect
+#print axioms Xinghan.Plane.Frontier.UnitStream.contains
+#print axioms Xinghan.Plane.Frontier.signLoad.fixed
+#print axioms Xinghan.Plane.Frontier.signLoad.exists_sign
+#print axioms Xinghan.Plane.Frontier.signed_cut_iff
+#print axioms Xinghan.Plane.Frontier.real_plane_of_signed_cuts
+#print axioms Xinghan.Plane.Frontier.UnitStream.reserve
+#print axioms Xinghan.Plane.Frontier.UnitStream.reserve_nn
+#print axioms Xinghan.Plane.Frontier.UnitStream.reserve_zero
+#print axioms Xinghan.Plane.Frontier.insideMark.bounds
+#print axioms Xinghan.Plane.Frontier.wholeLoad.unit
+#print axioms Xinghan.Plane.Frontier.wholeLoad.linear
+#print axioms Xinghan.Plane.Frontier.shortByOne.total
+#print axioms Xinghan.Plane.Frontier.shortByOne.defect
+#print axioms Xinghan.Plane.Frontier.shortByOne.upper
+#print axioms Xinghan.Plane.Frontier.shortByOne.block
+#print axioms Xinghan.Plane.Frontier.shortByOne.pass
+#print axioms Xinghan.Plane.Frontier.shortByOne.full
+#print axioms Xinghan.Plane.Frontier.shortByOne.minimum
+#print axioms Xinghan.Plane.Frontier.oneBarrier.nested
+#print axioms Xinghan.Plane.Frontier.oneBarrier.ends
+#print axioms Xinghan.Plane.Frontier.turnPair.load
+#print axioms Xinghan.Plane.Frontier.turnPair.total
+#print axioms Xinghan.Plane.Frontier.turnPair.defect
+#print axioms Xinghan.Plane.Frontier.turnPair.test
+#print axioms Xinghan.Plane.Frontier.shortByOne.reverse
+#print axioms Xinghan.Plane.Frontier.shortByOne.exchange
+#print axioms Xinghan.Plane.Frontier.restCap.edge_le
+#print axioms Xinghan.Plane.Frontier.restCap.single
+#print axioms Xinghan.Plane.Frontier.shortByOne.returning
+#print axioms Xinghan.Plane.Frontier.oneBarrier.only
+#print axioms Xinghan.Plane.Frontier.oneOff.two
+#print axioms Xinghan.Plane.Frontier.openPairFlow.lo
+#print axioms Xinghan.Plane.Frontier.openPairFlow.plug
+#print axioms Xinghan.Plane.Frontier.hueStep.back
+#print axioms Xinghan.Plane.Frontier.hueStep.upper
+#print axioms Xinghan.Plane.Frontier.hueStep.dead
+#print axioms Xinghan.Plane.Frontier.hueStep.live
+#print axioms Xinghan.Plane.Frontier.FlatPrint.stream
+#print axioms Xinghan.Plane.Frontier.FlatPrint.corner
+#print axioms Xinghan.Plane.Frontier.FlatPrint.other
+#print axioms Xinghan.Plane.Frontier.FlatPrint.split_site
+#print axioms Xinghan.Plane.Frontier.FlatPrint.read_flow
+#print axioms Xinghan.Plane.Frontier.FlatPrint.zero
+#print axioms Xinghan.Plane.Frontier.FlatPrint.steady
+#print axioms Xinghan.Plane.Frontier.FlatPrint.open_pair
+#print axioms Xinghan.Plane.Frontier.FlatPrint.clipped
+#print axioms Xinghan.Plane.Frontier.FlatPrint.single
+#print axioms Xinghan.Plane.Frontier.FlatPrint.excluded
+#print axioms Xinghan.Plane.Frontier.FlatPrint.near
+#print axioms Xinghan.Plane.Frontier.FlatPrint.two_cuts
+#print axioms Xinghan.Plane.Frontier.FlatPrint.one_loss
+#print axioms Xinghan.Plane.Frontier.FlatPrint.no_bridge
+#print axioms Xinghan.Plane.Frontier.FlatPrint.all_near
+#print axioms Xinghan.Plane.Frontier.near_every_iff
+#print axioms Xinghan.Plane.Frontier.real_plane_of_near_every
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -6270,3 +6361,52 @@ import RimProbeEvenTarget
 #check Xinghan.Plane.Frontier.arcPorts.loop_cube
 #check Xinghan.Plane.Frontier.loop_minus_iff
 #check Xinghan.Plane.Frontier.real_plane_of_loop_minus
+#check Xinghan.Plane.Frontier.canSend.grow
+#check Xinghan.Plane.Frontier.reachesFrom.full
+#check Xinghan.Plane.Frontier.bestDemand.exists_best
+#check Xinghan.Plane.Frontier.bestDemand.no_sink
+#check Xinghan.Plane.Frontier.bestDemand.slack
+#check Xinghan.Plane.Frontier.UnitStream.lower_cut
+#check Xinghan.Plane.Frontier.bestDemand.upper_cut
+#check Xinghan.Plane.Frontier.stream_minimax
+#check Xinghan.Plane.Frontier.missedDemand.zero
+#check Xinghan.Plane.Frontier.fitsCuts.iff
+#check Xinghan.Plane.Frontier.sameEnds.parity
+#check Xinghan.Plane.Frontier.sameEnds.label
+#check Xinghan.Plane.Frontier.pairDrive.exact
+#check Xinghan.Plane.Frontier.UnitStream.perfect
+#check Xinghan.Plane.Frontier.UnitStream.contains
+#check Xinghan.Plane.Frontier.signLoad.fixed
+#check Xinghan.Plane.Frontier.signLoad.exists_sign
+#check Xinghan.Plane.Frontier.signed_cut_iff
+#check Xinghan.Plane.Frontier.real_plane_of_signed_cuts
+#check Xinghan.Plane.Frontier.UnitStream.reserve_zero
+#check Xinghan.Plane.Frontier.shortByOne.defect
+#check Xinghan.Plane.Frontier.shortByOne.block
+#check Xinghan.Plane.Frontier.shortByOne.pass
+#check Xinghan.Plane.Frontier.shortByOne.minimum
+#check Xinghan.Plane.Frontier.oneBarrier.nested
+#check Xinghan.Plane.Frontier.oneBarrier.ends
+#check Xinghan.Plane.Frontier.turnPair.defect
+#check Xinghan.Plane.Frontier.turnPair.test
+#check Xinghan.Plane.Frontier.shortByOne.reverse
+#check Xinghan.Plane.Frontier.shortByOne.exchange
+#check Xinghan.Plane.Frontier.restCap.single
+#check Xinghan.Plane.Frontier.shortByOne.returning
+#check Xinghan.Plane.Frontier.oneBarrier.only
+#check Xinghan.Plane.Frontier.oneOff.two
+#check Xinghan.Plane.Frontier.openPairFlow.plug
+#check Xinghan.Plane.Frontier.hueStep.live
+#check Xinghan.Plane.Frontier.FlatPrint.split_site
+#check Xinghan.Plane.Frontier.FlatPrint.steady
+#check Xinghan.Plane.Frontier.FlatPrint.open_pair
+#check Xinghan.Plane.Frontier.FlatPrint.clipped
+#check Xinghan.Plane.Frontier.FlatPrint.single
+#check Xinghan.Plane.Frontier.FlatPrint.excluded
+#check Xinghan.Plane.Frontier.FlatPrint.near
+#check Xinghan.Plane.Frontier.FlatPrint.two_cuts
+#check Xinghan.Plane.Frontier.FlatPrint.one_loss
+#check Xinghan.Plane.Frontier.FlatPrint.no_bridge
+#check Xinghan.Plane.Frontier.FlatPrint.all_near
+#check Xinghan.Plane.Frontier.near_every_iff
+#check Xinghan.Plane.Frontier.real_plane_of_near_every
