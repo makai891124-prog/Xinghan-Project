@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbePipeEdgeTest
+import RimProbeRiseScope
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -5215,6 +5215,98 @@ import RimProbePipeEdgeTest
 #print axioms Xinghan.Plane.Frontier.FlatPrint.all_near
 #print axioms Xinghan.Plane.Frontier.near_every_iff
 #print axioms Xinghan.Plane.Frontier.real_plane_of_near_every
+#print axioms Xinghan.Plane.Frontier.oneOff.target
+#print axioms Xinghan.Plane.Frontier.sendOne.anti
+#print axioms Xinghan.Plane.Frontier.oneOff.spike
+#print axioms Xinghan.Plane.Frontier.oneOff.tops
+#print axioms Xinghan.Plane.Frontier.crestOrder.same
+#print axioms Xinghan.Plane.Frontier.crestOrder.along
+#print axioms Xinghan.Plane.Frontier.crestOrder.no_loop
+#print axioms Xinghan.Plane.Frontier.oneOff.potential
+#print axioms Xinghan.Plane.Frontier.oneOff.descend
+#print axioms Xinghan.Plane.Frontier.crestHeight.bounds
+#print axioms Xinghan.Plane.Frontier.crestHeight.along
+#print axioms Xinghan.Plane.Frontier.crestHeight.mono
+#print axioms Xinghan.Plane.Frontier.crestHeight.drop
+#print axioms Xinghan.Plane.Frontier.ridgeShift.anti
+#print axioms Xinghan.Plane.Frontier.crestOrder.previous
+#print axioms Xinghan.Plane.Frontier.ridgeShift.load
+#print axioms Xinghan.Plane.Frontier.ridgeShift.bounded
+#print axioms Xinghan.Plane.Frontier.oneOff.repair
+#print axioms Xinghan.Plane.Frontier.oneOff.dual
+#print axioms Xinghan.Plane.Frontier.crestLoop.trim
+#print axioms Xinghan.Plane.Frontier.openPairFlow.crest
+#print axioms Xinghan.Plane.Frontier.priorHue.iff
+#print axioms Xinghan.Plane.Frontier.priorHue.period
+#print axioms Xinghan.Plane.Frontier.FlatPrint.label
+#print axioms Xinghan.Plane.Frontier.FlatPrint.follow
+#print axioms Xinghan.Plane.Frontier.FlatPrint.lift_follow
+#print axioms Xinghan.Plane.Frontier.FlatPrint.crest
+#print axioms Xinghan.Plane.Frontier.FlatPrint.solo
+#print axioms Xinghan.Plane.Frontier.soloPaint.rev
+#print axioms Xinghan.Plane.Frontier.soloPaint.rename
+#print axioms Xinghan.Plane.Frontier.FlatPrint.cyclic_iff
+#print axioms Xinghan.Plane.Frontier.FlatPrint.sign_cycle
+#print axioms Xinghan.Plane.Frontier.FlatPrint.match_cycle
+#print axioms Xinghan.Plane.Frontier.keepsArcs.path
+#print axioms Xinghan.Plane.Frontier.keepsArcs.reachable
+#print axioms Xinghan.Plane.Frontier.copyOn.in_set
+#print axioms Xinghan.Plane.Frontier.copyOn.out_set
+#print axioms Xinghan.Plane.Frontier.copyOn.fault
+#print axioms Xinghan.Plane.Frontier.copyOn.success
+#print axioms Xinghan.Plane.Frontier.copyOn.choice
+#print axioms Xinghan.Plane.Frontier.twinChoice.closed
+#print axioms Xinghan.Plane.Frontier.twinChoice.breaks
+#print axioms Xinghan.Plane.Frontier.soloPaint.start
+#print axioms Xinghan.Plane.Frontier.twinChoice.iff
+#print axioms Xinghan.Plane.Frontier.CriticalNet.all_arcs
+#print axioms Xinghan.Plane.Frontier.forceArc.back
+#print axioms Xinghan.Plane.Frontier.forceArc.reverse
+#print axioms Xinghan.Plane.Frontier.CriticalNet.every_step
+#print axioms Xinghan.Plane.Frontier.copyOn.transfer
+#print axioms Xinghan.Plane.Frontier.soloPaint.four_period
+#print axioms Xinghan.Plane.Frontier.edits.mem
+#print axioms Xinghan.Plane.Frontier.edits.swap
+#print axioms Xinghan.Plane.Frontier.edits.keep
+#print axioms Xinghan.Plane.Frontier.edits.unchanged
+#print axioms Xinghan.Plane.Frontier.closestSolo.obtain_pair
+#print axioms Xinghan.Plane.Frontier.closestSolo.swap
+#print axioms Xinghan.Plane.Frontier.closestSolo.cover
+#print axioms Xinghan.Plane.Frontier.closestSolo.through
+#print axioms Xinghan.Plane.Frontier.soloPaint.mark
+#print axioms Xinghan.Plane.Frontier.soloPaint.force_inside
+#print axioms Xinghan.Plane.Frontier.closestSolo.exact_region
+#print axioms Xinghan.Plane.Frontier.closestSolo.strong
+#print axioms Xinghan.Plane.Frontier.closestSolo.no_arcs_out
+#print axioms Xinghan.Plane.Frontier.soloPaint.join
+#print axioms Xinghan.Plane.Frontier.gains.mem
+#print axioms Xinghan.Plane.Frontier.gains.localize
+#print axioms Xinghan.Plane.Frontier.gains.reverse
+#print axioms Xinghan.Plane.Frontier.gains.count
+#print axioms Xinghan.Plane.Frontier.closestSolo.cost
+#print axioms Xinghan.Plane.Frontier.closestSolo.path_cost
+#print axioms Xinghan.Plane.Frontier.reserve_by_closure
+#print axioms Xinghan.Plane.Frontier.closestSolo.reserve
+#print axioms Xinghan.Plane.Frontier.closestSolo.cycles
+#print axioms Xinghan.Plane.Frontier.rimCycleOK.unique_colour
+#print axioms Xinghan.Plane.Frontier.echoPaint.solo
+#print axioms Xinghan.Plane.Frontier.echoPaint.choices
+#print axioms Xinghan.Plane.Frontier.FullFan.lone
+#print axioms Xinghan.Plane.Frontier.FullFan.single_gap
+#print axioms Xinghan.Plane.Frontier.freeSpoke.colour
+#print axioms Xinghan.Plane.Frontier.FullFan.splice_iff
+#print axioms Xinghan.Plane.Frontier.splice_iff
+#print axioms Xinghan.Plane.Frontier.real_plane_of_splice
+#print axioms Xinghan.Plane.Frontier.edits.rename
+#print axioms Xinghan.Plane.Frontier.closestSolo.other
+#print axioms Xinghan.Plane.Frontier.soloPaint.alternate
+#print axioms Xinghan.Plane.Frontier.closestSolo.reserve_other
+#print axioms Xinghan.Plane.Frontier.closestSolo.pay_cycle
+#print axioms Xinghan.Plane.Frontier.gains.departure
+#print axioms Xinghan.Plane.Frontier.gains.no_jump
+#print axioms Xinghan.Plane.Frontier.turn_one_hue
+#print axioms Xinghan.Plane.Frontier.closestSolo.to_agreement
+#print axioms Xinghan.Plane.Frontier.closestSolo.detour
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -6410,3 +6502,52 @@ import RimProbePipeEdgeTest
 #check Xinghan.Plane.Frontier.FlatPrint.all_near
 #check Xinghan.Plane.Frontier.near_every_iff
 #check Xinghan.Plane.Frontier.real_plane_of_near_every
+#check Xinghan.Plane.Frontier.oneOff.target
+#check Xinghan.Plane.Frontier.crestOrder.along
+#check Xinghan.Plane.Frontier.oneOff.potential
+#check Xinghan.Plane.Frontier.oneOff.descend
+#check Xinghan.Plane.Frontier.crestHeight.mono
+#check Xinghan.Plane.Frontier.ridgeShift.load
+#check Xinghan.Plane.Frontier.ridgeShift.bounded
+#check Xinghan.Plane.Frontier.oneOff.repair
+#check Xinghan.Plane.Frontier.oneOff.dual
+#check Xinghan.Plane.Frontier.openPairFlow.crest
+#check Xinghan.Plane.Frontier.FlatPrint.lift_follow
+#check Xinghan.Plane.Frontier.FlatPrint.crest
+#check Xinghan.Plane.Frontier.FlatPrint.cyclic_iff
+#check Xinghan.Plane.Frontier.FlatPrint.sign_cycle
+#check Xinghan.Plane.Frontier.FlatPrint.match_cycle
+#check Xinghan.Plane.Frontier.FlatPrint.solo
+#check Xinghan.Plane.Frontier.copyOn.fault
+#check Xinghan.Plane.Frontier.copyOn.success
+#check Xinghan.Plane.Frontier.twinChoice.breaks
+#check Xinghan.Plane.Frontier.twinChoice.iff
+#check Xinghan.Plane.Frontier.CriticalNet.all_arcs
+#check Xinghan.Plane.Frontier.CriticalNet.every_step
+#check Xinghan.Plane.Frontier.copyOn.transfer
+#check Xinghan.Plane.Frontier.soloPaint.four_period
+#check Xinghan.Plane.Frontier.edits.unchanged
+#check Xinghan.Plane.Frontier.closestSolo.obtain_pair
+#check Xinghan.Plane.Frontier.closestSolo.through
+#check Xinghan.Plane.Frontier.soloPaint.force_inside
+#check Xinghan.Plane.Frontier.closestSolo.exact_region
+#check Xinghan.Plane.Frontier.closestSolo.strong
+#check Xinghan.Plane.Frontier.soloPaint.join
+#check Xinghan.Plane.Frontier.closestSolo.cost
+#check Xinghan.Plane.Frontier.reserve_by_closure
+#check Xinghan.Plane.Frontier.closestSolo.reserve
+#check Xinghan.Plane.Frontier.closestSolo.cycles
+#check Xinghan.Plane.Frontier.rimCycleOK.unique_colour
+#check Xinghan.Plane.Frontier.FullFan.single_gap
+#check Xinghan.Plane.Frontier.freeSpoke.colour
+#check Xinghan.Plane.Frontier.FullFan.splice_iff
+#check Xinghan.Plane.Frontier.splice_iff
+#check Xinghan.Plane.Frontier.real_plane_of_splice
+#check Xinghan.Plane.Frontier.closestSolo.other
+#check Xinghan.Plane.Frontier.soloPaint.alternate
+#check Xinghan.Plane.Frontier.closestSolo.reserve_other
+#check Xinghan.Plane.Frontier.closestSolo.pay_cycle
+#check Xinghan.Plane.Frontier.gains.departure
+#check Xinghan.Plane.Frontier.gains.no_jump
+#check Xinghan.Plane.Frontier.closestSolo.to_agreement
+#check Xinghan.Plane.Frontier.closestSolo.detour

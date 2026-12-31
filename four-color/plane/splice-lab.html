@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>借来三个点，能修好一条边吗？ · 星汉计划</title>
+<style>
+:root{color-scheme:light;--bg:#f6f4ed;--ink:#1a2e39;--sub:#506069;--card:#fffefa;--line:#d3dbd6;--edge:#8c9a9e;--a:#065e55;--pick:#e2f2ed;--bad:#b22c14;--warm:#ffebd5;--tag:#e9e9e1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1190px;margin:auto;padding:26px 28px}
+h1{font-size:clamp(25px,4vw,40px);line-height:1.24;letter-spacing:-.03em;margin:.3em 0 .35em}
+h2{font-size:20px;margin:0 0 6px}
+h3{font-size:16px;margin:1em 0 .4em}
+p{margin:.4em 0 .8em}
+a{color:var(--a)}
+.kicker{font-size:14px;font-weight:750;letter-spacing:.12em;color:var(--a)}
+small,.sub{color:var(--sub);font-size:14px}
+.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tabs{margin:16px 0 14px;justify-content:space-between}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid #9caea6;border-radius:9px;margin:0;padding:6px 13px;cursor:pointer}
+button[aria-pressed=true],button.primary{background:var(--a);color:white;border-color:var(--a)}
+button[disabled]{opacity:.48;cursor:default}
+button:hover:not([disabled]){box-shadow:0 0 0 2px #499e9688}
+button:focus-visible,select:focus-visible{outline:3px solid #2b67cc;outline-offset:2px}
+.cards{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.key{display:inline-flex;align-items:center;gap:3px}
+.dot{display:inline-flex;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;color:#18232e;font-weight:700;font-size:14px}
+.legend{gap:12px;font-size:14px;margin:4px auto}
+svg{width:100%;display:block;margin:6px auto;overflow:visible}
+svg [role=button]{cursor:pointer}
+svg [role=button]:focus{outline:none}
+svg [role=button]:focus .body,svg [role=button]:hover .body{stroke:#01539c;stroke-width:6}
+.status{background:var(--warm);color:#8b2a12;padding:12px 14px;border-radius:12px;font-weight:700;overflow-wrap:anywhere}
+.status.ok{background:var(--pick);color:var(--a)}
+.reading{font:600 18px/1.55 ui-monospace,Consolas,monospace;letter-spacing:.09em;overflow-wrap:anywhere}
+.record{margin:8px auto}
+.roots button{padding:3px 12px}
+.choices{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px auto}
+.choices button{padding:4px 0;border-radius:8px;font-size:14px;line-height:1.32}
+.choices .chip{display:flex;flex-direction:column;gap:3px;align-items:center}
+body [hidden]{display:none}
+#why{min-height:4em;margin:10px 0}
+#why strong{color:var(--a)}
+footer{padding:13px 2px;font-size:14px;color:var(--sub)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101b20;--ink:#e9f4f1;--sub:#b9c6c7;--card:#16272e;--line:#41565d;--a:#96e0cd;--pick:#123f39;--warm:#4d2f20;--edge:#788f98;--bad:#ff926c}button[aria-pressed=true],button.primary{color:#122725}.status:not(.ok){color:#ffcfab}}
+@media(max-width:875px){main{padding:16px}.cards{grid-template-columns:100%}.card{padding:16px}svg{max-width:570px}.tabs{gap:10px}.status{padding:8px 11px}}
+@media(max-width:480px){main{padding:14px 9px}.card{padding:12px}button,select{padding:6px 9px;font-size:15px}.row{gap:5px}.sub,small{font-size:13px}.reading{font-size:16px}.choices{gap:3px}.choices .dot{width:20px;height:20px}.legend{gap:7px}}
+</style>
+<main>
+<div class="kicker">星汉计划　·　四色实验室</div>
+<h1>借来三个点，能修好一条边吗？</h1>
+<p id="intro"></p>
+<div class="tabs row"><div id="maps" class="row"></div><div id="modes" class="row"></div></div>
+<div class="cards">
+<section class="card">
+<div class="row" style="justify-content:space-between"><h2 id="head">当前地图</h2><div id="legend" class="row legend"></div></div>
+<div class="sub">点里的数字是编号，外圈加粗表示取了第二行。点一下可以手动换行。</div>
+<svg id="map" viewBox="-10 -5 660 568" role="group" aria-label="逐点切换两行颜色"></svg>
+<div class="status" id="state" aria-live="polite"></div>
+<div class="row record"><span class="sub">当前颜色</span><span class="reading" id="result"></span></div>
+</section>
+<section class="card">
+<h2>两份记录</h2>
+<div id="menu" class="row" hidden><label for="start">底稿</label><select id="start"><option value="0">第一份</option><option value="1">第二份</option></select><label for="turn">循环</label><select id="turn"></select></div>
+<div class="row record"><span>第一行</span><span class="reading" id="first"></span></div>
+<div class="row record"><span>第二行</span><span class="reading" id="other"></span></div>
+<p class="sub" id="rule"></p>
+<div class="row roots" id="roots"></div>
+<div class="row" style="margin-top:12px"><button id="next">走一步</button><button id="all" class="primary">跟到最后</button><button id="clear">重新开始</button></div>
+<div id="why" aria-live="polite"></div>
+<h3>也可以自己选</h3>
+<p class="sub">上面是点的编号，下面两枚色块依次对应第一行与第二行。实心边框标出已选颜色。手动换色可以检查任意组合。</p>
+<div id="choices" class="choices"></div>
+<div class="row"><button id="old">全选第一行</button><button id="new">全选第二行</button><button id="swap">交换两份</button></div>
+</section>
+</div>
+<footer>从 0 开始编号。所有边都在本地逐条检查。<a href="SPLICE.md">为什么能拼接</a>　<a href="splice.py">复算脚本</a>　<a href="README.md">回到目录</a></footer>
+</main>
+<script>
+"use strict";
+const maps=[{"title":"十四个点","rows":"bcdef,afghc,abhid,acije,adjkf,aeklgb,bflmh,bgmic,chmnjd,dinke,ejnlf,fknmg,glnih,imlkj","a":0,"b":2,"z":"01013202301312","w":"13120202013132","pos":[[250,428],[221,378],[310,361],[363,407],[365,465],[30,520],[247,262],[296,293],[366,327],[457,429],[610,520],[320,30],[323,203],[414,297]],"info":"两份记录各自都能挡住 15 种颜色循环。切到「按颜色循环」可以逐一查看。这一次，先只取第二份的 0 号点，再看它会牵动谁。","answer":[0,1,3]},{"title":"正二十面体","rows":"bcdef,afghc,abhid,acije,adjkf,aekgb,bfklh,bglic,chljd,dilke,ejlgf,gkjih","a":0,"b":1,"z":"001212130302","w":"112023031312","pos":[[320,395],[285,334],[203,422],[320,459],[437,422],[355,334],[320,223],[230,302],[30,520],[610,520],[410,302],[320,30]],"info":"正二十面体的 12 个顶点、30 条边在平面上摊开，外框也算一个三角面。取第二份的 0 号点，沿着被迫换色的方向继续走。","answer":[0,2,3,4,5,8]}];
+const $=id=>document.getElementById(id), inks=['#8bcbff','#ffcf66','#88d9ad','#e8b7f0'];
+let sample=0,mode=0,rev=false,root,graph,nb,E,n,z,w,pick,turns,manual,stages,at,trail;
+const label=(i,c)=>'<span class="dot" style="background:'+inks[i]+';'+(c?'border:2px solid #132d37':'opacity:.66')+'">'+i+'</span>';
+function button(s,fn){
+ const b=document.createElement('button');b.textContent=s;b.onclick=fn;return b
+}
+function mark(b,q){b.setAttribute('aria-pressed',String(q))}
+function tabs(id,items,fn,index){
+ $(id).replaceChildren(...items.map((s,i)=>{const b=button(s,()=>fn(i));mark(b,index===i);return b}))
+}
+function loops(c,s){
+ const t=[];
+ function walk(path,free){
+  if(path.length>1)t.push(path);
+  free.split('').forEach(k=>walk(path+k,free.replace(k,'')))
+ }
+ walk(c,'0123'.replace(c,''));
+ return t.sort((a,b)=>a.length-b.length||a.localeCompare(b)).map(p=>[p,[...s].map(i=>p.includes(i)?p[(p.indexOf(i)+1)%p.length]:i).join('')])
+}
+function configure(choose=true){
+ graph=maps[sample];nb=graph.rows.split(',').map(s=>[...s].map(c=>c.charCodeAt(0)-97));n=nb.length;
+ E=nb.flatMap((row,i)=>row.filter(j=>j>i).map(j=>[i,j]));
+ $('intro').textContent=graph.info;
+ tabs('maps',maps.map(g=>g.title),k=>{sample=k;rev=false;configure()},sample);
+ tabs('modes',['拼两份记录','按颜色循环'],k=>{mode=k;rev=false;configure()},mode);
+ $('menu').hidden=!mode;$('swap').hidden=!!mode;
+ if(choose){root=graph.a;$('start').value='0'}
+ z=mode?+$('start').value?graph.w:graph.z:rev?graph.w:graph.z;
+ if(mode){
+  turns=loops(z[graph.a],z);
+  $('turn').replaceChildren(...turns.map(([k],i)=>new Option([...k,k[0]].join('→'),String(i))));
+ }
+ select()
+}
+function select(){
+ w=mode?turns[+$('turn').value][1]:rev?graph.z:graph.w;
+ $('first').textContent=z;$('other').textContent=w;
+ for(const s of [z,w]){
+  const bad=E.filter(([i,j])=>s[i]===s[j]);
+  if(bad.length!==1||bad[0][0]!==graph.a||bad[0][1]!==graph.b)throw Error("输入记录有误")
+ }
+ $('head').textContent=n+' 个点 · '+E.length+' 条边';
+ $('rule').textContent='两行都只错 '+graph.a+'–'+graph.b+' 这一条边。'+(mode?'第二行把底稿颜色按选定次序前进一步。':'每个点只在自己的两种颜色里选。')+'如果换了一个点，邻点还用原来的颜色会和它撞色，就把邻点也换掉。';
+ reset()
+}
+function reset(){
+ manual=false;at=0;pick=new Set();stages=[[root]];const parent=Array(n).fill(-1);
+ parent[root]=root;
+ const other=root===graph.a?graph.b:graph.a;
+ for(let i=0;i<stages.length;i++){
+  let add=[];
+  for(const a of stages[i])for(const b of nb[a])if(parent[b]<0&&w[a]===z[b]){parent[b]=a;add.push(b)}
+  if(add.length)stages.push(add.sort((a,b)=>a-b))
+ }
+ trail=[];
+ if(parent[other]!==-1){
+  for(let a=other;a!==root;a=parent[a])trail.unshift(a);
+  trail.unshift(root)
+ }
+ tabs('roots',[graph.a,graph.b].map(i=>'从 '+i+' 号开始'),j=>{root=j?graph.b:graph.a;reset()},Number(root===graph.b));
+ render()
+}
+function go(k){
+ if(manual)reset();
+ at=Math.min(stages.length,k);pick=new Set(stages.slice(0,at).flat());render()
+}
+function toggle(i,id){manual=true;pick.has(i)?pick.delete(i):pick.add(i);render();if(id)$(id).focus({preventScroll:true})}
+function key(i,j){return Math.min(i,j)*64+Math.max(i,j)}
+function line(i,j,col,width,dash=''){
+ const [[x,y],[a,b]]=[graph.pos[i],graph.pos[j]];
+ return '<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'
+}
+function render(){
+ let s=[...z].map((c,i)=>pick.has(i)?w[i]:c).join(''),bad=E.filter(([i,j])=>s[i]===s[j]),done=!manual&&at===stages.length;
+ $('result').textContent=s;
+ $('state').classList.toggle('ok',bad.length===0);
+ $('state').textContent=bad.length?'还有 '+bad.length+' 条同色边　'+bad.map(p=>p.join('–')).join('、'):E.length+' 条边全部通过。每一对邻点颜色都不同。';
+ let g=E.map(([i,j])=>line(i,j,'var(--edge)',3.3)).join('');
+ if(done&&trail.length)trail.slice(1).forEach((j,k)=>g+=line(trail[k],j,'var(--a)',8));
+ for(const [i,j] of bad)g+=line(i,j,'var(--bad)',9,'15 5');
+ const cards=[];
+ for(let i=0;i<n;i++){
+   const [x,y]=graph.pos[i],on=pick.has(i),text='点 '+i+' 当前第'+(on?'二':'一')+'行，颜色 '+s[i];
+   g+='<g id="v'+i+'" transform="translate('+x+' '+y+')" role="button" tabindex="0" data-i="'+i+'" aria-label="'+text+'" aria-pressed="'+on+'"><title>'+text+'</title>';
+   if(on)g+='<circle r="25" stroke="var(--a)" stroke-width="5" fill="var(--card)"/>';
+   g+='<circle class="body" r="19.5" fill="'+inks[s[i]]+'" stroke="#253549" stroke-width="2"/><text text-anchor="middle" y="8" font-size="24" fill="#1b2537" font-weight="700">'+i+'</text></g>';
+   const b=button('',()=>toggle(i,'btn'+i));b.id='btn'+i;mark(b,on);b.setAttribute('aria-label',text);
+   b.innerHTML='<span class="chip">'+i+label(z[i],!on)+label(w[i],on)+'</span>';
+   cards.push(b)
+ }
+ $('map').innerHTML=g;
+ $('map').querySelectorAll('g').forEach(q=>{
+   q.onclick=()=>toggle(+q.dataset.i);
+   q.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle(+q.dataset.i,q.id)}}
+ });
+ $('choices').replaceChildren(...cards);
+ $('next').disabled=done;$('all').disabled=done;
+ $('next').textContent=manual?'回到第一步':'走一步';
+ let explain=manual?'手动选择中。可以点击「跟到最后」重新从指定端点出发。':at===0?'先把 '+root+' 号点换成第二行，检查它会和谁撞色。':'第 '+at+' 步，换入 '+stages[at-1].join('、')+' 号点。';
+ if(done){
+   explain+=trail.length?'两个端点都被换了，原来的同色边又出现了。沿图上的粗线可以检查这条连锁。<br><strong>'+trail.join(' → ')+'</strong>':'没有牵动另一个端点。<br><strong>取第二行的点为 '+[...pick].sort((a,b)=>a-b).join('、')+'。</strong>';
+ }else if(!manual&&at)explain+=' 下一步被牵动的是 '+stages[at].join('、')+' 号点。';
+ $('why').innerHTML=explain
+}
+$('next').onclick=()=>go(manual?1:at+1);$('all').onclick=()=>go(n);$('clear').onclick=reset;
+$('old').onclick=()=>{manual=true;pick.clear();render()};
+$('new').onclick=()=>{manual=true;pick=new Set(nb.keys());render()};
+$('swap').onclick=()=>{rev=!rev;configure(false)};
+$('turn').onchange=select;$('start').onchange=()=>configure(false);
+$('legend').innerHTML='颜色　'+inks.map((_,i)=>label(i,false)).join(' ');
+configure();
+</script>
+</html>
