@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>从 4 号到 4 号 · 星汉计划</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f5f6f3;--paper:#fff;--ink:#172b35;--sub:#49606d;--rule:#d0dcdf;--a:#006b6d;--b:#56469b;--aBg:#e5f4ef;--bBg:#eeecfb;--gate:#a05a09;--hot:#ce4f1c;--off:#8b959d;--haze:#fff2dd;--valid:#12674e}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1920;--paper:#14252f;--ink:#edf3f4;--sub:#b2c4ce;--rule:#38515d;--a:#79e6ce;--b:#c2aeff;--aBg:#183f42;--bBg:#323058;--gate:#ffbd73;--hot:#ff9b60;--off:#7e969d;--haze:#432d22;--valid:#8ee9c9}}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{margin:0 auto;max-width:1180px;padding:30px 22px 54px}
+header p{max-width:880px;margin:6px 0 18px}
+h1{line-height:1.28;font-size:clamp(27px,4vw,39px);margin:8px 0;letter-spacing:.01em}
+.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:var(--a);font-weight:740}
+header{padding-bottom:2px}
+a{color:var(--a);text-underline-offset:3px}
+button,input{font:inherit;accent-color:var(--a)}button{cursor:pointer;color:inherit;border:1px solid var(--rule);border-radius:9px;background:var(--paper);padding:8px 12px;font-size:14px;min-height:40px}
+button:not(:disabled):hover,button[aria-pressed=true]{border-color:var(--a);background:var(--aBg)}
+button:disabled{cursor:default;opacity:.53}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.diagram,.controls,details{background:var(--paper);border:1px solid var(--rule);border-radius:18px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 305px;gap:16px;align-items:start}
+.diagram{padding:16px 18px}
+figure{margin:0}figcaption,.hint,small{font-size:14px;color:var(--sub);line-height:1.55}
+.flex,.key,.toolbar,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.key{font-size:14px;font-weight:640;gap:7px 16px}
+.key span:before{content:"";display:inline-block;margin:0 .4em 3px 0;width:18px;height:4px;background:currentColor;border-radius:3px}
+.a{color:var(--a)}.b{color:var(--b)}.cross{color:var(--gate)}.now{color:var(--hot)}
+#graph{display:block;width:100%;height:auto}
+#graph text{font-family:inherit;font-size:19px;font-weight:730}
+#graph .meta{font-size:17px;font-weight:560;fill:var(--sub)}
+#graph .large{font-size:31px}#graph .step{font-size:21px;font-weight:740}
+.crumb{padding:12px 2px 3px;border-top:1px solid var(--rule);margin-top:14px}
+#current{font-size:17px;font-weight:690}
+.toolbar{margin-top:11px}
+.toolbar input{width:60px;flex:auto;min-width:40px}
+#path{color:var(--sub);margin:11px 0 1px;font-size:14px}
+#path button{min-height:34px;border-color:transparent;padding:3px 6px;margin:1px;font-variant-numeric:tabular-nums;font-weight:680}
+#path .selected{border-color:var(--hot);background:var(--haze);color:var(--ink)}
+.controls{padding:17px}
+h2{font-size:18px;margin:0 0 7px}
+#stats{margin:9px 0 13px;color:var(--valid);font-size:20px;font-weight:710}
+#stats.blocked,.down{color:var(--hot)}
+.toggleGroup{margin:10px 0 13px;padding:8px 0 0;border-top:1px solid var(--rule)}
+.row{justify-content:space-between;font-size:15px;margin-bottom:5px;font-weight:640}
+.row button{border:0;color:var(--sub);min-height:32px;padding:2px 7px}
+.gates{display:grid;gap:7px;grid-template-columns:repeat(3,1fr)}
+.gates button{font-weight:660}
+.gates [aria-pressed=true]{background:var(--haze);color:var(--gate);border-color:var(--gate)}
+.gates small{display:block;color:inherit;font-size:12px}
+details{margin-top:16px;padding:14px 18px}
+summary{font-weight:650;cursor:pointer}
+details p{margin:9px 0}
+table{border-collapse:collapse;font-size:15px;text-align:center;width:100%}
+td,th{padding:6px 9px;border-bottom:1px solid var(--rule)}
+.tbl{overflow-x:auto;max-width:100%;margin-top:10px}
+.ring{color:var(--a);font-weight:700}code{font:15px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+@media(max-width:910px){main{max-width:820px;padding:18px 14px 36px}.grid{grid-template-columns:1fr}.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.controls,.diagram{padding:13px}.gates button{padding:6px 2px}}
+@media(max-width:610px){main{padding:18px 10px 32px}.groups{display:block}.toggleGroup{margin:6px 0 10px}.gates{max-width:355px}.gates small{display:inline;margin-left:5px}.toolbar input{min-width:35px}.toolbar button{padding:7px 9px}.key{font-size:12px;gap:5px 10px}.diagram{padding:12px 10px}#graph .meta{font-size:16.5px}#current{font-size:16px}.row{margin-bottom:3px}.gates button{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">星汉计划　 /　四色 · 两层记录</div>
+<h1>从 4 号到 4 号，为什么要换三次层？</h1>
+<p>同一张图有两份记录。只看 0 和 2 两色，一条实线表示沿原图的边走一步。竖向虚线把两层<strong>同一编号</strong>的点接起来，经过它只换记录，位置不动。试试关闭一整组开关，再从中打开一个。</p>
+</header>
+<div class="grid">
+<div class="diagram">
+<figure>
+<div class="key"><span class="a">甲层</span><span class="b">乙层</span><span class="cross">换层</span><span class="now">所选路线</span></div>
+<svg id="graph" viewBox="0 0 850 492" role="img" aria-label="从甲层 4 号到乙层 4 号，四块区域通过三组虚线相接。"></svg>
+<figcaption>圆内是顶点编号。空心点读作 0，实心点读作 2。上方 4 号和下方 4 号颜色不同，不能直接换层。图按连通关系排版，保留了两层所有 0–2 边。</figcaption>
+</figure>
+<div class="crumb">
+<div id="current" aria-live="polite"></div>
+<div class="toolbar">
+<button id="back">上一步</button><input id="step" type="range" aria-label="切换到路线上的一步" min="0" max="14" value="14"><button id="next">下一步</button><button id="all">看全程</button>
+</div>
+<div id="path"></div>
+</div>
+</div>
+<aside class="controls">
+<h2>八个开关</h2>
+<div id="stats" aria-live="polite"></div>
+<div class="hint" id="explain"></div>
+<div id="groups" class="groups"></div>
+<div class="flex"><button id="reset">全部打开</button><button id="only">每组留一个</button><button id="zero">全部关闭</button></div>
+</aside>
+</div>
+<details open><summary>把整团点看成一块，答案就能用手算</summary>
+<p>把甲层和乙层各自沿着实线连通的点收在一起，每层恰好有两块。上图从上到下分四块排开。第 1 块只能先去第 2 块，第 4 块只能从第 3 块进入。中间还要再过一道，所以至少换层三次。三组开关各选一个，沿着实线就能把它们串起来。</p>
+<p>第一组有两个开关，除去全关，还剩 3 种状态。另外两组各有 7 种可用状态。八个开关共有 256 种选择，能走通的有 <strong>3 × 7 × 7 = 147 种</strong>。关闭开关是在试验这条路的连通性，原图和读数保持不变。</p>
+<p>这个例子说明投影到同一个位置可能要多次换层。它只检验一张图上一对记录和一次指定的颜色交换。一般性的收支与路径结论见 <a href="WEAVE.md">两层换色与过路位置</a>。</p>
+</details>
+<details><summary>回到 22 个点的原图，核对每一处读数</summary>
+<p>各层只有一条边两端同色，即 1–8。甲层是 0，乙层是 3。表中星号标出读数不同的六个点。选择 0 和 2 后，唯一两层都入选而颜色不同的点是 4 号。“换层”一栏列出八个原来相同且入选的位置。</p>
+<div class="tbl"><table><thead><tr><th>点号</th><th>甲</th><th>乙</th><th>换层</th><th>邻点的循环次序</th></tr></thead><tbody id="records"></tbody></table></div>
+<p>按点号从 0 到 21 读取。<a href="weave.py">复算脚本</a>检查旋转次序、最近距离、开关与拆分。另见<a href="SPLITS.md">两个子图怎样共用同一份读数</a>。</p>
+</details>
+<noscript>交互需要启用 JavaScript。初始路线依次在 19、18、6 号换层，共沿原图走 11 步。</noscript>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=["bcdef,afghijc,abjkd,ackle,adlmf,aemngb,bfnoh,bgopi,bhpqrsj,biskc,cjsld,dksrtume,elunf,fmuvog,gnvph,hovqi,ipvtr,iqtls,irlkj,lrqvu,ltvnm,nutqpo","1023032101012102132203","1323202131013102102203"];
+const nb=data[0].split(',').map(s=>Array.from(s,c=>c.charCodeAt(0)-97)), n=nb.length;
+const val=i=>data[i>=n?2:1][i%n], side=i=>i>=n?'乙':'甲';
+const groups=[[20,19],[18,10,2],[15,14,6]], gates=groups.flat();
+let enabled=new Set(gates),route=[],at=0;
+const mainEdges=[];
+for(let i=0;i<2*n;i++)for(let j of nb[i%n])if(i%n<j){
+ const k=i<n?j:n+j;
+ if([val(i),val(k)].sort().join('')==='02')mainEdges.push([i,k])
+}
+const P={};
+function pos(layer,y,start,vertices){
+ vertices.forEach((i,j)=>{P[i+n*layer]=[start+80*j,y]})
+}
+pos(0,47,65,[4,12,20,19]);
+pos(1,149,225,[20,19,17,18,10,2]);
+pos(0,249,465,[18,10,2]);pos(0,335,465,[15,14,6]);
+pos(0,292,385,[8]);pos(0,292,705,[1]);
+pos(1,441,465,[15,14,6,5,4]);
+if(mainEdges.some(([u,v])=>!P[u]||!P[v])||mainEdges.length!==20)throw Error("图不完整");
+function solve(){
+ const graph=Array.from({length:2*n},()=>[]);
+ function join(i,j,w){graph[i].push([j,w]);graph[j].push([i,w])}
+ // Less than 44 elementary steps. The units digit only breaks ties.
+ for(const [i,j]of mainEdges)join(i,j,(i===1&&j===2)?51:50);
+ for(const i of enabled)join(i,i+n,[19,18,6].includes(i)?3000:3002);
+ const d=graph.map(()=>Infinity),q=new Set(graph.keys()),from=[];
+ d[4]=0;
+ while(q.size){
+   let i;for(const j of q)if(i===undefined||d[j]<d[i])i=j;
+   if(!Number.isFinite(d[i]))break;
+   q.delete(i);
+   for(const [v,w] of graph[i])if(d[v]>d[i]+w){d[v]=d[i]+w;from[v]=i}
+ }
+ if(!Number.isFinite(d[4+n]))return [];
+ const r=[];for(let p=4+n;p!==undefined;p=from[p])r.push(p);
+ return r.reverse()
+}
+function segment(u,v,ink,width,dash=''){
+ const [x,y]=P[u],[xx,yy]=P[v];
+ return '<line x1="'+x+'" y1="'+y+'" x2="'+xx+'" y2="'+yy+'" stroke="var(--'+ink+')" stroke-width="'+width+'" stroke-linecap="round" stroke-dasharray="'+dash+'"/>';
+}
+function label(x,y,msg,cls='meta',colour='ink'){
+ return '<text x="'+x+'" y="'+y+'" class="'+cls+'" fill="var(--'+colour+')">'+msg+'</text>';
+}
+function draw(){
+ let out='';
+ const small=$('graph').getBoundingClientRect().width<520;
+ const band=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="26" fill="var(--'+c+'Bg)"/>';
+ out+=band(10,8,354,78,'a')+band(162,110,528,78,'b')+band(326,210,438,163,'a')+band(405,400,438,83,'b');
+ if(!small){
+   out+=label(398,42,'起点 · 甲层的 4 号','step','a')+label(398,68,'先往右走，到第一组虚线。');
+   out+=label(35,157,'乙层','step','b')+label(34,269,'甲层的八点环','step','a');
+   out+=label(34,299,'可以沿上边或下边绕过，')+label(34,323,'两条路的步数可以不同。');
+   out+=label(34,439,'终点 · 乙层的 4 号','step','b')+label(34,465,'这一次位置相同，读数变成了 2。');
+ }else{
+   out+='<g font-size="34">'+label(399,57,'甲层起点','large','a')+label(28,160,'乙层','large','b')+label(28,281,'甲层','large','a')+label(28,452,'乙层终点','large','b')+'</g>';
+ }
+ for(const [i,j] of mainEdges)out+=segment(i,j,i>=n?'b':'a',small?5:3.8);
+ for(const i of gates){
+   const open=enabled.has(i),[x,y]=P[i],[xx,yy]=P[i+n];
+   out+=segment(i,i+n,open?'gate':'off',open?(small?6:4):1.8,open?'8 10':'2 7');
+   if(!open)out+='<path stroke="var(--off)" stroke-width="4" d="M'+(x-8)+' '+((y+yy)/2-8)+'l16 16m0-16l-16 16"/>';
+ }
+ const used=new Set(route.slice(0,at+1));
+ for(let k=1;k<=at;k++){
+  const a=route[k-1],b=route[k];
+  out+=segment(a,b,'hot',small?9:6.4,a%n===b%n?'8 12':'')
+ }
+ for(const [key,[x,y]] of Object.entries(P)){
+   const i=Number(key),ink=i>=n?'b':'a',fill=val(i)==='0',R=small?26:20;
+   if(used.has(i))out+='<circle cx="'+x+'" cy="'+y+'" r="'+(R+4)+'" fill="var(--paper)" stroke="var(--hot)" stroke-width="3"/>';
+   if(route[at]===i)out+='<circle cx="'+x+'" cy="'+y+'" r="'+(R+9)+'" fill="none" stroke="var(--hot)" stroke-width="3"/>';
+   out+='<g><title>'+side(i)+'层 '+(i%n)+' 号，颜色 '+val(i)+'</title><circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="'+(fill?'var(--paper)':'var(--'+ink+')')+'" stroke="var(--'+ink+')" stroke-width="3"/>';
+   out+='<text x="'+x+'" y="'+(y+1)+'" text-anchor="middle" dominant-baseline="central" fill="var(--'+(fill?ink:'paper')+')" style="font-size:'+(small?29:20)+'px">'+i%n+'</text></g>'
+ }
+ $('graph').innerHTML=out;
+}
+function show(k){
+ at=Math.max(0,Math.min(k,route.length-1));
+ const live=route.length>0, i=route[at], prev=route[at-1];
+ $('step').max=Math.max(1,route.length-1);$('step').value=at;
+ $('step').disabled=!live;$('back').disabled=!live||!at;$('next').disabled=$('all').disabled=!live||at+1===route.length;
+ $('current').textContent=!live?'有一组虚线全断了。':!at?'起点在甲层 4 号，颜色为 0。':
+  (i%n===prev%n?'在 '+i%n+' 号换到'+side(i)+'层，位置不动。':
+    '沿'+side(i)+'层从 '+prev%n+' 号走到 '+i%n+' 号，颜色从 '+val(prev)+' 换到 '+val(i)+'。');
+ $('path').innerHTML=live?'点选一步　':'打开每组中至少一个开关，再看路线。';
+ route.forEach((u,j)=>{
+   const b=document.createElement('button');
+   b.textContent=side(u)+u%n;b.onclick=()=>show(j);
+   b.className=(u>=n?'b':'a')+(at===j?' selected':'');if(at===j)b.setAttribute('aria-current','step');
+   $('path').append(b)
+ });
+ draw()
+}
+function recalc(){
+ route=solve();
+ const pass=route.slice(1).filter((i,j)=>i%n===route[j]%n).map(i=>i%n);
+ const live=route.length>0;
+ const missing=groups.flatMap((g,i)=>g.some(v=>enabled.has(v))?[]:[i+1]);
+ $('stats').textContent=live?('走 '+(route.length-1-pass.length)+' 步，换层 '+pass.length+' 次'):'暂时走不通';
+ $('stats').classList.toggle('blocked',!live);
+ $('explain').textContent=live?'依次在 '+pass.join('、')+' 号换层。优先减少换层，再减少走动。':
+   '第 '+missing.join('、')+' 组全部关闭。要走通，每个断开的组都要重新接通。';
+ for(const i of gates){
+   const b=$('g'+i),on=enabled.has(i);
+   b.setAttribute('aria-pressed',String(on));b.innerHTML=i+'<small>'+(on?'接通':'关闭')+'</small>'
+ }
+ groups.forEach((g,j)=>{$('set'+j).textContent=g.some(i=>enabled.has(i))?'关掉这组':'接通这组'});
+ show(route.length-1)
+}
+groups.forEach((g,j)=>{
+ const div=document.createElement('div');div.className='toggleGroup';
+ div.innerHTML='<div class="row"><span>第 '+(j+1)+' 组　'+(j===1?'乙到甲':'甲到乙')+'</span><button id="set'+j+'"></button></div><div class="gates"></div>';
+ $('groups').append(div);
+ $('set'+j).onclick=()=>{
+   if(g.some(i=>enabled.has(i)))g.forEach(i=>enabled.delete(i));else g.forEach(i=>enabled.add(i));recalc()
+ };
+ g.forEach(i=>{
+   const b=document.createElement('button');b.id='g'+i;b.setAttribute('aria-label',i+' 号开关');
+   b.onclick=()=>{if(enabled.has(i))enabled.delete(i);else enabled.add(i);recalc()};
+   div.lastElementChild.append(b)
+ })
+});
+$('records').innerHTML=nb.map((row,i)=>'<tr><th>'+i+(val(i)===val(i+n)?'':' *')+'</th><td>'+val(i)+'</td><td>'+val(i+n)+'</td><td>'+(gates.includes(i)?groups.findIndex(g=>g.includes(i))+1+' 组':'—')+'</td><td>'+row.join('、')+'</td></tr>').join('');
+$('reset').onclick=()=>{enabled=new Set(gates);recalc()};
+$('only').onclick=()=>{enabled=new Set([19,18,6]);recalc()};
+$('zero').onclick=()=>{enabled.clear();recalc()};
+$('step').oninput=e=>show(+e.target.value);$('back').onclick=()=>show(at-1);
+$('next').onclick=()=>show(at+1);$('all').onclick=()=>show(route.length-1);
+window.addEventListener('resize',draw);recalc()
+</script>
+</body>
+</html>

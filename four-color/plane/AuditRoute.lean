@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeGridCycle
+import RimProbeWeaveGlue
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -5397,6 +5397,104 @@ import RimProbeGridCycle
 #print axioms Xinghan.Plane.Frontier.isolatedPair.side_lengths
 #print axioms Xinghan.Plane.Frontier.isolatedPair.degree_parity
 #print axioms Xinghan.Plane.Frontier.gridMatch.mixed_parity
+#print axioms Xinghan.Plane.Frontier.closestSolo.both
+#print axioms Xinghan.Plane.Frontier.closestSolo.both_cost
+#print axioms Xinghan.Plane.Frontier.pairedMask.mirror
+#print axioms Xinghan.Plane.Frontier.recolourOn.in_set
+#print axioms Xinghan.Plane.Frontier.recolourOn.out_set
+#print axioms Xinghan.Plane.Frontier.keepsArcs.switch_ne
+#print axioms Xinghan.Plane.Frontier.soloPaint.switch
+#print axioms Xinghan.Plane.Frontier.pairedMask.distinct
+#print axioms Xinghan.Plane.Frontier.closestSolo.balance
+#print axioms Xinghan.Plane.Frontier.paySites.mem
+#print axioms Xinghan.Plane.Frontier.paySites.swap
+#print axioms Xinghan.Plane.Frontier.winSites.mem
+#print axioms Xinghan.Plane.Frontier.paySites.identity
+#print axioms Xinghan.Plane.Frontier.winSites.identity
+#print axioms Xinghan.Plane.Frontier.closestSolo.charge
+#print axioms Xinghan.Plane.Frontier.closestSolo.cut_bound
+#print axioms Xinghan.Plane.Frontier.closestSolo.synchronize
+#print axioms Xinghan.Plane.Frontier.obeys.walk
+#print axioms Xinghan.Plane.Frontier.obeys.reach
+#print axioms Xinghan.Plane.Frontier.sheetArc.mask
+#print axioms Xinghan.Plane.Frontier.sheetArc.sync
+#print axioms Xinghan.Plane.Frontier.closestSolo.barrier
+#print axioms Xinghan.Plane.Frontier.closestSolo.cross
+#print axioms Xinghan.Plane.Frontier.closestSolo.cross_full
+#print axioms Xinghan.Plane.Frontier.closestSolo.cross_no_ties
+#print axioms Xinghan.Plane.Frontier.closestSolo.cross_many
+#print axioms Xinghan.Plane.Frontier.readyAt.mem
+#print axioms Xinghan.Plane.Frontier.reachedAt.mem
+#print axioms Xinghan.Plane.Frontier.siteTest.cover
+#print axioms Xinghan.Plane.Frontier.siteCover.test
+#print axioms Xinghan.Plane.Frontier.siteCover.iff
+#print axioms Xinghan.Plane.Frontier.bids.away
+#print axioms Xinghan.Plane.Frontier.bids.one_way
+#print axioms Xinghan.Plane.Frontier.launch.gate
+#print axioms Xinghan.Plane.Frontier.receive.gate
+#print axioms Xinghan.Plane.Frontier.bids.wins
+#print axioms Xinghan.Plane.Frontier.splitRead.pays
+#print axioms Xinghan.Plane.Frontier.card_by_exchange
+#print axioms Xinghan.Plane.Frontier.closestSolo.routes
+#print axioms Xinghan.Plane.Frontier.pairedMask.base
+#print axioms Xinghan.Plane.Frontier.winSites.as_bids
+#print axioms Xinghan.Plane.Frontier.winSites.routed
+#print axioms Xinghan.Plane.Frontier.winSites.debit
+#print axioms Xinghan.Plane.Frontier.exchange_by_card
+#print axioms Xinghan.Plane.Frontier.routesWith.bound
+#print axioms Xinghan.Plane.Frontier.routesAll.bound
+#print axioms Xinghan.Plane.Frontier.switchBound.routes
+#print axioms Xinghan.Plane.Frontier.routesAll.iff
+#print axioms Xinghan.Plane.Frontier.closestSolo.all_routes
+#print axioms Xinghan.Plane.Frontier.sheetArc.project
+#print axioms Xinghan.Plane.Frontier.sheetArc.read_walk
+#print axioms Xinghan.Plane.Frontier.closestSolo.period
+#print axioms Xinghan.Plane.Frontier.layerLock.fixed
+#print axioms Xinghan.Plane.Frontier.layerLock.or_colour
+#print axioms Xinghan.Plane.Frontier.sheetArc.lift_left
+#print axioms Xinghan.Plane.Frontier.sheetArc.lift_right
+#print axioms Xinghan.Plane.Frontier.sheetArc.drop_one
+#print axioms Xinghan.Plane.Frontier.sheetArc.drop_ties
+#print axioms Xinghan.Plane.Frontier.routesWith.drop_ties
+#print axioms Xinghan.Plane.Frontier.closestSolo.period_locked
+#print axioms Xinghan.Plane.Frontier.Lap.divides
+#print axioms Xinghan.Plane.Frontier.closestSolo.clock_or_colour
+#print axioms Xinghan.Plane.Frontier.swap_lap
+#print axioms Xinghan.Plane.Frontier.closestSolo.odd_walk
+#print axioms Xinghan.Plane.Frontier.panelFill.old
+#print axioms Xinghan.Plane.Frontier.refillPanel.inside
+#print axioms Xinghan.Plane.Frontier.refillPanel.outside
+#print axioms Xinghan.Plane.Frontier.panelFill.preserves
+#print axioms Xinghan.Plane.Frontier.panelFill.refill
+#print axioms Xinghan.Plane.Frontier.panelFill.distinct
+#print axioms Xinghan.Plane.Frontier.jointPanel.mem
+#print axioms Xinghan.Plane.Frontier.splitCost.mem
+#print axioms Xinghan.Plane.Frontier.panelFill.off
+#print axioms Xinghan.Plane.Frontier.panelFill.edits_on
+#print axioms Xinghan.Plane.Frontier.panelFill.edits_off
+#print axioms Xinghan.Plane.Frontier.panelFill.cancel
+#print axioms Xinghan.Plane.Frontier.enoughSplits.old
+#print axioms Xinghan.Plane.Frontier.closestSolo.panel_bound
+#print axioms Xinghan.Plane.Frontier.closestSolo.split_lower
+#print axioms Xinghan.Plane.Frontier.closestSolo.split_minimum
+#print axioms Xinghan.Plane.Frontier.enoughSplits.none_iff
+#print axioms Xinghan.Plane.Frontier.overlayColour.iff
+#print axioms Xinghan.Plane.Frontier.closestSolo.from_overlay
+#print axioms Xinghan.Plane.Frontier.closestSolo.drop_colour
+#print axioms Xinghan.Plane.Frontier.closestSolo.retarget
+#print axioms Xinghan.Plane.Frontier.panelFill.le
+#print axioms Xinghan.Plane.Frontier.panelFill.update
+#print axioms Xinghan.Plane.Frontier.closestSolo.move
+#print axioms Xinghan.Plane.Frontier.closestSolo.leave
+#print axioms Xinghan.Plane.Frontier.closestSolo.enter
+#print axioms Xinghan.Plane.Frontier.panelFill.member
+#print axioms Xinghan.Plane.Frontier.splitCost.boundary
+#print axioms Xinghan.Plane.Frontier.panelFill.contacts
+#print axioms Xinghan.Plane.Frontier.closestSolo.boundary
+#print axioms Xinghan.Plane.Frontier.shutIn.all
+#print axioms Xinghan.Plane.Frontier.closestSolo.split_contact
+#print axioms Xinghan.Plane.Frontier.closestSolo.single_contact
+#print axioms Xinghan.Plane.Frontier.closestSolo.triple_at
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -6697,3 +6795,64 @@ import RimProbeGridCycle
 #check Xinghan.Plane.Frontier.isolatedPair.side_lengths
 #check Xinghan.Plane.Frontier.isolatedPair.degree_parity
 #check Xinghan.Plane.Frontier.gridMatch.mixed_parity
+#check Xinghan.Plane.Frontier.closestSolo.both
+#check Xinghan.Plane.Frontier.closestSolo.both_cost
+#check Xinghan.Plane.Frontier.pairedMask.mirror
+#check Xinghan.Plane.Frontier.soloPaint.switch
+#check Xinghan.Plane.Frontier.pairedMask.distinct
+#check Xinghan.Plane.Frontier.closestSolo.balance
+#check Xinghan.Plane.Frontier.paySites.identity
+#check Xinghan.Plane.Frontier.winSites.identity
+#check Xinghan.Plane.Frontier.closestSolo.charge
+#check Xinghan.Plane.Frontier.closestSolo.cut_bound
+#check Xinghan.Plane.Frontier.closestSolo.synchronize
+#check Xinghan.Plane.Frontier.sheetArc.mask
+#check Xinghan.Plane.Frontier.sheetArc.sync
+#check Xinghan.Plane.Frontier.closestSolo.barrier
+#check Xinghan.Plane.Frontier.closestSolo.cross
+#check Xinghan.Plane.Frontier.closestSolo.cross_full
+#check Xinghan.Plane.Frontier.closestSolo.cross_no_ties
+#check Xinghan.Plane.Frontier.closestSolo.cross_many
+#check Xinghan.Plane.Frontier.siteTest.cover
+#check Xinghan.Plane.Frontier.siteCover.iff
+#check Xinghan.Plane.Frontier.bids.wins
+#check Xinghan.Plane.Frontier.splitRead.pays
+#check Xinghan.Plane.Frontier.closestSolo.routes
+#check Xinghan.Plane.Frontier.pairedMask.base
+#check Xinghan.Plane.Frontier.winSites.routed
+#check Xinghan.Plane.Frontier.winSites.debit
+#check Xinghan.Plane.Frontier.routesWith.bound
+#check Xinghan.Plane.Frontier.routesAll.iff
+#check Xinghan.Plane.Frontier.closestSolo.all_routes
+#check Xinghan.Plane.Frontier.sheetArc.project
+#check Xinghan.Plane.Frontier.sheetArc.read_walk
+#check Xinghan.Plane.Frontier.closestSolo.period
+#check Xinghan.Plane.Frontier.layerLock.or_colour
+#check Xinghan.Plane.Frontier.routesWith.drop_ties
+#check Xinghan.Plane.Frontier.closestSolo.period_locked
+#check Xinghan.Plane.Frontier.Lap.divides
+#check Xinghan.Plane.Frontier.closestSolo.clock_or_colour
+#check Xinghan.Plane.Frontier.closestSolo.odd_walk
+#check Xinghan.Plane.Frontier.panelFill.preserves
+#check Xinghan.Plane.Frontier.panelFill.refill
+#check Xinghan.Plane.Frontier.panelFill.distinct
+#check Xinghan.Plane.Frontier.panelFill.off
+#check Xinghan.Plane.Frontier.panelFill.edits_on
+#check Xinghan.Plane.Frontier.panelFill.cancel
+#check Xinghan.Plane.Frontier.closestSolo.panel_bound
+#check Xinghan.Plane.Frontier.closestSolo.split_lower
+#check Xinghan.Plane.Frontier.closestSolo.split_minimum
+#check Xinghan.Plane.Frontier.enoughSplits.none_iff
+#check Xinghan.Plane.Frontier.overlayColour.iff
+#check Xinghan.Plane.Frontier.closestSolo.from_overlay
+#check Xinghan.Plane.Frontier.closestSolo.drop_colour
+#check Xinghan.Plane.Frontier.closestSolo.retarget
+#check Xinghan.Plane.Frontier.closestSolo.move
+#check Xinghan.Plane.Frontier.closestSolo.leave
+#check Xinghan.Plane.Frontier.closestSolo.enter
+#check Xinghan.Plane.Frontier.splitCost.boundary
+#check Xinghan.Plane.Frontier.panelFill.contacts
+#check Xinghan.Plane.Frontier.closestSolo.boundary
+#check Xinghan.Plane.Frontier.closestSolo.split_contact
+#check Xinghan.Plane.Frontier.closestSolo.single_contact
+#check Xinghan.Plane.Frontier.closestSolo.triple_at
