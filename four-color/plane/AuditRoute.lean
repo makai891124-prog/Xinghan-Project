@@ -1,5 +1,5 @@
 import TreeRigidGoal
-import RimProbeWallSigns
+import RimProbeEvenTarget
 
 #print axioms FourColor.RealPlane.discretize_to_hypermap
 #print axioms FourColor.RealPlane.compactness_extension
@@ -5030,6 +5030,100 @@ import RimProbeWallSigns
 #print axioms Xinghan.Plane.Frontier.arcPorts.wall_test
 #print axioms Xinghan.Plane.Frontier.five_wall_iff
 #print axioms Xinghan.Plane.Frontier.real_plane_of_five_walls
+#print axioms Xinghan.Plane.Frontier.shadeCount.parity
+#print axioms Xinghan.Plane.Frontier.maximalBits.even
+#print axioms Xinghan.Plane.Frontier.fixedRows.valid
+#print axioms Xinghan.Plane.Frontier.parityPile.mem
+#print axioms Xinghan.Plane.Frontier.missedOnly.cost
+#print axioms Xinghan.Plane.Frontier.missedOnly.other
+#print axioms Xinghan.Plane.Frontier.topPair.alternate
+#print axioms Xinghan.Plane.Frontier.parityPile.top
+#print axioms Xinghan.Plane.Frontier.missedOnly.shift
+#print axioms Xinghan.Plane.Frontier.parityPile.half
+#print axioms Xinghan.Plane.Frontier.parityPile.same
+#print axioms Xinghan.Plane.Frontier.parityPile.whole
+#print axioms Xinghan.Plane.Frontier.allEven.ratio
+#print axioms Xinghan.Plane.Frontier.allEven.four
+#print axioms Xinghan.Plane.Frontier.CutSite.even_test
+#print axioms Xinghan.Plane.Frontier.CutSite.even_path
+#print axioms Xinghan.Plane.Frontier.regionFlip.fixed
+#print axioms Xinghan.Plane.Frontier.regionUnion.step
+#print axioms Xinghan.Plane.Frontier.regionUnion.even
+#print axioms Xinghan.Plane.Frontier.allEven.regions
+#print axioms Xinghan.Plane.Frontier.CutSite.component_test
+#print axioms Xinghan.Plane.Frontier.MaximalNet.odd_component
+#print axioms Xinghan.Plane.Frontier.FlatPrint.live
+#print axioms Xinghan.Plane.Frontier.FlatPrint.face
+#print axioms Xinghan.Plane.Frontier.FlatPrint.back
+#print axioms Xinghan.Plane.Frontier.FlatPrint.link
+#print axioms Xinghan.Plane.Frontier.FlatPrint.sum
+#print axioms Xinghan.Plane.Frontier.arcPorts.both
+#print axioms Xinghan.Plane.Frontier.FlatPrint.both
+#print axioms Xinghan.Plane.Frontier.FlatPrint.size
+#print axioms Xinghan.Plane.Frontier.cardBit.diff
+#print axioms Xinghan.Plane.Frontier.cardBit.one
+#print axioms Xinghan.Plane.Frontier.FlatPrint.cut
+#print axioms Xinghan.Plane.Frontier.FlatPrint.parity
+#print axioms Xinghan.Plane.Frontier.FlatPrint.same
+#print axioms Xinghan.Plane.Frontier.FlatPrint.down
+#print axioms Xinghan.Plane.Frontier.FlatPrint.hit
+#print axioms Xinghan.Plane.Frontier.FlatPrint.bond
+#print axioms Xinghan.Plane.Frontier.FlatPrint.test
+#print axioms Xinghan.Plane.Frontier.FlatPrint.quiet
+#print axioms Xinghan.Plane.Frontier.flatMark.swap
+#print axioms Xinghan.Plane.Frontier.FlatPrint.count
+#print axioms Xinghan.Plane.Frontier.flatMark.nonempty
+#print axioms Xinghan.Plane.Frontier.flatMark.one
+#print axioms Xinghan.Plane.Frontier.FlatPrint.slack_nn
+#print axioms Xinghan.Plane.Frontier.FlatPrint.slack_zero
+#print axioms Xinghan.Plane.Frontier.FlatPrint.perfect
+#print axioms Xinghan.Plane.Frontier.FlatPrint.cover
+#print axioms Xinghan.Plane.Frontier.auxSignal.positive
+#print axioms Xinghan.Plane.Frontier.auxSignal.balanced
+#print axioms Xinghan.Plane.Frontier.auxSignal.even
+#print axioms Xinghan.Plane.Frontier.auxSignal.integral
+#print axioms Xinghan.Plane.Frontier.FlatPrint.complete
+#print axioms Xinghan.Plane.Frontier.FlatPrint.equivalent
+#print axioms Xinghan.Plane.Frontier.FlatPrint.move_node
+#print axioms Xinghan.Plane.Frontier.FlatPrint.two_step
+#print axioms Xinghan.Plane.Frontier.FlatPrint.euler
+#print axioms Xinghan.Plane.Frontier.trim_leaf_bound
+#print axioms Xinghan.Plane.Frontier.FlatPrint.dense
+#print axioms Xinghan.Plane.Frontier.nodeBundle.three
+#print axioms Xinghan.Plane.Frontier.nodeBundle.exactly
+#print axioms Xinghan.Plane.Frontier.FlatPrint.cubic
+#print axioms Xinghan.Plane.Frontier.arcPorts.first_bit
+#print axioms Xinghan.Plane.Frontier.arcPorts.components
+#print axioms Xinghan.Plane.Frontier.rowSolutions.mem
+#print axioms Xinghan.Plane.Frontier.rowSolutions.count
+#print axioms Xinghan.Plane.Frontier.rowSolutions.power
+#print axioms Xinghan.Plane.Frontier.cleanCuts.mem
+#print axioms Xinghan.Plane.Frontier.arcPorts.clean
+#print axioms Xinghan.Plane.Frontier.arcPorts.total_rows
+#print axioms Xinghan.Plane.Frontier.arcPorts.clean_test
+#print axioms Xinghan.Plane.Frontier.even_region_iff
+#print axioms Xinghan.Plane.Frontier.real_plane_of_even_regions
+#print axioms Xinghan.Plane.Frontier.cutSign.mix
+#print axioms Xinghan.Plane.Frontier.fixedRows.mix
+#print axioms Xinghan.Plane.Frontier.switchSum.vanish
+#print axioms Xinghan.Plane.Frontier.switchSum.value
+#print axioms Xinghan.Plane.Frontier.switchSum.nonnegative
+#print axioms Xinghan.Plane.Frontier.evenTrace.total
+#print axioms Xinghan.Plane.Frontier.evenTrace.positive
+#print axioms Xinghan.Plane.Frontier.arcPorts.trace
+#print axioms Xinghan.Plane.Frontier.fixedRows.wall
+#print axioms Xinghan.Plane.Frontier.evenTrace.flow
+#print axioms Xinghan.Plane.Frontier.fixedRows.complement
+#print axioms Xinghan.Plane.Frontier.fixedRows.paired
+#print axioms Xinghan.Plane.Frontier.fixedRows.size
+#print axioms Xinghan.Plane.Frontier.loopSlice.flip
+#print axioms Xinghan.Plane.Frontier.loopMass.symm
+#print axioms Xinghan.Plane.Frontier.loopValue.split
+#print axioms Xinghan.Plane.Frontier.loopValue.minus
+#print axioms Xinghan.Plane.Frontier.arcPorts.loop_minus
+#print axioms Xinghan.Plane.Frontier.arcPorts.loop_cube
+#print axioms Xinghan.Plane.Frontier.loop_minus_iff
+#print axioms Xinghan.Plane.Frontier.real_plane_of_loop_minus
 
 #print Xinghan.Plane.SignGoal
 #print Xinghan.Plane.BalanceGoal
@@ -6127,3 +6221,52 @@ import RimProbeWallSigns
 #check Xinghan.Plane.Frontier.arcPorts.wall_test
 #check Xinghan.Plane.Frontier.five_wall_iff
 #check Xinghan.Plane.Frontier.real_plane_of_five_walls
+#check Xinghan.Plane.Frontier.fixedRows.valid
+#check Xinghan.Plane.Frontier.parityPile.top
+#check Xinghan.Plane.Frontier.parityPile.half
+#check Xinghan.Plane.Frontier.parityPile.whole
+#check Xinghan.Plane.Frontier.allEven.ratio
+#check Xinghan.Plane.Frontier.allEven.four
+#check Xinghan.Plane.Frontier.CutSite.even_test
+#check Xinghan.Plane.Frontier.CutSite.even_path
+#check Xinghan.Plane.Frontier.allEven.regions
+#check Xinghan.Plane.Frontier.CutSite.component_test
+#check Xinghan.Plane.Frontier.MaximalNet.odd_component
+#check Xinghan.Plane.Frontier.FlatPrint.both
+#check Xinghan.Plane.Frontier.FlatPrint.cut
+#check Xinghan.Plane.Frontier.FlatPrint.parity
+#check Xinghan.Plane.Frontier.FlatPrint.quiet
+#check Xinghan.Plane.Frontier.FlatPrint.perfect
+#check Xinghan.Plane.Frontier.FlatPrint.cover
+#check Xinghan.Plane.Frontier.auxSignal.integral
+#check Xinghan.Plane.Frontier.FlatPrint.complete
+#check Xinghan.Plane.Frontier.FlatPrint.equivalent
+#check Xinghan.Plane.Frontier.FlatPrint.euler
+#check Xinghan.Plane.Frontier.trim_leaf_bound
+#check Xinghan.Plane.Frontier.FlatPrint.cubic
+#check Xinghan.Plane.Frontier.arcPorts.first_bit
+#check Xinghan.Plane.Frontier.arcPorts.components
+#check Xinghan.Plane.Frontier.rowSolutions.power
+#check Xinghan.Plane.Frontier.arcPorts.clean
+#check Xinghan.Plane.Frontier.arcPorts.total_rows
+#check Xinghan.Plane.Frontier.arcPorts.clean_test
+#check Xinghan.Plane.Frontier.even_region_iff
+#check Xinghan.Plane.Frontier.real_plane_of_even_regions
+#check Xinghan.Plane.Frontier.cutSign.mix
+#check Xinghan.Plane.Frontier.switchSum.vanish
+#check Xinghan.Plane.Frontier.switchSum.value
+#check Xinghan.Plane.Frontier.switchSum.nonnegative
+#check Xinghan.Plane.Frontier.evenTrace.total
+#check Xinghan.Plane.Frontier.evenTrace.positive
+#check Xinghan.Plane.Frontier.arcPorts.trace
+#check Xinghan.Plane.Frontier.fixedRows.wall
+#check Xinghan.Plane.Frontier.evenTrace.flow
+#check Xinghan.Plane.Frontier.fixedRows.complement
+#check Xinghan.Plane.Frontier.fixedRows.size
+#check Xinghan.Plane.Frontier.loopMass.symm
+#check Xinghan.Plane.Frontier.loopValue.split
+#check Xinghan.Plane.Frontier.loopValue.minus
+#check Xinghan.Plane.Frontier.arcPorts.loop_minus
+#check Xinghan.Plane.Frontier.arcPorts.loop_cube
+#check Xinghan.Plane.Frontier.loop_minus_iff
+#check Xinghan.Plane.Frontier.real_plane_of_loop_minus
