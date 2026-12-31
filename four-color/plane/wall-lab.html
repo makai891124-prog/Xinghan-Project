@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>固定第一位以后 · 星汉计划</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4ed;--ink:#172e37;--soft:#48645f;--card:#fffefa;--line:#c7d5cb;--deep:#006b5e;--paint:#e0f4eb;--red:#a53c18;--sand:#fce9ce;--pale:#c4cac3;--tag:#f2f1e8}
+@media(prefers-color-scheme:dark){:root{--bg:#0d181d;--ink:#ebf3f1;--soft:#b4cbc7;--card:#14232a;--line:#3c535a;--deep:#8be2ce;--paint:#163d39;--red:#ffc091;--sand:#452d25;--pale:#516369;--tag:#21343b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1120px;margin:auto;padding:2.6rem 1.6rem}h1,h2,h3,p{margin:0}h1{font:700 clamp(2rem,5vw,3.65rem)/1.43 "Songti SC",STSong,serif;letter-spacing:.04em;margin:.3rem 0}
+h2{font-size:1.45rem;line-height:1.6}h3{font-size:1.12rem;line-height:1.55}
+small,.muted{color:var(--soft);font-size:.9rem}.brand{letter-spacing:.13em;color:var(--deep);font-weight:700;font-size:.87rem}
+section{margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+p{max-width:52rem;margin:.45rem 0}strong,.good{color:var(--deep)}.blocked{color:var(--red)}
+.flex,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}
+.flex{justify-content:space-between}.controls{margin:.65rem 0}
+.card{border-radius:16px;background:var(--card);border:1px solid var(--line);padding:1.15rem;min-width:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
+button,select{border-radius:8px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:.35rem .7rem;cursor:pointer;min-height:42px;max-width:100%}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:hover,button[aria-pressed=true]{border-color:var(--deep);background:var(--paint);color:var(--deep)}
+button[aria-pressed=true]{box-shadow:inset 0 -3px var(--deep);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+.digit{font:600 1rem/1.5 ui-monospace,Consolas,monospace;letter-spacing:.07rem}
+svg{display:block;width:100%;margin:.3rem auto;max-width:510px;overflow:visible}
+.edge{stroke:var(--pale);stroke-width:2.8}.gap{stroke:var(--deep);stroke-width:6}.miss{stroke:var(--red);stroke-width:8;stroke-dasharray:11 5}
+svg .ring{fill:none;stroke:var(--red);stroke-width:2.3}
+svg text{font:700 18px/1 Consolas,monospace;text-anchor:middle}
+.meter{background:var(--tag);padding:.6rem .8rem;border-radius:8px}
+.signal{display:flex;gap:.5rem;margin:.6rem 0}
+.signal button{flex:1;padding:.36rem .12rem}.signal span{display:block;font-size:.82rem}
+.label{font-size:.88rem;font-weight:700}
+.table{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin:.9rem 0}
+.table .card{padding:1rem .75rem}.table b{font-size:1.35rem;display:block;color:var(--deep)}
+.picks{display:flex;flex-wrap:wrap;gap:.5rem}.picks button{flex:1 0 auto;font-size:.92rem}
+#summary{background:var(--paint);color:var(--deep);border-radius:10px;padding:.65rem .9rem;font-weight:700}
+.foot{margin-top:2.2rem;border-top:1px solid var(--line);padding-top:1.1rem}a{color:var(--deep);text-underline-offset:.24rem}
+@media(max-width:850px){.table{grid-template-columns:1fr 1fr}.pair{gap:.8rem}.card{padding:.9rem}main{padding:1.4rem 1rem}}
+@media(max-width:680px){.pair{grid-template-columns:minmax(0,1fr)}main{padding:1.3rem .86rem}.card{padding:.8rem}.table{gap:.5rem}h2{font-size:1.26rem}.table .card{padding:.75rem}select{font-size:.94rem}}
+</style>
+<main>
+<header>
+<div class="brand">星汉计划　/　四色问题　 ·　九点实验</div>
+<h1>固定第一位以后</h1>
+<p>每个点有两张卡片，每张只写 0 或 1。两张合起来就是四种颜色。只要相邻两点至少一张不同，就合格。下面九个点之间有 21 条边，每一张卡片最多能分开其中 14 条。</p>
+<p class="muted">本页只算一张图。所有结果在你的浏览器里用整数重算，可下载后离线打开。</p>
+</header>
+<noscript>请在浏览器中允许这份本地页面运行 JavaScript。</noscript>
+<section>
+<h2>一　同一条错边，两种命运</h2>
+<p>先让两张卡片恰好漏掉同一条边。左右固定不同的第一位，各有八种第二位的填法。看看其中有几种也能单独分开 14 条边。</p>
+<div class="controls"><label for="pair">指定出错边</label><select id="pair"></select></div>
+<div id="change" class="muted"></div>
+<p class="muted">圆内是两张卡片，上方小数字是点号。粗线连接第一位相同的点，虚线表示两张都相同。两侧三角形的第三个点圈了外环。</p>
+<div class="pair" id="panels"></div>
+</section>
+<section>
+<h2>二　换一个五度点，总数会变吗</h2>
+<p>五度点连着五条边。只看第一位，选出在这五条中恰好漏掉一条、又能让第二位把全图的错误集中在这一条的记录。每份记录能产生多少种填法，要看粗线把点分成几群。孤立点也算一群。</p>
+<div class="controls" id="hubs" aria-label="选择五度点"></div>
+<div class="table" id="figures"></div>
+<p id="summary" aria-live="polite"></p>
+<p class="muted">每一群的第二位可以一起翻，每群有两个选项。两群就有 4 种，三群就有 8 种。乘 3 来自第一位、第二位、两位相加这三份记录的对称性。</p>
+<div id="picks" class="picks"></div>
+<div class="pair"><div id="single" class="card"></div><div class="card" id="instructions"></div></div>
+</section>
+<div class="foot muted">星汉计划 · <a href="FORK-TEST.md">四分之一的推导</a> · <a href="FIVE-WALL.md">五条边的计数</a> · <a href="wall_demo.py">独立复算</a> · <a href="README.md">回到目录</a></div>
+</main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const points=[[219,294],[275,338],[275,263],[219,214],[40,394],[510,394],[331,294],[331,214],[275,22]];
+const neighbors="bcde,aefgc,abghid,acie,adifb,beihg,bfhc,cgfi,chfed".split(",").map(s=>[...s].map(c=>c.charCodeAt(0)-97));
+const edges=neighbors.flatMap((r,i)=>r.filter(j=>j>i).map(j=>[i,j]));
+const all=(1<<edges.length)-1,seq=Array.from({length:512},(_,i)=>i);
+function count(x){let c=0;while(x){x&=x-1;c++}return c}
+const bit=(x,i)=>(x>>i)&1;
+const digits=x=>points.map((_,i)=>bit(x,i)).join("");
+const score=seq.map(x=>edges.reduce((t,[i,j],e)=>t|((bit(x,i)^bit(x,j))<<e),0));
+const A=seq.filter(x=>count(score[x])===14);
+const cases=(x,e)=>seq.filter(y=>(score[x]|score[y])===(all^(1<<e)));
+const complete=x=>seq.filter(y=>(score[x]|score[y])===all);
+const nameEdge=e=>edges[e].map(i=>i+1).join("–");
+function groups(x){
+ const left=new Set(points.keys()), out=[];
+ while(left.size){
+  let a=left.values().next().value, team=[a];left.delete(a);
+  for(const j of team) for(const v of neighbors[j])
+   if(left.has(v)&&bit(x,j)===bit(x,v)){team.push(v);left.delete(v)}
+  out.push(team.sort((a,b)=>a-b));
+ }
+ return out
+}
+const missed=(x,y)=>edges.findIndex((_,e)=>!bit(score[x]|score[y],e));
+function svg(x,y,flanks=[],hot=-1){
+ const edgeHTML=edges.map(([a,b],e)=>{
+  const [x1,y1]=points[a],[x2,y2]=points[b];
+  let kind=bit(score[x],e)?"edge":bit(score[y],e)?"gap":"miss";
+  return '<line class="'+kind+'" x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'"/>';
+ }).join("");
+ const nodes=points.map(([a,b],i)=>{
+  const u=bit(x,i),v=bit(y,i),r=String(u)+v;
+  return '<g transform="translate('+a+' '+b+')"><title>点 '+(i+1)+'，两位 '+r+'</title>'+
+   (flanks.includes(i)||i===hot?'<circle r="28" class="ring"/>':'')+
+   '<circle r="23" stroke="var(--ink)" stroke-width="1.5" fill="'+["#bbe8ef","#f8cf89","#ded1fb","#b4e3b5"][u*2+v]+'"/>'+
+   '<text y="6" fill="#182934">'+r+'</text><circle cx="-14" cy="-19" r="9.6" fill="var(--ink)"/>'+
+   '<text x="-14" y="-14" style="font-size:14px" fill="var(--card)">'+(i+1)+'</text></g>'
+ }).join("");
+ const e=missed(x,y), msg=e<0?"全部边都分开了":"错误边 "+nameEdge(e);
+ return '<svg viewBox="0 -12 550 438" role="img" aria-label="第一位 '+digits(x)+'，第二位 '+digits(y)+'，'+msg+'">'+edgeHTML+nodes+'</svg>';
+}
+function button(t,on,disabled=false){
+ const b=document.createElement("button");b.type="button";b.innerHTML=t;b.disabled=disabled;b.onclick=on;return b
+}
+function pick(container,data,click,selected){
+ container.replaceChildren();
+ data.forEach(({name,key,disabled})=>{
+  let b=button(name,()=>click(key),!!disabled);
+  b.setAttribute("aria-pressed",String(key===selected));b.dataset.key=key;container.append(b)
+ })
+}
+function makePairs(){
+ let pairs=[];
+ for(let e=0;e<edges.length;e++){
+  let ok=[],bad=[];
+  for(const x of A.filter(x=>!(x&1))){
+   if(cases(x,e).length!==8)continue;
+   (complete(x).length?ok:bad).push(x)
+  }
+  if(ok.length && bad.length){
+   const good=ok[0],stuck=bad.sort((a,b)=>count(a^good)-count(b^good))[0];
+   pairs.push({e,good,stuck})
+  }
+ }
+ return pairs
+}
+const pairs=makePairs();
+for(const [i,p] of pairs.entries())$("#pair").add(new Option("边 "+nameEdge(p.e),i));
+function drawCard(x,e,label,ok){
+ let [a,b]=edges[e], flanks=neighbors[a].filter(j=>neighbors[b].includes(j)).sort((i,j)=>i-j);
+ const ys=cases(x,e),top=ys.filter(y=>count(score[y])===14),fix=complete(x);
+ const sub=y=>flanks.map(v=>bit(y,v)^bit(y,a)).join("");
+ const keys=["00","01","10","11"];
+ const el=document.createElement("div");el.className="card";
+ el.innerHTML='<div class="flex"><h3 class="'+(ok?"good":"blocked")+'">'+label+'</h3><span class="digit">'+top.length+' / '+ys.length+' 达标</span></div>'+
+ '<p class="muted">第一位　<span class="digit">'+digits(x)+'</span></p>'+
+ '<div class="image"></div><div class="meter" aria-live="polite"></div>'+
+ '<p class="muted">点 '+flanks.map(i=>i+1).join("、")+' 各自和点 '+(a+1)+' 的第二位相同记 0，不同记 1。选一种读数看图。</p>'+
+ '<div class="signal" aria-label="两个相对读数"></div><div class="controls"></div>';
+ const q=s=>el.querySelector(s);
+ let mode=0,k=0;
+ function show(y,fixed=false){
+  const answer=top.includes(y);
+  q(".image").innerHTML=svg(x,y,flanks);
+  q(".meter").innerHTML='<span class="digit">'+digits(y)+'</span>　第二位 '+count(score[y])+' / 14 分<br><b class="'+(fixed||answer?"good":"blocked")+'">'+
+   (fixed?"全部 21 条边合格":answer?"第二位达标，仍有一条共漏":"第二位未达标，仍有一条共漏")+'</b>';
+  for(const btn of q(".signal").children)btn.setAttribute("aria-pressed",String(!fixed&&btn.dataset.key===sub(y)));
+  check()
+ }
+ function check(){if(ys.length!==8||!!fix.length!==ok||top.length!==(ok?0:2)&&top.length!==(ok?4:2))throw Error("比值核验失败")}
+ function rewind(key){mode=0; k=ys.findIndex(y=>sub(y)===key);show(ys[k])}
+ pick(q(".signal"),keys.map(key=>{
+  let size=ys.filter(y=>sub(y)===key).length;
+  return {key,name:'<b class="digit">'+key+'</b><span>'+size+' 份</span>',disabled:!size}
+ }),rewind,sub(ys[0]));
+ const next=button("下一份单错填法",()=>{mode=0;k=(k+1)%ys.length;show(ys[k])});
+ const repair=button(ok?"看一种修复":"没有可用修复",()=>{show(fix[(mode++)%fix.length],true)},!ok);
+ q(".controls").append(next,repair);
+ show(ys[0]);return el
+}
+function changePair(){
+ const {e,good,stuck}=pairs[+$("#pair").value];
+ const delta=points.map((_,i)=>bit(good^stuck,i)?i+1:0).filter(Boolean);
+ $("#change").textContent="左右只有点 "+delta.join("、")+" 的第一位不同。第一位都能分开 14 条边。";
+ $("#panels").replaceChildren(drawCard(good,e,"能补完",true),drawCard(stuck,e,"保持第一位会受阻",false))
+}
+$("#pair").onchange=changePair;
+changePair();
+const hubs=points.map((_,i)=>i).filter(i=>neighbors[i].length===5);
+function drawHub(v){
+ let eligible=[];
+ for(const x of A){
+  const alone=score[1<<v]&~score[x];
+  if(count(alone)!==1)continue;
+  let e=31-Math.clz32(alone), y=cases(x,e);
+  if(!y.length)continue;
+  let teams=groups(x), weight=2**teams.length;
+  if(weight!==y.length||weight!==complete(x).length)throw Error("权重不相等");
+  eligible.push({x,e,y,teams,weight})
+ }
+ eligible.sort((a,b)=>a.weight-b.weight||a.x-b.x);
+ const n=eligible.filter(t=>t.weight===4).length,k=eligible.length-n;
+ const total=eligible.reduce((s,t)=>s+t.weight,0);
+ if(3*total!==seq.reduce((s,x)=>s+complete(x).length,0))throw Error("总数核验失败");
+ const intro=[["五度点",v+1],["成功的第一位",eligible.length+" 份"],["加权小计",total],["全图四色填法",3*total]];
+ $("#figures").innerHTML=intro.map(([t,a])=>'<div class="card"><span class="muted">'+t+'</span><b>'+a+'</b></div>').join("");
+ $("#summary").textContent=n+" × 4 + "+k+" × 8 = "+total+"。再乘 3，得到 "+(3*total)+" 种。";
+ function open(i){
+  let {x,e,y,teams,weight}=eligible[i],j=0,free=false;
+  for(const b of $("#picks").children)b.setAttribute("aria-pressed",String(+b.dataset.key===i));
+  const box=$("#instructions");
+  box.innerHTML='<h3>只翻点 '+(v+1)+' 的第二位</h3><p>第一位 <span class="digit">'+digits(x)+'</span>，五条边里只漏了 '+nameEdge(e)+'。翻动点 '+(v+1)+' 的第二位，其余四条仍由第一位分开。</p>'+
+  '<p class="muted">粗线分成 '+teams.length+' 群。每群按钮会一起翻动这一群的第二位，合计可以得到 '+weight+' 种填法。</p>'+
+  '<div class="controls switches"></div><div class="controls flip"></div><div aria-live="polite" class="meter result"></div>';
+  const rows=teams.map(t=>t.reduce((m,i)=>m|(1<<i),0));
+  function show(){
+   const r=y[j]^(free?1<<v:0);
+   const m=missed(x,r);
+   if(m!==(free?-1:e))throw Error("单点修复失败");
+   $("#single").innerHTML=svg(x,r,[],v);
+   box.querySelector(".result").innerHTML="第二位 <span class='digit'>"+digits(r)+"</span><br>"+(free?"<b class='good'>21 条边都合格</b>":"只错边 "+nameEdge(e))+" · 第 "+(j+1)+" / "+weight+" 份";
+   repair.textContent=free?"翻回单错状态":"翻转这一个点"
+  }
+  teams.forEach((t,k)=>{
+   const b=button("翻 "+t.map(i=>i+1).join("、"),()=>{j=y.indexOf(y[j]^rows[k]);if(j<0)throw Error("整群翻转失败");show()});
+   box.querySelector(".switches").append(b)
+  });
+  const repair=button("",()=>{free=!free;show()});
+  box.querySelector(".flip").append(repair);
+  show()
+ }
+ pick($("#picks"),eligible.map(({weight},i)=>({name:"第 "+(i+1)+" 份 · ×"+weight,key:i})),open,0);
+ for(const b of $("#hubs").children)b.setAttribute("aria-pressed",String(+b.dataset.key===v));
+ open(0)
+}
+pick($("#hubs"),hubs.map(v=>({name:"点 "+(v+1),key:v})),drawHub,hubs[0]);
+drawHub(hubs[0]);
+</script>
+</html>
