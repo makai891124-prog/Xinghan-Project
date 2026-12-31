@@ -11,6 +11,7 @@ def main() -> None:
         HERE / "bsd_galois_twist" / "check_d4_twist.py",
         HERE / "triangle_f2_diamonds" / "check_f2_diamonds.py",
         HERE / "chromatic_boundary_kempe" / "check_chromatic_boundary.py",
+        HERE / "chromatic_trees_higher_order_hankel" / "check_chromatic_trees_hankel.py",
         HERE / "frobenius_spectral_window" / "check_frobenius_spectrum.py",
         HERE / "gln_observation_toolkit" / "check_gln_toolkit.py",
         HERE / "hc_cocharacter_apartment" / "check_hc_apartment.py",

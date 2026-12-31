@@ -219,15 +219,15 @@ python -X utf8 arithmetic/r27swap.py
 
 新辑从[低次插值](arithmetic/interpolation.md)出发，研究[奇偶判定](arithmetic/r27red.md)、[平行四边形的局部合流](arithmetic/r27hard.md)和[算术张量几何](arithmetic/r26atg.md)，另附[偶数中心带归约](arithmetic/even-band/README.md)及[第 28 轮阶段性引理](arithmetic/r28.md)。**窗口筛权的全权统一下界与平行四边形的逆向蕴含仍未解决。** 原九册共 279 页，新辑 250 页，共 34 份中文报告、529 页。原始文稿另计。
 
-## 归约与构造附录 · [余特征公寓校准、环临界与零和超盒、观测工具箱、连通边界、谱窗口、伽罗瓦扭转与奇偶菱形](reductions/2026/README.md)
+## 归约与构造附录 · [树色高阶变分相消、余特征公寓校准、环临界与零和超盒、观测工具箱、连通边界、谱窗口、伽罗瓦扭转与奇偶菱形](reductions/2026/README.md)
 
-衔接“观测与四色”和“算术与观测”两条主线，收录经 Lean 4.36.0 校验（零 `sorry`、标准三公理）的独立形式化定理、开源库技术图谱、条件归约与精确有理数/整数矩阵复算程序：非阿基米德赋范域上 Harish-Chandra 余特征抛物权滤过等价性、外幂复合子式 Cartan 斜率提取与 Bruhat–Tits 公寓紧群校准及跨宇宙基数阻碍；环编辑线性代价与截断几何尾和的精确整数临界分界 $k \le br + 2$、双极性无冲突零和超盒与多元多项式仿射 Zariski 闭包拉回；从 `makai891124-prog/gln` 提取的无预设度量幂次比较对数标定、Brooks 颜色跳变群拟同态、四角网络 `RowCut` 横纵双切口恒等、`CatZeroCone` 平坦子锥刚性与精确整数 Jordan–Wigner 费米子反对易算子；有限树的 $2/3$ 连通边界多项式、均匀有根积与双色 Kempe 交替轨道边集唯一划分；局部 Weil–Deligne 酉自对偶单值块的 $q^{1/2}$ Frobenius 谱窗口界与二次对偶 Hilbert 偶次奇偶折叠支配；`BlockRebuildTheoryFixed → ¬ BlockInitialTheoryFixed` 伽罗瓦扭转条件归约；以及 $N=16814$ 前 166 素数的 $\mathbb{F}_2$ 四维零空间与三色菱形 `L1` 管线。独立数学定理与开放原题的平台验收状态严格区分，不含未验收题面源码或私密回执。
+衔接“观测与四色”和“算术与观测”两条主线，收录经 Lean 4.36.0 校验（零 `sorry`、标准三公理）的独立形式化定理、开源库技术图谱、条件归约、精确有理数/整数矩阵复算程序与后续攻关计划书：有限树中心化生成子森林高阶 `Spray` 变分展开的零阶距离全相消、一阶 `Overlay` 背景对消、四阶 `[t⁴]` $4\times 4$ Hankel 行列式精确涌现（$-3\det H_4(\mu)$）与秩 $\le 3$ 调色板盲区定理；非阿基米德赋范域上 Harish-Chandra 余特征抛物权滤过等价性、外幂复合子式 Cartan 斜率提取与 Bruhat–Tits 公寓紧群校准及跨宇宙基数阻碍；环编辑线性代价与截断几何尾和的精确整数临界分界 $k \le br + 2$、双极性无冲突零和超盒与多元多项式仿射 Zariski 闭包拉回；从 `makai891124-prog/gln` 提取的无预设度量幂次比较对数标定、Brooks 颜色跳变群拟同态、四角网络 `RowCut` 横纵双切口恒等、`CatZeroCone` 平坦子锥刚性与精确整数 Jordan–Wigner 费米子反对易算子；有限树的 $2/3$ 连通边界多项式、均匀有根积与双色 Kempe 交替轨道边集唯一划分；局部 Weil–Deligne 酉自对偶单值块的 $q^{1/2}$ Frobenius 谱窗口界与二次对偶 Hilbert 偶次奇偶折叠支配；`BlockRebuildTheoryFixed → ¬ BlockInitialTheoryFixed` 伽罗瓦扭转条件归约；以及 $N=16814$ 前 166 素数的 $\mathbb{F}_2$ 四维零空间与三色菱形 `L1` 管线。独立数学定理与开放原题的平台验收状态严格区分，不含未验收题面源码或私密回执。
 
 **[同一张网，错开一步](reductions/2026/gln_boundary/CLOCK.md)**　144 种着色，为什么同步看会全暗？[亲手挪点](reductions/2026/gln_boundary/index.html) · [整数秩与同步读数](reductions/2026/gln_boundary/SeamClock.lean) · [复算](reductions/2026/gln_boundary/results.json)。
 
 **[同一张网，哪些圆点能挪走？](reductions/2026/gln_boundary/README.md)**　五边形的接缝上原本少于五个点就看不见信号。允许两侧一起转动，五个点都能挪走，读数仍为 1。新附录给出两种条件下的精确界、共同坐标与所有切口的整数守恒。[读证明](reductions/2026/gln_boundary/PROOF.md) · [复核 gln 的 51 个上游模块](reductions/2026/gln_boundary/replay/README.md)。
 
-[余特征抛物滤过与公寓校准](reductions/2026/hc_cocharacter_apartment/README.md) · [环编辑临界分界与零和超盒](reductions/2026/ring_threshold_zero_sum/README.md) · [`gln` 观测工具箱与技术图谱](reductions/2026/gln_observation_toolkit/README.md) · [连通边界多项式与双色交替配对](reductions/2026/chromatic_boundary_kempe/README.md) · [局部 Frobenius 谱窗口与偶次折叠](reductions/2026/frobenius_spectral_window/README.md) · [伽罗瓦扭转条件归约](reductions/2026/bsd_galois_twist/README.md) · [四比特奇偶菱形与构造管线](reductions/2026/triangle_f2_diamonds/README.md) · [统一复算脚本](reductions/2026/check.py)
+[树色高阶变分相消与 Hankel 秩盲区](reductions/2026/chromatic_trees_higher_order_hankel/README.md) · [色树重构后续攻关计划书](reductions/2026/chromatic_trees_higher_order_hankel/CONTINUATION_PLAN.md) · [余特征抛物滤过与公寓校准](reductions/2026/hc_cocharacter_apartment/README.md) · [环编辑临界分界与零和超盒](reductions/2026/ring_threshold_zero_sum/README.md) · [`gln` 观测工具箱与技术图谱](reductions/2026/gln_observation_toolkit/README.md) · [连通边界多项式与双色交替配对](reductions/2026/chromatic_boundary_kempe/README.md) · [局部 Frobenius 谱窗口与偶次折叠](reductions/2026/frobenius_spectral_window/README.md) · [伽罗瓦扭转条件归约](reductions/2026/bsd_galois_twist/README.md) · [四比特奇偶菱形与构造管线](reductions/2026/triangle_f2_diamonds/README.md) · [统一复算脚本](reductions/2026/check.py)
 
 ## 九册报告
 

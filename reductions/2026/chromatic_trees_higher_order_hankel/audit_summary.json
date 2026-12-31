@@ -1,0 +1,88 @@
+{
+  "module": "chromatic_trees_higher_order_hankel",
+  "title": "树色高阶 Spray 变分相消、4x4 Hankel 行列式秩盲区与后续三题攻关基线",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "lean_file": "ChromaticTreesHigherOrderHankel.lean",
+  "pure_mathlib_only": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_theorems": [
+    "two_pow_add_inj",
+    "tree_diam_le_internalCount_add_one",
+    "rootedProduct_internalCount_le_branchCount",
+    "probe_zero_eq_plainShape",
+    "listMom_listProbe_eq_mom_probe",
+    "Matched.zero",
+    "hankelMatrix4_det_eq_hankel4",
+    "hankelMatrix4_four_point_vandermonde",
+    "hankelMatrix4_three_point_zero",
+    "hankelMatrix4_four_point_pos",
+    "syzygyTotalPath6_19_t0_cancel_and_t1_sep",
+    "syzygyCrossSkeleton24_t0_cancel_and_t1_sep",
+    "syzygyUltimatePath6_24_t0_cancel_and_t1_sep",
+    "syzygyHankelPath6_24_t0_t3_cancel_and_t4_hankel_det",
+    "syzygyHankelPath6_24_three_point_blind_and_four_point_separated"
+  ],
+  "higher_order_cancellation_hierarchy": {
+    "t0_plain_shape": {
+      "cancels_identically": "all pendant arm lengths and all 5 internal subdivision gaps",
+      "six_skeleton_configs_scanned_L4_to_22": 76738,
+      "zero_intra_skeleton_collision_topologies": [
+        "fiveStar",
+        "fourFork",
+        "doubleFork",
+        "symFork"
+      ],
+      "separates_planProperPath6_15_n21": true
+    },
+    "t1_gleam_overlay": {
+      "proper_unit_path6_trees_L8_to_22_scanned": 19356,
+      "proper_unit_path6_collisions": 0,
+      "resolved_barriers": [
+        "syzygyTotalPath6_19 (n=19 Spin x Percolation intra-path6 barrier)",
+        "syzygyCrossSkeleton24 (n=24 longFork vs symFork Grid x Spin barrier)",
+        "syzygyUltimatePath6_24 (n=24 simultaneous Spin x Percolation x Grid barrier)"
+      ]
+    },
+    "t4_hankel_determinant": {
+      "witness_pair": "syzygyHankelPath6_24 (n=24 Pair 1, identical hubs, gaps (2,0,1,2,1) vs (2,1,2,0,1))",
+      "vanishing_orders": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fourth_order_closed_form": "-3 * det(hankelMatrix4 mu)",
+      "three_point_palette_value": 0,
+      "balanced_four_point_palette_nodes": [
+        -3,
+        -1,
+        1,
+        3
+      ],
+      "balanced_four_point_palette_weights": "1/4",
+      "balanced_four_point_c4_value": -6912
+    }
+  },
+  "computational_baselines": {
+    "all_trees_formal_closure_max_order": 18,
+    "all_trees_formal_closure_cumulative_count": 225212,
+    "free_trees_M3_sweep_max_order": 24,
+    "free_trees_M3_sweep_cumulative_count": 63262464,
+    "free_trees_M3_collisions": 0,
+    "six_branching_streaming_audit_n18_to_24": 19750211,
+    "six_branching_n24_grid_spin_collision_pairs": 5,
+    "diameter_eight_bare_core_audit_n19_to_26": 34603492,
+    "diameter_eight_three_state_centerCore_n9_to_23": {
+      "total_diameter_eight_trees": 3482223,
+      "core_ge_9_trees_n19_to_23": 3125752,
+      "non_proper_three_state_collisions": 0,
+      "proper_three_state_collision_groups": 4
+    }
+  },
+  "companion_repository": "https://github.com/makai891124-prog/das-mathpy-universal-toolkit"
+}
